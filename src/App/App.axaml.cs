@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Ronda.App.ViewModels;
-using Ronda.App.Views;
+using App.ViewModels;
+using App.Views;
 
-namespace Ronda.App;
+namespace App;
 
 public partial class App : Application
 {

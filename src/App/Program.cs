@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace Ronda.App;
+namespace App;
 
 sealed class Program
 {

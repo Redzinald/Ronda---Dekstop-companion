@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace Ronda.App.Views;
+namespace App.Views;
 
 public partial class MainWindow : Window
 {

@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using Ronda.App.ViewModels;
+using App.ViewModels;
 
-namespace Ronda.App;
+namespace App;
 
 /// <summary>
 /// Given a view model, returns the corresponding view if possible.

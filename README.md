@@ -29,7 +29,7 @@ You need Windows and the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 git clone https://github.com/Redzinald/Ronda---Dekstop-companion.git
 cd Ronda---Dekstop-companion
 dotnet build
-dotnet run --project src/Ronda.App
+dotnet run --project src/App
 dotnet test
 ```
 
@@ -37,21 +37,21 @@ dotnet test
 
 ```
 src/
-  Ronda.Core/              all logic: state machine, energy, focus timer, reminders,
-                           to-dos, gaming limit, wandering, animation timing
-  Ronda.Platform.Windows/  Windows calls: idle time, foreground app, autostart, key storage
-  Ronda.App/               Avalonia UI: pet window, sprites, tray menu, settings
+  Core/              all logic: state machine, energy, focus timer, reminders,
+                     to-dos, gaming limit, wandering, animation timing
+  Platform.Windows/  Windows calls: idle time, foreground app, autostart, key storage
+  App/               Avalonia UI: pet window, sprites, tray menu, settings
 tests/
-  Ronda.Tests/             unit tests, same folders as Ronda.Core
-tools/sprites/             sprite pipeline (Python), not part of the app
-docs/                      design notes
+  Tests/             unit tests, same folders as Core
+tools/sprites/       sprite pipeline (Python), not part of the app
+docs/                design notes
 ```
 
 ## How the code is organised
 
-- **All decisions live in `Ronda.Core`.** It references no other project, no Avalonia and no Windows APIs, so all of it can be unit-tested.
-- **`Ronda.Platform.Windows` only answers questions** ("how long since the last input?", "which app is in front?"). It implements interfaces declared in Core.
-- **`Ronda.App` connects and draws.** `Program.cs` wires Core to Platform, a timer ticks Core every 125 ms, view models turn Core's state into sprites and window positions, and views send clicks and drags back to Core.
+- **All decisions live in `Core`.** It references no other project, no Avalonia and no Windows APIs, so all of it can be unit-tested.
+- **`Platform.Windows` only answers questions** ("how long since the last input?", "which app is in front?"). It implements interfaces declared in Core.
+- **`App` connects and draws.** `Program.cs` wires Core to Platform, a timer ticks Core every 125 ms, view models turn Core's state into sprites and window positions, and views send clicks and drags back to Core.
 - **No hidden timings.** Every timing (bored after 3 min, asleep 5 min later, energy limits…) lives in one settings class with defaults, so it can be changed in settings.
 - **Time and randomness are injected** (`TimeProvider`, a random source), so tests can skip ahead minutes in a millisecond.
 

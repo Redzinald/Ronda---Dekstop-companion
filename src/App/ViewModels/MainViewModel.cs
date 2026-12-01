@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Ronda.App.ViewModels;
+namespace App.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {

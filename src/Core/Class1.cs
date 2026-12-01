@@ -1,4 +1,4 @@
-﻿namespace Ronda.Core;
+﻿namespace Core;
 
 public class Class1
 {
