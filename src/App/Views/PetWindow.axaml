@@ -10,7 +10,7 @@
         ShowInTaskbar="False"
         CanResize="False"
         SizeToContent="WidthAndHeight"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="Manual">
 
 
 <Image Width="192"

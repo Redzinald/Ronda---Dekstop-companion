@@ -27,6 +27,12 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **~8 s**; ball_bow waits **10 s** for a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
 
+## Ground (decided 2026-12-01)
+- Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.
+- His near paws (sprite row 92, `docs/sprite-spec.md`) touch the ground.
+- At launch he appears standing on the ground at the right edge of the main monitor.
+- Gravity: when dropped after a drag, he falls to the ground, then lands. Still to decide: his pose while falling, the fall speed, and how smoothly the window moves while he falls.
+
 ## Priority (when events clash)
 dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.
 
@@ -65,7 +71,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | ball_bow | no throw for 10 s | idle | bow_up |
 | ball_carry | brought back to you | ball_bow | drop_ball → bow_down |
 | any | drag starts | dragged | pick_up |
-| dragged | dropped | idle | land |
+| dragged | dropped | idle (falls to the ground first, see Ground) | land |
 
 ## Transition clips
 | clip | from → to | status |
