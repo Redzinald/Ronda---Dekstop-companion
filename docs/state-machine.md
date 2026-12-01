@@ -1,0 +1,89 @@
+# Ronda state machine (v1, 2026-11-30)
+
+Visual map: the whiteboard artifact "Ronda state map". This doc is the exact table to implement.
+
+## States
+| posture | state | sprite / clip | emote |
+|---|---|---|---|
+| standing | **idle** (the hub) | idle_loop + blink + fidgets | none |
+| standing | walk | start_walk → walk_loop → stop_walk | none |
+| standing | bark | bark | alert (!) |
+| standing | happy | play bow | heart |
+| standing | eating | eating (bowl prop) | none |
+| standing | ball_bow | play bow + ball on the floor | none |
+| standing | ball_carry (fetch) | ball in mouth | none |
+| sitting | sit_focus | sit | timer |
+| sitting | think | sit, head up | think (...) |
+| sitting | look_camera | sit, face to the viewer (tongue variant too) | none |
+| sitting | tired | sit, yawning | sweat |
+| lying | bored | lying, chin on paws | sigh |
+| lying | sleep | lying, head tucked | zzz |
+| any | dragged | hanging from the scruff | none |
+
+## Default timings (tweak in settings)
+- Bored after **3 min** without input; sleep after **5 more min**.
+- Wander: a walk every **20–60 s** while idle, 1–4 trot cycles, never past the screen edge.
+- Walking speed: **4 sprite px a frame** while trotting (32 px/s at 1x). Start and stop ease in and out: start moves 1, 2, 3 px; stop moves 3, 2, 1, 0 px.
+- Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **~8 s**; ball_bow waits **10 s** for a throw.
+- Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
+
+## Priority (when events clash)
+dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.
+
+## Transitions
+"cut" = same posture, only the head or eyes change; no clip needed.
+
+| from | event | to | clip |
+|---|---|---|---|
+| idle | wander timer, or a target (bowl, ball) | walk | start_walk |
+| walk | arrived / stopped | idle | stop_walk |
+| walk | reached the bowl | eating | stop_walk → head_down |
+| walk | reached the ball | ball_carry | stop_walk → pick_up_ball |
+| idle | no input for 3 min | bored | lie_down |
+| bored | any input | idle | get_up |
+| bored | 5 more min without input | sleep | doze_off |
+| sleep | any input, or nap time over | idle | wake_up (stretch) → get_up |
+| idle | focus timer started | sit_focus | sit_down |
+| sit_focus | timer finished | happy | stand_up → bow_down |
+| sit_focus | timer cancelled | idle | stand_up |
+| sit_focus | energy below 20 | tired | cut |
+| tired | ~10 s | sleep | crash (sit → lie, eyes close) |
+| idle | chat opened | look_camera | sit_down |
+| sit_focus | chat opened | look_camera | cut |
+| look_camera | message sent | think | cut |
+| think | reply arrived | look_camera | cut |
+| look_camera / think | chat closed | idle (or sit_focus if a timer is running) | stand_up (or cut) |
+| idle | reminder due, or gaming limit hit | bark | cut |
+| sitting / lying state | reminder due, or gaming limit hit | bark | stand_up / get_up (wake_up first if asleep) |
+| bark | ~3 s, or you click him | the state before it | cut, or that posture's clip |
+| idle | petted (click), task done | happy | bow_down |
+| happy | 1.5 s | idle | bow_up |
+| idle | "Feed" in the menu (bowl appears) | walk → eating | start_walk … head_down |
+| eating | bowl empty | idle | head_up |
+| idle | "Play" in the menu | ball_bow | bow_down |
+| ball_bow | ball thrown | walk (runs) → ball_carry | jump_up |
+| ball_bow | no throw for 10 s | idle | bow_up |
+| ball_carry | brought back to you | ball_bow | drop_ball → bow_down |
+| any | drag starts | dragged | pick_up |
+| dragged | dropped | idle | land |
+
+## Transition clips
+| clip | from → to | status |
+|---|---|---|
+| start_walk (3 frames) | idle → walk | done (v0.5) |
+| walk_loop (8 frames, trot) | walking | done (v0.5) |
+| stop_walk (4 frames) | walk → idle | done (v0.5) |
+| sit_down / stand_up | standing ⇄ sitting | to do |
+| lie_down / get_up | standing ⇄ lying | to do |
+| doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch) | to do |
+| crash | tired (sit) → sleep (lie) | to do |
+| bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
+| head_down / head_up | standing ⇄ eating | to do |
+| pick_up / land | any → dragged → idle | to do |
+| jump_up, pick_up_ball, drop_ball | ball play | to do |
+
+## Rules
+- Switch clips only at the end of a loop cycle, or at a clip's last frame. Every clip starts and ends on its state's rest frame.
+- start_walk → walk_loop (repeat) → stop_walk → idle_loop is one fixed chain; stop only at the end of a trot cycle.
+- One-shot states (bark, happy, eating) return to the state they came from by themselves.
+- Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride.

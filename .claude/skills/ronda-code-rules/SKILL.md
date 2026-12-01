@@ -1,0 +1,93 @@
+---
+name: ronda-code-rules
+description: Use when writing, placing or reviewing code in the Ronda desktop pet solution (C#/.NET 11 + Avalonia 12): where files go and which logic belongs in Core, Platform.Windows, App or AI.
+---
+
+# Ronda code rules
+
+Ronda is a desktop companion dog (Australian Cattle Dog) built with C# / .NET 11 and Avalonia 12. There is no server: everything runs on the user's PC in one process. Follow these rules for every file you add, move or review.
+
+Exact behaviour (states, transitions, timings, sprites) is defined in `docs/state-machine.md`, `docs/sprite-spec.md` and `docs/tech-decisions.md`. Read the relevant doc before implementing a feature; don't invent timings or transitions.
+
+## Naming: no `Ronda.` prefix
+
+Projects, folders and namespaces have no `Ronda.` prefix: `Core`, `Platform.Windows`, `App`, `Tests` (and `AI` later). Never add `Ronda.` back to a project, folder or namespace.
+
+- The App project sets `<AssemblyName>Ronda</AssemblyName>`, so the program is `Ronda.exe`; its namespace is still `App`. The window title and other user-facing text say "Ronda".
+- The App project has a class `App` inside namespace `App`. Inside namespace `App` (and `App.*`) write `App`; anywhere else write `global::App.App`. Never name another type the same as its namespace.
+
+## Solution layout
+
+```
+Ronda/
+├─ Ronda.slnx
+├─ Directory.Build.props          # nullable, implicit usings, analyzers, warnings as errors
+├─ src/
+│  ├─ Core/                       # namespace Core – all logic: no Avalonia, no Windows calls
+│  │  ├─ Pet/                     # PetState, PetEvent, PetStateMachine
+│  │  ├─ Energy/                  # EnergyMeter
+│  │  ├─ Focus/                   # FocusTimer
+│  │  ├─ Reminders/               # Reminder, ReminderScheduler
+│  │  ├─ Todos/                   # TodoItem, TodoList
+│  │  ├─ Gaming/                  # GamingWatcher
+│  │  ├─ Wander/                  # where and when to walk
+│  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures
+│  │  ├─ Settings/                # RondaSettings: every timing, with defaults
+│  │  └─ Abstractions/            # IIdleMonitor, IForegroundAppMonitor, IAutostart, ISecretStore
+│  ├─ Platform.Windows/           # namespace Platform.Windows – WindowsIdleMonitor, RegistryAutostart,
+│  │                              # CredentialManagerSecretStore, NativeMethods
+│  ├─ AI/                         # (later) namespace AI – IChatClient setup, prompt + personality
+│  └─ App/                        # namespace App, builds Ronda.exe
+│     ├─ Assets/Sprites/          # <clip>.png + ronda_anim.json (AvaloniaResource)
+│     ├─ Views/                   # PetWindow.axaml(.cs), SettingsWindow.axaml(.cs)
+│     ├─ ViewModels/              # PetViewModel, SettingsViewModel
+│     ├─ Services/                # JsonSettingsStore, SpriteLoader
+│     ├─ App.axaml(.cs)           # tray icon, startup
+│     └─ Program.cs               # composition root: all DI registrations
+├─ tests/Tests/                   # namespace Tests – same folders as Core
+├─ tools/sprites/                 # Python sprite pipeline, not part of the app
+└─ docs/                          # state-machine.md, sprite-spec.md, tech-decisions.md
+```
+
+## Where logic goes
+
+- **Core – every decision.** Pet state and transitions, the event priority (dragged > bark > chat > focus > eating/play > wander/idle), energy, focus timer, reminders, to-dos, gaming time limit, wandering, which animation clip and frame to show.
+- **Platform.Windows – answers questions, decides nothing.** Seconds since last input (`GetLastInputInfo`), which process is in front, autostart (registry Run key), saving/reading API keys (Credential Manager). Implements interfaces from `Core/Abstractions`.
+- **App – connects and draws.** `Program.cs` wires Core to Platform.Windows via DI; a timer ticks Core every 125 ms (8 fps); view models turn Core state into an image and window position; views draw and send clicks/drags back to Core as events.
+- **AI (later) – talks to the user's own AI provider** through `IChatClient` and builds the prompt/personality. Core only knows the events "chat opened", "message sent", "reply arrived". "No AI" mode = no `IChatClient` registered; every core feature must work without it.
+
+**Quick test:** if it could be tested with no window open and no Windows APIs, it belongs in Core.
+
+## Rules
+
+1. **References point only toward Core.** App, Platform.Windows, AI and Tests may reference Core. Core references nothing (no Avalonia, no Windows, no other project).
+2. **One type per file.** File name = type name. Namespace = project + folder path, file-scoped (`namespace Core.Pet;`, `namespace App.ViewModels;`).
+3. **Group Core by feature, not by kind.** Everything for reminders lives in `Core/Reminders/`; no global `Models/` or `Services/` folders in Core.
+4. **No `DateTime.Now`, `Task.Delay` timing or `new Random()` in Core.** Inject `TimeProvider` and a random source. Tests use `FakeTimeProvider` (Microsoft.Extensions.TimeProvider.Testing) to skip ahead.
+5. **No magic numbers.** Every timing and threshold from `docs/state-machine.md` (bored 3 min, sleep 5 more min, energy start 100, tired below 20, happy 1.5 s, bark ~3 s and every 5 min, nap 10 min…) lives in `RondaSettings` with those values as defaults.
+6. **Views hold no logic.** XAML + view-only code-behind (e.g. `BeginMoveDrag`, pointer events). View models expose what the view shows and forward user actions. Decisions stay in Core.
+7. **Animation is split.** Choosing the clip and frame (switch only at the end of a loop cycle or a clip's last frame, fidget weights, blink timing, walk chain start_walk → walk_loop → stop_walk) is Core logic and is tested. Loading PNG strips + JSON and drawing them (nearest-neighbour, 2x) is App.
+8. **P/Invoke only in Platform.Windows**, collected in `NativeMethods`. Use `OperatingSystem.IsWindows()` guards when registering Windows services in `Program.cs`.
+9. **User data never in the repo or the app folder.** Settings and to-dos go in `%APPDATA%\Ronda\*.json`. API keys go in Windows Credential Manager. Never commit a key, not even a test one. No app-owned API key ships with the app.
+10. **Tests mirror Core's folders** (`tests/Tests/Pet/PetStateMachineTests.cs`). Test names describe behaviour (e.g. `BecomesBoredAfterThreeMinutesWithoutInput`).
+11. **Remove template placeholders** (`Class1.cs`, `UnitTest1.cs`) when the first real file goes in.
+
+## Adding a feature – checklist
+
+1. Read the relevant doc in `docs/` for exact behaviour.
+2. Put the logic in `src/Core/<Feature>/`. Anything OS-specific becomes an interface in `Core/Abstractions/`.
+3. Add timings/thresholds to `RondaSettings` with defaults.
+4. Write tests in `tests/Tests/<Feature>/` using `FakeTimeProvider`.
+5. Implement any new interface in `Platform.Windows`.
+6. Register services in `Program.cs`.
+7. Expose state through a view model; bind it in the view.
+8. `dotnet build` and `dotnet test` must pass with zero warnings.
+
+## Don'ts
+
+- A `Ronda.` prefix on any project, folder or namespace.
+- Avalonia types (`Bitmap`, `Window`, `Dispatcher`…) in Core.
+- Windows calls outside Platform.Windows.
+- Logic in code-behind or view models.
+- Timings hard-coded where they're used.
+- Secrets in config files, code or the repo.

@@ -1,0 +1,50 @@
+# Ronda sprite spec (v0.5.1, 2026-12-01)
+
+**Art source:** the user's reference pixel art (a blue heeler in a play bow), cleaned to its true 84x67 grid and a 30-color palette. In every pose the head, paws and tail are the reference's own pixels. Bodies and legs are drawn to Australian Cattle Dog proportions and filled with patches of the reference's coat and leg textures. `happy` is the reference itself. The front-facing head (look_camera) is hand-built in the same palette: the reference's ear mirrored on both sides, its eye used for both eyes, black mask, white blaze, tan brows and cheeks, black nose.
+
+**Front face (v0.5.1, redrawn 2026-12-01 after "look at camera feels weird"):** drawn as a region map (mask, blaze, tan, muzzle, muzzle shade). Each region is filled with the reference face's own speckle colours, so it matches the side views and doesn't look flat. The muzzle is long, with a big black nose (7 px wide) low on it. The mouth is dog lips: a philtrum under the nose and lip lines sloping down to the corners. The tongue variant parts the lips and shows a small tongue. Don't use a "w" mouth or flat colour fills: they read as a cat or a cartoon.
+
+**Format:** 96x96 px frames, transparent PNG, facing left (mirror for right). Near paws on y=92. Show at 2x (192 px) with nearest-neighbour scaling. Emotes are separate 20x20 icons drawn above the head. Props are separate sprites: `bowl.png` (24x10, red bowl with kibble) and `ball.png` (9x9, red rubber ball).
+
+**Proportions (from the breed standard, in sprite px):** withers 44 · body length, point of chest to buttock, 49 (10:9) · chest depth 24, down to the elbow · front legs 20 from elbow to ground, 7–8 px wide · level back, short loin, sloping croup, moderate tuck-up · a relaxed tail hangs to the hock (raised only for walk, bark, happy and play) · far-side legs darker and offset so all four read.
+
+**Lying (v0.4):** withers 22 px above the ground; the back slopes down to the hips (rump top about 15 px high), with a small tuck-up gap under the belly. Don't make it a high dome; that reads as fat.
+
+**Walk (v0.4):** a trot with diagonal pairs — near front + far hind reach forward, far front + near hind push back. On the pushing-back hind leg the paw is behind the hock; on the reaching hind leg the paw is in front of the hock. Never the reverse, or the knees look backwards.
+
+## States (key poses)
+| state | emote | trigger |
+|---|---|---|
+| idle (standing, tail down) | none | awake, nothing happening |
+| walk (trot, tail half up, tongue out) | none | wandering across the screen |
+| sit_focus | timer | focus timer running |
+| think (sit, head tilted up, eyes up) | think (...) | waiting for the LLM reply |
+| look_camera (sit, face to the viewer; tongue variant) | none | chat open, listening or talking (v0.5; face redrawn in v0.5.1) |
+| happy (the reference play bow) | heart | task done / timer finished / praised |
+| bark (braced, head up, mouth open) | alert (!) | reminder fires / gaming time limit hit |
+| eating (standing, muzzle in the bowl, tail up) | none | fed from the menu (v0.5) |
+| ball_bow (play bow, ball on the floor in front) | none | "Play" clicked, waits for a throw (v0.5) |
+| ball_carry (standing, ball in mouth, tail up) | none | fetch: brings the ball back (v0.5) |
+| bored (lying, chin on paws, half-closed eyes) | sigh | no input for a while |
+| tired (sit, yawning, eyes closed) | sweat | long productive streak, before the crash |
+| sleep (lying, head tucked, eyes closed) | zzz | idle timeout or post-productivity crash |
+| dragged (hanging from the scruff, paws limp) | none | picked up by the mouse (grab point about (47,28)) |
+
+Every transition between these, with triggers and timings, is in `docs/state-machine.md`; the visual map is the whiteboard "Ronda state map".
+
+## Animation (decided 2026-11-30)
+All animations run at **8 fps** (125 ms a frame), for a classic pixel-art feel. The app is built with C# and Avalonia (decided 2026-11-30, see `docs/tech-decisions.md`). Exports stay generic: PNG strips plus a JSON file (`ronda_anim.json`) with frame counts, loop flags, move-per-frame and timings, plus GIF previews.
+
+**Idle v1: a calm loop plus random fidgets (the user's pick).**
+- `idle_loop`: 12 frames (1.5 s), seamless. The back rises 1 px, the head follows a frame later, and the hanging tail sways ±2 px at the tip.
+- `idle_blink`: the same loop with a blink on frames 5–6. Play it in place of one loop cycle every 3–6 s.
+- Fidgets: one at random every 8–20 s, then back to `idle_loop`. Weights: ear_flick (4 frames) 3, glance (8) 3, head_tilt (8) 2, sniff (8) 2, yawn (10) 1.
+- Rule: switch clips only at the end of a loop cycle. Every fidget starts and ends on the rest pose.
+
+**Walk v1 (v0.5).**
+- `start_walk` (3 frames): the near front leads, the tail rises through horizontal, the mouth opens. The app moves him 1, 2, 3 px.
+- `walk_loop` (8 frames = 1 s): trot with diagonal pairs. Planted paws slide back exactly 4 px a frame, so the app moves him 4 px a frame and his feet never skate. Swinging paws lift up to 3.5 px with the toes drooping. The body bobs 1 px at mid-stride, with the head a frame later; the tail swings ±5°.
+- `stop_walk` (4 frames): the back pair steps up under the body, the tail lowers to hanging, the mouth closes; moves 3, 2, 1, 0 px and ends on the idle rest frame.
+- Live preview: the artifact "Ronda Idle Player" (idle, fidgets, walking and wandering, with turn-around at the edges).
+
+**How it's built:** `dog.py` is the renderer; `poses3.py` and `poses5.py` hold the pose landmarks (spline silhouettes and leg joints); `front_head2.py` is the front face (`front_head.py` is the old v1, kept only for comparison); `props.py` the bowl and ball; `anim.py` the idle frame recipes; `walk.py` the walk and its transitions; `export_v05.py` rebuilds everything.
