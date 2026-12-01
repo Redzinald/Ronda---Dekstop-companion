@@ -2,9 +2,9 @@ using Avalonia.Controls;
 
 namespace App.Views;
 
-public partial class MainWindow : Window
+public partial class PetWindow : Window
 {
-    public MainWindow()
+    public PetWindow()
     {
         InitializeComponent();
     }
