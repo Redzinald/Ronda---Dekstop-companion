@@ -59,7 +59,7 @@ Example: you stop touching the PC → each tick the app asks Platform for the id
 
 ## Roadmap
 
-- [ ] Click-through test window
+- [x] Click-through test window
 - [ ] Pet state machine with tests
 - [ ] Sprite animation player
 - [ ] Tray menu and autostart

@@ -26,12 +26,15 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Walking speed: **4 sprite px a frame** while trotting (32 px/s at 1x). Start and stop ease in and out: start moves 1, 2, 3 px; stop moves 3, 2, 1, 0 px.
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **~8 s**; ball_bow waits **10 s** for a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
+- Gravity (`RondaSettings.Gravity`): **1500 sprite px/s²**, accelerating from a standstill (about 0.75 s from the top of a 1080p screen at 2x). While falling, the window moves **once per screen refresh** (144 times a second on a 144 Hz screen); sprite frames stay at 8 fps.
+- Click-through: the cursor is checked every **30 ms** to decide whether his window catches the mouse (only on his body, or while dragged).
 
 ## Ground (decided 2026-12-01)
 - Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.
 - His near paws (sprite row 92, `docs/sprite-spec.md`) touch the ground.
-- At launch he appears standing on the ground at the right edge of the main monitor.
-- Gravity: when dropped after a drag, he falls to the ground, then lands. Still to decide: his pose while falling, the fall speed, and how smoothly the window moves while he falls.
+- At launch (changed 2026-12-05) he appears in the middle of the screen and drops onto the ground below, in the hanging pose, then stands up (same fall as after a drag).
+- While dragged, he hangs from his scruff (sprite point (42,23)) under the cursor. His lowest pixel (row 94 of the hanging pose) can touch the ground but never go below it: he can't be dragged onto or behind the taskbar. The ground used is the one of the monitor under the cursor.
+- Gravity: when dropped after a drag, he falls straight down to the ground of the monitor he's on, then lands. Grabbing him mid-fall catches him (dragged has the highest priority). Speed and smoothness: see Default timings. He keeps the hanging pose while falling and switches to idle when his standing paws reach the ground (the `land` clip is still to do).
 
 ## Priority (when events clash)
 dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.
@@ -93,3 +96,4 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 - start_walk → walk_loop (repeat) → stop_walk → idle_loop is one fixed chain; stop only at the end of a trot cycle.
 - One-shot states (bark, happy, eating) return to the state they came from by themselves.
 - Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride.
+- Facing while dragged (decided 2026-12-01): he turns to face the way he's being dragged once the cursor has moved **4 sprite px** the other way (smaller wiggles are ignored). The picture is mirrored around the middle of his window, and the window shifts so his (mirrored) scruff stays under the cursor. He keeps that facing after the drop: he falls and lands facing that way.

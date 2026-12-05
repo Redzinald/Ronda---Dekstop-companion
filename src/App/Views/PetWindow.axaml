@@ -10,12 +10,16 @@
         ShowInTaskbar="False"
         CanResize="False"
         SizeToContent="WidthAndHeight"
-        WindowStartupLocation="Manual">
+        WindowStartupLocation="CenterScreen">
 
-
-<Image Width="192"
-       Height="192"
-       Source="/Assets/Sprites/idle_loop.png"
-       RenderOptions.BitmapInterpolationMode="None" />
+    <Image x:Name="Dog"
+           Width="192"
+           Height="192"
+           RenderOptions.BitmapInterpolationMode="None"
+           Cursor="Hand"
+           PointerPressed="OnDogPressed"
+           PointerMoved="OnDogMoved"
+           PointerReleased="OnDogReleased"
+           PointerCaptureLost="OnDogCaptureLost" />
 
 </Window>
