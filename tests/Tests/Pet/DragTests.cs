@@ -8,9 +8,9 @@ public class DragTests
 {
     private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
     private static readonly DogWindowDimensions WindowSize = new(192, 192);
-    private const int ScruffX = 42 * 2;
-    private const int MirroredScruffX = (95 - 42) * 2;
-    private const int ScruffY = 23 * 2;
+    private const int ScruffX = 47 * 2;
+    private const int MirroredScruffX = (95 - 47) * 2;
+    private const int ScruffY = 28 * 2;
     private const int LowestHangingTop = 1032 - (95 * 2);
 
     private readonly Turning _turning = new(new RondaSettings());
@@ -84,7 +84,7 @@ public class DragTests
 
         Coordinates position = _drag.Follow(new Coordinates(500, 500), WorkArea, new DogWindowDimensions(288, 288));
 
-        Assert.Equal(new Coordinates(500 - (42 * 3), 500 - (23 * 3)), position);
+        Assert.Equal(new Coordinates(500 - (47 * 3), 500 - (28 * 3)), position);
     }
 
     [Fact]

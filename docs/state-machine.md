@@ -33,7 +33,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.
 - His near paws (sprite row 92, `docs/sprite-spec.md`) touch the ground.
 - At launch (changed 2026-12-05) he appears in the middle of the screen and drops onto the ground below, in the hanging pose, then stands up (same fall as after a drag).
-- While dragged, he hangs from his scruff (sprite point (42,23)) under the cursor. His lowest pixel (row 94 of the hanging pose) can touch the ground but never go below it: he can't be dragged onto or behind the taskbar. The ground used is the one of the monitor under the cursor.
+- While dragged, he hangs from his scruff (sprite point (47,28)) under the cursor. His lowest pixel (row 94 of the hanging pose) can touch the ground but never go below it: he can't be dragged onto or behind the taskbar. The ground used is the one of the monitor under the cursor.
 - Gravity: when dropped after a drag, he falls straight down to the ground of the monitor he's on, then lands. Grabbing him mid-fall catches him (dragged has the highest priority). Speed and smoothness: see Default timings. He keeps the hanging pose while falling and switches to idle when his standing paws reach the ground (the `land` clip is still to do).
 
 ## Priority (when events clash)

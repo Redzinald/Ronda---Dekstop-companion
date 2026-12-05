@@ -6,7 +6,7 @@
 
 **Format:** 96x96 px frames, transparent PNG, facing left (mirror for right). Near paws on y=92. Show at 2x (192 px) with nearest-neighbour scaling. Emotes are separate 20x20 icons drawn above the head. Props are separate sprites: `bowl.png` (24x10, red bowl with kibble) and `ball.png` (9x9, red rubber ball).
 
-**Numbers the app takes from the art:** frame size 96, standing paws' bottom edge row 93, hanging pose's bottom edge row 95 (lowest pixel row 94), hanging scruff grab point (42,23). The app keeps them in `Core/Animation/SpriteFacts` until `ronda_anim.json` exists; change them there when the art changes.
+**Numbers the app takes from the art:** frame size 96, standing paws' bottom edge row 93, hanging pose's bottom edge row 95 (lowest pixel row 94), hanging scruff grab point (47,28). `ronda_anim.json` (v0.7, in `src/App/Assets/Sprites/`) now has these per frame; until the app reads them from it, they are copied in `Core/Animation/SpriteFacts`.
 
 **Proportions (from the breed standard, in sprite px):** withers 44 · body length, point of chest to buttock, 49 (10:9) · chest depth 24, down to the elbow · front legs 20 from elbow to ground, 7–8 px wide · level back, short loin, sloping croup, moderate tuck-up · a relaxed tail hangs to the hock (raised only for walk, bark, happy and play) · far-side legs darker and offset so all four read.
 
@@ -30,7 +30,7 @@
 | bored (lying, chin on paws, half-closed eyes) | sigh | no input for a while |
 | tired (sit, yawning, eyes closed) | sweat | long productive streak, before the crash |
 | sleep (lying, head tucked, eyes closed) | zzz | idle timeout or post-productivity crash |
-| dragged (hanging from the scruff, paws limp) | none | picked up by the mouse. `dragged_loop.png` (1 frame, added 2026-12-01): scruff grab point (42,23), lowest pixel row 94 |
+| dragged (hanging from the scruff, paws limp) | none | picked up by the mouse. v0.7: `pick_up` (3), `dragged_loop` (8, swings), `dragged_blink` (8), `regrab` (2); scruff anchor (47,28) on the loop, lowest row 93–94 (per frame in `ronda_anim.json`) |
 
 Every transition between these, with triggers and timings, is in `docs/state-machine.md`; the visual map is the whiteboard "Ronda state map".
 

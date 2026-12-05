@@ -1,0 +1,427 @@
+{
+  "fps": 8,
+  "frameSize": [
+    96,
+    96
+  ],
+  "facing": "left",
+  "groundY": 92,
+  "clips": {
+    "idle_loop": {
+      "file": "strips/idle_loop.png",
+      "frames": 12,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "idle_blink": {
+      "file": "strips/idle_blink.png",
+      "frames": 12,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ear_flick": {
+      "file": "strips/ear_flick.png",
+      "frames": 4,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "glance": {
+      "file": "strips/glance.png",
+      "frames": 8,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "head_tilt": {
+      "file": "strips/head_tilt.png",
+      "frames": 8,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "yawn": {
+      "file": "strips/yawn.png",
+      "frames": 10,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sniff": {
+      "file": "strips/sniff.png",
+      "frames": 8,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "walk_loop": {
+      "file": "strips/walk_loop.png",
+      "frames": 8,
+      "loop": true,
+      "movePxPerFrame": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "start_walk": {
+      "file": "strips/start_walk.png",
+      "frames": 3,
+      "loop": false,
+      "movePxPerFrame": [
+        1,
+        2,
+        3
+      ]
+    },
+    "stop_walk": {
+      "file": "strips/stop_walk.png",
+      "frames": 4,
+      "loop": false,
+      "movePxPerFrame": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "fall_start": {
+      "file": "strips/fall_start.png",
+      "frames": 2,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0
+      ],
+      "lowestRow": [
+        93,
+        94
+      ]
+    },
+    "fall_loop": {
+      "file": "strips/fall_loop.png",
+      "frames": 4,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lowestRow": [
+        91,
+        91,
+        90,
+        91
+      ]
+    },
+    "land": {
+      "file": "strips/land.png",
+      "frames": 9,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pick_up": {
+      "file": "strips/pick_up.png",
+      "frames": 3,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0
+      ],
+      "lowestRow": [
+        92,
+        94,
+        88
+      ],
+      "anchor": [
+        [
+          45.8,
+          37.6
+        ],
+        [
+          50.1,
+          34.9
+        ],
+        [
+          47.0,
+          28.0
+        ]
+      ]
+    },
+    "dragged_loop": {
+      "file": "strips/dragged_loop.png",
+      "frames": 8,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lowestRow": [
+        94,
+        94,
+        93,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "anchor": [
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ]
+      ]
+    },
+    "dragged_blink": {
+      "file": "strips/dragged_blink.png",
+      "frames": 8,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lowestRow": [
+        94,
+        94,
+        93,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "anchor": [
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ],
+        [
+          47.0,
+          28.0
+        ]
+      ]
+    },
+    "regrab": {
+      "file": "strips/regrab.png",
+      "frames": 2,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0
+      ],
+      "lowestRow": [
+        93,
+        88
+      ],
+      "anchor": [
+        [
+          42.7,
+          30.7
+        ],
+        [
+          47.0,
+          28.0
+        ]
+      ]
+    }
+  },
+  "behavior": {
+    "idle": {
+      "base": "idle_loop",
+      "blinkEverySec": [
+        3,
+        6
+      ],
+      "blinkClip": "idle_blink",
+      "fidgetEverySec": [
+        8,
+        20
+      ],
+      "fidgetWeights": {
+        "ear_flick": 3,
+        "glance": 3,
+        "head_tilt": 2,
+        "sniff": 2,
+        "yawn": 1
+      }
+    },
+    "walk": {
+      "sequence": [
+        "start_walk",
+        "walk_loop x N",
+        "stop_walk"
+      ],
+      "speedPxPerFrame": 4,
+      "note": "move the window by movePxPerFrame each frame in the facing direction; turn around only while idle"
+    },
+    "dragAndDrop": {
+      "grab": "on press over an opaque pixel: play pick_up (from idle, walk or land) or regrab (while falling), then dragged_loop; swap in dragged_blink every 3-6 swings",
+      "hold": "every frame of pick_up, dragged_loop, dragged_blink and regrab has an anchor (the scruff). Keep anchor + offset under the cursor, where offset is set at the press so he does not jump (window stays put) and fades out (offset *= exp(-dt / 0.3 s)) so he slides into the hand. Never let lowestRow go below the floor.",
+      "release": "play fall_start, then fall_loop while gravity pulls the window down (about 2200 screen px/s2, window moved at screen rate, clips still at 8 fps). Grabbed again while falling: regrab.",
+      "land": "when the frame lowestRow reaches the floor (work-area bottom), snap so row 92 sits on the floor and play land; if that happens during fall_start, cut straight to land. land ends on the idle rest frame, then idle_loop.",
+      "sequence": [
+        "idle_loop",
+        "pick_up",
+        "dragged_loop (+ dragged_blink)",
+        "fall_start",
+        "fall_loop x N",
+        "land",
+        "idle_loop"
+      ],
+      "midAirCatch": [
+        "fall_start | fall_loop",
+        "regrab",
+        "dragged_loop"
+      ],
+      "gravityScreenPxPerSec2": 2200,
+      "grabOffsetFadeSec": 0.3
+    },
+    "switchRule": "switch clips only after a loop cycle or a clip ends; every clip starts and ends on a rest frame"
+  }
+}

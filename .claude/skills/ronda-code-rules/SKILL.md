@@ -38,7 +38,7 @@ Ronda/
 │  │                              # CredentialManagerSecretStore, NativeMethods
 │  ├─ AI/                         # (later) namespace AI – IChatClient setup, prompt + personality
 │  └─ App/                        # namespace App, builds Ronda.exe
-│     ├─ Assets/Sprites/          # <clip>.png + ronda_anim.json (AvaloniaResource)
+│     ├─ Assets/Sprites/          # ronda_anim.json + strips/<clip>.png, emotes/, props/ (AvaloniaResource)
 │     ├─ Views/                   # PetWindow.axaml(.cs), SettingsWindow.axaml(.cs)
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # JsonSettingsStore, SpriteLoader

@@ -40,7 +40,8 @@ dotnet run --project src/App
 
 The build treats warnings as errors (`Directory.Build.props`), so it must pass with zero warnings. CI runs the same build and tests on GitHub Actions (`.github/workflows/build.yml`).
 
-## Not in the repo yet
+## Sprites (v0.7, imported 2026-12-05)
 
-- Sprite PNG strips + `ronda_anim.json` → will go in `src/App/Assets/Sprites/`.
-- The Python sprite pipeline (`dog.py`, `poses3.py`, `poses5.py`, `walk.py`, `export_v05.py`, …) → will go in `tools/sprites/`.
+- `src/App/Assets/Sprites/`: `ronda_anim.json` (every clip's frames, loop flag, move per frame, and for the grab/fall clips each frame's scruff `anchor` and `lowestRow`), `strips/<clip>.png` (frames side by side), `emotes/`, `props/`. Drop a new export in here unchanged.
+- `tools/sprites/`: the Python generator (`export_v07.py` rebuilds everything) and `previews/` (GIFs of every clip and transition).
+- The app plays only frame 0 of each strip for now; the animation player comes next.
