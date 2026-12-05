@@ -1,15 +1,19 @@
+using Core.Animation;
 using Core.Pet;
 
 namespace Core.Ground;
 
 public static class GroundPlacement
 {
-    private const int FrameSize = 96;
-    private const int PawsBottomRow = 93;
-
-    public static Coordinates StartPosition(SpaceWithoutTaskbar workArea, DogWindowDimensions window)
+    public static Coordinates KeepAboveGround(Coordinates position, SpaceWithoutTaskbar workArea, DogWindowDimensions window, int bottomRow)
     {
-        int pawsBottom = (int)Math.Round(window.Height * PawsBottomRow / (double)FrameSize);
-        return new Coordinates(workArea.Right - window.Width, workArea.Bottom - pawsBottom);
+        int lowest = TopTouchingGround(workArea, window, bottomRow);
+        return position.Y > lowest ? position with { Y = lowest } : position;
+    }
+
+    public static int TopTouchingGround(SpaceWithoutTaskbar workArea, DogWindowDimensions window, int bottomRow = SpriteFacts.StandingBottomRow)
+    {
+        int feetFromTop = window.ToScreen(bottomRow);
+        return workArea.Bottom - feetFromTop;
     }
 }

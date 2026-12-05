@@ -1,3 +1,4 @@
+using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 
@@ -5,70 +6,93 @@ namespace Tests.Ground;
 
 public class GroundPlacementTests
 {
-    // 96 px frame at 2x on a 100% display. The paws' bottom edge (sprite row 93) is 186 px from the window top.
     private static readonly DogWindowDimensions Window = new(192, 192);
     private const int PawsBottom = 186;
 
     [Fact]
     public void PawsTouchTheTopOfTheTaskbar()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032); // 1920x1080 with a 48 px taskbar at the bottom
-
-        Coordinates position = GroundPlacement.StartPosition(workArea, Window);
-
-        Assert.Equal(1032 - PawsBottom, position.Y);
-    }
-
-    [Fact]
-    public void StandsAgainstTheRightEdge()
-    {
         SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
 
-        Coordinates position = GroundPlacement.StartPosition(workArea, Window);
+        int top = GroundPlacement.TopTouchingGround(workArea, Window);
 
-        Assert.Equal(1920 - 192, position.X);
+        Assert.Equal(1032 - PawsBottom, top);
     }
 
     [Theory]
-    [InlineData(192, 186)] // 100%
-    [InlineData(288, 279)] // 150%
-    [InlineData(384, 372)] // 200%
+    [InlineData(192, 186)]
+    [InlineData(288, 279)]
+    [InlineData(384, 372)]
     public void PawsTouchTheGroundAtAnyDisplayScaling(int windowSize, int pawsBottom)
     {
         SpaceWithoutTaskbar workArea = new(0, 0, 3840, 2000);
 
-        Coordinates position = GroundPlacement.StartPosition(workArea, new DogWindowDimensions(windowSize, windowSize));
+        int top = GroundPlacement.TopTouchingGround(workArea, new DogWindowDimensions(windowSize, windowSize));
 
-        Assert.Equal(2000 - pawsBottom, position.Y);
+        Assert.Equal(2000 - pawsBottom, top);
     }
 
     [Fact]
     public void StandsOnTheBottomOfTheScreenWhenTheTaskbarIsAtTheTop()
     {
-        SpaceWithoutTaskbar workArea = new(0, 48, 1920, 1032); // the taskbar takes the top 48 px
+        SpaceWithoutTaskbar workArea = new(0, 48, 1920, 1032);
 
-        Coordinates position = GroundPlacement.StartPosition(workArea, Window);
+        int top = GroundPlacement.TopTouchingGround(workArea, Window);
 
-        Assert.Equal(1080 - PawsBottom, position.Y);
+        Assert.Equal(1080 - PawsBottom, top);
     }
 
     [Fact]
-    public void StandsLeftOfATaskbarOnTheRight()
+    public void UsesTheRowItIsGiven()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1872, 1080); // the taskbar takes the right 48 px
+        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
 
-        Coordinates position = GroundPlacement.StartPosition(workArea, Window);
+        int top = GroundPlacement.TopTouchingGround(workArea, Window, bottomRow: 95);
 
-        Assert.Equal(new Coordinates(1872 - 192, 1080 - PawsBottom), position);
+        Assert.Equal(1032 - 190, top);
     }
 
     [Fact]
-    public void WorksOnAMonitorLeftOfTheMainOne()
+    public void CanBeDraggedAnywhereAboveTheGround()
     {
-        SpaceWithoutTaskbar workArea = new(-1920, 0, 1920, 1032); // monitors left of the main one have negative X
+        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        Coordinates inTheAir = new(500, 300);
 
-        Coordinates position = GroundPlacement.StartPosition(workArea, Window);
+        Coordinates allowed = GroundPlacement.KeepAboveGround(inTheAir, workArea, Window, SpriteFacts.StandingBottomRow);
 
-        Assert.Equal(new Coordinates(-192, 1032 - PawsBottom), position);
+        Assert.Equal(inTheAir, allowed);
+    }
+
+    [Fact]
+    public void CanBeDraggedOntoTheGround()
+    {
+        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        Coordinates onTheGround = new(500, 1032 - PawsBottom);
+
+        Coordinates allowed = GroundPlacement.KeepAboveGround(onTheGround, workArea, Window, SpriteFacts.StandingBottomRow);
+
+        Assert.Equal(onTheGround, allowed);
+    }
+
+    [Fact]
+    public void CannotBeDraggedOntoTheTaskbar()
+    {
+        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        Coordinates onTheTaskbar = new(500, 1032 - PawsBottom + 30);
+
+        Coordinates allowed = GroundPlacement.KeepAboveGround(onTheTaskbar, workArea, Window, SpriteFacts.StandingBottomRow);
+
+        Assert.Equal(new Coordinates(500, 1032 - PawsBottom), allowed);
+    }
+
+    [Fact]
+    public void CannotBeDraggedPastTheBottomOfTheScreenWhenTheTaskbarIsAtTheTop()
+    {
+        SpaceWithoutTaskbar workArea = new(0, 48, 1920, 1032);
+        Coordinates belowTheScreen = new(500, 1000);
+
+        Coordinates allowed = GroundPlacement.KeepAboveGround(belowTheScreen, workArea, Window, SpriteFacts.StandingBottomRow);
+
+        Assert.Equal(new Coordinates(500, 1080 - PawsBottom), allowed);
     }
 }

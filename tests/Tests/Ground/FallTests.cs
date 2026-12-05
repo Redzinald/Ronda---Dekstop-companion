@@ -1,0 +1,125 @@
+using Core.Ground;
+using Core.Pet;
+using Core.Settings;
+
+using Microsoft.Extensions.Time.Testing;
+
+namespace Tests.Ground;
+
+public class FallTests
+{
+    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
+    private static readonly DogWindowDimensions Window = new(192, 192);
+    private const int Ground = 1032 - 186;
+    private static readonly RondaSettings TestSettings = new() { Gravity = 2000 };
+
+    private readonly FakeTimeProvider _time = new();
+
+    [Fact]
+    public void IsNotFallingUntilDropped()
+    {
+        Fall fall = new(_time, TestSettings);
+
+        Assert.False(fall.IsFalling);
+    }
+
+    [Fact]
+    public void StartsWhereHeWasDropped()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(500, 100));
+
+        Coordinates position = fall.Update(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, 100), position);
+        Assert.True(fall.IsFalling);
+    }
+
+    [Fact]
+    public void FallsStraightDownFasterAndFaster()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(500, 100));
+
+        _time.Advance(TimeSpan.FromMilliseconds(100));
+        Coordinates afterTenthOfASecond = fall.Update(WorkArea, Window);
+        _time.Advance(TimeSpan.FromMilliseconds(100));
+        Coordinates afterTwoTenths = fall.Update(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, 120), afterTenthOfASecond);
+        Assert.Equal(new Coordinates(500, 180), afterTwoTenths);
+    }
+
+    [Fact]
+    public void LandsWithHisPawsOnTheGround()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(500, 100));
+
+        _time.Advance(TimeSpan.FromSeconds(2));
+        Coordinates position = fall.Update(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, Ground), position);
+        Assert.False(fall.IsFalling);
+    }
+
+    [Fact]
+    public void LandsStraightAwayWhenDroppedOnTheGround()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(500, Ground));
+
+        Coordinates position = fall.Update(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, Ground), position);
+        Assert.False(fall.IsFalling);
+    }
+
+    [Fact]
+    public void FallsTheSameAtAnyDisplayScaling()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(0, 100));
+
+        _time.Advance(TimeSpan.FromMilliseconds(100));
+        Coordinates position = fall.Update(new SpaceWithoutTaskbar(0, 0, 3840, 2000), new DogWindowDimensions(288, 288));
+
+        Assert.Equal(new Coordinates(0, 130), position);
+    }
+
+    [Fact]
+    public void UsesTheGravityFromSettings()
+    {
+        Fall fall = new(_time, new RondaSettings { Gravity = 1000 });
+        fall.Start(new Coordinates(500, 100));
+
+        _time.Advance(TimeSpan.FromMilliseconds(100));
+        Coordinates position = fall.Update(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, 110), position);
+    }
+
+    [Fact]
+    public void StopsWhenCaughtMidFall()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(500, 100));
+
+        fall.Stop();
+
+        Assert.False(fall.IsFalling);
+    }
+
+    [Fact]
+    public void LandsEvenAfterALongPause()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(500, 100));
+
+        _time.Advance(TimeSpan.FromHours(1));
+        Coordinates position = fall.Update(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, Ground), position);
+        Assert.False(fall.IsFalling);
+    }
+}
