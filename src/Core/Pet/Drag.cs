@@ -16,7 +16,7 @@ public class Drag(Turning turning, TimeProvider time, RondaSettings settings)
         IsActive = true;
         turning.StartFrom(cursor.X);
         Coordinates scruff = ScruffInWindow(anchor, window);
-        _grabOffset = new Coordinates(windowPosition.X + scruff.X - cursor.X, windowPosition.Y + scruff.Y - cursor.Y);
+        _grabOffset = windowPosition + scruff - cursor;
         _grabbedAt = time.GetTimestamp();
     }
 
@@ -26,9 +26,7 @@ public class Drag(Turning turning, TimeProvider time, RondaSettings settings)
 
         Coordinates scruff = ScruffInWindow(anchor, window);
         double fade = Math.Exp(-time.GetElapsedTime(_grabbedAt).TotalSeconds / settings.GrabOffsetFade.TotalSeconds);
-        Coordinates wanted = new(
-            cursor.X - scruff.X + (int)Math.Round(_grabOffset.X * fade),
-            cursor.Y - scruff.Y + (int)Math.Round(_grabOffset.Y * fade));
+        Coordinates wanted = cursor - scruff + (_grabOffset * fade);
         return GroundPlacement.KeepAboveGround(wanted, workArea, window, bottomRow);
     }
 

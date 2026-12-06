@@ -9,8 +9,7 @@ public class BodyShape(int size, bool[] solid)
             return true;
         }
 
-        int x = cursor.X - windowPosition.X;
-        int y = cursor.Y - windowPosition.Y;
+        (int x, int y) = cursor - windowPosition;
         if (x < 0 || y < 0 || x >= window.Width || y >= window.Height)
         {
             return false;
