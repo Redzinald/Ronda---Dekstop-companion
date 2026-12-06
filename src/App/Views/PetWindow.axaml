@@ -18,7 +18,6 @@
            RenderOptions.BitmapInterpolationMode="None"
            Cursor="Hand"
            PointerPressed="OnDogPressed"
-           PointerMoved="OnDogMoved"
            PointerReleased="OnDogReleased"
            PointerCaptureLost="OnDogCaptureLost" />
 

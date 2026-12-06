@@ -6,7 +6,7 @@
 
 **Format:** 96x96 px frames, transparent PNG, facing left (mirror for right). Near paws on y=92. Show at 2x (192 px) with nearest-neighbour scaling. Emotes are separate 20x20 icons drawn above the head. Props are separate sprites: `bowl.png` (24x10, red bowl with kibble) and `ball.png` (9x9, red rubber ball).
 
-**Numbers the app takes from the art:** frame size 96, standing paws' bottom edge row 93, hanging pose's bottom edge row 95 (lowest pixel row 94), hanging scruff grab point (47,28). `ronda_anim.json` (v0.7, in `src/App/Assets/Sprites/`) now has these per frame; until the app reads them from it, they are copied in `Core/Animation/SpriteFacts`.
+**Numbers the app takes from the art:** frame size 96, standing paws' bottom edge row 93, hanging pose's bottom edge row 95 (lowest pixel row 94), hanging scruff grab point (47,28). The app reads each frame's scruff `anchor` and `lowestRow` from `ronda_anim.json` (v0.7, in `src/App/Assets/Sprites/`); only the frame size and the standing paws' row stay as constants in `Core/Animation/SpriteFacts` (a test checks the row against the JSON's `groundY`).
 
 **Proportions (from the breed standard, in sprite px):** withers 44 · body length, point of chest to buttock, 49 (10:9) · chest depth 24, down to the elbow · front legs 20 from elbow to ground, 7–8 px wide · level back, short loin, sloping croup, moderate tuck-up · a relaxed tail hangs to the hock (raised only for walk, bark, happy and play) · far-side legs darker and offset so all four read.
 

@@ -23,4 +23,8 @@
     <ProjectReference Include="..\..\src\Core\Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\src\App\Assets\Sprites\ronda_anim.json" Link="Animation\ronda_anim.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

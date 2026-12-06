@@ -6,6 +6,7 @@ using App.Services;
 using App.Views;
 
 using Core.Abstractions;
+using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
@@ -38,12 +39,17 @@ sealed class Program
         ServiceCollection services = new();
 
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton(Random.Shared);
         services.AddSingleton<RondaSettings>();
         services.AddSingleton<Turning>();
         services.AddSingleton<Drag>();
         services.AddSingleton<Fall>();
+        services.AddSingleton<GrabAndDrop>();
         services.AddSingleton<RefreshLoop>();
         services.AddSingleton<SpriteLoader>();
+        services.AddSingleton(_ => ClipCatalog.Parse(SpriteLoader.ReadAnimationData()));
+        services.AddSingleton<ClipPlayer>();
+        services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<PetWindow>();
 

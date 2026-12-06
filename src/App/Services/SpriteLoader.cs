@@ -15,28 +15,35 @@ public class SpriteLoader
     private const int AlphaByte = 3;
 
     private readonly Dictionary<string, Bitmap> _strips = [];
-    private readonly Dictionary<string, IImage> _firstFrames = [];
-    private readonly Dictionary<string, BodyShape> _shapes = [];
+    private readonly Dictionary<(string Clip, int Frame), IImage> _frames = [];
+    private readonly Dictionary<(string Clip, int Frame), BodyShape> _shapes = [];
 
-    public IImage ImageOf(string clip)
+    public static string ReadAnimationData()
     {
-        if (!_firstFrames.TryGetValue(clip, out IImage? image))
+        using Stream stream = AssetLoader.Open(new Uri("avares://Ronda/Assets/Sprites/ronda_anim.json"));
+        using StreamReader reader = new(stream);
+        return reader.ReadToEnd();
+    }
+
+    public IImage FrameOf(string clip, int frame)
+    {
+        if (!_frames.TryGetValue((clip, frame), out IImage? image))
         {
             Bitmap strip = StripOf(clip);
             int frameSize = strip.PixelSize.Height;
-            image = new CroppedBitmap { Source = strip, SourceRect = new PixelRect(0, 0, frameSize, frameSize) };
-            _firstFrames[clip] = image;
+            image = new CroppedBitmap { Source = strip, SourceRect = new PixelRect(frame * frameSize, 0, frameSize, frameSize) };
+            _frames[(clip, frame)] = image;
         }
 
         return image;
     }
 
-    public BodyShape ShapeOf(string clip)
+    public BodyShape ShapeOf(string clip, int frame)
     {
-        if (!_shapes.TryGetValue(clip, out BodyShape? shape))
+        if (!_shapes.TryGetValue((clip, frame), out BodyShape? shape))
         {
-            shape = ReadShape(StripOf(clip));
-            _shapes[clip] = shape;
+            shape = ReadShape(StripOf(clip), frame);
+            _shapes[(clip, frame)] = shape;
         }
 
         return shape;
@@ -54,7 +61,7 @@ public class SpriteLoader
         return strip;
     }
 
-    private static BodyShape ReadShape(Bitmap strip)
+    private static BodyShape ReadShape(Bitmap strip, int frame)
     {
         using WriteableBitmap copy = new(strip.PixelSize, strip.Dpi, PixelFormat.Bgra8888, AlphaFormat.Unpremul);
         using ILockedFramebuffer buffer = copy.Lock();
@@ -64,12 +71,13 @@ public class SpriteLoader
         Marshal.Copy(buffer.Address, pixels, 0, pixels.Length);
 
         int frameSize = strip.PixelSize.Height;
+        int frameLeft = frame * frameSize;
         bool[] solid = new bool[frameSize * frameSize];
         for (int y = 0; y < frameSize; y++)
         {
             for (int x = 0; x < frameSize; x++)
             {
-                solid[(y * frameSize) + x] = pixels[(y * buffer.RowBytes) + (x * BytesPerPixel) + AlphaByte] > 0;
+                solid[(y * frameSize) + x] = pixels[(y * buffer.RowBytes) + ((frameLeft + x) * BytesPerPixel) + AlphaByte] > 0;
             }
         }
 

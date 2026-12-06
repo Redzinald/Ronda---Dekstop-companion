@@ -26,15 +26,16 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Walking speed: **4 sprite px a frame** while trotting (32 px/s at 1x). Start and stop ease in and out: start moves 1, 2, 3 px; stop moves 3, 2, 1, 0 px.
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **~8 s**; ball_bow waits **10 s** for a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
-- Gravity (`RondaSettings.Gravity`): **1500 sprite px/s²**, accelerating from a standstill (about 0.75 s from the top of a 1080p screen at 2x). While falling, the window moves **once per screen refresh** (144 times a second on a 144 Hz screen); sprite frames stay at 8 fps.
+- Gravity (`RondaSettings.Gravity`): **1500 sprite px/s²**, accelerating from a standstill (about 0.75 s from the top of a 1080p screen at 2x). The v0.7 sprite README suggests 2200 screen px/s²; we keep 1500 sprite px/s² (decided 2026-12-05).
+- Grab: the window stays put at the press, then slides so his scruff is under the cursor over **0.3 s** (`GrabOffsetFade`; the offset fades as e^(−t/0.3 s)). While held, `dragged_blink` replaces one swing every **3–6 swings**. While falling, the window moves **once per screen refresh** (144 times a second on a 144 Hz screen); sprite frames stay at 8 fps.
 - Click-through: the cursor is checked every **30 ms** to decide whether his window catches the mouse (only on his body, or while dragged).
 
 ## Ground (decided 2026-12-01)
 - Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.
 - His near paws (sprite row 92, `docs/sprite-spec.md`) touch the ground.
 - At launch (changed 2026-12-05) he appears in the middle of the screen and drops onto the ground below, in the hanging pose, then stands up (same fall as after a drag).
-- While dragged, he hangs from his scruff (sprite point (47,28)) under the cursor. His lowest pixel (row 94 of the hanging pose) can touch the ground but never go below it: he can't be dragged onto or behind the taskbar. The ground used is the one of the monitor under the cursor.
-- Gravity: when dropped after a drag, he falls straight down to the ground of the monitor he's on, then lands. Grabbing him mid-fall catches him (dragged has the highest priority). Speed and smoothness: see Default timings. He keeps the hanging pose while falling and switches to idle when his standing paws reach the ground (the `land` clip is still to do).
+- While dragged (v0.7, built 2026-12-05): grabbed while standing plays `pick_up`, grabbed while falling plays `regrab`, then `dragged_loop`. He hangs from the current frame's scruff `anchor` (per frame in `ronda_anim.json`, (47,28) on the loop) under the cursor. The current frame's `lowestRow` can touch the ground but never go below it: he can't be dragged onto or behind the taskbar. The ground used is the one of the monitor under the cursor.
+- Gravity: when dropped (or at launch) he plays `fall_start`, then `fall_loop`, and falls straight down to the ground of the monitor he's on. When the current frame's `lowestRow` reaches the ground, he snaps so his standing paws (row 92) are on it and plays `land`, which ends on the idle rest frame, then `idle_loop`. Grabbing him mid-fall catches him (dragged has the highest priority). Speed and smoothness: see Default timings.
 
 ## Priority (when events clash)
 dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.

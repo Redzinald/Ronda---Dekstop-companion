@@ -44,4 +44,4 @@ The build treats warnings as errors (`Directory.Build.props`), so it must pass w
 
 - `src/App/Assets/Sprites/`: `ronda_anim.json` (every clip's frames, loop flag, move per frame, and for the grab/fall clips each frame's scruff `anchor` and `lowestRow`), `strips/<clip>.png` (frames side by side), `emotes/`, `props/`. Drop a new export in here unchanged.
 - `tools/sprites/`: the Python generator (`export_v07.py` rebuilds everything) and `previews/` (GIFs of every clip and transition).
-- The app plays only frame 0 of each strip for now; the animation player comes next.
+- The app plays idle (with blinks and fidgets) and the full grab-and-drop set: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`. Walking comes next.

@@ -1,0 +1,119 @@
+using Core.Animation;
+using Core.Ground;
+using Core.Pet;
+using Core.Settings;
+
+using Microsoft.Extensions.Time.Testing;
+
+namespace Tests.Pet;
+
+public class GrabAndDropTests
+{
+    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
+    private static readonly DogWindowDimensions Window = new(192, 192);
+    private static readonly SpritePoint Scruff = new(47, 28);
+
+    private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
+    {
+        [ClipNames.IdleLoop] = new(4),
+        [ClipNames.PickUp] = new(2, [new SpritePoint(40, 40), Scruff], [92, 94]),
+        [ClipNames.DraggedLoop] = new(3, [Scruff, Scruff, Scruff], [94, 94, 94]),
+        [ClipNames.DraggedBlink] = new(3, [Scruff, Scruff, Scruff], [94, 94, 94]),
+        [ClipNames.Regrab] = new(2, [new SpritePoint(42, 30), Scruff], [93, 94]),
+        [ClipNames.FallStart] = new(2, LowestRows: [93, 94]),
+        [ClipNames.FallLoop] = new(2, LowestRows: [91, 91]),
+        [ClipNames.Land] = new(3),
+    });
+
+    private readonly FakeTimeProvider _time = new();
+    private readonly ClipPlayer _player;
+    private readonly GrabAndDrop _grabAndDrop;
+
+    public GrabAndDropTests()
+    {
+        RondaSettings settings = new() { Gravity = 2000 };
+        Turning turning = new(settings);
+        _player = new ClipPlayer(Clips, settings, new Random(1));
+        _grabAndDrop = new GrabAndDrop(new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips);
+    }
+
+    private void Press(int cursorX, int cursorY)
+    {
+        _grabAndDrop.Press(new Coordinates(cursorX, cursorY), new Coordinates(400, 400), Window);
+    }
+
+    private Coordinates Hold(int cursorX, int cursorY)
+    {
+        return _grabAndDrop.Hold(new Coordinates(cursorX, cursorY), WorkArea, Window);
+    }
+
+    [Fact]
+    public void PicksHimUpWhenGrabbedStanding()
+    {
+        Press(500, 500);
+
+        Assert.True(_grabAndDrop.IsHeld);
+        Assert.Equal(ClipNames.PickUp, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void CatchesHimMidAirWithRegrab()
+    {
+        _grabAndDrop.Drop(new Coordinates(500, 100));
+
+        Press(500, 500);
+
+        Assert.True(_grabAndDrop.IsHeld);
+        Assert.False(_grabAndDrop.IsFalling);
+        Assert.Equal(ClipNames.Regrab, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void StartsFallingWhenLetGo()
+    {
+        Press(500, 500);
+
+        _grabAndDrop.Release(new Coordinates(400, 400));
+
+        Assert.False(_grabAndDrop.IsHeld);
+        Assert.True(_grabAndDrop.IsFalling);
+        Assert.Equal(ClipNames.FallStart, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void LandsStandingOnTheGroundAndPlaysLand()
+    {
+        _grabAndDrop.Drop(new Coordinates(500, 100));
+        _time.Advance(TimeSpan.FromSeconds(5));
+
+        Coordinates position = _grabAndDrop.FallStep(WorkArea, Window);
+
+        Assert.Equal(new Coordinates(500, 1032 - 186), position);
+        Assert.False(_grabAndDrop.IsFalling);
+        Assert.Equal(ClipNames.Land, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void HoldsHimByTheScruffOfTheCurrentFrame()
+    {
+        Press(500, 500);
+        _time.Advance(TimeSpan.FromSeconds(5));
+
+        Assert.Equal(new Coordinates(500 - 80, 500 - 80), Hold(500, 500));
+
+        _player.Tick();
+        Assert.Equal(new Coordinates(500 - 94, 500 - 56), Hold(500, 500));
+    }
+
+    [Fact]
+    public void KeepsTheCurrentFramesLowestRowAboveTheGround()
+    {
+        Press(500, 500);
+        _time.Advance(TimeSpan.FromSeconds(5));
+
+        Assert.Equal(1032 - 186, Hold(500, 1060).Y);
+
+        _player.Tick();
+        Assert.Equal(1032 - 190, Hold(500, 1060).Y);
+    }
+}

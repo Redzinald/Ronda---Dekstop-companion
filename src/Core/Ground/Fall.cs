@@ -21,14 +21,14 @@ public class Fall(TimeProvider time, RondaSettings settings)
         _droppedAt = null;
     }
 
-    public Coordinates Update(SpaceWithoutTaskbar workArea, DogWindowDimensions window)
+    public Coordinates Update(SpaceWithoutTaskbar workArea, DogWindowDimensions window, int bottomRow)
     {
         Coordinates droppedAt = _droppedAt!;
 
         double seconds = time.GetElapsedTime(_startedAt).TotalSeconds;
         double gravity = settings.Gravity * window.Scale;
 
-        int ground = GroundPlacement.TopTouchingGround(workArea, window);
+        int ground = GroundPlacement.TopTouchingGround(workArea, window, bottomRow);
         int y = (int)Math.Round(Math.Min(droppedAt.Y + (0.5 * gravity * seconds * seconds), ground));
         if (y == ground)
         {

@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Platform;
@@ -6,57 +5,51 @@ using Avalonia.Platform;
 using App.Extensions;
 using App.Services;
 
+using Core.Abstractions;
 using Core.Animation;
-using Core.Ground;
 using Core.Pet;
 
 namespace App.Views;
 
 public partial class PetWindow : Window
 {
-    private readonly Drag _drag;
+    private readonly GrabAndDrop _grabAndDrop;
     private readonly Turning _turning;
-    private readonly Fall _fall;
+    private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
+    private readonly IMouseCursor _cursor;
 
-    public PetWindow(Drag drag, Turning turning, Fall fall, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites)
+    public PetWindow(GrabAndDrop grabAndDrop, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
-        _drag = drag;
+        _grabAndDrop = grabAndDrop;
         _turning = turning;
-        _fall = fall;
+        _player = player;
         _refreshLoop = refreshLoop;
         _sprites = sprites;
-        ShowPose();
+        _cursor = cursor;
+        ShowFrame();
         clickThroughWatcher.Start(this);
+        frameTicker.Start(ShowFrame);
     }
 
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
-        StartFalling();
+        _grabAndDrop.Drop(Position.ToCoordinates());
+        StartMoving();
     }
 
     private void OnDogPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        Coordinates? cursor = _cursor.GetPosition();
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && cursor is not null)
         {
-            PixelPoint cursor = this.PointToScreen(e.GetPosition(this));
-            _fall.Stop();
-            _drag.Grab(cursor.ToCoordinates());
+            _grabAndDrop.Press(cursor, Position.ToCoordinates(), this.DimensionsAt(RenderScaling));
             e.Pointer.Capture(Dog);
-            ShowPose();
-            FollowCursor(cursor);
-        }
-    }
-
-    private void OnDogMoved(object? sender, PointerEventArgs e)
-    {
-        if (_drag.IsActive)
-        {
-            FollowCursor(this.PointToScreen(e.GetPosition(this)));
+            StartMoving();
         }
     }
 
@@ -67,49 +60,51 @@ public partial class PetWindow : Window
 
     private void OnDogCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        if (_drag.IsActive)
+        if (_grabAndDrop.IsHeld)
         {
-            _drag.Release();
-            StartFalling();
+            _grabAndDrop.Release(Position.ToCoordinates());
+            StartMoving();
         }
     }
 
-    private void StartFalling()
+    private void StartMoving()
     {
-        _fall.Start(Position.ToCoordinates());
-        ShowPose();
-        _refreshLoop.Run(FallOneFrame);
+        ShowFrame();
+        _refreshLoop.Run(MoveOneFrame);
     }
 
-    private void FollowCursor(PixelPoint cursor)
+    private bool MoveOneFrame()
     {
-        Screen? screen = Screens.ScreenFromPoint(cursor) ?? Screens.ScreenFromWindow(this);
-        if (screen is not null)
+        if (_grabAndDrop.IsHeld)
         {
-            Position = _drag.Follow(cursor.ToCoordinates(), screen.ToSpaceWithoutTaskbar(), this.DimensionsAt(RenderScaling)).ToPixelPoint();
-            Dog.ShowFacing(_turning.Facing);
-        }
-    }
+            Coordinates? cursor = _cursor.GetPosition();
+            Screen? screen = cursor is null ? null : Screens.ScreenFromPoint(cursor.ToPixelPoint()) ?? Screens.ScreenFromWindow(this);
+            if (cursor is not null && screen is not null)
+            {
+                Position = _grabAndDrop.Hold(cursor, screen.ToSpaceWithoutTaskbar(), this.DimensionsAt(RenderScaling)).ToPixelPoint();
+                Dog.ShowFacing(_turning.Facing);
+            }
 
-    private bool FallOneFrame()
-    {
-        Screen? screen = Screens.ScreenFromWindow(this);
-        if (!_fall.IsFalling || screen is null)
+            return true;
+        }
+
+        Screen? fallScreen = Screens.ScreenFromWindow(this);
+        if (!_grabAndDrop.IsFalling || fallScreen is null)
         {
             return false;
         }
 
-        Position = _fall.Update(screen.ToSpaceWithoutTaskbar(), this.DimensionsAt(RenderScaling)).ToPixelPoint();
-        if (!_fall.IsFalling)
+        Position = _grabAndDrop.FallStep(fallScreen.ToSpaceWithoutTaskbar(), this.DimensionsAt(RenderScaling)).ToPixelPoint();
+        if (!_grabAndDrop.IsFalling)
         {
-            ShowPose();
+            ShowFrame();
         }
 
-        return _fall.IsFalling;
+        return _grabAndDrop.IsFalling;
     }
 
-    private void ShowPose()
+    private void ShowFrame()
     {
-        Dog.Source = _sprites.ImageOf(ClipChooser.For(_drag.IsActive, _fall.IsFalling));
+        Dog.Source = _sprites.FrameOf(_player.CurrentClip, _player.CurrentFrame);
     }
 }
