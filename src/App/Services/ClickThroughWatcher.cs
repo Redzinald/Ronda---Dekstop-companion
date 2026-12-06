@@ -36,7 +36,7 @@ public class ClickThroughWatcher(IMouseCursor cursor, IClickThrough clickThrough
         }
 
         BodyShape body = sprites.ShapeOf(player.CurrentClip, player.CurrentFrame);
-        bool catches = body.CatchesMouse(position, window.Position.ToCoordinates(), window.DimensionsAt(window.RenderScaling), turning.Facing, drag.IsActive);
+        bool catches = body.CatchesMouse(position, window.Position.ToCoordinates(), window.Dimensions(), turning.Facing, drag.IsActive);
         clickThrough.LetClicksThrough(handle, !catches);
     }
 }

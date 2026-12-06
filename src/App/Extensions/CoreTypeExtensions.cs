@@ -12,8 +12,11 @@ public static class CoreTypeExtensions
     public static SpaceWithoutTaskbar ToSpaceWithoutTaskbar(this Screen screen) =>
         new(screen.WorkingArea.X, screen.WorkingArea.Y, screen.WorkingArea.Width, screen.WorkingArea.Height);
 
-    public static DogWindowDimensions DimensionsAt(this Window window, double scaling) =>
-        new(PixelSize.FromSize(window.DesiredSize, scaling).Width, PixelSize.FromSize(window.DesiredSize, scaling).Height);
+    public static DogWindowDimensions Dimensions(this Window window)
+    {
+        PixelSize size = PixelSize.FromSize(window.DesiredSize, window.RenderScaling);
+        return new(size.Width, size.Height);
+    }
 
     public static Coordinates ToCoordinates(this PixelPoint point) => new(point.X, point.Y);
 

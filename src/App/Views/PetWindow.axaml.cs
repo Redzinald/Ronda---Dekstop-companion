@@ -47,7 +47,7 @@ public partial class PetWindow : Window
         Coordinates? cursor = _cursor.GetPosition();
         if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && cursor is not null)
         {
-            _grabAndDrop.Press(cursor, Position.ToCoordinates(), this.DimensionsAt(RenderScaling));
+            _grabAndDrop.Press(cursor, Position.ToCoordinates(), this.Dimensions());
             e.Pointer.Capture(Dog);
             StartMoving();
         }
@@ -81,7 +81,7 @@ public partial class PetWindow : Window
             Screen? screen = cursor is null ? null : Screens.ScreenFromPoint(cursor.ToPixelPoint()) ?? Screens.ScreenFromWindow(this);
             if (cursor is not null && screen is not null)
             {
-                Position = _grabAndDrop.Hold(cursor, screen.ToSpaceWithoutTaskbar(), this.DimensionsAt(RenderScaling)).ToPixelPoint();
+                Position = _grabAndDrop.Hold(cursor, screen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
                 Dog.ShowFacing(_turning.Facing);
             }
 
@@ -94,7 +94,7 @@ public partial class PetWindow : Window
             return false;
         }
 
-        Position = _grabAndDrop.FallStep(fallScreen.ToSpaceWithoutTaskbar(), this.DimensionsAt(RenderScaling)).ToPixelPoint();
+        Position = _grabAndDrop.FallStep(fallScreen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
         if (!_grabAndDrop.IsFalling)
         {
             ShowFrame();
