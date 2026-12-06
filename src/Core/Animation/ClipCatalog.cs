@@ -4,6 +4,8 @@ namespace Core.Animation;
 
 public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
 {
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
     public int FramesOf(string clip)
     {
         return clips[clip].Frames;
@@ -21,20 +23,16 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
 
     public static ClipCatalog Parse(string json)
     {
-        using JsonDocument document = JsonDocument.Parse(json);
-        Dictionary<string, ClipInfo> clips = [];
-        foreach (JsonProperty clip in document.RootElement.GetProperty("clips").EnumerateObject())
-        {
-            JsonElement value = clip.Value;
-            List<SpritePoint>? anchors = value.TryGetProperty("anchor", out JsonElement anchor)
-                ? anchor.EnumerateArray().Select(point => new SpritePoint(point[0].GetDouble(), point[1].GetDouble())).ToList()
-                : null;
-            List<int>? lowestRows = value.TryGetProperty("lowestRow", out JsonElement lowestRow)
-                ? lowestRow.EnumerateArray().Select(row => row.GetInt32()).ToList()
-                : null;
-            clips[clip.Name] = new ClipInfo(value.GetProperty("frames").GetInt32(), anchors, lowestRows);
-        }
-
-        return new ClipCatalog(clips);
+        AnimationFile file = JsonSerializer.Deserialize<AnimationFile>(json, JsonOptions)!;
+        return new ClipCatalog(file.Clips.ToDictionary(
+            clip => clip.Key,
+            clip => new ClipInfo(
+                clip.Value.Frames,
+                clip.Value.Anchor?.Select(point => new SpritePoint(point[0], point[1])).ToList(),
+                clip.Value.LowestRow)));
     }
+
+    private sealed record AnimationFile(Dictionary<string, ClipJson> Clips);
+
+    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow);
 }
