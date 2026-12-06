@@ -38,6 +38,6 @@ public class Drag(Turning turning, TimeProvider time, RondaSettings settings)
     private Coordinates ScruffInWindow(SpritePoint anchor, DogWindowDimensions window)
     {
         double column = turning.Facing == Facing.Left ? anchor.X : SpriteFacts.FrameSize - 1 - anchor.X;
-        return new Coordinates((int)Math.Round(column * window.Scale), (int)Math.Round(anchor.Y * window.Scale));
+        return new Coordinates(window.ToScreen(column), window.ToScreen(anchor.Y));
     }
 }
