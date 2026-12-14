@@ -1,6 +1,6 @@
 using Core.Pet;
 
-namespace Core.Abstractions;
+namespace Core.Interfaces;
 
 public interface IMouseCursor
 {

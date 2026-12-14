@@ -1,0 +1,320 @@
+{
+  "format": "WAV, 44.1 kHz, 16-bit, mono, already levelled against each other",
+  "files": {
+    "bark": [
+      "bark_1.wav",
+      "bark_2.wav",
+      "bark_3.wav"
+    ],
+    "happy_bark": [
+      "happy_bark_1.wav",
+      "happy_bark_2.wav"
+    ],
+    "yip": [
+      "yip_1.wav",
+      "yip_2.wav",
+      "yip_3.wav"
+    ],
+    "boof": [
+      "boof_1.wav",
+      "boof_2.wav"
+    ],
+    "whine": [
+      "whine_1.wav",
+      "whine_2.wav"
+    ],
+    "hm": [
+      "hm_1.wav",
+      "hm_2.wav"
+    ],
+    "yawn": [
+      "yawn_1.wav",
+      "yawn_2.wav"
+    ],
+    "sigh": [
+      "sigh_1.wav",
+      "sigh_2.wav"
+    ],
+    "sniff": [
+      "sniff_1.wav",
+      "sniff_2.wav"
+    ],
+    "pant": [
+      "pant_1.wav"
+    ],
+    "growl": [
+      "growl_1.wav",
+      "growl_2.wav"
+    ],
+    "snore": [
+      "snore_1.wav"
+    ],
+    "step": [
+      "step_1.wav",
+      "step_2.wav",
+      "step_3.wav",
+      "step_4.wav"
+    ],
+    "land": [
+      "land_1.wav",
+      "land_2.wav"
+    ],
+    "whoosh": [
+      "whoosh_1.wav",
+      "whoosh_2.wav"
+    ],
+    "ear_flap": [
+      "ear_flap_1.wav",
+      "ear_flap_2.wav"
+    ],
+    "ear_flick": [
+      "ear_flick_1.wav",
+      "ear_flick_2.wav"
+    ],
+    "bowl": [
+      "bowl_1.wav"
+    ],
+    "crunch": [
+      "crunch_1.wav",
+      "crunch_2.wav",
+      "crunch_3.wav"
+    ],
+    "squeak": [
+      "squeak_1.wav",
+      "squeak_2.wav"
+    ],
+    "bounce": [
+      "bounce_1.wav",
+      "bounce_2.wav"
+    ]
+  },
+  "clipEvents": {
+    "ear_flick": [
+      {
+        "frame": 0,
+        "sound": "ear_flick"
+      }
+    ],
+    "sniff": [
+      {
+        "frame": 1,
+        "sound": "sniff"
+      }
+    ],
+    "yawn": [
+      {
+        "frame": 1,
+        "sound": "yawn"
+      }
+    ],
+    "head_tilt": [
+      {
+        "frame": 1,
+        "sound": "hm",
+        "chance": 0.5
+      }
+    ],
+    "walk_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "stop_walk": [
+      {
+        "frame": 2,
+        "sound": "step"
+      }
+    ],
+    "pick_up": [
+      {
+        "frame": 0,
+        "sound": "yip"
+      }
+    ],
+    "regrab": [
+      {
+        "frame": 0,
+        "sound": "yip"
+      }
+    ],
+    "fall_start": [
+      {
+        "frame": 0,
+        "sound": "whoosh"
+      }
+    ],
+    "land": [
+      {
+        "frame": 0,
+        "sound": "land"
+      },
+      {
+        "frame": 5,
+        "sound": "ear_flap"
+      }
+    ]
+  },
+  "stateEvents": {
+    "bark": {
+      "onEnter": "bark"
+    },
+    "happy": {
+      "onEnter": "happy_bark",
+      "then": "pant"
+    },
+    "eating": {
+      "onEnter": "bowl",
+      "repeat": "crunch",
+      "everySec": [
+        0.35,
+        0.6
+      ]
+    },
+    "ball_bow": {
+      "onEnter": "growl",
+      "chance": 0.6
+    },
+    "ball_carry": {
+      "onEnter": "squeak"
+    },
+    "ball_thrown": {
+      "onLand": "bounce"
+    },
+    "bored": {
+      "onEnter": "sigh"
+    },
+    "tired": {
+      "onEnter": "yawn"
+    },
+    "sleep": {
+      "loop": "snore",
+      "defaultOn": false
+    },
+    "look_camera": {
+      "onEnter": "boof"
+    },
+    "dragged": {
+      "afterSec": 6,
+      "sound": "whine",
+      "oncePerHold": true
+    }
+  },
+  "cooldownSec": {
+    "yip": 2.5,
+    "bark": 1.5,
+    "happy_bark": 1.5,
+    "boof": 3,
+    "whine": 10,
+    "hm": 6,
+    "sniff": 3,
+    "yawn": 8,
+    "sigh": 8,
+    "growl": 4,
+    "squeak": 0.4,
+    "whoosh": 0.5,
+    "land": 0.5
+  },
+  "rules": {
+    "pitchJitter": 0.05,
+    "variants": "pick a random version, never the same one twice in a row",
+    "defaultVolume": 0.5,
+    "loopsSilent": "idle, held, falling and walking loops make no sound of their own except paw steps",
+    "muteWhen": [
+      "a fullscreen app or game is in front (except the gaming-limit bark)",
+      "a call is running",
+      "quiet hours (user setting)"
+    ],
+    "snore": "off by default"
+  },
+  "labels": {
+    "bark": {
+      "label": "Bark",
+      "usedFor": "reminder, gaming limit"
+    },
+    "happy_bark": {
+      "label": "Happy bark",
+      "usedFor": "task done, petted"
+    },
+    "yip": {
+      "label": "Yip",
+      "usedFor": "picked up, caught mid-air"
+    },
+    "boof": {
+      "label": "Boof",
+      "usedFor": "chat opens"
+    },
+    "whine": {
+      "label": "Whine",
+      "usedFor": "held over 6 s"
+    },
+    "hm": {
+      "label": "Hm?",
+      "usedFor": "head tilt"
+    },
+    "yawn": {
+      "label": "Yawn",
+      "usedFor": "yawn fidget, tired"
+    },
+    "sigh": {
+      "label": "Sigh",
+      "usedFor": "bored"
+    },
+    "sniff": {
+      "label": "Sniff",
+      "usedFor": "sniff fidget"
+    },
+    "pant": {
+      "label": "Panting",
+      "usedFor": "happy"
+    },
+    "growl": {
+      "label": "Play growl",
+      "usedFor": "ball bow"
+    },
+    "snore": {
+      "label": "Snore",
+      "usedFor": "sleep (off by default)"
+    },
+    "step": {
+      "label": "Paw steps",
+      "usedFor": "walking"
+    },
+    "land": {
+      "label": "Landing",
+      "usedFor": "lands after a drop"
+    },
+    "whoosh": {
+      "label": "Whoosh",
+      "usedFor": "let go"
+    },
+    "ear_flap": {
+      "label": "Head shake",
+      "usedFor": "after landing"
+    },
+    "ear_flick": {
+      "label": "Ear flick",
+      "usedFor": "ear flick fidget"
+    },
+    "bowl": {
+      "label": "Bowl",
+      "usedFor": "fed"
+    },
+    "crunch": {
+      "label": "Crunch",
+      "usedFor": "eating"
+    },
+    "squeak": {
+      "label": "Squeaky ball",
+      "usedFor": "fetch"
+    },
+    "bounce": {
+      "label": "Ball bounce",
+      "usedFor": "ball thrown"
+    }
+  }
+}

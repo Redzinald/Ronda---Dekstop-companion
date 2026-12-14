@@ -1,6 +1,6 @@
 using Avalonia.Threading;
 
-using Core.Abstractions;
+using Core.Interfaces;
 
 namespace App.Services;
 

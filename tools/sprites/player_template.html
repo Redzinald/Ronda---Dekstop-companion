@@ -53,6 +53,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .cell.on{color:var(--ink);font-weight:600}
 .rules{color:var(--mute);font-size:14px;margin:12px 0 0}
 .rules b{color:var(--ink);font-weight:600}
+input[type=range]{accent-color:var(--tan);width:150px;height:44px;margin:0}
+.sounds h3{font:600 14px/1.3 Inter,sans-serif;color:var(--mute);margin:12px 0 8px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+.snd{display:grid;justify-items:start;align-content:center;gap:3px;padding:8px 12px;text-align:left;min-height:56px}
+.snd small{color:var(--mute);font:400 13px/1.25 Inter,sans-serif}
 @media(max-width:760px){.controls{grid-template-columns:minmax(0,1fr)}.status{text-align:left}}
 </style>
 </head>
@@ -61,7 +66,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <header>
     <div>
       <h1>Ronda idle</h1>
-      <p class="sub">Calm breathing loop with random blinks and fidgets, walking with start and stop clips, and drag and drop: grab him by the scruff, let go, and he falls and lands. Played at 8 fps on a mini desktop the way the app will show him.</p>
+      <p class="sub">Calm breathing loop with random blinks and fidgets, walking with start and stop clips, drag and drop (grab him by the scruff, let go, catch him mid-air), and his sounds. Played at 8 fps on a mini desktop the way the app will show him.</p>
     </div>
     <div class="status" aria-live="polite">
       <b id="now">idle loop</b>
@@ -94,6 +99,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         <span class="pair"><label>Size</label>
         <span class="seg" id="size"><button data-v="2">2×</button><button data-v="3">3×</button><button data-v="4" aria-pressed="true">4×</button></span></span>
       </div>
+      <div class="opt" style="margin-top:10px">
+        <span class="pair"><label>Sound</label>
+        <span class="seg" id="sound"><button data-v="1" aria-pressed="true">On</button><button data-v="0">Off</button></span></span>
+        <span class="pair"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="60"></span>
+      </div>
     </section>
   </div>
 
@@ -102,10 +112,21 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     <div class="scroll"><div class="strip" id="strip"></div></div>
     <p class="rules"><b>Timing:</b> 8 fps (125 ms a frame). Base loop 12 frames = 1.5 s. A blink cycle replaces one loop every 3–6 s. A random fidget every 8–20 s: ear flick 4, glance 8, head tilt 8, sniff 8, yawn 10 frames. <b>Walking:</b> start 3 frames, trot loop 8 frames (1 s), stop 4 frames; he moves 4 px a frame while trotting so his feet stay planted, and only turns around while idle. <b>Grab and drop:</b> grabbing him plays pick up (3 frames), then the held loop (8 frames, with a blink version every few swings) while his scruff stays under the pointer. Let go and fall start (2 frames) plays, then the fall loop (4 frames) repeats while gravity pulls him down. Catch him mid-air and the catch clip (2 frames) swings him back under your hand. When his lowest paw reaches the taskbar the landing (9 frames) plays and ends on the idle rest pose. Every clip starts and ends on a rest pose.</p>
   </section>
+
+  <section class="panel film sounds">
+    <h2>Sounds</h2>
+    <p class="rules" style="margin-top:0">Every sound is made in code. Each has 2–3 versions and a small random pitch change, and a short cooldown so repeats don't stack. The loops stay quiet: only paw steps while walking, and a whine if you hold him longer than 6 s. Click one to hear it; the ones tied to animations also play by themselves on their frames.</p>
+    <h3>His voice</h3><div class="sgrid" id="voice"></div>
+    <h3>Effects</h3><div class="sgrid" id="effects"></div>
+  </section>
 </div>
 <script>
 {
 const SPR = __SPRITES__;
+const SFX = __SFX__;              // sound name -> MP3 data URLs (versions)
+const SFX_EV = __SFXEV__;         // clip -> [{frame, sound, chance}]
+const SFX_UI = __SFXUI__;         // {voice: [[name, label, use]], effects: [...]}
+const COOLDOWN = __SFXCD__;
 const CLIPS = __SPEC__;
 const NAMES = {idle_loop:'idle loop', idle_blink:'blink', ear_flick:'ear flick', glance:'glance', head_tilt:'head tilt', yawn:'yawn', sniff:'sniff', start_walk:'start walk', walk_loop:'walk', stop_walk:'stop walk',
   pick_up:'picked up', dragged_loop:'held', dragged_blink:'held (blink)', regrab:'caught mid-air', fall_start:'fall start', fall_loop:'falling', land:'landing'};
@@ -120,7 +141,8 @@ const hx = hc.getContext('2d', {willReadFrequently: true});
 
 const st = {clip:'idle_loop', f:0, queued:null, speed:1, scale:4, flip:false, auto:true, wander:true, x:null, loops:0, nextWalk:0,
   playing:!matchMedia('(prefers-reduced-motion: reduce)').matches, nextBlink:0, nextFidget:0, acc:0, last:0,
-  mode:'ground', ay:0, vy:0, px:1, ground:0, pointer:false, ptr:[0, 0], offX:0, offY:0, heldBlink:2};   // mode: ground | drag | fall | land; ay = height above the floor (sprite px)
+  mode:'ground', ay:0, vy:0, px:1, ground:0, pointer:false, ptr:[0, 0], offX:0, offY:0, heldBlink:2,
+  sound:true, vol:0.6, heldT:0, whined:false};   // mode: ground | drag | fall | land; ay = height above the floor (sprite px)
 
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -171,6 +193,7 @@ function advance(){
     else st.clip = CLIPS[c].loop ? nextClip() : 'idle_loop';
     st.f = 0; buildStrip();
   }
+  frameSound();
 }
 
 function drawDesk(W, H, px){
@@ -231,12 +254,15 @@ function buildStrip(){
   box.querySelectorAll('canvas').forEach((k, i) => { const x = k.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, i * FS, 0, FS, FS, 0, 0, FS, FS); });
 }
 
-function land(){ st.ay = 0; st.vy = 0; st.mode = 'land'; st.clip = 'land'; st.f = 0; st.acc = 0; buildStrip(); }
+function land(){ st.ay = 0; st.vy = 0; st.mode = 'land'; st.clip = 'land'; st.f = 0; st.acc = 0; buildStrip(); frameSound(); }
 
 function loop(t){
   const dt = st.last ? Math.min(0.05, (t - st.last) / 1000) : 0; st.last = t;
   if (st.playing){
-    if (st.mode === 'drag' && st.pointer){ const k = Math.exp(-dt / 0.3); st.offX *= k; st.offY *= k; }   // he slides into your hand
+    if (st.mode === 'drag' && st.pointer){
+      const k = Math.exp(-dt / 0.3); st.offX *= k; st.offY *= k;   // he slides into your hand
+      st.heldT += dt; if (!st.whined && st.heldT > 6){ st.whined = true; play('whine'); }   // held too long: a little whine
+    }
     if (st.mode === 'fall'){                           // gravity runs every screen frame; the clip still steps at 8 fps
       const d = dt * st.speed;
       st.vy += G * (window.devicePixelRatio || 1) / st.px * d; st.ay -= st.vy * d;
@@ -248,6 +274,48 @@ function loop(t){
   if (st.mode === 'drag' && st.pointer) place();
   draw(); requestAnimationFrame(loop);
 }
+
+// ------------------------------------------------ sound
+let actx = null, master = null;
+const bufs = {}, lastVar = {}, lastPlay = {};
+function b64buf(u){ const s = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }
+function audioInit(){                                  // browsers only allow audio after a click or key press
+  if (actx){ if (actx.state === 'suspended') actx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { actx = new AC(); } catch (e) { return; }
+  master = actx.createGain(); master.gain.value = st.vol; master.connect(actx.destination);
+  for (const [n, list] of Object.entries(SFX)){
+    bufs[n] = list.map(() => null);
+    list.forEach((u, i) => { actx.decodeAudioData(b64buf(u)).then(d => { bufs[n][i] = d; }).catch(() => {}); });
+  }
+}
+function play(name, force){
+  if (!actx || !st.sound || !bufs[name]) return;
+  const t = actx.currentTime;
+  if (!force && COOLDOWN[name] && lastPlay[name] != null && t - lastPlay[name] < COOLDOWN[name]) return;
+  const ready = bufs[name].map((b, i) => b ? i : -1).filter(i => i >= 0); if (!ready.length) return;
+  let i = ready[Math.floor(Math.random() * ready.length)];
+  if (ready.length > 1 && i === lastVar[name]) i = ready[(ready.indexOf(i) + 1) % ready.length];   // never the same version twice
+  lastVar[name] = i; lastPlay[name] = t;
+  const src = actx.createBufferSource(); src.buffer = bufs[name][i];
+  src.playbackRate.value = 1 + (Math.random() * 2 - 1) * 0.05;                                   // small random pitch
+  src.connect(master); src.start();
+}
+function frameSound(){
+  const ev = SFX_EV[st.clip]; if (!ev) return;
+  for (const e of ev) if (e.frame === st.f && (e.chance == null || Math.random() < e.chance)) play(e.sound);
+}
+document.addEventListener('pointerdown', audioInit, true);
+document.addEventListener('keydown', audioInit, true);
+for (const key of ['voice', 'effects']){
+  $(key).innerHTML = SFX_UI[key].map(([n, label, use]) =>
+    `<button class="snd" data-s="${n}"><span>${label}</span><small>${use} · ${SFX[n].length} version${SFX[n].length > 1 ? 's' : ''}</small></button>`).join('');
+  $(key).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; audioInit();
+    setTimeout(() => play(b.dataset.s, true), actx && actx.state === 'running' ? 0 : 150); });
+}
+$('sound').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  st.sound = b.dataset.v === '1'; $('sound').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (st.sound) audioInit(); });
+$('vol').addEventListener('input', e => { st.vol = e.target.value / 100; if (master) master.gain.value = st.vol; });
 
 // ------------------------------------------------ drag and drop
 function evXY(e){ const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; }
@@ -280,12 +348,13 @@ function grab(X, Y){
   st.ptr = [X, Y];
   st.offX = x0 + (anchorX(a) + 0.5) * st.px - X;       // he stays where he is at the grab,
   st.offY = y0 + (a[1] + 0.5) * st.px - Y;             // then slides into your hand as this fades
-  buildStrip();
+  st.heldT = 0; st.whined = false;
+  buildStrip(); frameSound();
 }
 function release(){
   st.pointer = false; cv.style.cursor = '';
   if (st.mode !== 'drag') return;
-  st.mode = 'fall'; st.vy = 0; st.clip = 'fall_start'; st.f = 0; st.acc = 0; buildStrip();
+  st.mode = 'fall'; st.vy = 0; st.clip = 'fall_start'; st.f = 0; st.acc = 0; buildStrip(); frameSound();
 }
 function drop(){
   st.mode = 'drag'; st.clip = 'dragged_loop'; st.f = 0; st.acc = 0; st.loops = 0; st.vy = 0; buildStrip();

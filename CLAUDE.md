@@ -24,7 +24,7 @@ These are copies of the docs in the claude.ai Project "Ronda: AI Desktop Dog" (c
 Follow the `ronda-code-rules` skill in `.claude/skills/ronda-code-rules/SKILL.md`. In short:
 
 - `src/Core` holds every decision (state machine, energy, timers, reminders, to-dos, gaming limit, wandering, which animation clip/frame). It references nothing: no Avalonia, no Windows APIs, no other project.
-- `src/Platform.Windows` only answers questions (idle time, foreground app, autostart, key storage) by implementing interfaces from `Core/Abstractions`.
+- `src/Platform.Windows` only answers questions (idle time, foreground app, autostart, key storage) by implementing interfaces from `Core/Interfaces`.
 - `src/App` connects and draws: DI in `Program.cs`, a 125 ms tick, view models, views. No logic in views or view models.
 - No `Ronda.` prefix on projects, folders or namespaces. The App project builds `Ronda.exe` via `AssemblyName`; its namespace is `App`.
 - Inject `TimeProvider` and randomness; every timing lives in `RondaSettings` with defaults from `docs/state-machine.md`.
@@ -40,8 +40,9 @@ dotnet run --project src/App
 
 The build treats warnings as errors (`Directory.Build.props`), so it must pass with zero warnings. CI runs the same build and tests on GitHub Actions (`.github/workflows/build.yml`).
 
-## Sprites (v0.7, imported 2026-12-05)
+## Sprites and sounds (v0.8, imported 2026-12-06)
 
 - `src/App/Assets/Sprites/`: `ronda_anim.json` (every clip's frames, loop flag, move per frame, and for the grab/fall clips each frame's scruff `anchor` and `lowestRow`), `strips/<clip>.png` (frames side by side), `emotes/`, `props/`. Drop a new export in here unchanged.
-- `tools/sprites/`: the Python generator (`export_v07.py` rebuilds everything) and `previews/` (GIFs of every clip and transition).
-- The app plays idle (with blinks and fidgets) and the full grab-and-drop set: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`. Walking comes next.
+- `src/App/Assets/Sounds/`: 44 WAV files (1–4 versions per sound) and `sounds.json` (which sound plays on which clip frame, plus state events, cooldowns and rules). Drop a new export's `sfx/` in here unchanged.
+- `tools/sprites/`: the Python generator (`export_v08.py` rebuilds everything, `sfx2.py` makes the sounds) and `previews/` (GIFs of every clip and transition, and `ronda_sounds_demo.mp4`).
+- The app plays idle (with blinks and fidgets) and the full grab-and-drop set: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`, with their sounds (mute in the tray). Walking comes next.

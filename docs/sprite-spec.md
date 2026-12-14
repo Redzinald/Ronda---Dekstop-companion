@@ -49,4 +49,9 @@ All animations run at **8 fps** (125 ms a frame), for a classic pixel-art feel. 
 - `stop_walk` (4 frames): the back pair steps up under the body, the tail lowers to hanging, the mouth closes; moves 3, 2, 1, 0 px and ends on the idle rest frame.
 - Live preview: the artifact "Ronda Idle Player" (idle, fidgets, walking and wandering, with turn-around at the edges).
 
+## Sounds (v0.8, 2026-12-06)
+44 WAV files (44.1 kHz, 16-bit, mono, levelled against each other) in `src/App/Assets/Sounds/`, 1–4 versions per sound, all made in code (`tools/sprites/sfx2.py`). `sounds.json` maps clip frames to sounds (`clipEvents`, frames counted from 0) and lists state events, cooldowns and rules. Preview: `tools/sprites/previews/ronda_sounds_demo.mp4`.
+- **Played now:** ear_flick (ear_flick fidget, frame 0), sniff (sniff, frame 1), yawn (yawn, frame 1), hm (head_tilt, frame 1, half the time), yip (pick_up and regrab, frame 0), whoosh (fall_start, frame 0), land (land, frame 0), ear_flap (land, frame 5, the head shake), whine (held over 6 s, once per hold). Paw steps come with walking, and bark, happy_bark, pant, boof, sigh, growl, squeak, bowl, crunch, bounce and snore with their states.
+- **Rules:** a random version, never the same one twice in a row; pitch varies by up to ±5% (played slightly faster or slower); each sound has a cooldown so repeats don't stack; volume 50%; loops make no sound of their own except paw steps. Mute is in the tray. Not built yet: volume in the tray, auto-mute during fullscreen apps and calls, quiet hours, snoring (off by default).
+
 **How it's built:** `dog.py` is the renderer; `poses3.py` and `poses5.py` hold the pose landmarks (spline silhouettes and leg joints); `front_head2.py` is the front face (`front_head.py` is the old v1, kept only for comparison); `props.py` the bowl and ball; `anim.py` the idle frame recipes; `walk.py` the walk and its transitions; `export_v05.py` rebuilds everything.

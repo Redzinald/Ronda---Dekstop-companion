@@ -4,8 +4,8 @@ using Avalonia.Platform;
 using App.Extensions;
 using App.Services;
 
-using Core.Abstractions;
 using Core.Animation;
+using Core.Interfaces;
 using Core.Pet;
 
 namespace App.Views;

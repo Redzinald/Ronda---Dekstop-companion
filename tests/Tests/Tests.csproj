@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <None Include="..\..\src\App\Assets\Sprites\ronda_anim.json" Link="Animation\ronda_anim.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\App\Assets\Sounds\sounds.json" Link="Sound\sounds.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

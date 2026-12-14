@@ -29,6 +29,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Gravity (`RondaSettings.Gravity`): **1500 sprite px/s²**, accelerating from a standstill (about 0.75 s from the top of a 1080p screen at 2x). The v0.7 sprite README suggests 2200 screen px/s²; we keep 1500 sprite px/s² (decided 2026-12-05).
 - Grab: the window stays put at the press, then slides so his scruff is under the cursor over **0.3 s** (`GrabOffsetFade`; the offset fades as e^(−t/0.3 s)). While held, `dragged_blink` replaces one swing every **3–6 swings**. While falling, the window moves **once per screen refresh** (144 times a second on a 144 Hz screen); sprite frames stay at 8 fps.
 - Click-through: the cursor is checked every **30 ms** to decide whether his window catches the mouse (only on his body, or while dragged).
+- Sounds (`RondaSettings`, defaults from `sounds.json` v0.8): cooldowns yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, hm 6 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s. He whines once per hold after **6 s** held. Volume **50%**, pitch varies by up to **±5%**.
 
 ## Ground (decided 2026-12-01)
 - Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.

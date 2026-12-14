@@ -1,4 +1,4 @@
-using Core.Abstractions;
+using Core.Interfaces;
 using Core.Pet;
 
 namespace Platform.Windows;

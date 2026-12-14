@@ -24,12 +24,15 @@ public class ClipPlayer
 
     public int CurrentFrame { get; private set; }
 
+    public event Action<string, int>? FrameStarted;
+
     public void Play(string clip, string thenLoop)
     {
         CurrentClip = clip;
         CurrentFrame = 0;
         _loopClip = thenLoop;
         RestartCountdowns();
+        FrameStarted?.Invoke(CurrentClip, CurrentFrame);
     }
 
     public void Tick()
@@ -41,13 +44,13 @@ public class ClipPlayer
         }
 
         CurrentFrame++;
-        if (CurrentFrame < _clips.FramesOf(CurrentClip))
+        if (CurrentFrame >= _clips.FramesOf(CurrentClip))
         {
-            return;
+            CurrentFrame = 0;
+            CurrentClip = NextClip();
         }
 
-        CurrentFrame = 0;
-        CurrentClip = NextClip();
+        FrameStarted?.Invoke(CurrentClip, CurrentFrame);
     }
 
     private string NextClip()

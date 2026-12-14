@@ -62,6 +62,20 @@ public class ClipPlayerTests
     }
 
     [Fact]
+    public void TellsWhenEachFrameStarts()
+    {
+        ClipPlayer player = Player(Calm);
+        List<(string Clip, int Frame)> started = [];
+        player.FrameStarted += (clip, frame) => started.Add((clip, frame));
+
+        player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
+        Tick(player, 2);
+
+        (string Clip, int Frame)[] expected = [(ClipNames.PickUp, 0), (ClipNames.PickUp, 1), (ClipNames.DraggedLoop, 0)];
+        Assert.Equal(expected, started);
+    }
+
+    [Fact]
     public void LoopsIdleWhenNothingIsDue()
     {
         ClipPlayer player = Player(Calm);

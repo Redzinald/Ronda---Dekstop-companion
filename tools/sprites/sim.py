@@ -11,10 +11,13 @@ import sys, math
 sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
 import numpy as np
 from PIL import Image, ImageDraw
-import anim, fall, grab
+import anim, fall, grab, walk
+import sfx_map
 
 FS, GROUND = 96, 92
-CLIPS = {n: anim.render(n) for n in ('idle_loop', 'idle_blink')}
+CLIPS = {n: anim.render(n) for n in anim.SEQ}
+CLIPS.update({n: walk.render(n) for n in walk.SEQ})
+MOVE = walk.MOVE
 CLIPS.update({n: fall.render(n) for n in fall.SEQ})
 CLIPS.update({n: grab.render(n) for n in grab.SEQ})
 LOW = {n: [fall.lowest_row(f) for f in fr] for n, fr in CLIPS.items()}
@@ -22,7 +25,9 @@ ANCHOR = {n: grab.anchors(n) for n in grab.SEQ}
 for n in ('fall_start', 'fall_loop'):
     ANCHOR[n] = grab.fall_anchors(n)
 NEXT = {'pick_up': 'dragged_loop', 'regrab': 'dragged_loop', 'dragged_loop': 'dragged_loop', 'dragged_blink': 'dragged_loop',
-        'fall_start': 'fall_loop', 'fall_loop': 'fall_loop', 'land': 'idle_loop', 'idle_loop': 'idle_loop', 'idle_blink': 'idle_loop'}
+        'fall_start': 'fall_loop', 'fall_loop': 'fall_loop', 'land': 'idle_loop', 'idle_loop': 'idle_loop', 'idle_blink': 'idle_loop',
+        'ear_flick': 'idle_loop', 'glance': 'idle_loop', 'head_tilt': 'idle_loop', 'sniff': 'idle_loop', 'yawn': 'idle_loop',
+        'start_walk': 'walk_loop', 'walk_loop': 'walk_loop', 'stop_walk': 'idle_loop'}
 
 
 class Sim:
@@ -34,6 +39,7 @@ class Sim:
         self.vy, self.off = 0.0, (0.0, 0.0)
         self.cursor, self.down, self.loops = None, False, 0
         self.blink_next = 2
+        self.t, self.events, self.walk_left = 0.0, [], 0
 
     # ---- input
     def anchor_screen(self):
@@ -41,6 +47,19 @@ class Sim:
         if a is None:                       # idle / land frames: the standing scruff
             a = grab.SCRUFF_STAND
         return (self.wx + (a[0] + 0.5) * self.S, self.wy + (a[1] + 0.5) * self.S)
+
+    def _sound(self):
+        for fr, snd, p in sfx_map.CLIP_EVENTS.get(self.clip, []):
+            if fr == self.f and (p >= 1.0 or (hash((self.clip, round(self.t, 2))) % 100) / 100 < p):
+                self.events.append((self.t, snd))
+
+    def fidget(self, name):
+        self.clip, self.f, self.acc = name, 0, 0.0
+        self._sound()
+
+    def walk(self, loops):
+        self.clip, self.f, self.acc, self.walk_left = 'start_walk', 0, 0.0, loops
+        self._sound()
 
     def press(self, cx, cy):
         """grab: the window stays put at the press (no jump); the offset between the new frame's scruff and the
@@ -50,6 +69,7 @@ class Sim:
         self.mode, self.f, self.acc, self.vy = 'drag', 0, 0.0, 0.0
         a = ANCHOR[self.clip][0]
         self.off = (self.wx + (a[0] + 0.5) * self.S - cx, self.wy + (a[1] + 0.5) * self.S - cy)
+        self._sound()
 
     def move(self, cx, cy):
         self.cursor = (cx, cy)
@@ -58,13 +78,19 @@ class Sim:
         self.down = False
         if self.mode == 'drag':
             self.mode, self.clip, self.f, self.acc, self.vy = 'fall', 'fall_start', 0, 0.0, 0.0
+            self._sound()
 
     # ---- time
     def _advance(self):
+        if self.mode in ('ground', 'land'):
+            self.wx -= MOVE.get(self.clip, [0] * 99)[self.f] * self.S          # walking: 4 px a frame, facing left
         self.f += 1
         if self.f >= len(CLIPS[self.clip]):
             c = self.clip
             nxt = NEXT[c]
+            if c == 'walk_loop':
+                self.walk_left -= 1
+                nxt = 'walk_loop' if self.walk_left > 0 else 'stop_walk'
             if c == 'land':
                 self.mode = 'ground'
             if nxt == 'dragged_loop':
@@ -76,6 +102,7 @@ class Sim:
                 if self.loops >= 2:
                     nxt, self.loops = 'idle_blink', 0
             self.clip, self.f = nxt, 0
+        self._sound()
 
     def step(self, dt):
         if self.mode == 'drag':
@@ -87,6 +114,8 @@ class Sim:
             if self.wy + (LOW[self.clip][self.f] + 1) * self.S >= self.floor:
                 self.wy = self.floor - (GROUND + 1) * self.S
                 self.mode, self.clip, self.f, self.acc, self.vy = 'land', 'land', 0, 0.0, 0.0
+                self._sound()
+        self.t += dt
         self.acc += dt * 8
         while self.acc >= 1:
             self.acc -= 1
@@ -126,7 +155,7 @@ def save_gif(frames, path, dur=40, end_hold=600):
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=True, disposal=1)
 
 
-def run(script, W=360, H=560, S=2, floor=None, dt=0.04, x0=None, cursor_start=None):
+def run(script, W=360, H=560, S=2, floor=None, dt=0.04, x0=None, cursor_start=None, show_cursor=True):
     """script: list of (time_s, action, args). actions: 'press' (x,y | 'scruff'), 'move' (x,y | ('rel',dx,dy)), 'release'.
     Cursor glides linearly between successive 'move' targets."""
     floor = floor or H - 34
@@ -146,11 +175,15 @@ def run(script, W=360, H=560, S=2, floor=None, dt=0.04, x0=None, cursor_start=No
                 sim.release()
             elif act in ('end', 'release_none'):
                 pass
+            elif act == 'fidget':
+                sim.fidget(arg)
+            elif act == 'walk':
+                sim.walk(arg)
             elif act == 'move':
                 tgt, dur = arg
                 if tgt == 'scruff':
                     tgt = sim.anchor_screen()
-                glide = (t, dur, sim.cursor, tgt)
+                glide = (t, dur, sim.cursor if sim.cursor else tgt, tgt)
             i += 1
         if glide:
             t0, dur, a, b = glide
@@ -160,6 +193,6 @@ def run(script, W=360, H=560, S=2, floor=None, dt=0.04, x0=None, cursor_start=No
             if u >= 1.0:
                 glide = None
         sim.step(dt)
-        frames.append(sim.render())
+        frames.append(sim.render(show_cursor))
         t += dt
     return frames, sim

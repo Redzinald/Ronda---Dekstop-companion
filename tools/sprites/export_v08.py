@@ -2,14 +2,14 @@ import json, os, shutil, sys
 sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import poses3, poses5, anim, walk, fall, grab
+import poses3, poses5, anim, walk, fall, grab, sfx2, sfx_map
 import subprocess
 from props import BOWL_IMG, BALL_IMG
 from emotes import EMOTES
 
 FS = 96
-OUT = '/home/claude/out9/ronda_v0.7'
-shutil.rmtree('/home/claude/out9', ignore_errors=True)
+OUT = '/home/claude/out10/ronda_v0.8'
+shutil.rmtree('/home/claude/out10', ignore_errors=True)
 for d in ('states', 'states@2x', 'props', 'emotes', 'anim/strips', 'anim/gifs', 'src'):
     os.makedirs(f'{OUT}/{d}', exist_ok=True)
 
@@ -84,6 +84,10 @@ for n in grab.SEQ:
     spec['clips'][n]['anchor'] = [list(a) for a in grab.anchors(n)]
 json.dump(spec, open(f'{OUT}/anim/ronda_anim.json', 'w'), indent=2)
 subprocess.run([sys.executable, '/home/claude/v3/make_grab_gifs.py', f'{OUT}/anim/gifs'], check=True)
+# ---------------- sounds: WAVs, the event map, and the demo video with sound
+sfx_files = sfx2.build(f'{OUT}/sfx')
+json.dump(sfx_map.as_json(sfx_files), open(f'{OUT}/sfx/sounds.json', 'w'), indent=2)
+subprocess.run([sys.executable, '/home/claude/v3/make_sound_video.py', f'{OUT}/anim/ronda_sounds_demo.mp4'], check=True)
 
 # ---------------- GIFs (exact palette, 8 fps)
 BG = (162, 204, 130)
@@ -118,7 +122,8 @@ gif(clips['walk_loop'] * 2, f'{OUT}/anim/gifs/walk_loop_in_place.gif')
 print('walk demo distance', dist, 'px; frames', len(seq))
 
 for f in ('dog.py', 'poses3.py', 'poses5.py', 'front_head.py', 'front_head2.py', 'props.py', 'anim.py', 'walk.py', 'fall.py',
-          'grab.py', 'sim.py', 'make_grab_gifs.py', 'build_player.py', 'player_template.html', 'export_v07.py', 'README_v07.md'):
+          'grab.py', 'sim.py', 'make_grab_gifs.py', 'build_player.py', 'player_template.html', 'sfx2.py', 'sfx_map.py',
+          'make_sound_video.py', 'export_v08.py', 'README_v08.md'):
     shutil.copy(f'/home/claude/v3/{f}', f'{OUT}/src/{f}')
 for f in ('parts.py', 'rig.py', 'heads.py', 'emotes.py', 'pix_emote.py', 'nat.png', 'pal30.npy'):
     shutil.copy(f'/home/claude/v2/{f}', f'{OUT}/src/{f}')
@@ -133,7 +138,7 @@ cw = FS * S; cellh = cw + 50
 rows = (len(names) + cols - 1) // cols
 Wb = cols * (cw + pad) + pad; Hb = 64 + rows * (cellh + pad) + 8
 board = Image.new('RGBA', (Wb, Hb), (28, 31, 36, 255)); d = ImageDraw.Draw(board)
-d.text((pad, 16), 'Ronda v0.7: all states (96x96, shown at 3x)', font=f_title, fill=(235, 238, 240))
+d.text((pad, 16), 'Ronda v0.8: all states (96x96, shown at 3x)', font=f_title, fill=(235, 238, 240))
 for i, n in enumerate(names):
     cx, cy = pad + (i % cols) * (cw + pad), 64 + (i // cols) * (cellh + pad)
     d.rounded_rectangle([cx, cy, cx + cw, cy + cw], 8, fill=(162, 204, 130, 255))
@@ -143,5 +148,5 @@ for i, n in enumerate(names):
         board.alpha_composite(emotes[em].resize((20 * S, 20 * S), Image.NEAREST), (cx + pos[0] * S, cy + pos[1] * S))
     d.text((cx + 4, cy + cw + 6), n, font=f_name, fill=(235, 238, 240))
     d.text((cx + 4, cy + cw + 28), STATES[n][3], font=f_trig, fill=(160, 168, 176))
-board.save('/home/claude/out9/ronda_states_v0.7.png'); print('board', board.size)
-shutil.copy('/home/claude/v3/README_v07.md', f'{OUT}/README.md')
+board.save('/home/claude/out10/ronda_states_v0.8.png'); print('board', board.size)
+shutil.copy('/home/claude/v3/README_v08.md', f'{OUT}/README.md')

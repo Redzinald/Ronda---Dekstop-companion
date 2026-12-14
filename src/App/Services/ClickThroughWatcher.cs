@@ -3,8 +3,8 @@ using Avalonia.Threading;
 
 using App.Extensions;
 
-using Core.Abstractions;
 using Core.Animation;
+using Core.Interfaces;
 using Core.Pet;
 using Core.Settings;
 

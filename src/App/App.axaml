@@ -13,6 +13,10 @@
                       ToolTipText="Ronda">
                 <TrayIcon.Menu>
                     <NativeMenu>
+                        <NativeMenuItem Header="Mute sounds"
+                                        ToggleType="CheckBox"
+                                        Click="OnMuteClicked" />
+                        <NativeMenuItemSeparator />
                         <NativeMenuItem Header="Quit"
                                         Click="OnQuitClicked" />
                     </NativeMenu>
