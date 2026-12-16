@@ -14,7 +14,7 @@ public class BodyShapeTests
     [InlineData(103, 103)]
     public void CatchesTheMouseOnHisBody(int x, int y)
     {
-        Assert.True(DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Left, isDragged: false));
+        Assert.True(DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Left, isPressed: false));
     }
 
     [Theory]
@@ -23,7 +23,7 @@ public class BodyShapeTests
     [InlineData(102, 101)]
     public void LetsClicksThroughOnTheTransparentParts(int x, int y)
     {
-        Assert.False(DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Left, isDragged: false));
+        Assert.False(DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Left, isPressed: false));
     }
 
     [Theory]
@@ -33,7 +33,7 @@ public class BodyShapeTests
     [InlineData(103, 103, false)]
     public void UsesTheMirroredShapeWhenFacingRight(int x, int y, bool catches)
     {
-        Assert.Equal(catches, DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Right, isDragged: false));
+        Assert.Equal(catches, DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Right, isPressed: false));
     }
 
     [Theory]
@@ -43,12 +43,12 @@ public class BodyShapeTests
     [InlineData(103, 104)]
     public void LetsClicksThroughOutsideHisWindow(int x, int y)
     {
-        Assert.False(DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Left, isDragged: false));
+        Assert.False(DiagonalShape.CatchesMouse(new Coordinates(x, y), WindowPosition, Window, Facing.Left, isPressed: false));
     }
 
     [Fact]
-    public void KeepsCatchingTheMouseWhileDragged()
+    public void KeepsCatchingTheMouseWhilePressed()
     {
-        Assert.True(DiagonalShape.CatchesMouse(new Coordinates(0, 0), WindowPosition, Window, Facing.Left, isDragged: true));
+        Assert.True(DiagonalShape.CatchesMouse(new Coordinates(0, 0), WindowPosition, Window, Facing.Left, isPressed: true));
     }
 }

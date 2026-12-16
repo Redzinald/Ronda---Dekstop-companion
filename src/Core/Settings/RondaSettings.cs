@@ -11,6 +11,8 @@ public record RondaSettings
 
     public int PixelDiffOnDragTurn { get; init; } = 4;
 
+    public int DragStartDistance { get; init; } = 2;
+
     public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(62.5);
 
     public TimeSpan BlinkEveryMin { get; init; } = TimeSpan.FromSeconds(3);

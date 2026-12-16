@@ -34,6 +34,7 @@ public partial class PetWindow : Window
         _sprites = sprites;
         _cursor = cursor;
         ShowFrame();
+        _player.ClipReplaced += ShowFrame;
         clickThroughWatcher.Start(this);
         frameTicker.Start(NextFrame);
     }
@@ -51,19 +52,18 @@ public partial class PetWindow : Window
 
     private void StartMoving()
     {
-        ShowFrame();
         _refreshLoop.Run(MoveOneFrame);
     }
 
     private bool MoveOneFrame()
     {
-        if (_grabAndDrop.IsHeld)
+        if (_grabAndDrop.IsPressed)
         {
             Coordinates? cursor = _cursor.GetPosition();
             Screen? screen = cursor is null ? null : Screens.ScreenFromPoint(cursor.ToPixelPoint()) ?? Screens.ScreenFromWindow(this);
             if (cursor is not null && screen is not null)
             {
-                Position = _grabAndDrop.Hold(cursor, screen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
+                Position = _grabAndDrop.Hold(cursor, Position.ToCoordinates(), screen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
                 Dog.ShowFacing(_turning.Facing);
             }
 
@@ -77,11 +77,6 @@ public partial class PetWindow : Window
         }
 
         Position = _grabAndDrop.FallStep(fallScreen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
-        if (!_grabAndDrop.IsFalling)
-        {
-            ShowFrame();
-        }
-
         return _grabAndDrop.IsFalling;
     }
 

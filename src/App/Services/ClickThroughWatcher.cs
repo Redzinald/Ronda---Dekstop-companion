@@ -4,13 +4,14 @@ using Avalonia.Threading;
 using App.Extensions;
 
 using Core.Animation;
+using Core.DragAndDrop;
 using Core.Interfaces;
 using Core.Pet;
 using Core.Settings;
 
 namespace App.Services;
 
-public class ClickThroughWatcher(IMouseCursor cursor, IClickThrough clickThrough, PetStateMachine pet, Turning turning, ClipPlayer player, SpriteLoader sprites, RondaSettings settings)
+public class ClickThroughWatcher(IMouseCursor cursor, IClickThrough clickThrough, GrabAndDrop grabAndDrop, Turning turning, ClipPlayer player, SpriteLoader sprites, RondaSettings settings)
 {
     private DispatcherTimer? _timer;
 
@@ -36,7 +37,7 @@ public class ClickThroughWatcher(IMouseCursor cursor, IClickThrough clickThrough
         }
 
         BodyShape body = sprites.ShapeOf(player.CurrentClip, player.CurrentFrame);
-        bool catches = body.CatchesMouse(position, window.Position.ToCoordinates(), window.Dimensions(), turning.Facing, pet.State == PetState.Dragged);
+        bool catches = body.CatchesMouse(position, window.Position.ToCoordinates(), window.Dimensions(), turning.Facing, grabAndDrop.IsPressed);
         clickThrough.LetClicksThrough(handle, !catches);
     }
 }

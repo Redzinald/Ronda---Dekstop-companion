@@ -33,10 +33,7 @@ public partial class PetWindow
 
     private void OnDogCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        if (_grabAndDrop.IsHeld)
-        {
-            _grabAndDrop.Drop(Position.ToCoordinates());
-            StartMoving();
-        }
+        _grabAndDrop.Release(Position.ToCoordinates());
+        StartMoving();
     }
 }

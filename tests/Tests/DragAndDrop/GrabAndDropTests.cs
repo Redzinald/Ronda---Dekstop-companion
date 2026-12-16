@@ -13,6 +13,7 @@ public class GrabAndDropTests
     private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
     private static readonly DogWindowDimensions Window = new(192, 192);
     private static readonly SpritePoint Scruff = new(47, 28);
+    private static readonly Coordinates WindowPosition = new(400, 400);
 
     private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
     {
@@ -36,17 +37,23 @@ public class GrabAndDropTests
         RondaSettings settings = new() { Gravity = 2000 };
         Turning turning = new(settings);
         _player = new ClipPlayer(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, settings);
     }
 
     private void Press(int cursorX, int cursorY)
     {
-        _grabAndDrop.Press(new Coordinates(cursorX, cursorY), new Coordinates(400, 400), Window);
+        _grabAndDrop.Press(new Coordinates(cursorX, cursorY), WindowPosition, Window);
     }
 
     private Coordinates Hold(int cursorX, int cursorY)
     {
-        return _grabAndDrop.Hold(new Coordinates(cursorX, cursorY), WorkArea, Window);
+        return _grabAndDrop.Hold(new Coordinates(cursorX, cursorY), WindowPosition, WorkArea, Window);
+    }
+
+    private void PickUp()
+    {
+        Press(500, 500);
+        Hold(500, 496);
     }
 
     private void NextFrame()
@@ -57,12 +64,55 @@ public class GrabAndDropTests
     }
 
     [Fact]
-    public void PicksHimUpWhenGrabbedStanding()
+    public void DoesNotLiftHimOnAPressAlone()
     {
         Press(500, 500);
 
+        Assert.True(_grabAndDrop.IsPressed);
+        Assert.False(_grabAndDrop.IsHeld);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void StaysPutUntilThePointerMovesFarEnough()
+    {
+        Press(500, 500);
+
+        Assert.Equal(WindowPosition, Hold(503, 497));
+        Assert.False(_grabAndDrop.IsHeld);
+    }
+
+    [Fact]
+    public void PicksHimUpOnceThePointerPullsHim()
+    {
+        Press(500, 500);
+
+        Hold(500, 496);
+
         Assert.True(_grabAndDrop.IsHeld);
+        Assert.Equal(PetState.Dragged, _pet.State);
         Assert.Equal(ClipNames.PickUp, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void DoesNotJumpWhenPickedUp()
+    {
+        Press(500, 500);
+
+        Assert.Equal(WindowPosition, Hold(500, 496));
+    }
+
+    [Fact]
+    public void LeavesHimWhereHeIsAfterAClick()
+    {
+        Press(500, 500);
+
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.False(_grabAndDrop.IsPressed);
+        Assert.False(_grabAndDrop.IsFalling);
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
     }
 
     [Fact]
@@ -80,10 +130,11 @@ public class GrabAndDropTests
     [Fact]
     public void StartsFallingWhenLetGo()
     {
-        Press(500, 500);
+        PickUp();
 
-        _grabAndDrop.Drop(new Coordinates(400, 400));
+        _grabAndDrop.Release(WindowPosition);
 
+        Assert.False(_grabAndDrop.IsPressed);
         Assert.False(_grabAndDrop.IsHeld);
         Assert.True(_grabAndDrop.IsFalling);
         Assert.Equal(ClipNames.FallStart, _player.CurrentClip);
@@ -92,10 +143,10 @@ public class GrabAndDropTests
     [Fact]
     public void GoesFromDraggedToFallingToIdle()
     {
-        Press(500, 500);
+        PickUp();
         Assert.Equal(PetState.Dragged, _pet.State);
 
-        _grabAndDrop.Drop(new Coordinates(400, 400));
+        _grabAndDrop.Release(WindowPosition);
         Assert.Equal(PetState.Falling, _pet.State);
 
         _time.Advance(TimeSpan.FromSeconds(5));
@@ -119,7 +170,7 @@ public class GrabAndDropTests
     [Fact]
     public void HoldsHimByTheScruffOfTheCurrentFrame()
     {
-        Press(500, 500);
+        PickUp();
         _time.Advance(TimeSpan.FromSeconds(5));
 
         Assert.Equal(new Coordinates(500 - 80, 500 - 80), Hold(500, 500));
@@ -131,7 +182,7 @@ public class GrabAndDropTests
     [Fact]
     public void KeepsTheCurrentFramesLowestRowAboveTheGround()
     {
-        Press(500, 500);
+        PickUp();
         _time.Advance(TimeSpan.FromSeconds(5));
 
         Assert.Equal(1032 - 186, Hold(500, 1060).Y);

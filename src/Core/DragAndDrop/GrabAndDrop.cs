@@ -1,26 +1,51 @@
 using Core.Animation;
 using Core.Ground;
 using Core.Pet;
+using Core.Settings;
 
 namespace Core.DragAndDrop;
 
-public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips)
+public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, RondaSettings settings)
 {
+    private Coordinates? _pressedAt;
+
+    public bool IsPressed => _pressedAt is not null;
+
     public bool IsHeld => pet.State == PetState.Dragged;
 
     public bool IsFalling => pet.State == PetState.Falling;
 
     public void Press(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window)
     {
-        player.Play(IsFalling ? ClipNames.Regrab : ClipNames.PickUp, ClipNames.DraggedLoop);
-        fall.Stop();
-        drag.Grab(cursor, windowPosition, CurrentAnchor(), window);
-        pet.Handle(PetEvent.DragStarted);
+        _pressedAt = cursor;
+        if (IsFalling)
+        {
+            Lift(cursor, windowPosition, window);
+        }
     }
 
-    public Coordinates Hold(Coordinates cursor, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
+    public Coordinates Hold(Coordinates cursor, Coordinates windowPosition, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
+        if (!IsHeld)
+        {
+            if (!IsPulled(cursor, window))
+            {
+                return windowPosition;
+            }
+
+            Lift(cursor, windowPosition, window);
+        }
+
         return drag.Follow(cursor, workArea, window, CurrentAnchor(), CurrentBottomRow());
+    }
+
+    public void Release(Coordinates windowPosition)
+    {
+        _pressedAt = null;
+        if (IsHeld)
+        {
+            Drop(windowPosition);
+        }
     }
 
     public void Drop(Coordinates windowPosition)
@@ -41,6 +66,25 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
         player.Play(ClipNames.Land, ClipNames.IdleLoop);
         pet.Handle(PetEvent.Landed);
         return position with { Y = GroundPlacement.TopTouchingGround(workArea, window) };
+    }
+
+    private bool IsPulled(Coordinates cursor, DogWindowDimensions window)
+    {
+        if (_pressedAt is null)
+        {
+            return false;
+        }
+
+        (int x, int y) = cursor - _pressedAt;
+        return Math.Max(Math.Abs(x), Math.Abs(y)) >= window.ToScreen(settings.DragStartDistance);
+    }
+
+    private void Lift(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window)
+    {
+        player.Play(IsFalling ? ClipNames.Regrab : ClipNames.PickUp, ClipNames.DraggedLoop);
+        fall.Stop();
+        drag.Grab(cursor, windowPosition, CurrentAnchor(), window);
+        pet.Handle(PetEvent.DragStarted);
     }
 
     private SpritePoint CurrentAnchor()

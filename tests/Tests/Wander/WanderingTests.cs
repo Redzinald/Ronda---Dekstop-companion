@@ -165,15 +165,16 @@ public class WanderingTests
         WaitUntilStartWalk();
         Frames(6);
         int grabbedAt = _position.X;
-        GrabAndDrop grabAndDrop = new(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips);
+        GrabAndDrop grabAndDrop = new(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips, OneCycleEveryTenSeconds);
 
         grabAndDrop.Press(new Coordinates(grabbedAt + 90, 900), _position, Window);
+        grabAndDrop.Hold(new Coordinates(grabbedAt + 90, 890), _position, WorkArea, Window);
         Frames(20);
         Assert.Equal(PetState.Dragged, _pet.State);
         Assert.Equal(ClipNames.DraggedLoop, _player.CurrentClip);
         Assert.Equal(grabbedAt, _position.X);
 
-        grabAndDrop.Drop(_position);
+        grabAndDrop.Release(_position);
         _time.Advance(TimeSpan.FromSeconds(1));
         grabAndDrop.FallStep(WorkArea, Window);
         Frames(40);

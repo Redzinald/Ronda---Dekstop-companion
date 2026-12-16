@@ -2,9 +2,9 @@ namespace Core.Pet;
 
 public class BodyShape(int size, bool[] solid)
 {
-    public bool CatchesMouse(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window, Facing facing, bool isDragged)
+    public bool CatchesMouse(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window, Facing facing, bool isPressed)
     {
-        if (isDragged)
+        if (isPressed)
         {
             return true;
         }
