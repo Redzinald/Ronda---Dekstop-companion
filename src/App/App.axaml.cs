@@ -6,14 +6,15 @@ using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
 using App.Services;
+using App.ViewModels;
 using App.Views;
-
-using Core.Sound;
 
 namespace App;
 
 public partial class App(IServiceProvider services) : Application
 {
+    private SettingsWindow? _settingsWindow;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -23,6 +24,7 @@ public partial class App(IServiceProvider services) : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            DataContext = services.GetRequiredService<TrayViewModel>();
             services.GetRequiredService<FrameSounds>().Start();
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
         }
@@ -30,14 +32,16 @@ public partial class App(IServiceProvider services) : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    private void OnMuteClicked(object? sender, EventArgs e)
+    private void OnSettingsClicked(object? sender, EventArgs e)
     {
-        SoundChooser sounds = services.GetRequiredService<SoundChooser>();
-        sounds.IsMuted = !sounds.IsMuted;
-        if (sender is NativeMenuItem item)
+        if (_settingsWindow is null)
         {
-            item.IsChecked = sounds.IsMuted;
+            _settingsWindow = services.GetRequiredService<SettingsWindow>();
+            _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+            _settingsWindow.Show();
         }
+
+        _settingsWindow.Activate();
     }
 
     private void OnQuitClicked(object? sender, EventArgs e)

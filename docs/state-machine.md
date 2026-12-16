@@ -19,11 +19,12 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | lying | bored | lying, chin on paws | sigh |
 | lying | sleep | lying, head tucked | zzz |
 | any | dragged | hanging from the scruff | none |
+| any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
 ## Default timings (tweak in settings)
 - Bored after **3 min** without input; sleep after **5 more min**.
-- Wander: a walk every **20–60 s** while idle, 1–4 trot cycles, never past the screen edge.
-- Walking speed: **4 sprite px a frame** while trotting (32 px/s at 1x). Start and stop ease in and out: start moves 1, 2, 3 px; stop moves 3, 2, 1, 0 px.
+- Wander (built 2026-12-14): how often and how far depends on the energy level the user picks (table in Wandering); never past the screen edge. The wait starts again each time he becomes idle (after a walk or a landing). Where he goes: see Wandering.
+- Walking speed: **2 sprite px a frame at 16 fps** while trotting (32 px/s at 1x). Start and stop ease in and out: start moves 0.5, 0.5, 1, 1, 1.5, 1.5 px; stop moves 1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0 px. Every other clip stays at 8 fps.
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **~8 s**; ball_bow waits **10 s** for a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
 - Gravity (`RondaSettings.Gravity`): **1500 sprite px/s²**, accelerating from a standstill (about 0.75 s from the top of a 1080p screen at 2x). The v0.7 sprite README suggests 2200 screen px/s²; we keep 1500 sprite px/s² (decided 2026-12-05).
@@ -37,6 +38,24 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - At launch (changed 2026-12-05) he appears in the middle of the screen and drops onto the ground below, in the hanging pose, then stands up (same fall as after a drag).
 - While dragged (v0.7, built 2026-12-05): grabbed while standing plays `pick_up`, grabbed while falling plays `regrab`, then `dragged_loop`. He hangs from the current frame's scruff `anchor` (per frame in `ronda_anim.json`, (47,28) on the loop) under the cursor. The current frame's `lowestRow` can touch the ground but never go below it: he can't be dragged onto or behind the taskbar. The ground used is the one of the monitor under the cursor.
 - Gravity: when dropped (or at launch) he plays `fall_start`, then `fall_loop`, and falls straight down to the ground of the monitor he's on. When the current frame's `lowestRow` reaches the ground, he snaps so his standing paws (row 92) are on it and plays `land`, which ends on the idle rest frame, then `idle_loop`. Grabbing him mid-fall catches him (dragged has the highest priority). Speed and smoothness: see Default timings.
+
+## Wandering (built 2026-12-14)
+- The user picks one of five energy levels in Settings (`RondaSettings.WanderHabits`, default High). One trot cycle is 1 s and 32 sprite px (64 screen px at 2x). A new level applies straight away: the wait already spent counts, and a walk he's on is finished first.
+
+| energy level | rests between walks | trot cycles per walk | about, at 2x |
+|---|---|---|---|
+| Strong | 3–8 s | 12–26 | 800–1700 px |
+| High (default) | 8–20 s | 6–14 | 400–900 px |
+| Medium | 15–40 s | 3–8 | 200–550 px |
+| Low | 40–90 s | 2–4 | 150–300 px |
+| Very low | 2–4 min | 1–2 | 90–150 px |
+
+- If both sides have room for the level's shortest walk, he picks left or right at random; otherwise he goes to the side with more room. If not even one cycle fits, he stays and waits again.
+- Blinks and fidgets aren't counted down while he walks, so he doesn't yawn the moment he stops.
+- The walk is shortened to the cycles that fit between his window and the edge of his monitor's usable area. He never crosses to another monitor by himself.
+- He finishes the current idle cycle (or fidget), turns, then plays start_walk.
+- The window moves by each frame's `movePxPerFrame` as that frame ends, in step with the pictures and not on every screen refresh, so his planted paws don't slide.
+- Grabbing him stops the walk at once; after landing he doesn't finish it.
 
 ## Priority (when events clash)
 dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.
@@ -75,22 +94,23 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | ball_bow | ball thrown | walk (runs) → ball_carry | jump_up |
 | ball_bow | no throw for 10 s | idle | bow_up |
 | ball_carry | brought back to you | ball_bow | drop_ball → bow_down |
-| any | drag starts | dragged | pick_up |
-| dragged | dropped | idle (falls to the ground first, see Ground) | land |
+| any | drag starts | dragged | pick_up (regrab if falling) |
+| dragged | dropped | falling | fall_start |
+| falling | reached the ground | idle | land |
 
 ## Transition clips
 | clip | from → to | status |
 |---|---|---|
-| start_walk (3 frames) | idle → walk | done (v0.5) |
-| walk_loop (8 frames, trot) | walking | done (v0.5) |
-| stop_walk (4 frames) | walk → idle | done (v0.5) |
+| start_walk (6 frames, 16 fps) | idle → walk | done (v0.5) |
+| walk_loop (16 frames at 16 fps, trot) | walking | done (v0.5) |
+| stop_walk (8 frames, 16 fps) | walk → idle | done (v0.5) |
 | sit_down / stand_up | standing ⇄ sitting | to do |
 | lie_down / get_up | standing ⇄ lying | to do |
 | doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch) | to do |
 | crash | tired (sit) → sleep (lie) | to do |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
 | head_down / head_up | standing ⇄ eating | to do |
-| pick_up / land | any → dragged → idle | to do |
+| pick_up / regrab / fall_start / land | any → dragged → falling → idle | done (v0.7) |
 | jump_up, pick_up_ball, drop_ball | ball play | to do |
 
 ## Rules

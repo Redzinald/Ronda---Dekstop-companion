@@ -18,6 +18,7 @@ FS, GROUND = 96, 92
 CLIPS = {n: anim.render(n) for n in anim.SEQ}
 CLIPS.update({n: walk.render(n) for n in walk.SEQ})
 MOVE = walk.MOVE
+FPS = {n: walk.FPS for n in walk.SEQ}           # walk clips play at 16 fps, the rest at 8
 CLIPS.update({n: fall.render(n) for n in fall.SEQ})
 CLIPS.update({n: grab.render(n) for n in grab.SEQ})
 LOW = {n: [fall.lowest_row(f) for f in fr] for n, fr in CLIPS.items()}
@@ -83,7 +84,7 @@ class Sim:
     # ---- time
     def _advance(self):
         if self.mode in ('ground', 'land'):
-            self.wx -= MOVE.get(self.clip, [0] * 99)[self.f] * self.S          # walking: 4 px a frame, facing left
+            self.wx -= MOVE.get(self.clip, [0] * 99)[self.f] * self.S          # walking: 2 px a frame, facing left
         self.f += 1
         if self.f >= len(CLIPS[self.clip]):
             c = self.clip
@@ -116,9 +117,9 @@ class Sim:
                 self.mode, self.clip, self.f, self.acc, self.vy = 'land', 'land', 0, 0.0, 0.0
                 self._sound()
         self.t += dt
-        self.acc += dt * 8
-        while self.acc >= 1:
-            self.acc -= 1
+        self.acc += dt
+        while self.acc >= 1 / FPS.get(self.clip, 8):
+            self.acc -= 1 / FPS.get(self.clip, 8)
             self._advance()
         if self.mode == 'drag':
             a = ANCHOR[self.clip][self.f]

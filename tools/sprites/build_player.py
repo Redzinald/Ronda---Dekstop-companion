@@ -20,7 +20,7 @@ clips.update({n: grab.render(n) for n in grab.SEQ})
 LOOPS = {'idle_loop', 'idle_blink', 'walk_loop', 'fall_loop', 'dragged_loop', 'dragged_blink'}
 spec = {}
 for n, fr in clips.items():
-    spec[n] = {'frames': len(fr), 'loop': n in LOOPS, 'move': walk.MOVE.get(n, [0] * len(fr))}
+    spec[n] = {'frames': len(fr), 'fps': walk.FPS if n in walk.SEQ else 8, 'loop': n in LOOPS, 'move': walk.MOVE.get(n, [0] * len(fr))}
     if n in ('fall_start', 'fall_loop') or n in grab.SEQ:
         spec[n]['low'] = [fall.lowest_row(f) for f in fr]      # lowest opaque row: floor contact / clamp
     if n in grab.SEQ:

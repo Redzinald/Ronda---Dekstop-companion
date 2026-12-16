@@ -8,6 +8,11 @@ public class Turning(RondaSettings settings)
 
     public Facing Facing { get; private set; } = Facing.Left;
 
+    public void Face(Facing facing)
+    {
+        Facing = facing;
+    }
+
     public void StartFrom(int cursorX)
     {
         _cursorMarker = cursorX;

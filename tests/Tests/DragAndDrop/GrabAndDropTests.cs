@@ -1,11 +1,12 @@
 using Core.Animation;
+using Core.DragAndDrop;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
-namespace Tests.Pet;
+namespace Tests.DragAndDrop;
 
 public class GrabAndDropTests
 {
@@ -26,6 +27,7 @@ public class GrabAndDropTests
     });
 
     private readonly FakeTimeProvider _time = new();
+    private readonly PetStateMachine _pet = new();
     private readonly ClipPlayer _player;
     private readonly GrabAndDrop _grabAndDrop;
 
@@ -34,7 +36,7 @@ public class GrabAndDropTests
         RondaSettings settings = new() { Gravity = 2000 };
         Turning turning = new(settings);
         _player = new ClipPlayer(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips);
     }
 
     private void Press(int cursorX, int cursorY)
@@ -45,6 +47,13 @@ public class GrabAndDropTests
     private Coordinates Hold(int cursorX, int cursorY)
     {
         return _grabAndDrop.Hold(new Coordinates(cursorX, cursorY), WorkArea, Window);
+    }
+
+    private void NextFrame()
+    {
+        while (!_player.Tick())
+        {
+        }
     }
 
     [Fact]
@@ -73,11 +82,25 @@ public class GrabAndDropTests
     {
         Press(500, 500);
 
-        _grabAndDrop.Release(new Coordinates(400, 400));
+        _grabAndDrop.Drop(new Coordinates(400, 400));
 
         Assert.False(_grabAndDrop.IsHeld);
         Assert.True(_grabAndDrop.IsFalling);
         Assert.Equal(ClipNames.FallStart, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void GoesFromDraggedToFallingToIdle()
+    {
+        Press(500, 500);
+        Assert.Equal(PetState.Dragged, _pet.State);
+
+        _grabAndDrop.Drop(new Coordinates(400, 400));
+        Assert.Equal(PetState.Falling, _pet.State);
+
+        _time.Advance(TimeSpan.FromSeconds(5));
+        _grabAndDrop.FallStep(WorkArea, Window);
+        Assert.Equal(PetState.Idle, _pet.State);
     }
 
     [Fact]
@@ -101,7 +124,7 @@ public class GrabAndDropTests
 
         Assert.Equal(new Coordinates(500 - 80, 500 - 80), Hold(500, 500));
 
-        _player.Tick();
+        NextFrame();
         Assert.Equal(new Coordinates(500 - 94, 500 - 56), Hold(500, 500));
     }
 
@@ -113,7 +136,7 @@ public class GrabAndDropTests
 
         Assert.Equal(1032 - 186, Hold(500, 1060).Y);
 
-        _player.Tick();
+        NextFrame();
         Assert.Equal(1032 - 190, Hold(500, 1060).Y);
     }
 }

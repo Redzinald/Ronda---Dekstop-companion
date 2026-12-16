@@ -1,19 +1,17 @@
 using Core.Animation;
 using Core.Ground;
+using Core.Pet;
 using Core.Settings;
 
-namespace Core.Pet;
+namespace Core.DragAndDrop;
 
 public class Drag(Turning turning, TimeProvider time, RondaSettings settings)
 {
     private Coordinates _grabOffset = new(0, 0);
     private long _grabbedAt;
 
-    public bool IsActive { get; set; }
-
     public void Grab(Coordinates cursor, Coordinates windowPosition, SpritePoint anchor, DogWindowDimensions window)
     {
-        IsActive = true;
         turning.StartFrom(cursor.X);
         Coordinates scruff = ScruffInWindow(anchor, window);
         _grabOffset = windowPosition + scruff - cursor;
@@ -28,11 +26,6 @@ public class Drag(Turning turning, TimeProvider time, RondaSettings settings)
         double fade = Math.Exp(-time.GetElapsedTime(_grabbedAt).TotalSeconds / settings.GrabOffsetFade.TotalSeconds);
         Coordinates wanted = cursor - scruff + (_grabOffset * fade);
         return GroundPlacement.KeepAboveGround(wanted, workArea, window, bottomRow);
-    }
-
-    public void Release()
-    {
-        IsActive = false;
     }
 
     private Coordinates ScruffInWindow(SpritePoint anchor, DogWindowDimensions window)

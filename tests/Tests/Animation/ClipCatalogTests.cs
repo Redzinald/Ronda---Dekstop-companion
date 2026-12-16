@@ -28,6 +28,26 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsHowFarEachFrameMoves()
+    {
+        ClipCatalog clips = ClipCatalog.Parse("""{ "clips": { "trot": { "frames": 3, "movePxPerFrame": [0.5, 2, 4] }, "wag": { "frames": 3 } } }""");
+
+        Assert.Equal(2, clips.MoveOf("trot", 1));
+        Assert.Equal(6.5, clips.DistanceOf("trot"));
+        Assert.Equal(0, clips.MoveOf("wag", 1));
+        Assert.Equal(0, clips.DistanceOf("wag"));
+    }
+
+    [Fact]
+    public void ReadsEachClipsOwnSpeed()
+    {
+        ClipCatalog clips = ClipCatalog.Parse("""{ "clips": { "trot": { "frames": 3, "fps": 16 }, "wag": { "frames": 3 } } }""");
+
+        Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf("trot"));
+        Assert.Equal(TimeSpan.FromMilliseconds(125), clips.FrameDurationOf("wag"));
+    }
+
+    [Fact]
     public void HasNoScruffOrLowestRowForClipsWithoutThem()
     {
         ClipCatalog clips = ClipCatalog.Parse("""{ "clips": { "wag": { "frames": 3, "loop": true } } }""");
@@ -47,6 +67,11 @@ public class ClipCatalogTests
         Assert.Equal(new SpritePoint(45.8, 37.6), clips.AnchorOf(ClipNames.PickUp, 0));
         Assert.Equal(new SpritePoint(47.0, 28.0), clips.AnchorOf(ClipNames.DraggedLoop, 0));
         Assert.Equal(94, clips.LowestRowOf(ClipNames.DraggedLoop, 0));
+        Assert.Equal(6, clips.DistanceOf(ClipNames.StartWalk));
+        Assert.Equal(32, clips.DistanceOf(ClipNames.WalkLoop));
+        Assert.Equal(6, clips.DistanceOf(ClipNames.StopWalk));
+        Assert.Equal(TimeSpan.FromMilliseconds(125), clips.FrameDurationOf(ClipNames.IdleLoop));
+        Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(ClipNames.WalkLoop));
         foreach (string fidget in new RondaSettings().FidgetWeights.Keys)
         {
             Assert.True(clips.FramesOf(fidget) > 0, fidget);
@@ -58,7 +83,7 @@ public class ClipCatalogTests
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
 
-        string[] names = [ClipNames.IdleLoop, ClipNames.IdleBlink, ClipNames.PickUp, ClipNames.DraggedLoop, ClipNames.DraggedBlink, ClipNames.Regrab, ClipNames.FallStart, ClipNames.FallLoop, ClipNames.Land];
+        string[] names = [ClipNames.IdleLoop, ClipNames.IdleBlink, ClipNames.PickUp, ClipNames.DraggedLoop, ClipNames.DraggedBlink, ClipNames.Regrab, ClipNames.FallStart, ClipNames.FallLoop, ClipNames.Land, ClipNames.StartWalk, ClipNames.WalkLoop, ClipNames.StopWalk];
         foreach (string name in names)
         {
             Assert.True(clips.FramesOf(name) > 0, name);
@@ -71,5 +96,13 @@ public class ClipCatalogTests
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));
 
         Assert.Equal(SpriteFacts.StandingBottomRow, document.RootElement.GetProperty("groundY").GetInt32() + 1);
+    }
+
+    [Fact]
+    public void PlaysAtTheSameFpsAsTheRealFile()
+    {
+        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(SpriteFacts.Fps, document.RootElement.GetProperty("fps").GetDouble());
     }
 }

@@ -7,9 +7,11 @@ public class ClipPlayer
     private readonly ClipCatalog _clips;
     private readonly RondaSettings _settings;
     private readonly Random _random;
+    private readonly Queue<string> _upNext = [];
     private string _loopClip = ClipNames.IdleLoop;
-    private int _framesUntilBlink;
-    private int _framesUntilFidget;
+    private int _ticksLeftOnFrame;
+    private int _ticksUntilBlink;
+    private int _ticksUntilFidget;
     private int _swingsUntilBlink;
 
     public ClipPlayer(ClipCatalog clips, RondaSettings settings, Random random)
@@ -17,6 +19,7 @@ public class ClipPlayer
         _clips = clips;
         _settings = settings;
         _random = random;
+        _ticksLeftOnFrame = TicksPerFrame(CurrentClip);
         RestartCountdowns();
     }
 
@@ -26,21 +29,40 @@ public class ClipPlayer
 
     public event Action<string, int>? FrameStarted;
 
+    public event Action? ClipReplaced;
+
     public void Play(string clip, string thenLoop)
     {
         CurrentClip = clip;
         CurrentFrame = 0;
+        _ticksLeftOnFrame = TicksPerFrame(clip);
         _loopClip = thenLoop;
+        _upNext.Clear();
         RestartCountdowns();
+        ClipReplaced?.Invoke();
         FrameStarted?.Invoke(CurrentClip, CurrentFrame);
     }
 
-    public void Tick()
+    public void PlayNext(IEnumerable<string> clips)
     {
-        if (_loopClip == ClipNames.IdleLoop)
+        foreach (string clip in clips)
         {
-            _framesUntilBlink--;
-            _framesUntilFidget--;
+            _upNext.Enqueue(clip);
+        }
+    }
+
+    public bool Tick()
+    {
+        if (_loopClip == ClipNames.IdleLoop && _upNext.Count == 0)
+        {
+            _ticksUntilBlink--;
+            _ticksUntilFidget--;
+        }
+
+        _ticksLeftOnFrame--;
+        if (_ticksLeftOnFrame > 0)
+        {
+            return false;
         }
 
         CurrentFrame++;
@@ -50,11 +72,18 @@ public class ClipPlayer
             CurrentClip = NextClip();
         }
 
+        _ticksLeftOnFrame = TicksPerFrame(CurrentClip);
         FrameStarted?.Invoke(CurrentClip, CurrentFrame);
+        return true;
     }
 
     private string NextClip()
     {
+        if (_upNext.TryDequeue(out string? next))
+        {
+            return next;
+        }
+
         return _loopClip switch
         {
             ClipNames.IdleLoop => NextIdleClip(),
@@ -65,15 +94,15 @@ public class ClipPlayer
 
     private string NextIdleClip()
     {
-        if (_framesUntilFidget <= 0)
+        if (_ticksUntilFidget <= 0)
         {
-            _framesUntilFidget = RandomFrames(_settings.FidgetEveryMin, _settings.FidgetEveryMax);
+            _ticksUntilFidget = RandomTicks(_settings.FidgetEveryMin, _settings.FidgetEveryMax);
             return PickFidget();
         }
 
-        if (_framesUntilBlink <= 0)
+        if (_ticksUntilBlink <= 0)
         {
-            _framesUntilBlink = RandomFrames(_settings.BlinkEveryMin, _settings.BlinkEveryMax);
+            _ticksUntilBlink = RandomTicks(_settings.BlinkEveryMin, _settings.BlinkEveryMax);
             return ClipNames.IdleBlink;
         }
 
@@ -98,16 +127,21 @@ public class ClipPlayer
 
     private void RestartCountdowns()
     {
-        _framesUntilBlink = RandomFrames(_settings.BlinkEveryMin, _settings.BlinkEveryMax);
-        _framesUntilFidget = RandomFrames(_settings.FidgetEveryMin, _settings.FidgetEveryMax);
+        _ticksUntilBlink = RandomTicks(_settings.BlinkEveryMin, _settings.BlinkEveryMax);
+        _ticksUntilFidget = RandomTicks(_settings.FidgetEveryMin, _settings.FidgetEveryMax);
         _swingsUntilBlink = RandomSwings();
     }
 
-    private int RandomFrames(TimeSpan min, TimeSpan max)
+    private int TicksPerFrame(string clip)
     {
-        int minFrames = (int)Math.Round(min / _settings.FrameInterval);
-        int maxFrames = (int)Math.Round(max / _settings.FrameInterval);
-        return _random.Next(minFrames, maxFrames + 1);
+        return Math.Max(1, (int)Math.Round(_clips.FrameDurationOf(clip) / _settings.TickInterval));
+    }
+
+    private int RandomTicks(TimeSpan min, TimeSpan max)
+    {
+        int minTicks = (int)Math.Round(min / _settings.TickInterval);
+        int maxTicks = (int)Math.Round(max / _settings.TickInterval);
+        return _random.Next(minTicks, maxTicks + 1);
     }
 
     private int RandomSwings()

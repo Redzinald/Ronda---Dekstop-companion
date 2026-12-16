@@ -3,14 +3,17 @@
 using Microsoft.Extensions.DependencyInjection;
 
 using App.Services;
+using App.ViewModels;
 using App.Views;
 
 using Core.Animation;
+using Core.DragAndDrop;
 using Core.Ground;
 using Core.Interfaces;
 using Core.Pet;
 using Core.Settings;
 using Core.Sound;
+using Core.Wander;
 
 using Platform.Windows;
 
@@ -42,25 +45,35 @@ sealed class Program
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(Random.Shared);
         services.AddSingleton<RondaSettings>();
+        services.AddSingleton<ISettingsStore, JsonSettingsStore>();
+        services.AddSingleton<CurrentUserSettings>();
+        services.AddSingleton<PetStateMachine>();
         services.AddSingleton<Turning>();
         services.AddSingleton<Drag>();
         services.AddSingleton<Fall>();
         services.AddSingleton<GrabAndDrop>();
         services.AddSingleton<RefreshLoop>();
         services.AddSingleton<SpriteLoader>();
-        services.AddSingleton(_ => ClipCatalog.Parse(SpriteLoader.ReadAnimationData()));
+        services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")));
         services.AddSingleton<ClipPlayer>();
+        services.AddSingleton<TickSchedule>();
+        services.AddSingleton<WalkPlanner>();
+        services.AddSingleton<Wandering>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<SoundLoader>();
-        services.AddSingleton(_ => SoundCatalog.Parse(SoundLoader.ReadSoundData()));
+        services.AddSingleton(_ => SoundCatalog.Parse(AssetFiles.ReadText("Sounds/sounds.json")));
         services.AddSingleton<SoundChooser>();
         services.AddSingleton<FrameSounds>();
         services.AddSingleton<PetWindow>();
+        services.AddSingleton<TrayViewModel>();
+        services.AddTransient<SettingsViewModel>();
+        services.AddTransient<SettingsWindow>();
 
         if (OperatingSystem.IsWindows())
         {
             services.AddSingleton<IScreenRefresh, DwmScreenRefresh>();
+            services.AddSingleton<IPreciseTimer, WindowsPreciseTimer>();
             services.AddSingleton<IMouseCursor, WindowsMouseCursor>();
             services.AddSingleton<IClickThrough, WindowsClickThrough>();
             services.AddSingleton<ISoundOutput, WindowsSoundOutput>();

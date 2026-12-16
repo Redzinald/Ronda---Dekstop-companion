@@ -1,11 +1,12 @@
 using Core.Animation;
+using Core.DragAndDrop;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
-namespace Tests.Pet;
+namespace Tests.DragAndDrop;
 
 public class DragTests
 {
@@ -34,22 +35,6 @@ public class DragTests
     private void GrabAt(int cursorX, int cursorY, int windowX, int windowY)
     {
         _drag.Grab(new Coordinates(cursorX, cursorY), new Coordinates(windowX, windowY), Scruff, Window);
-    }
-
-    [Fact]
-    public void IsNotActiveUntilGrabbed()
-    {
-        Assert.False(_drag.IsActive);
-    }
-
-    [Fact]
-    public void IsActiveAfterGrabAndNotAfterRelease()
-    {
-        GrabAt(500, 500, 400, 400);
-        Assert.True(_drag.IsActive);
-
-        _drag.Release();
-        Assert.False(_drag.IsActive);
     }
 
     [Fact]
@@ -140,12 +125,10 @@ public class DragTests
     }
 
     [Fact]
-    public void KeepsFacingAfterTheDropAndTheNextGrab()
+    public void KeepsFacingOnTheNextGrab()
     {
         GrabAt(100, 100, 50, 50);
         Follow(110, 100);
-
-        _drag.Release();
         Assert.Equal(Facing.Right, _turning.Facing);
 
         GrabAt(400, 100, 350, 50);

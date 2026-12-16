@@ -24,7 +24,9 @@ Ronda/
 ├─ Directory.Build.props          # nullable, implicit usings, analyzers, warnings as errors
 ├─ src/
 │  ├─ Core/                       # namespace Core – all logic: no Avalonia, no Windows calls
-│  │  ├─ Pet/                     # PetState, PetEvent, PetStateMachine
+│  │  ├─ Pet/                     # PetState, PetEvent, PetStateMachine, Turning, BodyShape
+│  │  ├─ DragAndDrop/             # GrabAndDrop, Drag: grab, hold by the scruff, drop
+│  │  ├─ Ground/                  # Fall, GroundPlacement: gravity and the floor (work area)
 │  │  ├─ Energy/                  # EnergyMeter
 │  │  ├─ Focus/                   # FocusTimer
 │  │  ├─ Reminders/               # Reminder, ReminderScheduler
@@ -43,7 +45,7 @@ Ronda/
 │     ├─ Assets/Sounds/           # sounds.json + <sound>_<n>.wav (AvaloniaResource)
 │     ├─ Views/                   # PetWindow.axaml(.cs), SettingsWindow.axaml(.cs)
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
-│     ├─ Services/                # JsonSettingsStore, SpriteLoader, SoundLoader
+│     ├─ Services/                # JsonSettingsStore, AssetFiles, SpriteLoader, SoundLoader
 │     ├─ App.axaml(.cs)           # tray icon, startup
 │     └─ Program.cs               # composition root: all DI registrations
 ├─ tests/Tests/                   # namespace Tests – same folders as Core
@@ -55,7 +57,7 @@ Ronda/
 
 - **Core – every decision.** Pet state and transitions, the event priority (dragged > bark > chat > focus > eating/play > wander/idle), energy, focus timer, reminders, to-dos, gaming time limit, wandering, which animation clip and frame to show.
 - **Platform.Windows – answers questions, decides nothing.** Seconds since last input (`GetLastInputInfo`), which process is in front, autostart (registry Run key), saving/reading API keys (Credential Manager), playing a sound it is handed (NAudio). Implements interfaces from `Core/Interfaces`.
-- **App – connects and draws.** `Program.cs` wires Core to Platform.Windows via DI; a timer ticks Core every 125 ms (8 fps); view models turn Core state into an image and window position; views draw and send clicks/drags back to Core as events.
+- **App – connects and draws.** `Program.cs` wires Core to Platform.Windows via DI; a timer ticks Core every 62.5 ms (clips play at 8 fps, walking at 16 fps); view models turn Core state into an image and window position; views draw and send clicks/drags back to Core as events.
 - **AI (later) – talks to the user's own AI provider** through `IChatClient` and builds the prompt/personality. Core only knows the events "chat opened", "message sent", "reply arrived". "No AI" mode = no `IChatClient` registered; every core feature must work without it.
 
 **Quick test:** if it could be tested with no window open and no Windows APIs, it belongs in Core.

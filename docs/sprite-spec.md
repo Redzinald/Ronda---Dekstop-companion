@@ -35,7 +35,7 @@
 Every transition between these, with triggers and timings, is in `docs/state-machine.md`; the visual map is the whiteboard "Ronda state map".
 
 ## Animation (decided 2026-11-30)
-All animations run at **8 fps** (125 ms a frame), for a classic pixel-art feel. The app is built with C# and Avalonia (decided 2026-11-30, see `docs/tech-decisions.md`). Exports stay generic: PNG strips plus a JSON file (`ronda_anim.json`) with frame counts, loop flags, move-per-frame and timings, plus GIF previews.
+All animations run at **8 fps** (125 ms a frame), for a classic pixel-art feel, except walking, which runs at **16 fps** (62.5 ms a frame, changed 2026-12-17): at 8 fps a swinging paw jumped 6.5–9.5 px a frame, wider than the leg, and the eye read the jump as legs flickering back and forth. At 16 fps the jump is 2.7–4.9 px at the same speed. A clip with its own speed has `fps` in `ronda_anim.json`; the others use the top-level `fps`. The app is built with C# and Avalonia (decided 2026-11-30, see `docs/tech-decisions.md`). Exports stay generic: PNG strips plus a JSON file (`ronda_anim.json`) with frame counts, loop flags, move-per-frame and timings, plus GIF previews.
 
 **Idle v1: a calm loop plus random fidgets (the user's pick).**
 - `idle_loop`: 12 frames (1.5 s), seamless. The back rises 1 px, the head follows a frame later, and the hanging tail sways ±2 px at the tip.
@@ -43,15 +43,17 @@ All animations run at **8 fps** (125 ms a frame), for a classic pixel-art feel. 
 - Fidgets: one at random every 8–20 s, then back to `idle_loop`. Weights: ear_flick (4 frames) 3, glance (8) 3, head_tilt (8) 2, sniff (8) 2, yawn (10) 1.
 - Rule: switch clips only at the end of a loop cycle. Every fidget starts and ends on the rest pose.
 
-**Walk v1 (v0.5).**
-- `start_walk` (3 frames): the near front leads, the tail rises through horizontal, the mouth opens. The app moves him 1, 2, 3 px.
-- `walk_loop` (8 frames = 1 s): trot with diagonal pairs. Planted paws slide back exactly 4 px a frame, so the app moves him 4 px a frame and his feet never skate. Swinging paws lift up to 3.5 px with the toes drooping. The body bobs 1 px at mid-stride, with the head a frame later; the tail swings ±5°.
-- `stop_walk` (4 frames): the back pair steps up under the body, the tail lowers to hanging, the mouth closes; moves 3, 2, 1, 0 px and ends on the idle rest frame.
+**Walk v1 (v0.5, 16 fps since 2026-12-17).**
+- `start_walk` (6 frames): the near front leads, the tail rises through horizontal, the mouth opens. The app moves him 0.5, 0.5, 1, 1, 1.5, 1.5 px (half a sprite px is 1 screen px at 2x).
+- `walk_loop` (16 frames = 1 s): trot with diagonal pairs. Planted paws slide back exactly 2 px a frame, so the app moves him 2 px a frame and his feet never skate. Swinging paws lift up to 3.5 px with the toes drooping. The body bobs 1 px at mid-stride, with the head 1/8 s later; the tail swings ±5°.
+- Ground contact (fixed 2026-12-17, `clear_ground` in `walk.py`): a tilted paw turns around its heel, so a pushed-back hind paw used to sink up to 2 px below the floor and a front toe dragged 6 px just after lift-off. Now a planted paw rests on its toes no lower than when standing (the heel lifts), and a swinging paw stays at least 1 px off the floor. - No flicker (fixed 2026-12-17): textures used to be pinned to the 96x96 canvas, so any part that moves within the frame (the body bobbing, a planted leg while the window moves) got new speckles every frame. In the walk, the body and upper legs now pin their texture to the body (`tex_at`), the front forearm and pastern to the paw, and the hind lower leg leans by sliding whole pixel rows (`Layer.paste_leaning`) instead of being rotated. Other clips are drawn as before. All three walk strips were re-rendered.
+- `stop_walk` (8 frames): the back pair steps up under the body, the tail lowers to hanging, the mouth closes; moves 1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0 px and ends on the idle rest frame.
+- The 8 fps versions' frames are kept at the same moments; the frames in between were added (legs, lifts and tail angles halfway).
 - Live preview: the artifact "Ronda Idle Player" (idle, fidgets, walking and wandering, with turn-around at the edges).
 
 ## Sounds (v0.8, 2026-12-06)
 44 WAV files (44.1 kHz, 16-bit, mono, levelled against each other) in `src/App/Assets/Sounds/`, 1–4 versions per sound, all made in code (`tools/sprites/sfx2.py`). `sounds.json` maps clip frames to sounds (`clipEvents`, frames counted from 0) and lists state events, cooldowns and rules. Preview: `tools/sprites/previews/ronda_sounds_demo.mp4`.
-- **Played now:** ear_flick (ear_flick fidget, frame 0), sniff (sniff, frame 1), yawn (yawn, frame 1), hm (head_tilt, frame 1, half the time), yip (pick_up and regrab, frame 0), whoosh (fall_start, frame 0), land (land, frame 0), ear_flap (land, frame 5, the head shake), whine (held over 6 s, once per hold). Paw steps come with walking, and bark, happy_bark, pant, boof, sigh, growl, squeak, bowl, crunch, bounce and snore with their states.
+- **Played now:** ear_flick (ear_flick fidget, frame 0), sniff (sniff, frame 1), yawn (yawn, frame 1), hm (head_tilt, frame 1, half the time), yip (pick_up and regrab, frame 0), whoosh (fall_start, frame 0), land (land, frame 0), ear_flap (land, frame 5, the head shake), whine (held over 6 s, once per hold), step (walk_loop frames 0 and 8, stop_walk frame 4). Still to come with their states: bark, happy_bark, pant, boof, sigh, growl, squeak, bowl, crunch, bounce and snore.
 - **Rules:** a random version, never the same one twice in a row; pitch varies by up to ±5% (played slightly faster or slower); each sound has a cooldown so repeats don't stack; volume 50%; loops make no sound of their own except paw steps. Mute is in the tray. Not built yet: volume in the tray, auto-mute during fullscreen apps and calls, quiet hours, snoring (off by default).
 
 **How it's built:** `dog.py` is the renderer; `poses3.py` and `poses5.py` hold the pose landmarks (spline silhouettes and leg joints); `front_head2.py` is the front face (`front_head.py` is the old v1, kept only for comparison); `props.py` the bowl and ball; `anim.py` the idle frame recipes; `walk.py` the walk and its transitions; `export_v05.py` rebuilds everything.

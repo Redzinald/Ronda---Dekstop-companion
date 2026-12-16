@@ -6,8 +6,8 @@ CLIP_EVENTS = {
     'sniff':      [(1, 'sniff', 1.0)],                 # two double-sniffs, on the two head dips
     'yawn':       [(1, 'yawn', 1.0)],                  # the mouth opens on frame 2
     'head_tilt':  [(1, 'hm', 0.5)],                    # half the time, so it stays a surprise
-    'walk_loop':  [(0, 'step', 1.0), (4, 'step', 1.0)],   # a diagonal pair lands on frames 1 and 5
-    'stop_walk':  [(2, 'step', 1.0)],
+    'walk_loop':  [(0, 'step', 1.0), (8, 'step', 1.0)],   # a diagonal pair lands on frames 1 and 9 (16 fps)
+    'stop_walk':  [(4, 'step', 1.0)],
     'pick_up':    [(0, 'yip', 1.0)],
     'regrab':     [(0, 'yip', 1.0)],
     'fall_start': [(0, 'whoosh', 1.0)],

@@ -1,22 +1,37 @@
 using Avalonia.Threading;
 
 using Core.Animation;
-using Core.Settings;
+using Core.Interfaces;
 
 namespace App.Services;
 
-public class FrameTicker(ClipPlayer player, RondaSettings settings)
+public class FrameTicker(ClipPlayer player, TickSchedule schedule, IPreciseTimer timer)
 {
-    private DispatcherTimer? _timer;
-
-    public void Start(Action showFrame)
+    public void Start(Action onFrame)
     {
-        _timer = new DispatcherTimer { Interval = settings.FrameInterval };
-        _timer.Tick += (_, _) =>
+        player.ClipReplaced += schedule.Restart;
+        schedule.Restart();
+        new Thread(() => Run(onFrame)) { IsBackground = true, Name = "Ronda frame ticker", Priority = ThreadPriority.AboveNormal }.Start();
+    }
+
+    private void Run(Action onFrame)
+    {
+        while (true)
         {
-            player.Tick();
-            showFrame();
-        };
-        _timer.Start();
+            if (schedule.TryTakeTick(out TimeSpan wait))
+            {
+                Dispatcher.UIThread.Invoke(() =>
+                {
+                    if (player.Tick())
+                    {
+                        onFrame();
+                    }
+                }, DispatcherPriority.Send);
+            }
+            else
+            {
+                timer.Wait(wait);
+            }
+        }
     }
 }

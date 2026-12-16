@@ -5,25 +5,29 @@ using App.Extensions;
 using App.Services;
 
 using Core.Animation;
+using Core.DragAndDrop;
 using Core.Interfaces;
 using Core.Pet;
+using Core.Wander;
 
 namespace App.Views;
 
 public partial class PetWindow : Window
 {
     private readonly GrabAndDrop _grabAndDrop;
+    private readonly Wandering _wandering;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
     private readonly IMouseCursor _cursor;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
         _grabAndDrop = grabAndDrop;
+        _wandering = wandering;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
@@ -31,7 +35,18 @@ public partial class PetWindow : Window
         _cursor = cursor;
         ShowFrame();
         clickThroughWatcher.Start(this);
-        frameTicker.Start(ShowFrame);
+        frameTicker.Start(NextFrame);
+    }
+
+    private void NextFrame()
+    {
+        Screen? screen = Screens.ScreenFromWindow(this);
+        if (screen is not null)
+        {
+            Position = _wandering.Step(Position.ToCoordinates(), screen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
+        }
+
+        ShowFrame();
     }
 
     private void StartMoving()
@@ -73,5 +88,6 @@ public partial class PetWindow : Window
     private void ShowFrame()
     {
         Dog.Source = _sprites.FrameOf(_player.CurrentClip, _player.CurrentFrame);
+        Dog.ShowFacing(_turning.Facing);
     }
 }

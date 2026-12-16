@@ -124,15 +124,17 @@ class Layer:
         self.merge = np.zeros((H, W), bool)
         self.fixed = np.zeros((H, W), bool)       # pasted pixel art: no rim shading
 
-    def fill(self, mask, tex, salt=0):
+    def fill(self, mask, tex, salt=0, at=(0, 0)):
+        """at: where the texture is pinned. Pin it to the part it covers (the body's offset, a paw's heel) so a
+        moving part keeps its speckles instead of sliding through a texture fixed to the canvas"""
         ys, xs = np.nonzero(mask)
         for y, x in zip(ys, xs):
-            self.rgba[y, x] = tex_px(tex, x, y, salt)
+            self.rgba[y, x] = tex_px(tex, x - at[0], y - at[1], salt)
         self.mask |= mask
         self.fixed &= ~mask
 
-    def shape(self, poly, tex, salt=0):
-        self.fill(rasterize(poly), tex, salt)
+    def shape(self, poly, tex, salt=0, at=(0, 0)):
+        self.fill(rasterize(poly), tex, salt, at)
 
     def paste(self, img, pivot, target, ang=0.0, flipx=False, flipy=False, shade=1.0):
         src = img
@@ -152,6 +154,21 @@ class Layer:
                 tx = ox + xx
                 if 0 <= tx < W and r[yy, xx, 3]:
                     self.rgba[ty, tx] = r[yy, xx]; self.mask[ty, tx] = True; self.fixed[ty, tx] = True
+
+    def paste_leaning(self, img, pivot, target, ang, shade=1.0):
+        """lean a pasted part by sliding whole rows sideways instead of rotating it: the rows at the pivot (a
+        planted paw) stay put and every row keeps its own pixels, so the part doesn't flicker from frame to frame"""
+        src = darken(img, shade) if shade != 1.0 else img
+        lean = math.tan(math.radians(ang))
+        ox, oy = math.floor(target[0] - pivot[0] + 0.5), math.floor(target[1] - pivot[1] + 0.5)
+        for yy in range(src.shape[0]):
+            ty = oy + yy
+            if not 0 <= ty < H: continue
+            dx = math.floor((pivot[1] - yy) * lean + 0.5)
+            for xx in range(src.shape[1]):
+                tx = ox + xx + dx
+                if 0 <= tx < W and src[yy, xx, 3]:
+                    self.rgba[ty, tx] = src[yy, xx]; self.mask[ty, tx] = True; self.fixed[ty, tx] = True
 
     def merge_poly(self, poly):
         self.merge |= rasterize(poly)

@@ -16,6 +16,14 @@ public class TurningTests
     }
 
     [Fact]
+    public void FacesTheWayItIsTold()
+    {
+        _turning.Face(Facing.Right);
+
+        Assert.Equal(Facing.Right, _turning.Facing);
+    }
+
+    [Fact]
     public void FacesRightWhenMovedRight()
     {
         _turning.StartFrom(100);

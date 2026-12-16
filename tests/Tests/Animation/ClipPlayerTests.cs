@@ -15,6 +15,9 @@ public class ClipPlayerTests
         [ClipNames.DraggedLoop] = new(3),
         [ClipNames.DraggedBlink] = new(3),
         [ClipNames.Land] = new(3),
+        [ClipNames.StartWalk] = new(2),
+        [ClipNames.StopWalk] = new(2),
+        [ClipNames.WalkLoop] = new(4, Fps: 16),
     });
 
     private static readonly TimeSpan Never = TimeSpan.FromHours(1);
@@ -34,11 +37,14 @@ public class ClipPlayerTests
         return new ClipPlayer(Clips, settings, new Random(1));
     }
 
-    private static void Tick(ClipPlayer player, int times)
+    private static void Frames(ClipPlayer player, int count)
     {
-        for (int i = 0; i < times; i++)
+        for (int started = 0; started < count;)
         {
-            player.Tick();
+            if (player.Tick())
+            {
+                started++;
+            }
         }
     }
 
@@ -52,13 +58,42 @@ public class ClipPlayerTests
     }
 
     [Fact]
-    public void AdvancesOneFramePerTick()
+    public void HoldsAnEightFpsFrameForTwoTicks()
     {
         ClipPlayer player = Player(Calm);
 
-        Tick(player, 3);
+        Assert.False(player.Tick());
+        Assert.Equal(0, player.CurrentFrame);
 
-        Assert.Equal(3, player.CurrentFrame);
+        Assert.True(player.Tick());
+        Assert.Equal(1, player.CurrentFrame);
+    }
+
+    [Fact]
+    public void ShowsASixteenFpsFrameEveryTick()
+    {
+        ClipPlayer player = Player(Calm);
+        player.Play(ClipNames.WalkLoop, ClipNames.WalkLoop);
+
+        Assert.True(player.Tick());
+        Assert.True(player.Tick());
+
+        Assert.Equal(2, player.CurrentFrame);
+    }
+
+    [Fact]
+    public void PlaysEachQueuedClipAtItsOwnSpeed()
+    {
+        ClipPlayer player = Player(Calm);
+        player.PlayNext([ClipNames.WalkLoop, ClipNames.StopWalk]);
+        Frames(player, 4);
+        Assert.Equal(ClipNames.WalkLoop, player.CurrentClip);
+
+        bool[] newFrames = [.. Enumerable.Range(0, 8).Select(_ => player.Tick())];
+
+        bool[] expected = [true, true, true, true, false, true, false, true];
+        Assert.Equal(expected, newFrames);
+        Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
     }
 
     [Fact]
@@ -69,7 +104,7 @@ public class ClipPlayerTests
         player.FrameStarted += (clip, frame) => started.Add((clip, frame));
 
         player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
-        Tick(player, 2);
+        Frames(player, 2);
 
         (string Clip, int Frame)[] expected = [(ClipNames.PickUp, 0), (ClipNames.PickUp, 1), (ClipNames.DraggedLoop, 0)];
         Assert.Equal(expected, started);
@@ -80,7 +115,7 @@ public class ClipPlayerTests
     {
         ClipPlayer player = Player(Calm);
 
-        Tick(player, 4);
+        Frames(player, 4);
 
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);
@@ -91,11 +126,11 @@ public class ClipPlayerTests
     {
         ClipPlayer player = Player(Calm with { BlinkEveryMin = TimeSpan.FromSeconds(1), BlinkEveryMax = TimeSpan.FromSeconds(1) });
 
-        Tick(player, 8);
+        Frames(player, 8);
         Assert.Equal(ClipNames.IdleBlink, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);
 
-        Tick(player, 4);
+        Frames(player, 4);
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
     }
 
@@ -104,11 +139,11 @@ public class ClipPlayerTests
     {
         ClipPlayer player = Player(Calm with { BlinkEveryMin = TimeSpan.FromMilliseconds(1250), BlinkEveryMax = TimeSpan.FromMilliseconds(1250) });
 
-        Tick(player, 10);
+        Frames(player, 10);
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
         Assert.Equal(2, player.CurrentFrame);
 
-        Tick(player, 2);
+        Frames(player, 2);
         Assert.Equal(ClipNames.IdleBlink, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);
     }
@@ -124,10 +159,10 @@ public class ClipPlayerTests
         };
         ClipPlayer player = Player(settings);
 
-        Tick(player, 8);
+        Frames(player, 8);
         Assert.Equal("yawn", player.CurrentClip);
 
-        Tick(player, 2);
+        Frames(player, 2);
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
     }
 
@@ -142,7 +177,7 @@ public class ClipPlayerTests
         };
         ClipPlayer player = Player(settings);
 
-        for (int i = 0; i < 200; i++)
+        for (int i = 0; i < 400; i++)
         {
             player.Tick();
             Assert.NotEqual("yawn", player.CurrentClip);
@@ -153,7 +188,7 @@ public class ClipPlayerTests
     public void PlaysAClipStraightAway()
     {
         ClipPlayer player = Player(Calm);
-        Tick(player, 2);
+        Frames(player, 2);
 
         player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
 
@@ -162,12 +197,76 @@ public class ClipPlayerTests
     }
 
     [Fact]
+    public void TellsWhenAClipIsReplacedButNotWhenItEnds()
+    {
+        ClipPlayer player = Player(Calm);
+        int replaced = 0;
+        player.ClipReplaced += () => replaced++;
+
+        Frames(player, 6);
+        Assert.Equal(0, replaced);
+
+        player.Play(ClipNames.Land, ClipNames.IdleLoop);
+        Assert.Equal(1, replaced);
+    }
+
+    [Fact]
+    public void PlaysTheNextClipsInOrderOnceTheCycleEnds()
+    {
+        ClipPlayer player = Player(Calm);
+        Frames(player, 2);
+
+        player.PlayNext([ClipNames.StartWalk, ClipNames.StopWalk]);
+        Frames(player, 1);
+        Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
+
+        Frames(player, 1);
+        Assert.Equal(ClipNames.StartWalk, player.CurrentClip);
+        Assert.Equal(0, player.CurrentFrame);
+
+        Frames(player, 2);
+        Assert.Equal(ClipNames.StopWalk, player.CurrentClip);
+
+        Frames(player, 2);
+        Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
+    }
+
+    [Fact]
+    public void DoesNotCountDownToAFidgetWhileOtherClipsAreQueued()
+    {
+        RondaSettings settings = Calm with
+        {
+            FidgetEveryMin = TimeSpan.FromSeconds(1),
+            FidgetEveryMax = TimeSpan.FromSeconds(1),
+            FidgetWeights = new Dictionary<string, int> { ["yawn"] = 1 },
+        };
+        ClipPlayer player = Player(settings);
+        player.PlayNext(Enumerable.Repeat(ClipNames.StartWalk, 20));
+
+        Frames(player, 4 + 40);
+
+        Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
+    }
+
+    [Fact]
+    public void ForgetsTheNextClipsWhenAnotherClipIsPlayed()
+    {
+        ClipPlayer player = Player(Calm);
+        player.PlayNext([ClipNames.StartWalk, ClipNames.StopWalk]);
+
+        player.Play(ClipNames.Land, ClipNames.IdleLoop);
+        Frames(player, 3);
+
+        Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
+    }
+
+    [Fact]
     public void GoesOnToTheLoopWhenTheClipEnds()
     {
         ClipPlayer player = Player(Calm);
         player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
 
-        Tick(player, 2);
+        Frames(player, 2);
 
         Assert.Equal(ClipNames.DraggedLoop, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);
@@ -179,7 +278,7 @@ public class ClipPlayerTests
         ClipPlayer player = Player(Calm with { BlinkEveryMin = TimeSpan.FromMilliseconds(125), BlinkEveryMax = TimeSpan.FromMilliseconds(125) });
         player.Play(ClipNames.DraggedLoop, ClipNames.DraggedLoop);
 
-        Tick(player, 30);
+        Frames(player, 30);
 
         Assert.Equal(ClipNames.DraggedLoop, player.CurrentClip);
     }
@@ -190,13 +289,13 @@ public class ClipPlayerTests
         ClipPlayer player = Player(Calm with { DraggedBlinkEverySwingsMin = 2, DraggedBlinkEverySwingsMax = 2 });
         player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
 
-        Tick(player, 2 + 3);
+        Frames(player, 2 + 3);
         Assert.Equal(ClipNames.DraggedLoop, player.CurrentClip);
 
-        Tick(player, 3);
+        Frames(player, 3);
         Assert.Equal(ClipNames.DraggedBlink, player.CurrentClip);
 
-        Tick(player, 3);
+        Frames(player, 3);
         Assert.Equal(ClipNames.DraggedLoop, player.CurrentClip);
     }
 
@@ -206,7 +305,7 @@ public class ClipPlayerTests
         ClipPlayer player = Player(Calm);
         player.Play(ClipNames.Land, ClipNames.IdleLoop);
 
-        Tick(player, 3);
+        Frames(player, 3);
 
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);

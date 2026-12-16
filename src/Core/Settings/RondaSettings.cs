@@ -1,3 +1,6 @@
+using Core.Energy;
+using Core.Wander;
+
 namespace Core.Settings;
 
 public record RondaSettings
@@ -8,7 +11,7 @@ public record RondaSettings
 
     public int PixelDiffOnDragTurn { get; init; } = 4;
 
-    public TimeSpan FrameInterval { get; init; } = TimeSpan.FromMilliseconds(125);
+    public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(62.5);
 
     public TimeSpan BlinkEveryMin { get; init; } = TimeSpan.FromSeconds(3);
 
@@ -25,6 +28,15 @@ public record RondaSettings
         ["head_tilt"] = 2,
         ["sniff"] = 2,
         ["yawn"] = 1,
+    };
+
+    public IReadOnlyDictionary<EnergyLevel, WanderHabit> WanderHabits { get; init; } = new Dictionary<EnergyLevel, WanderHabit>
+    {
+        [EnergyLevel.Strong] = new(TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(8), CyclesMin: 12, CyclesMax: 26),
+        [EnergyLevel.High] = new(TimeSpan.FromSeconds(8), TimeSpan.FromSeconds(20), CyclesMin: 6, CyclesMax: 14),
+        [EnergyLevel.Medium] = new(TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(40), CyclesMin: 3, CyclesMax: 8),
+        [EnergyLevel.Low] = new(TimeSpan.FromSeconds(40), TimeSpan.FromSeconds(90), CyclesMin: 2, CyclesMax: 4),
+        [EnergyLevel.VeryLow] = new(TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(4), CyclesMin: 1, CyclesMax: 2),
     };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);

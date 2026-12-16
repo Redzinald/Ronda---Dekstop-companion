@@ -1,0 +1,9 @@
+namespace Core.Pet;
+
+public enum PetState
+{
+    Idle,
+    Walk,
+    Dragged,
+    Falling,
+}

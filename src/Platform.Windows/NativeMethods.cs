@@ -8,6 +8,9 @@ internal static class NativeMethods
     internal const int WsExTransparent = 0x20;
     internal const int WsExLayered = 0x80000;
     internal const uint LwaAlpha = 0x2;
+    internal const uint CreateWaitableTimerHighResolution = 0x2;
+    internal const uint TimerAllAccess = 0x1F0003;
+    internal const uint Infinite = 0xFFFFFFFF;
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmFlush();
@@ -25,4 +28,14 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetCursorPos(out NativePoint point);
+
+    [DllImport("kernel32.dll", EntryPoint = "CreateWaitableTimerExW")]
+    internal static extern nint CreateWaitableTimerEx(nint attributes, nint name, uint flags, uint access);
+
+    [DllImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetWaitableTimer(nint timer, in long dueTime, int period, nint completionRoutine, nint completionArgument, [MarshalAs(UnmanagedType.Bool)] bool resume);
+
+    [DllImport("kernel32.dll")]
+    internal static extern uint WaitForSingleObject(nint handle, uint milliseconds);
 }

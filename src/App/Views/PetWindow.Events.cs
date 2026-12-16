@@ -35,7 +35,7 @@ public partial class PetWindow
     {
         if (_grabAndDrop.IsHeld)
         {
-            _grabAndDrop.Release(Position.ToCoordinates());
+            _grabAndDrop.Drop(Position.ToCoordinates());
             StartMoving();
         }
     }

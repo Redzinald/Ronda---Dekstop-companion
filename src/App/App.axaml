@@ -1,6 +1,8 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels"
              x:Class="App.App"
+             x:DataType="vm:TrayViewModel"
              RequestedThemeVariant="Default">
 
     <Application.Styles>
@@ -13,9 +15,12 @@
                       ToolTipText="Ronda">
                 <TrayIcon.Menu>
                     <NativeMenu>
+                        <NativeMenuItem Header="Settings"
+                                        Click="OnSettingsClicked" />
                         <NativeMenuItem Header="Mute sounds"
                                         ToggleType="CheckBox"
-                                        Click="OnMuteClicked" />
+                                        IsChecked="{Binding IsMuted, Mode=OneWay}"
+                                        Command="{Binding ToggleMuteCommand}" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem Header="Quit"
                                         Click="OnQuitClicked" />

@@ -5,6 +5,8 @@ chest depth 24px down to the elbow, legs 7px wide (+outline), cat feet from the 
 """
 from dog import (Layer, compose, spline, capsule, ell, rasterize, rot, head_layer, TAIL, TAIL_BASE, SRC,
                  FPAW_BIG, FPAW_BIG_PIV, FPAW_SM, FPAW_SM_PIV, HPAW, HPAW_PIV, HLOW, HLOW_PIV, HLOW_TOP, W, H)
+import math
+
 from PIL import Image
 import numpy as np
 
@@ -22,20 +24,26 @@ def front_leg(L, elbow, wrist, paw_heel, r=(3.3, 2.7, 2.2), dark=False, paw='big
     L.paste(pimg, ppiv, paw_heel, paw_ang, shade=0.72 if dark else 1.0)
 
 
-def hind_leg(L, stifle, _hock_unused, paw_heel, back_top, dark=False, ang=0.0):
+def hind_leg(L, stifle, _hock_unused, paw_heel, back_top, dark=False, ang=0.0, tex_at=(0, 0), lean_rows=False):
     """second thigh (stifle & back of thigh -> hock) + the reference's exact hock->paw pixels.
     The hock is derived from where the (rotated) reference lower leg starts, so the joint always meets."""
     coat, tan = ('coat_dk', 'tan_dk') if dark else ('coat', 'tan')
-    hk = rot((paw_heel[0] - 2, paw_heel[1] - 14), paw_heel, ang)
+    if lean_rows:
+        hk = (paw_heel[0] - 2 + 14 * math.tan(math.radians(ang)), paw_heel[1] - 14)
+    else:
+        hk = rot((paw_heel[0] - 2, paw_heel[1] - 14), paw_heel, ang)
     hock = (hk[0], hk[1] + 1.5)
     poly = [stifle, (stifle[0] + 4, stifle[1] - 5), back_top, (back_top[0] + 1, back_top[1] + 7),
             (hock[0] + 3.0, hock[1] - 1), (hock[0] + 2.6, hock[1] + 2), (hock[0] - 2.4, hock[1] + 2),
             (hock[0] - 2.8, hock[1] - 2), (stifle[0] + 1, stifle[1] + 3)]
-    L.shape(spline(poly), coat, 4)
+    L.shape(spline(poly), coat, 4, tex_at)
     L.shape(spline([(stifle[0] + 1, stifle[1] + 2), (hock[0] - 2.8, hock[1] - 2), (hock[0] - 2.4, hock[1] + 2),
-                    (hock[0] + 2.6, hock[1] + 2), (hock[0] + 3.2, hock[1] - 3), (stifle[0] + 6, stifle[1])]), tan, 5)
+                    (hock[0] + 2.6, hock[1] + 2), (hock[0] + 3.2, hock[1] - 3), (stifle[0] + 6, stifle[1])]), tan, 5, tex_at)
     # exact lower leg; placed so its sole heel lands on paw_heel
-    L.paste(HLOW, HLOW_PIV, paw_heel, ang, shade=0.72 if dark else 1.0)
+    if lean_rows:
+        L.paste_leaning(HLOW, HLOW_PIV, paw_heel, ang, shade=0.72 if dark else 1.0)
+    else:
+        L.paste(HLOW, HLOW_PIV, paw_heel, ang, shade=0.72 if dark else 1.0)
 
 
 def tail_layer(base, ang, hang=True, shade=1.0):
@@ -53,18 +61,18 @@ STAND_SIL = [(36, 40), (39, 44), (42, 47.4), (50, 46.8), (58, 47.2), (64, 47.4),
              (44, 68.4), (38, 70.4), (32, 70), (28, 67), (25.6, 61.5), (25.4, 56), (27, 51), (29.5, 47), (32.5, 43.5)]
 
 
-def stand_body(B, sil=STAND_SIL, dx=0, dy=0):
+def stand_body(B, sil=STAND_SIL, dx=0, dy=0, tex_at=(0, 0)):
     """torso + neck silhouette (standing), textured: roan, dark saddle, tan/white forechest, darker belly"""
     sil = [(x + dx, y + dy) for x, y in sil]
-    B.shape(spline(sil), 'coat', 7)
+    B.shape(spline(sil), 'coat', 7, tex_at)
     sad = [(47, 47.3), (58, 47.4), (66, 48.6), (72, 51.5), (76, 56), (76.5, 60), (72, 58.5), (64, 53.5), (56, 51.6), (50, 50.6)]
-    B.shape(spline([(x + dx, y + dy) for x, y in sad]), 'saddle', 8)
+    B.shape(spline([(x + dx, y + dy) for x, y in sad]), 'saddle', 8, tex_at)
     belly = [(40, 69.6), (50, 65.6), (57, 64.4), (60, 65.6), (52, 67.6), (44, 69.4)]
-    B.shape(spline([(x + dx, y + dy) for x, y in belly]), 'coat_dk', 10)
+    B.shape(spline([(x + dx, y + dy) for x, y in belly]), 'coat_dk', 10, tex_at)
     nape = [(33.5, 42.5), (36.5, 40.5), (39.5, 44.5), (41, 48.5), (38.5, 49.5), (35, 47.5)]
-    B.shape(spline([(x + dx, y + dy) for x, y in nape]), 'saddle_dk', 11)
+    B.shape(spline([(x + dx, y + dy) for x, y in nape]), 'saddle_dk', 11, tex_at)
     chest = [(26, 54), (28.4, 50.5), (29.4, 56), (29, 64), (27.6, 67), (25.8, 62), (25.4, 57)]
-    B.shape(spline([(x + dx, y + dy) for x, y in chest]), 'chest', 9)
+    B.shape(spline([(x + dx, y + dy) for x, y in chest]), 'chest', 9, tex_at)
 
 
 def stand(eyes='open', mouth='closed', tail='hang', head_at=(34, 38), tilt=0.0, legs='stand'):

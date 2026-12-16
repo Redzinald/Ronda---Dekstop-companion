@@ -17,7 +17,7 @@ Every sound is made in code (`src/sfx2.py`), aiming for a real dog rather than a
 | pant | 1 (loop) | happy |
 | growl | 2 | ball_bow (playful, 60% of the time) |
 | snore | 1 (loop) | sleep (off by default) |
-| step | 4 | walk_loop frames 1 and 5, stop_walk frame 3 |
+| step | 4 | walk_loop frames 1 and 9, stop_walk frame 5 (walk clips at 16 fps) |
 | land | 2 | land frame 1 (timed: paws, thump, huff on frames 1–3) |
 | whoosh | 2 | fall_start, frame 1 |
 | ear_flap | 2 | land frame 6 (head shake) |

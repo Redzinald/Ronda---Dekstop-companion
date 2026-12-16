@@ -120,37 +120,55 @@
     },
     "walk_loop": {
       "file": "strips/walk_loop.png",
-      "frames": 8,
+      "frames": 16,
+      "fps": 16,
       "loop": true,
       "movePxPerFrame": [
-        4,
-        4,
-        4,
-        4,
-        4,
-        4,
-        4,
-        4
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
       ]
     },
     "start_walk": {
       "file": "strips/start_walk.png",
-      "frames": 3,
+      "frames": 6,
+      "fps": 16,
       "loop": false,
       "movePxPerFrame": [
+        0.5,
+        0.5,
         1,
-        2,
-        3
+        1,
+        1.5,
+        1.5
       ]
     },
     "stop_walk": {
       "file": "strips/stop_walk.png",
-      "frames": 4,
+      "frames": 8,
+      "fps": 16,
       "loop": false,
       "movePxPerFrame": [
-        3,
-        2,
+        1.5,
+        1.5,
         1,
+        1,
+        0.5,
+        0.5,
+        0,
         0
       ]
     },
@@ -397,8 +415,8 @@
         "walk_loop x N",
         "stop_walk"
       ],
-      "speedPxPerFrame": 4,
-      "note": "move the window by movePxPerFrame each frame in the facing direction; turn around only while idle"
+      "speedPxPerFrame": 2,
+      "note": "walk clips play at 16 fps (their own \"fps\"), every other clip at the top-level fps; move the window by movePxPerFrame each frame in the facing direction; turn around only while idle"
     },
     "dragAndDrop": {
       "grab": "on press over an opaque pixel: play pick_up (from idle, walk or land) or regrab (while falling), then dragged_loop; swap in dragged_blink every 3-6 swings",

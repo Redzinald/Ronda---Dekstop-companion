@@ -13,6 +13,11 @@ public class WindowsSoundOutput : ISoundOutput
 {
     public void Play(byte[] wav, double volume, double pitch)
     {
+        Task.Run(() => OpenDeviceAndPlay(wav, volume, pitch));
+    }
+
+    private static void OpenDeviceAndPlay(byte[] wav, double volume, double pitch)
+    {
         WaveFileReader reader = new(new MemoryStream(wav));
         ISampleProvider samples = reader.ToSampleProvider();
         int sampleRate = samples.WaveFormat.SampleRate;

@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:App.ViewModels"
+        x:Class="App.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="Ronda settings"
+        Icon="/Assets/icon.png"
+        Width="400"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <StackPanel Margin="20"
+                Spacing="12">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Energy"
+                       FontSize="20"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="How far and how often Ronda walks around."
+                       Opacity="0.7"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ListBox ItemsSource="{Binding EnergyOptions}"
+                 SelectedItem="{Binding SelectedEnergy}"
+                 SelectionMode="AlwaysSelected">
+            <ListBox.Styles>
+                <Style Selector="ListBoxItem"
+                       x:DataType="vm:EnergyOption">
+                    <Setter Property="AutomationProperties.Name"
+                            Value="{Binding Name}" />
+                </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="4"
+                                Spacing="2">
+                        <TextBlock Text="{Binding Name}"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Description}"
+                                   FontSize="12"
+                                   Opacity="0.7"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+
+</Window>

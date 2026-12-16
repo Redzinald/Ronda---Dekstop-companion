@@ -54,14 +54,14 @@ for n, fr in clips.items():
     Image.fromarray(s, 'RGBA').save(f'{OUT}/anim/strips/{n}.png', optimize=True)
 spec = {
     'fps': 8, 'frameSize': [FS, FS], 'facing': 'left', 'groundY': 92,
-    'clips': {n: {'file': f'strips/{n}.png', 'frames': len(fr),
+    'clips': {n: {'file': f'strips/{n}.png', 'frames': len(fr), **({'fps': walk.FPS} if n in walk.SEQ else {}),
                   'loop': n in ('idle_loop', 'idle_blink', 'walk_loop', 'fall_loop', 'dragged_loop', 'dragged_blink'),
                   'movePxPerFrame': move[n]} for n, fr in clips.items()},
     'behavior': {
         'idle': {'base': 'idle_loop', 'blinkEverySec': [3, 6], 'blinkClip': 'idle_blink', 'fidgetEverySec': [8, 20],
                  'fidgetWeights': {'ear_flick': 3, 'glance': 3, 'head_tilt': 2, 'sniff': 2, 'yawn': 1}},
-        'walk': {'sequence': ['start_walk', 'walk_loop x N', 'stop_walk'], 'speedPxPerFrame': 4,
-                 'note': 'move the window by movePxPerFrame each frame in the facing direction; turn around only while idle'},
+        'walk': {'sequence': ['start_walk', 'walk_loop x N', 'stop_walk'], 'speedPxPerFrame': 2,
+                 'note': 'walk clips play at 16 fps (their own "fps"), every other clip at the top-level fps; move the window by movePxPerFrame each frame in the facing direction; turn around only while idle'},
         'dragAndDrop': {
             'grab': 'on press over an opaque pixel: play pick_up (from idle, walk or land) or regrab (while falling), then dragged_loop; '
                     'swap in dragged_blink every 3-6 swings',
@@ -89,9 +89,9 @@ sfx_files = sfx2.build(f'{OUT}/sfx')
 json.dump(sfx_map.as_json(sfx_files), open(f'{OUT}/sfx/sounds.json', 'w'), indent=2)
 subprocess.run([sys.executable, '/home/claude/v3/make_sound_video.py', f'{OUT}/anim/ronda_sounds_demo.mp4'], check=True)
 
-# ---------------- GIFs (exact palette, 8 fps)
+# ---------------- GIFs (exact palette, 8 fps, walk clips 16 fps)
 BG = (162, 204, 130)
-def gif(seq, path, S=3, width=FS, xs=None):
+def gif(seq, path, S=3, width=FS, xs=None, fps=None):
     rgb = []
     for i, f in enumerate(seq):
         can = Image.new('RGBA', (width, FS), BG + (255,))
@@ -102,23 +102,24 @@ def gif(seq, path, S=3, width=FS, xs=None):
     assert len(cols) <= 256, len(cols)
     pal = Image.new('P', (1, 1)); flat = [v for c in cols for v in c]; pal.putpalette(flat + [0] * (768 - len(flat)))
     ps = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in rgb]
-    ps[0].save(path, save_all=True, append_images=ps[1:], duration=[120 if i % 2 else 130 for i in range(len(ps))], loop=0, disposal=1)
+    ends = np.round(np.cumsum([1000 / f for f in (fps or [8] * len(ps))]), -1)
+    ps[0].save(path, save_all=True, append_images=ps[1:], duration=[int(d) for d in np.diff(ends, prepend=0)], loop=0, disposal=1)
 
 L, B = clips['idle_loop'], clips['idle_blink']
 idle_demo = L + B + clips['ear_flick'] + L + clips['glance'] + L + clips['head_tilt'] + B + clips['sniff'] + L + clips['yawn'] + L
 gif(idle_demo, f'{OUT}/anim/gifs/idle_demo.gif')
 # walk demo: idle -> start -> 3 loops -> stop -> idle, moving left across a wide strip
-seq, mv = [], []
+seq, mv, fps = [], [], []
 for name, reps in [('idle_loop', 1), ('start_walk', 1), ('walk_loop', 3), ('stop_walk', 1), ('idle_blink', 1)]:
     for _ in range(reps):
-        seq += clips[name]; mv += move[name]
+        seq += clips[name]; mv += move[name]; fps += [walk.FPS if name in walk.SEQ else 8] * len(clips[name])
 dist = sum(mv)
 width = FS + dist + 16
 xs, x = [], width - FS - 8.0
 for m in mv:
     xs.append(x); x -= m
-gif(seq, f'{OUT}/anim/gifs/walk_demo.gif', S=3, width=width, xs=xs)
-gif(clips['walk_loop'] * 2, f'{OUT}/anim/gifs/walk_loop_in_place.gif')
+gif(seq, f'{OUT}/anim/gifs/walk_demo.gif', S=3, width=width, xs=xs, fps=fps)
+gif(clips['walk_loop'] * 2, f'{OUT}/anim/gifs/walk_loop_in_place.gif', fps=[walk.FPS] * 2 * walk.N)
 print('walk demo distance', dist, 'px; frames', len(seq))
 
 for f in ('dog.py', 'poses3.py', 'poses5.py', 'front_head.py', 'front_head2.py', 'props.py', 'anim.py', 'walk.py', 'fall.py',

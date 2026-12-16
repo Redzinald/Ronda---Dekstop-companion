@@ -1,0 +1,273 @@
+using Core.Animation;
+using Core.DragAndDrop;
+using Core.Energy;
+using Core.Ground;
+using Core.Pet;
+using Core.Settings;
+using Core.Wander;
+
+using Microsoft.Extensions.Time.Testing;
+
+using Tests.Settings;
+
+namespace Tests.Wander;
+
+public class WanderingTests
+{
+    private const int IdleFrames = 4;
+
+    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
+    private static readonly DogWindowDimensions Window = new(192, 192);
+    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
+
+    private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
+    {
+        [ClipNames.IdleLoop] = new(IdleFrames),
+        [ClipNames.IdleBlink] = new(IdleFrames),
+        [ClipNames.PickUp] = new(3, Anchors: Scruffs(3)),
+        [ClipNames.FallStart] = new(2),
+        [ClipNames.FallLoop] = new(4),
+        [ClipNames.Land] = new(9),
+        [ClipNames.DraggedLoop] = new(8, Anchors: Scruffs(8)),
+        [ClipNames.DraggedBlink] = new(8, Anchors: Scruffs(8)),
+        [ClipNames.StartWalk] = new(6, Moves: [0.5, 0.5, 1, 1, 1.5, 1.5], Fps: 16),
+        [ClipNames.WalkLoop] = new(16, Moves: [.. Enumerable.Repeat(2.0, 16)], Fps: 16),
+        [ClipNames.StopWalk] = new(8, Moves: [1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0], Fps: 16),
+    });
+
+    private static readonly RondaSettings OneCycleEveryTenSeconds = new()
+    {
+        WanderHabits = new Dictionary<EnergyLevel, WanderHabit>
+        {
+            [EnergyLevel.High] = new(TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(10), CyclesMin: 1, CyclesMax: 1),
+            [EnergyLevel.Low] = new(TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(30), CyclesMin: 1, CyclesMax: 1),
+            [EnergyLevel.Strong] = new(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1), CyclesMin: 10, CyclesMax: 20),
+        },
+        BlinkEveryMin = Never,
+        BlinkEveryMax = Never,
+        FidgetEveryMin = Never,
+        FidgetEveryMax = Never,
+    };
+
+    private readonly FakeTimeProvider _time = new();
+    private readonly PetStateMachine _pet = new();
+    private readonly CurrentUserSettings _user = new(new FakeSettingsStore(new UserSettings { Energy = EnergyLevel.High }));
+    private readonly Turning _turning = new(OneCycleEveryTenSeconds);
+    private readonly ClipPlayer _player;
+    private readonly Wandering _wandering;
+    private Coordinates _position = new(0, 846);
+
+    private static List<SpritePoint> Scruffs(int frames)
+    {
+        return [.. Enumerable.Repeat(new SpritePoint(47, 28), frames)];
+    }
+
+    public WanderingTests()
+    {
+        _player = new ClipPlayer(Clips, OneCycleEveryTenSeconds, new Random(1));
+        _wandering = new Wandering(_pet, new WalkPlanner(Clips, new Random(1)), _player, Clips, _turning, OneCycleEveryTenSeconds, _user, _time, new Random(1));
+    }
+
+    private void ChooseEnergy(EnergyLevel level)
+    {
+        _user.Change(_user.Value with { Energy = level });
+    }
+
+    private void Frames(int count)
+    {
+        for (int started = 0; started < count;)
+        {
+            _time.Advance(OneCycleEveryTenSeconds.TickInterval);
+            if (_player.Tick())
+            {
+                _position = _wandering.Step(_position, WorkArea, Window);
+                started++;
+            }
+        }
+    }
+
+    private void WaitUntilStartWalk()
+    {
+        while (_player.CurrentClip != ClipNames.StartWalk)
+        {
+            Frames(1);
+        }
+    }
+
+    [Fact]
+    public void StandsStillUntilTheWaitIsOver()
+    {
+        Frames(79);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(0, _position.X);
+    }
+
+    [Fact]
+    public void FinishesTheIdleCycleBeforeSettingOff()
+    {
+        Frames(80);
+        Assert.Equal(PetState.Walk, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+        Assert.Equal(Facing.Left, _turning.Facing);
+
+        Frames(IdleFrames);
+        Assert.Equal(ClipNames.StartWalk, _player.CurrentClip);
+        Assert.Equal(Facing.Right, _turning.Facing);
+        Assert.Equal(0, _position.X);
+    }
+
+    [Fact]
+    public void MovesAsEachFrameEndsEasingInAndOut()
+    {
+        WaitUntilStartWalk();
+        List<int> steps = [];
+        for (int i = 0; i < 6 + 16 + 8; i++)
+        {
+            int before = _position.X;
+            Frames(1);
+            steps.Add(_position.X - before);
+        }
+
+        int[] expected = [1, 1, 2, 2, 3, 3, .. Enumerable.Repeat(4, 16), 3, 3, 2, 2, 1, 1, 0, 0];
+        Assert.Equal(expected, steps);
+        Assert.Equal(846, _position.Y);
+    }
+
+    [Fact]
+    public void StandsIdleAgainAfterTheWalk()
+    {
+        WaitUntilStartWalk();
+
+        Frames(6 + 16 + 8);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+        Assert.Equal(44 * 2, _position.X);
+    }
+
+    [Fact]
+    public void WaitsAgainBeforeTheNextWalk()
+    {
+        WaitUntilStartWalk();
+        Frames(6 + 16 + 8);
+
+        Frames(79);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(1);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
+    public void StopsAtOnceWhenGrabbedAndDoesNotFinishTheWalkAfterLanding()
+    {
+        WaitUntilStartWalk();
+        Frames(6);
+        int grabbedAt = _position.X;
+        GrabAndDrop grabAndDrop = new(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips);
+
+        grabAndDrop.Press(new Coordinates(grabbedAt + 90, 900), _position, Window);
+        Frames(20);
+        Assert.Equal(PetState.Dragged, _pet.State);
+        Assert.Equal(ClipNames.DraggedLoop, _player.CurrentClip);
+        Assert.Equal(grabbedAt, _position.X);
+
+        grabAndDrop.Drop(_position);
+        _time.Advance(TimeSpan.FromSeconds(1));
+        grabAndDrop.FallStep(WorkArea, Window);
+        Frames(40);
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+        Assert.Equal(grabbedAt, _position.X);
+    }
+
+    [Fact]
+    public void WaitsFromTheLandingAfterBeingDropped()
+    {
+        Frames(70);
+        _pet.Handle(PetEvent.DragStarted);
+        _pet.Handle(PetEvent.Dropped);
+        _pet.Handle(PetEvent.Landed);
+
+        Frames(79);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(1);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
+    public void SetsOffAtOnceWhenMoreEnergyMeansTheWaitIsAlreadyOver()
+    {
+        Frames(40);
+
+        ChooseEnergy(EnergyLevel.Strong);
+        Frames(1);
+
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
+    public void WaitsLongerWithLessEnergy()
+    {
+        Frames(40);
+
+        ChooseEnergy(EnergyLevel.Low);
+        Frames(199);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(1);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
+    public void FinishesTheWalkItIsOnWhenTheEnergyChanges()
+    {
+        WaitUntilStartWalk();
+        Frames(5);
+
+        ChooseEnergy(EnergyLevel.Low);
+        Frames(25);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(44 * 2, _position.X);
+    }
+
+    [Fact]
+    public void StaysPutWhenThereIsNoRoom()
+    {
+        SpaceWithoutTaskbar narrow = new(0, 0, 200, 1032);
+        _time.Advance(TimeSpan.FromSeconds(30));
+
+        Assert.Equal(_position, _wandering.Step(_position, narrow, Window));
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Theory]
+    [InlineData(192)]
+    [InlineData(240)]
+    [InlineData(288)]
+    public void NeverWalksPastTheScreenEdge(int windowSize)
+    {
+        SpaceWithoutTaskbar workArea = new(-1000, 0, 1000, 1032);
+        DogWindowDimensions window = new(windowSize, windowSize);
+        ChooseEnergy(EnergyLevel.Strong);
+        Coordinates position = new(-500, 700);
+        HashSet<int> places = [];
+
+        for (int i = 0; i < 20_000; i++)
+        {
+            _time.Advance(OneCycleEveryTenSeconds.TickInterval);
+            if (_player.Tick())
+            {
+                position = _wandering.Step(position, workArea, window);
+            }
+
+            places.Add(position.X);
+            Assert.InRange(position.X, -1000, -windowSize);
+        }
+
+        Assert.True(places.Count > 50);
+    }
+}

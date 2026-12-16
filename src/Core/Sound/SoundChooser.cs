@@ -3,21 +3,24 @@ using Core.Settings;
 
 namespace Core.Sound;
 
-public class SoundChooser(SoundCatalog sounds, RondaSettings settings, TimeProvider time, Random random)
+public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
 {
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];
     private long _heldSince;
     private bool _whinedThisHold;
 
-    public bool IsMuted { get; set; }
-
     public SoundToPlay? ForFrame(string clip, int frame)
     {
         string? sound = SoundFor(clip, frame);
-        if (sound is null || IsMuted || IsCoolingDown(sound))
+        if (sound is null || user.Value.IsMuted || IsCoolingDown(sound))
         {
             return null;
+        }
+
+        if (sound == SoundNames.Whine)
+        {
+            _whinedThisHold = true;
         }
 
         _lastPlayedAt[sound] = time.GetTimestamp();
@@ -34,7 +37,6 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, TimeProvi
 
         if ((clip is ClipNames.DraggedLoop or ClipNames.DraggedBlink) && !_whinedThisHold && time.GetElapsedTime(_heldSince) >= settings.WhineAfterHeld)
         {
-            _whinedThisHold = true;
             return SoundNames.Whine;
         }
 

@@ -120,13 +120,13 @@
         "sound": "step"
       },
       {
-        "frame": 4,
+        "frame": 8,
         "sound": "step"
       }
     ],
     "stop_walk": [
       {
-        "frame": 2,
+        "frame": 4,
         "sound": "step"
       }
     ],

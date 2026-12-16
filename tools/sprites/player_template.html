@@ -66,7 +66,7 @@ input[type=range]{accent-color:var(--tan);width:150px;height:44px;margin:0}
   <header>
     <div>
       <h1>Ronda idle</h1>
-      <p class="sub">Calm breathing loop with random blinks and fidgets, walking with start and stop clips, drag and drop (grab him by the scruff, let go, catch him mid-air), and his sounds. Played at 8 fps on a mini desktop the way the app will show him.</p>
+      <p class="sub">Calm breathing loop with random blinks and fidgets, walking with start and stop clips, drag and drop (grab him by the scruff, let go, catch him mid-air), and his sounds. Played at 8 fps (walking at 16) on a mini desktop the way the app will show him.</p>
     </div>
     <div class="status" aria-live="polite">
       <b id="now">idle loop</b>
@@ -110,7 +110,7 @@ input[type=range]{accent-color:var(--tan);width:150px;height:44px;margin:0}
   <section class="panel film">
     <h2 id="filmtitle">Frames: idle loop</h2>
     <div class="scroll"><div class="strip" id="strip"></div></div>
-    <p class="rules"><b>Timing:</b> 8 fps (125 ms a frame). Base loop 12 frames = 1.5 s. A blink cycle replaces one loop every 3–6 s. A random fidget every 8–20 s: ear flick 4, glance 8, head tilt 8, sniff 8, yawn 10 frames. <b>Walking:</b> start 3 frames, trot loop 8 frames (1 s), stop 4 frames; he moves 4 px a frame while trotting so his feet stay planted, and only turns around while idle. <b>Grab and drop:</b> grabbing him plays pick up (3 frames), then the held loop (8 frames, with a blink version every few swings) while his scruff stays under the pointer. Let go and fall start (2 frames) plays, then the fall loop (4 frames) repeats while gravity pulls him down. Catch him mid-air and the catch clip (2 frames) swings him back under your hand. When his lowest paw reaches the taskbar the landing (9 frames) plays and ends on the idle rest pose. Every clip starts and ends on a rest pose.</p>
+    <p class="rules"><b>Timing:</b> 8 fps (125 ms a frame). Base loop 12 frames = 1.5 s. A blink cycle replaces one loop every 3–6 s. A random fidget every 8–20 s: ear flick 4, glance 8, head tilt 8, sniff 8, yawn 10 frames. <b>Walking</b> runs at 16 fps (62.5 ms a frame) so the swinging paws move in small steps: start 6 frames, trot loop 16 frames (1 s), stop 8 frames; he moves 2 px a frame while trotting so his feet stay planted, and only turns around while idle. <b>Grab and drop:</b> grabbing him plays pick up (3 frames), then the held loop (8 frames, with a blink version every few swings) while his scruff stays under the pointer. Let go and fall start (2 frames) plays, then the fall loop (4 frames) repeats while gravity pulls him down. Catch him mid-air and the catch clip (2 frames) swings him back under your hand. When his lowest paw reaches the taskbar the landing (9 frames) plays and ends on the idle rest pose. Every clip starts and ends on a rest pose.</p>
   </section>
 
   <section class="panel film sounds">
@@ -261,7 +261,7 @@ function loop(t){
   if (st.playing){
     if (st.mode === 'drag' && st.pointer){
       const k = Math.exp(-dt / 0.3); st.offX *= k; st.offY *= k;   // he slides into your hand
-      st.heldT += dt; if (!st.whined && st.heldT > 6){ st.whined = true; play('whine'); }   // held too long: a little whine
+      st.heldT += dt; if (!st.whined && st.heldT > 6)st.whined = play('whine') === true;   // held too long: a little whine
     }
     if (st.mode === 'fall'){                           // gravity runs every screen frame; the clip still steps at 8 fps
       const d = dt * st.speed;
@@ -269,7 +269,7 @@ function loop(t){
       const low = CLIPS[st.clip].low ? CLIPS[st.clip].low[st.f] : GROUND;
       if (st.ay <= low - GROUND) land();               // lowest paw reached the taskbar
     }
-    st.acc += dt * 8 * st.speed; while (st.acc >= 1){ st.acc -= 1; advance(); }
+    st.acc += dt * st.speed; while (st.acc >= 1 / CLIPS[st.clip].fps){ st.acc -= 1 / CLIPS[st.clip].fps; advance(); }   // seconds
   }
   if (st.mode === 'drag' && st.pointer) place();
   draw(); requestAnimationFrame(loop);
@@ -300,6 +300,7 @@ function play(name, force){
   const src = actx.createBufferSource(); src.buffer = bufs[name][i];
   src.playbackRate.value = 1 + (Math.random() * 2 - 1) * 0.05;                                   // small random pitch
   src.connect(master); src.start();
+  return true;
 }
 function frameSound(){
   const ev = SFX_EV[st.clip]; if (!ev) return;

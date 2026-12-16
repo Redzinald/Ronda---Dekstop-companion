@@ -1,19 +1,21 @@
 using Core.Animation;
 using Core.Ground;
+using Core.Pet;
 
-namespace Core.Pet;
+namespace Core.DragAndDrop;
 
-public class GrabAndDrop(Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips)
+public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips)
 {
-    public bool IsHeld => drag.IsActive;
+    public bool IsHeld => pet.State == PetState.Dragged;
 
-    public bool IsFalling => fall.IsFalling;
+    public bool IsFalling => pet.State == PetState.Falling;
 
     public void Press(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window)
     {
-        player.Play(fall.IsFalling ? ClipNames.Regrab : ClipNames.PickUp, ClipNames.DraggedLoop);
+        player.Play(IsFalling ? ClipNames.Regrab : ClipNames.PickUp, ClipNames.DraggedLoop);
         fall.Stop();
         drag.Grab(cursor, windowPosition, CurrentAnchor(), window);
+        pet.Handle(PetEvent.DragStarted);
     }
 
     public Coordinates Hold(Coordinates cursor, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
@@ -21,16 +23,11 @@ public class GrabAndDrop(Drag drag, Fall fall, ClipPlayer player, ClipCatalog cl
         return drag.Follow(cursor, workArea, window, CurrentAnchor(), CurrentBottomRow());
     }
 
-    public void Release(Coordinates windowPosition)
-    {
-        drag.Release();
-        Drop(windowPosition);
-    }
-
     public void Drop(Coordinates windowPosition)
     {
         fall.Start(windowPosition);
         player.Play(ClipNames.FallStart, ClipNames.FallLoop);
+        pet.Handle(PetEvent.Dropped);
     }
 
     public Coordinates FallStep(SpaceWithoutTaskbar workArea, DogWindowDimensions window)
@@ -42,6 +39,7 @@ public class GrabAndDrop(Drag drag, Fall fall, ClipPlayer player, ClipCatalog cl
         }
 
         player.Play(ClipNames.Land, ClipNames.IdleLoop);
+        pet.Handle(PetEvent.Landed);
         return position with { Y = GroundPlacement.TopTouchingGround(workArea, window) };
     }
 
@@ -52,7 +50,6 @@ public class GrabAndDrop(Drag drag, Fall fall, ClipPlayer player, ClipCatalog cl
 
     private int CurrentBottomRow()
     {
-        int? lowestRow = clips.LowestRowOf(player.CurrentClip, player.CurrentFrame);
-        return lowestRow is null ? SpriteFacts.StandingBottomRow : lowestRow.Value + 1;
+        return (clips.LowestRowOf(player.CurrentClip, player.CurrentFrame) + 1) ?? SpriteFacts.StandingBottomRow;
     }
 }

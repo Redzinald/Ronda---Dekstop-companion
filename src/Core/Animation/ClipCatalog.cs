@@ -21,6 +21,21 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return clips[clip].LowestRows?[frame];
     }
 
+    public double MoveOf(string clip, int frame)
+    {
+        return clips[clip].Moves?[frame] ?? 0;
+    }
+
+    public double DistanceOf(string clip)
+    {
+        return clips[clip].Moves?.Sum() ?? 0;
+    }
+
+    public TimeSpan FrameDurationOf(string clip)
+    {
+        return TimeSpan.FromSeconds(1 / clips[clip].Fps);
+    }
+
     public static ClipCatalog Parse(string json)
     {
         AnimationFile file = JsonSerializer.Deserialize<AnimationFile>(json, JsonOptions)!;
@@ -29,10 +44,12 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
             clip => new ClipInfo(
                 clip.Value.Frames,
                 clip.Value.Anchor?.Select(point => new SpritePoint(point[0], point[1])).ToList(),
-                clip.Value.LowestRow)));
+                clip.Value.LowestRow,
+                clip.Value.MovePxPerFrame,
+                clip.Value.Fps ?? SpriteFacts.Fps)));
     }
 
     private sealed record AnimationFile(Dictionary<string, ClipJson> Clips);
 
-    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow);
+    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps);
 }

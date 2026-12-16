@@ -16,14 +16,7 @@ public class SpriteLoader
 
     private readonly Dictionary<string, Bitmap> _strips = [];
     private readonly Dictionary<(string Clip, int Frame), IImage> _frames = [];
-    private readonly Dictionary<(string Clip, int Frame), BodyShape> _shapes = [];
-
-    public static string ReadAnimationData()
-    {
-        using Stream stream = AssetLoader.Open(new Uri("avares://Ronda/Assets/Sprites/ronda_anim.json"));
-        using StreamReader reader = new(stream);
-        return reader.ReadToEnd();
-    }
+    private readonly Dictionary<string, BodyShape[]> _shapes = [];
 
     public IImage FrameOf(string clip, int frame)
     {
@@ -40,20 +33,20 @@ public class SpriteLoader
 
     public BodyShape ShapeOf(string clip, int frame)
     {
-        if (!_shapes.TryGetValue((clip, frame), out BodyShape? shape))
+        if (!_shapes.TryGetValue(clip, out BodyShape[]? shapes))
         {
-            shape = ReadShape(StripOf(clip), frame);
-            _shapes[(clip, frame)] = shape;
+            shapes = ReadShapes(StripOf(clip));
+            _shapes[clip] = shapes;
         }
 
-        return shape;
+        return shapes[frame];
     }
 
     private Bitmap StripOf(string clip)
     {
         if (!_strips.TryGetValue(clip, out Bitmap? strip))
         {
-            using Stream stream = AssetLoader.Open(new Uri($"avares://Ronda/Assets/Sprites/strips/{clip}.png"));
+            using Stream stream = AssetFiles.Open($"Sprites/strips/{clip}.png");
             strip = new Bitmap(stream);
             _strips[clip] = strip;
         }
@@ -61,7 +54,7 @@ public class SpriteLoader
         return strip;
     }
 
-    private static BodyShape ReadShape(Bitmap strip, int frame)
+    private static BodyShape[] ReadShapes(Bitmap strip)
     {
         using WriteableBitmap copy = new(strip.PixelSize, strip.Dpi, PixelFormat.Bgra8888, AlphaFormat.Unpremul);
         using ILockedFramebuffer buffer = copy.Lock();
@@ -71,16 +64,21 @@ public class SpriteLoader
         Marshal.Copy(buffer.Address, pixels, 0, pixels.Length);
 
         int frameSize = strip.PixelSize.Height;
-        int frameLeft = frame * frameSize;
-        bool[] solid = new bool[frameSize * frameSize];
-        for (int y = 0; y < frameSize; y++)
+        BodyShape[] shapes = new BodyShape[strip.PixelSize.Width / frameSize];
+        for (int frame = 0; frame < shapes.Length; frame++)
         {
-            for (int x = 0; x < frameSize; x++)
+            bool[] solid = new bool[frameSize * frameSize];
+            for (int y = 0; y < frameSize; y++)
             {
-                solid[(y * frameSize) + x] = pixels[(y * buffer.RowBytes) + ((frameLeft + x) * BytesPerPixel) + AlphaByte] > 0;
+                for (int x = 0; x < frameSize; x++)
+                {
+                    solid[(y * frameSize) + x] = pixels[(y * buffer.RowBytes) + (((frame * frameSize) + x) * BytesPerPixel) + AlphaByte] > 0;
+                }
             }
+
+            shapes[frame] = new BodyShape(frameSize, solid);
         }
 
-        return new BodyShape(frameSize, solid);
+        return shapes;
     }
 }

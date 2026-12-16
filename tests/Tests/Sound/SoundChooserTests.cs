@@ -4,6 +4,8 @@ using Core.Sound;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Settings;
+
 namespace Tests.Sound;
 
 public class SoundChooserTests
@@ -24,11 +26,12 @@ public class SoundChooserTests
         });
 
     private readonly FakeTimeProvider _time = new();
+    private readonly CurrentUserSettings _user = new(new FakeSettingsStore());
     private readonly SoundChooser _chooser;
 
     public SoundChooserTests()
     {
-        _chooser = new SoundChooser(Sounds, new RondaSettings(), _time, new Random(1));
+        _chooser = new SoundChooser(Sounds, new RondaSettings(), _user, _time, new Random(1));
     }
 
     [Fact]
@@ -112,9 +115,25 @@ public class SoundChooserTests
     }
 
     [Fact]
+    public void WhinesOnceTheCooldownEndsWhenGrabbedAgainSoon()
+    {
+        _chooser.ForFrame(ClipNames.PickUp, 0);
+        _time.Advance(TimeSpan.FromSeconds(6));
+        Assert.NotNull(_chooser.ForFrame(ClipNames.DraggedLoop, 0));
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        _chooser.ForFrame(ClipNames.PickUp, 0);
+        _time.Advance(TimeSpan.FromSeconds(6));
+        Assert.Null(_chooser.ForFrame(ClipNames.DraggedLoop, 0));
+
+        _time.Advance(TimeSpan.FromSeconds(3));
+        Assert.Equal("whine_1.wav", _chooser.ForFrame(ClipNames.DraggedLoop, 1)!.File);
+    }
+
+    [Fact]
     public void PlaysNothingWhenMuted()
     {
-        _chooser.IsMuted = true;
+        _user.Change(_user.Value with { IsMuted = true });
 
         Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
     }
