@@ -113,7 +113,12 @@ public class Wandering
             return;
         }
 
-        if (_player.CurrentClip is ClipNames.StartWalk or ClipNames.WalkLoop)
+        if (_player.CurrentClip == ClipNames.WalkLoop)
+        {
+            _player.ReplaceNext([ClipNames.StopWalk]);
+            _player.EndAfterAnyOf(_settings.StopWalkCanFollowFrames);
+        }
+        else if (_player.CurrentClip == ClipNames.StartWalk)
         {
             _player.ReplaceNext([ClipNames.StopWalk]);
         }

@@ -441,9 +441,10 @@
     },
     "look_back": {
       "file": "strips/look_back.png",
-      "frames": 5,
+      "frames": 6,
       "loop": false,
       "movePxPerFrame": [
+        0,
         0,
         0,
         0,
@@ -512,8 +513,8 @@
         "look_back",
         "idle_loop"
       ],
-      "turn": "look_turn starts on the idle rest pose (head 1 px up) and eases the head round to face you in 6 frames: 30, 20, 11 and 4 degrees, then face-on",
-      "back": "look_back turns the head away again (4, 11, 20, 30 degrees) and its last frame is the exact idle rest frame",
+      "turn": "look_turn starts on the idle rest pose (head 1 px up), then the side head with its muzzle foreshortened (twice), then the face-on head turned 20 and 9 degrees, then face-on",
+      "back": "look_back runs the same views the other way: 9 and 20 degrees, the foreshortened side head twice, a last small foreshortening, and its last frame is the exact idle rest frame",
       "switch": "from idle_loop or idle_blink, look_turn may start at once (it begins on the rest pose); from a fidget it waits for the fidget to end. When the menu closes, look_back may start at once from look_loop or look_blink; during look_turn it waits for the turn to finish.",
       "walking": "clicked while walking: he finishes with stop_walk, then turns to you"
     }

@@ -213,22 +213,45 @@ public class WanderingTests
         Assert.Equal(PetState.Walk, _pet.State);
     }
 
-    [Fact]
-    public void StopsAfterTheTrotCycleItIsOnWhenTheMenuOpens()
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(3, 1)]
+    [InlineData(4, 11)]
+    [InlineData(13, 2)]
+    [InlineData(14, 1)]
+    [InlineData(15, 1)]
+    public void StopsAtTheFirstStepTheStopCanFollowWhenTheMenuOpens(int walkFrame, int framesUntilStop)
     {
         ChooseEnergy(EnergyLevel.Strong);
         WaitUntilStartWalk();
-        Frames(6);
+        Frames(6 + 16 + walkFrame);
         Assert.Equal(ClipNames.WalkLoop, _player.CurrentClip);
+        Assert.Equal(walkFrame, _player.CurrentFrame);
 
         _menu.Open();
-        Frames(16);
+        Frames(framesUntilStop - 1);
+        Assert.Equal(ClipNames.WalkLoop, _player.CurrentClip);
+
+        Frames(1);
         Assert.Equal(ClipNames.StopWalk, _player.CurrentClip);
+        Assert.Equal(0, _player.CurrentFrame);
 
         Frames(8);
         Assert.Equal(PetState.Idle, _pet.State);
         Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
-        Assert.Equal(44 * 2, _position.X);
+    }
+
+    [Fact]
+    public void StopsAfterTheFirstStepWhenTheMenuOpensWhileSettingOff()
+    {
+        ChooseEnergy(EnergyLevel.Strong);
+        WaitUntilStartWalk();
+        Frames(2);
+
+        _menu.Open();
+        Frames(4);
+        Assert.Equal(ClipNames.StopWalk, _player.CurrentClip);
+        Assert.Equal(0, _player.CurrentFrame);
     }
 
     [Fact]

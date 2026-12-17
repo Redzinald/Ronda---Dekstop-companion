@@ -36,6 +36,7 @@ def body_layers(breath=0, neck_dx=0.0, neck_dy=0.0, tail=0):
 
 
 import head_turn as HT
+import side_turn as ST
 
 CHIN = (28, 51)          # chin of the face-on head (its skull sits where the side head's skull was)
 NECK = (-1, 1)           # the neck top and throat move with it
@@ -43,10 +44,12 @@ WIDTH = 0.86             # face-on head width vs front_head2: in proportion with
 TURN = 24                # the in-between head: turned 24 degrees from facing the camera
 
 
-def look_frame(head='front', breath=0, head_dy=0, eyes='open', mouth='closed', tail=0, ear=0.0, theta=TURN):
+def look_frame(head='front', breath=0, head_dy=0, eyes='open', mouth='closed', tail=0, ear=0.0, theta=TURN, k=0.0, head_dx=0):
     if head == 'side':
-        layers = body_layers(breath, 0, head_dy, tail)
-        hd = A.head_layer(A.head_img(eyes, mouth, ear), (A.HEAD_AT[0], A.HEAD_AT[1] + head_dy), 0.0)
+        # k > 0: the side head turned a little toward you (its muzzle foreshortened), head_dx slides it toward the neck
+        layers = body_layers(breath, head_dx, head_dy, tail)
+        img = ST.build(k, eyes, mouth, ear) if k else A.head_img(eyes, mouth, ear)
+        hd = A.head_layer(img, (A.HEAD_AT[0] + head_dx, A.HEAD_AT[1] + head_dy), 0.0)
     else:
         img = HT.build(0 if head == 'front' else theta, mouth, eyes, WIDTH)
         layers = body_layers(breath, NECK[0], NECK[1] + head_dy, tail)
@@ -67,14 +70,17 @@ def loop(blink=False):
 
 SEQ = {
     # clicked: ears come up as he notices, the head swings round to face you
-    #   (slowed down: the head eases round through 30, 20, 11 and 4 degrees instead of jumping in one step)
-    'look_turn': [dict(head='side', head_dy=-1)] + [dict(head='turn', theta=a, head_dy=-1) for a in (30, 20, 11, 4)]
-                 + [dict(head='front', head_dy=-1)],
+    #   the first in-betweens are the side head with its muzzle foreshortened (drawn like the side head), the last
+    #   ones the face-on head turned 20 and 9 degrees (drawn like the face), so neither end of the turn pops
+    'look_turn': [dict(head='side', head_dy=-1), dict(head='side', k=0.22, head_dx=1, head_dy=-1),
+                  dict(head='side', k=0.42, head_dx=2, head_dy=-1), dict(head='turn', theta=20, head_dy=-1),
+                  dict(head='turn', theta=9, head_dy=-1), dict(head='front', head_dy=-1)],
     # watching you: breathing, head a frame behind the chest, tail sway (the idle loop's rhythm)
     'look_loop': loop(False),
     'look_blink': loop(True),
     # back to the idle pose: one in-between, then the exact idle rest frame
-    'look_back': [dict(head='turn', theta=a) for a in (4, 11, 20, 30)] + ['idle'],
+    'look_back': [dict(head='turn', theta=9), dict(head='turn', theta=20), dict(head='side', k=0.42, head_dx=2, head_dy=-1),
+                  dict(head='side', k=0.22, head_dx=1), dict(head='side', k=0.08), 'idle'],
 }
 LOOPING = {'look_loop', 'look_blink'}
 

@@ -62,6 +62,8 @@ public record RondaSettings
         [EnergyLevel.VeryLow] = new(TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(4), CyclesMin: 1, CyclesMax: 2),
     };
 
+    public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
+
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);
 
     public int DraggedBlinkEverySwingsMin { get; init; } = 3;

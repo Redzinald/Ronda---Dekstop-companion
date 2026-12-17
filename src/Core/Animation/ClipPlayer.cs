@@ -9,6 +9,7 @@ public class ClipPlayer
     private readonly Random _random;
     private readonly Queue<string> _upNext = [];
     private string _loopClip = ClipNames.IdleLoop;
+    private IReadOnlySet<int>? _endAfterFrames;
     private int _ticksLeftOnFrame;
     private int _ticksUntilBlink;
     private int _ticksUntilFidget;
@@ -38,6 +39,7 @@ public class ClipPlayer
         _ticksLeftOnFrame = TicksPerFrame(clip);
         _loopClip = thenLoop;
         _upNext.Clear();
+        _endAfterFrames = null;
         RestartCountdowns();
         ClipReplaced?.Invoke();
         FrameStarted?.Invoke(CurrentClip, CurrentFrame);
@@ -63,6 +65,11 @@ public class ClipPlayer
         _loopClip = thenLoop;
     }
 
+    public void EndAfterAnyOf(IReadOnlySet<int> frames)
+    {
+        _endAfterFrames = frames;
+    }
+
     public bool Tick()
     {
         if (_upNext.Count == 0)
@@ -84,11 +91,13 @@ public class ClipPlayer
             return false;
         }
 
+        bool endsEarly = _endAfterFrames?.Contains(CurrentFrame) == true;
         CurrentFrame++;
-        if (CurrentFrame >= _clips.FramesOf(CurrentClip))
+        if (endsEarly || CurrentFrame >= _clips.FramesOf(CurrentClip))
         {
             CurrentFrame = 0;
             CurrentClip = NextClip();
+            _endAfterFrames = null;
         }
 
         _ticksLeftOnFrame = TicksPerFrame(CurrentClip);

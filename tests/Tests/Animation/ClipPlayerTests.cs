@@ -214,6 +214,42 @@ public class ClipPlayerTests
     }
 
     [Fact]
+    public void EndsAClipEarlyAfterTheFirstChosenFrameItReaches()
+    {
+        ClipPlayer player = Player(Calm);
+        player.Play(ClipNames.WalkLoop, ClipNames.WalkLoop);
+        player.ReplaceNext([ClipNames.StopWalk]);
+        Frames(player, 1);
+
+        player.EndAfterAnyOf(new HashSet<int> { 0, 2 });
+        Frames(player, 1);
+        Assert.Equal(ClipNames.WalkLoop, player.CurrentClip);
+        Assert.Equal(2, player.CurrentFrame);
+
+        Frames(player, 1);
+        Assert.Equal(ClipNames.StopWalk, player.CurrentClip);
+        Assert.Equal(0, player.CurrentFrame);
+    }
+
+    [Fact]
+    public void EndsOnlyTheClipItIsOnEarly()
+    {
+        ClipPlayer player = Player(Calm);
+        player.Play(ClipNames.WalkLoop, ClipNames.WalkLoop);
+        player.ReplaceNext([ClipNames.WalkLoop]);
+        Frames(player, 3);
+
+        player.EndAfterAnyOf(new HashSet<int> { 1 });
+        Frames(player, 1);
+        Assert.Equal(ClipNames.WalkLoop, player.CurrentClip);
+        Assert.Equal(0, player.CurrentFrame);
+
+        Frames(player, 2);
+        Assert.Equal(ClipNames.WalkLoop, player.CurrentClip);
+        Assert.Equal(2, player.CurrentFrame);
+    }
+
+    [Fact]
     public void ReplacesWhatComesNextAndTheLoopAfterIt()
     {
         ClipPlayer player = Player(Calm);
