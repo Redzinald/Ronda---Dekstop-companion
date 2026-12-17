@@ -11,7 +11,7 @@ App: C#, Avalonia. UI goes in `src/App`, rules and settings in `src/Core` (no Av
 Build **one step at a time**. After each step: build, run the tests, then stop and tell the user what to click to check it. Don't start the next step on your own.
 
 1. **The window.** Click on Ronda opens and closes it. Full look in day and night, both tabs, all pages. The scene may stand still. Buttons only show hover and pressed looks.
-2. **The moving scene.** Sun, clouds, grass, butterflies, stars, fireflies, and the energy sign.
+2. **The living background.** Sun, grass, butterflies, stars, falling stars, fireflies, and the energy sign.
 3. **Options.** All settings work and are saved.
 4. **Interactives.** The four buttons make Ronda do things and change his energy.
 
@@ -21,7 +21,7 @@ Before step 1, read the existing pet window, animation player and state code, an
 
 | where | what |
 |---|---|
-| `docs/menu/preview/*.png` | the approved look: day and night, every page, and what Ronda does (`ronda-actions.png`) |
+| `docs/menu/preview/*.png` | the approved look: day and night, every page, the moving background at given seconds (`motion-day.png`, `motion-night.png`), and what Ronda does (`ronda-actions.png`) |
 | `docs/menu/new_clips.json` | new animation clips, same format as `ronda_anim.json`. Merge them into its `clips` (skip a name that already exists) |
 | `src/App/Assets/Menu/*.png` | all pictures of the menu |
 | `src/App/Assets/Sprites/strips/*.png` | the new clips, 96 × 96 px frames side by side, facing left |
@@ -30,7 +30,7 @@ Before step 1, read the existing pet window, animation player and state code, an
 
 `eat_loop` already has the bowl in it, and `ball_bow_loop` and `ball_carry_loop` already have the ball in them.
 
-**Pixel art rule:** scene pictures, signs and Ronda are shown at 2x, with no smoothing (`RenderOptions.BitmapInterpolationMode="None"`) and at whole pixel positions. The four `icon_*.png` files are already full size: show them at 1x (176 × 100).
+**Pixel art rule:** scene pictures, signs and Ronda are shown at 2x, with no smoothing (`RenderOptions.BitmapInterpolationMode="None"`) and at whole pixel positions. The four `icon_*.png` files are already full size: show them at 1x (176 × 100). The small icons in the tabs and on small buttons are the exception: they are smooth, see "Small icons".
 
 ---
 
@@ -81,10 +81,10 @@ All positions are `x, y, width, height` in px from the card's top left corner. T
 | tail | 427, 532, 26, 36 | triangle pointing right, bg colour. Behind it the same shape in edge colour at 429, 529, 28, 42 |
 | Ronda sign | 12, 0, 208, 84 | `sign_day` / `sign_night` |
 | energy sign | 20, 152, 124, 34 | `energy_day` / `energy_night`, behind the grass |
-| close button | 378, 12, 38, 38 | soft, radius 11, icon `close` 16 × 16 |
+| close button | 378, 12, 38, 38 | soft, radius 11, icon `close` |
 | tab bar | 20, 236, 388, 52 | soft, radius 16 |
-| tab Interactives | 24, 240, 188, 44 | radius 12, icon `paw` 20 × 16, 8 px gap, text 15 / 600 |
-| tab Options | 216, 240, 188, 44 | same, icon `sliders` 18 × 15 |
+| tab Interactives | 24, 240, 188, 44 | radius 12, icon `paw`, 8 px gap, text 15 / 600 |
+| tab Options | 216, 240, 188, 44 | same, icon `sliders` |
 
 A selected tab is acc with on-coloured text and icon. Not selected: no fill, soft2 on hover.
 
@@ -114,21 +114,21 @@ The rows start at y 335, x 20, 388 wide, **68 high**, with a 1 px line under eac
 - Slider: line 8 px high, vol and track. Knob 24 × 24: bg with a 4 px vol ring.
 - Small buttons (`-`, `+`, play, close): 38 × 38, radius 11, soft, text 17 / 700.
 
-**Skin page:** three places at y 353, each 121 × 154, 12 px apart, radius 16. The first is his current look: 4 px acc frame, soft behind the picture `skin_blue` (2x = 112 × 104), and a 38 px high acc strip with "Blue". The other two are empty: 2 px dashed frame in line colour with a 30 × 30 `lock` in off colour. They can't be clicked. Centred below, at y 546: "More skins are coming later" (16 / 700).
+**Skin page:** three places at y 353, each 121 × 154, 12 px apart, radius 16. The first is his current look: 4 px acc frame, soft behind the picture `skin_blue` (2x = 112 × 104), and a 38 px high acc strip with "Blue". The other two are empty: 2 px dashed frame in line colour with a `lock` in off colour, centred. They can't be clicked. Centred below, at y 546: "More skins are coming later" (16 / 700).
 
 There are **no** settings for snoring, quiet hours, when he gets bored, when he sleeps or how long he naps. His energy decides that.
 
 ### Small icons (path data, one colour: the text colour)
 
-| icon | box | path |
-|---|---|---|
-| `close` | 8 × 8 | `M0 0h2v1h-2zM6 0h2v1h-2zM0 1h3v1h-3zM5 1h3v1h-3zM1 2h6v1h-6zM2 3h4v2h-4zM1 5h6v1h-6zM0 6h3v1h-3zM5 6h3v1h-3zM0 7h2v1h-2zM6 7h2v1h-2z` |
-| `paw` | 16 × 13 | `M4 0h2v1h-2zM10 0h2v1h-2zM3 1h4v3h-4zM9 1h4v3h-4zM1 4h2v1h-2zM4 4h2v1h-2zM10 4h2v1h-2zM13 4h2v1h-2zM0 5h4v2h-4zM12 5h4v2h-4zM6 6h4v1h-4zM1 7h2v1h-2zM5 7h6v1h-6zM13 7h2v1h-2zM4 8h8v1h-8zM3 9h10v3h-10zM4 12h3v1h-3zM9 12h3v1h-3z` |
-| `sliders` | 12 × 10 | `M3 0h2v1h-2zM3 1h2v1h-2zM0 2h12v1h-12zM3 3h2v1h-2zM3 4h2v1h-2zM8 5h2v1h-2zM8 6h2v1h-2zM0 7h12v1h-12zM8 8h2v1h-2zM8 9h2v1h-2z` |
-| `play` | 8 × 8 | `M0 0h2v1h-2zM0 1h4v1h-4zM0 2h6v1h-6zM0 3h8v2h-8zM0 5h6v1h-6zM0 6h4v1h-4zM0 7h2v1h-2z` |
-| `lock` | 10 × 10 | `M3 0h4v1h-4zM2 1h2v1h-2zM6 1h2v1h-2zM1 2h2v2h-2zM7 2h2v2h-2zM0 4h10v2h-10zM0 6h4v2h-4zM6 6h4v2h-4zM0 8h10v2h-10z` |
+| icon | size | draw | path |
+|---|---|---|---|
+| `paw` | 20 × 18 | filled | `M4.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM10.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM.79 8.79a1.9 2.5 -18 1 0 3.61 -1.17a1.9 2.5 -18 1 0 -3.61 1.17zM15.59 7.61a1.9 2.5 18 1 0 3.61 1.17a1.9 2.5 18 1 0 -3.61 -1.17zM10 8.4c-2.6 0-5.4 3.2-5.4 5.9 0 1.7 1.1 2.8 2.6 2.8 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.5 0 2.6-1.1 2.6-2.8 0-2.7-2.8-5.9-5.4-5.9z` |
+| `sliders` | 20 × 18 | line, 2 px | `M1.5 5h3M10 5h8.5M1.5 13h8.5M15.5 13h3M4.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0zM10.4 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0z` |
+| `close` | 16 × 16 | line, 2.5 px | `M3 3L13 13M13 3L3 13` |
+| `play` | 16 × 16 | filled | `M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z` |
+| `lock` | 26 × 28 | line, 2.5 px | `M7.5 12V8.5a5.5 5.5 0 0 1 11 0V12M6.5 12h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM13 17v3` |
 
-Draw them without anti-aliasing. Stretch each path from its whole box (so the empty edges stay), not from its own bounds.
+These five are **smooth** icons, not pixel art, so their lines look as thick as the letters next to them. Draw them with normal anti-aliasing at exactly this size: one unit in the path is 1 px. Never stretch them to another size. Lines have round ends and round corners (`StrokeLineCap="Round"`, `StrokeJoin="Round"`). Put each path in a box of the given size, so it keeps its place. Place the box on whole pixels (`UseLayoutRounding="True"`).
 
 Everything must work with the keyboard: Tab moves through it, Space or Enter presses, a 3 px vol ring shows the focus. Give the icon-only buttons names for screen readers: "Close", "Play a test bark", "Less", "More".
 
@@ -139,32 +139,92 @@ Everything must work with the keyboard: Tab moves through it, Space or Enter pre
 
 ---
 
-# Step 2: the moving scene
+# Step 2: the living background
 
-Draw from back to front. Positions are in px in the card, already at 2x. Strips with `_24f`, `_16f` or `_6f` in the name are **vertical**: frame 1 is on top. File sizes are half of the shown sizes.
+The still picture becomes a small living scene. Everything that moves:
 
-| # | layer | when | position | motion |
+| day | night |
+|---|---|
+| the sun crosses the sky and its rays turn | stars flicker now and then |
+| grass and flowers sway | stars fall now and then |
+| two butterflies fly around | grass and flowers sway |
+| | fireflies glow and drift |
+
+`docs/menu/preview/motion-day.png` and `motion-night.png` show how it looks at given seconds. Clouds, moon, trees, fence, house, signs and the close button stand still.
+
+## How to build it
+- **One control** draws the whole scene, for example `SceneView`, with its own `Render`. It replaces the still picture. Don't make a control and a timer for every layer.
+- **One clock.** `t` is the number of seconds since the menu opened, from a `Stopwatch`. Every position and frame is worked out from `t` with the rules below. Never add up steps frame by frame, because that drifts and stutters.
+- Put the rules in a small class without any Avalonia types, so they can be unit tested.
+- A timer redraws about **30 times a second while the menu is open**. Stop it when the menu starts to pop out, and start again from `t = 0` the next time it opens. A closed menu must use no CPU.
+- Load every picture once and keep it. Don't load pictures or cut them up while drawing: draw a part of the strip with `DrawImage(picture, sourceRect, destRect)`.
+- Nearest neighbour only (`RenderOptions.BitmapInterpolationMode="None"`). Pictures are shown at 2x. Round every position to whole pixels.
+- Clip the scene to 428 × 236 with the card's round top corners (22).
+- If Windows has animations turned off, draw `t = 0` once and start no timer.
+- When day turns to night while the menu is open, just switch to the other set of layers.
+
+## Layers
+Draw from back to front. Positions and sizes are in px in the card, already at 2x. The files are half that size. Strips (`_24f`, `_16f`, `_6f`) are **vertical**, and **frames count from 0**: frame `f` starts at row `f × frame height`.
+
+| # | file | when | x, y, width, height | frame |
 |---|---|---|---|---|
-| 1 | `sky_day`, `sky_night` | both | 0, 0, 428 × 216 | none. The moon is part of the night sky |
-| 2 | `sun_day_16f` | day | 128 × 128, see the path | 16 frames at 4 fps |
-| 3 | `clouds_day` | day | 0, 0, 428 × 216 | none |
-| 4 | `stars1`, `stars2`, `stars3_night_6f` | night | 0, 0, 428 × 144 | flicker, see below |
-| 5 | `falling_star_night` | night | 68 × 22 | two of them, see below |
-| 6 | `foreground_day`, `foreground_night` | both | 0, 0, 428 × 236 | none |
-| 7 | `energy_day`, `energy_night` | both | 20, 152, 124 × 34 | the bar, see below |
-| 8 | `grass_day_24f`, `grass_night_24f` | both | 0, 152, 428 × 84 | 24 frames at 8 fps |
-| 9 | `butterflies_day_24f` | day | 120, 108, 96 × 52 | 24 frames at 8 fps |
-| 10 | `fireflies1_night`, `fireflies2_night` | night | 0, 106, 428 × 120 | repeat the picture twice side by side. Fade 0.15 ↔ 1 while drifting from (-6, 4) to (6, -4): the first in 3.6 s, the second in 2.7 s in the other direction |
-| 11 | `sign_day`, `sign_night` | both | 12, 0, 208 × 84 | none |
-| 12 | close button | both | 378, 12 | |
+| 1 | `sky_day` / `sky_night` | both | 0, 0, 428, 216 | |
+| 2 | `sun_day_16f` | day | moves, 128 × 128 | `floor(t × 4) mod 16` |
+| 3 | `clouds_day` | day | 0, 0, 428, 216 | |
+| 4 | `stars1_night_6f`, `stars2_night_6f`, `stars3_night_6f` | night | 0, 0, 428, 144 | see Stars |
+| 5 | `falling_star_night`, twice | night | moves, 68 × 22 | |
+| 6 | `foreground_day` / `foreground_night` | both | 0, 0, 428, 236 | |
+| 7 | `energy_day` / `energy_night` and the bar | both | 20, 152, 124, 34 | see Energy bar |
+| 8 | `grass_day_24f` / `grass_night_24f` | both | 0, 152, 428, 84 | `floor(t × 8) mod 24` |
+| 9 | `butterflies_day_24f` | day | 120, 108, 96, 52 | `floor(t × 8) mod 24` |
+| 10 | `fireflies1_night`, `fireflies2_night` | night | move, 214 × 120, each twice | |
+| 11 | `sign_day` / `sign_night` | both | 12, 0, 208, 84 | |
 
-**Sun path**, one trip in 48 s, then again. Top left corner of the sun at these moments, moving straight between them in whole pixels: 0 s (-96, 104) · 4 s (-60, 60) · 8 s (-28, 32) · 10 s (56, -16) · 12 s (136, -38) · 19 s (180, -42) · 27 s (230, -44) · 35 s (284, -40) · 39 s (320, -26) · 43 s (350, 12) · 46 s (368, 48) · 48 s (380, 88). Start at 15 s.
+The order matters: the sun and the falling stars go **behind** the trees, the house and the Ronda sign, and the grass goes **in front of** the energy sign.
 
-**Stars:** each layer rests on frame 1. Once per cycle it plays 2, 3, 4, 5, 2, 6, 2 for about 1 s and goes back to 1. Cycles: 5.3 s, 7.1 s and 4.4 s, so they never flicker together.
+## Sun (day)
+One trip takes 48 s and then starts again. `p = (t + 15) mod 48`. Find the two rows around `p`, go in a straight line between them, and round x and y to **even** numbers, so the sun stays on the pixel grid.
 
-**Falling stars:** the first starts at (240, 60) every 9 s and moves by (-312, 60) in 0.9 s. The second starts at (372, -18) every 14 s and moves by (-96, 18) in 0.85 s. They fade in and out quickly.
+| p (s) | 0 | 4 | 8 | 10 | 12 | 19 | 27 | 35 | 39 | 43 | 46 | 48 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| x | -96 | -60 | -28 | 56 | 136 | 180 | 230 | 284 | 320 | 350 | 368 | 380 |
+| y | 104 | 60 | 32 | -16 | -38 | -42 | -44 | -40 | -26 | 12 | 48 | 88 |
 
-**Energy bar:** ten slots inside the sign. Slot `i` (0 to 9) is at x = 54 + 8 × i, y = 162, 6 × 14 px. Filled slots = energy / 10, rounded up. The top 4 px of a slot are lighter.
+## Stars (night)
+Each of the three layers rests on frame 0 and flares for about a second once per cycle. The cycles are different, so they never flare together for long.
+
+| layer | cycle | offset |
+|---|---|---|
+| `stars1` | 5.3 s | 0 |
+| `stars2` | 7.1 s | 2 |
+| `stars3` | 4.4 s | 1 |
+
+`u = ((t + offset) mod cycle) / cycle`, then:
+
+| u | below 0.40 | 0.40 | 0.43 | 0.46 | 0.49 | 0.52 | 0.55 | 0.58 | from 0.62 |
+|---|---|---|---|---|---|---|---|---|---|
+| frame | 0 | 1 | 2 | 3 | 4 | 1 | 5 | 1 | 0 |
+
+## Falling stars (night)
+Two stars use the same picture. `s = (t - first) mod period`. Before `first`, and when `s` is past `gone`, draw nothing.
+
+| | first | period | start x, y | moves by | move time | steps | fully visible until | gone at |
+|---|---|---|---|---|---|---|---|---|
+| star A | 1.2 s | 9 s | 240, 60 | -312, 60 | 0.90 s | 24 | 0.54 s | 0.90 s |
+| star B | 5.5 s | 14 s | 372, -18 | -96, 18 | 0.84 s | 12 | 0.84 s | 1.40 s |
+
+- Position: `q = min(1, floor(s / moveTime × steps) / steps)`, then start + move × q.
+- Opacity: from 0 to 1 in the first 1% of the period, stays 1 until "fully visible until", then goes down to 0 at "gone at".
+
+## Fireflies (night)
+Each picture is 214 × 120 and is drawn **twice side by side** to fill 428.
+
+- `a1 = 0.5 - 0.5 × cos(π × t / 3.6)` for `fireflies1`
+- `a2 = 0.5 + 0.5 × cos(π × (t + 1.3) / 2.7)` for `fireflies2`
+- x = `-6 + 12 × a` (and 214 more for the second copy), y = `110 - 8 × a`, opacity = `0.15 + 0.85 × a`
+
+## Energy bar
+Ten slots inside the sign. Slot `i` (0 to 9) is at x = 54 + 8 × i, y = 162, 6 × 14 px. Filled slots = energy / 10, rounded up. The top 4 px of a slot are lighter. Until step 4 is built, show 70.
 
 | energy | light | main |
 |---|---|---|
@@ -174,7 +234,26 @@ Draw from back to front. Positions are in px in the card, already at 2x. Strips 
 
 Screen readers and the tooltip say "Energy 70%".
 
-Run one timer for the whole scene, and **stop it while the menu is closed**. If Windows has animations turned off, show still pictures.
+## Numbers for the unit tests
+The falling star positions are before rounding to whole pixels.
+
+| t | sun x, y, frame | stars 1, 2, 3 | star A | star B |
+|---|---|---|---|---|
+| 0 | 154, -40, 0 | 0, 0, 0 | none | none |
+| 1.6 | 164, -40, 6 | 0, 4, 1 | 110, 85 | none |
+| 2.35 | 170, -42, 9 | 2, 1, 0 | none | none |
+| 3.1 | 174, -42, 12 | 1, 0, 0 | none | none |
+| 6 | 192, -42, 8 | 0, 0, 1 | none | 316, -7.5 |
+| 10.6 | 222, -44, 10 | 0, 0, 0 | 110, 85 | none |
+| 17 | 264, -42, 4 | 0, 0, 0 | none | none |
+| 31 | 368, 48, 12 | 0, 0, 0 | none | none |
+
+## Step 2 is done when
+- Day: within a few seconds you see the rays turn, the grass sway and the butterflies move. After 15 to 30 s the sun has clearly moved.
+- Night: a star falls about 1 s after opening, then one every few seconds. Stars flicker, not all at once. Fireflies glow softly.
+- Nothing jumps when a loop starts again, and nothing is blurry.
+- `motion-day.png` and `motion-night.png` match what the control draws at the same `t`. Save a few pictures of it and compare.
+- With the menu closed, the app uses no more CPU than before.
 
 ---
 
