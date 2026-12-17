@@ -5,9 +5,12 @@ using Core.Settings;
 
 namespace Core.DragAndDrop;
 
-public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, RondaSettings settings)
+public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, TimeProvider time, RondaSettings settings)
 {
     private Coordinates? _pressedAt;
+    private long _pressedTime;
+
+    public event Action? Clicked;
 
     public bool IsPressed => _pressedAt is not null;
 
@@ -18,6 +21,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
     public void Press(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window)
     {
         _pressedAt = cursor;
+        _pressedTime = time.GetTimestamp();
         if (IsFalling)
         {
             Lift(cursor, windowPosition, window);
@@ -41,10 +45,16 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
     public void Release(Coordinates windowPosition)
     {
+        bool isClick = IsPressed && !IsHeld && time.GetElapsedTime(_pressedTime) <= settings.ClickMaxDuration;
         _pressedAt = null;
         if (IsHeld)
         {
             Drop(windowPosition);
+        }
+
+        if (isClick)
+        {
+            Clicked?.Invoke();
         }
     }
 

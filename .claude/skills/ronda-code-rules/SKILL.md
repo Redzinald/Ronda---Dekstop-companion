@@ -33,6 +33,7 @@ Ronda/
 │  │  ├─ Todos/                   # TodoItem, TodoList
 │  │  ├─ Gaming/                  # GamingWatcher
 │  │  ├─ Wander/                  # where and when to walk
+│  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures
 │  │  ├─ Sound/                   # SoundChooser: which sound on which frame (cooldowns, versions, pitch)
 │  │  ├─ Settings/                # RondaSettings: every timing, with defaults
@@ -43,7 +44,10 @@ Ronda/
 │  └─ App/                        # namespace App, builds Ronda.exe
 │     ├─ Assets/Sprites/          # ronda_anim.json + strips/<clip>.png, emotes/, props/ (AvaloniaResource)
 │     ├─ Assets/Sounds/           # sounds.json + <sound>_<n>.wav (AvaloniaResource)
-│     ├─ Views/                   # PetWindow.axaml(.cs), SettingsWindow.axaml(.cs)
+│     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Figtree font
+│     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
+│     ├─ Views/                   # PetWindow, MenuWindow, SettingsWindow (.axaml + .cs)
+│     │  └─ MenuPages/            # the menu's pages: Interactives, Sound, Behaviour, Skin
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # JsonSettingsStore, AssetFiles, SpriteLoader, SoundLoader
 │     ├─ App.axaml(.cs)           # tray icon, startup

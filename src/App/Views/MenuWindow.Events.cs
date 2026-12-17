@@ -1,0 +1,29 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+
+namespace App.Views;
+
+public partial class MenuWindow
+{
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            _menu.Close();
+            e.Handled = true;
+        }
+
+        base.OnKeyDown(e);
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        if (e.CloseReason == WindowCloseReason.WindowClosing && !e.IsProgrammatic)
+        {
+            e.Cancel = true;
+            _menu.Close();
+        }
+
+        base.OnClosing(e);
+    }
+}

@@ -51,12 +51,31 @@ public class ClipPlayer
         }
     }
 
+    public void ReplaceNext(IEnumerable<string> clips)
+    {
+        _upNext.Clear();
+        PlayNext(clips);
+    }
+
+    public void ReplaceNext(IEnumerable<string> clips, string thenLoop)
+    {
+        ReplaceNext(clips);
+        _loopClip = thenLoop;
+    }
+
     public bool Tick()
     {
-        if (_loopClip == ClipNames.IdleLoop && _upNext.Count == 0)
+        if (_upNext.Count == 0)
         {
-            _ticksUntilBlink--;
-            _ticksUntilFidget--;
+            if (_loopClip is ClipNames.IdleLoop or ClipNames.LookLoop)
+            {
+                _ticksUntilBlink--;
+            }
+
+            if (_loopClip == ClipNames.IdleLoop)
+            {
+                _ticksUntilFidget--;
+            }
         }
 
         _ticksLeftOnFrame--;
@@ -88,6 +107,7 @@ public class ClipPlayer
         {
             ClipNames.IdleLoop => NextIdleClip(),
             ClipNames.DraggedLoop => NextSwing(),
+            ClipNames.LookLoop => NextLookClip(),
             _ => _loopClip,
         };
     }
@@ -100,13 +120,23 @@ public class ClipPlayer
             return PickFidget();
         }
 
-        if (_ticksUntilBlink <= 0)
+        return BlinkIsDue() ? ClipNames.IdleBlink : ClipNames.IdleLoop;
+    }
+
+    private string NextLookClip()
+    {
+        return BlinkIsDue() ? ClipNames.LookBlink : ClipNames.LookLoop;
+    }
+
+    private bool BlinkIsDue()
+    {
+        if (_ticksUntilBlink > 0)
         {
-            _ticksUntilBlink = RandomTicks(_settings.BlinkEveryMin, _settings.BlinkEveryMax);
-            return ClipNames.IdleBlink;
+            return false;
         }
 
-        return ClipNames.IdleLoop;
+        _ticksUntilBlink = RandomTicks(_settings.BlinkEveryMin, _settings.BlinkEveryMax);
+        return true;
     }
 
     private string NextSwing()

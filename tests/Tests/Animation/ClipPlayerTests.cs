@@ -18,6 +18,9 @@ public class ClipPlayerTests
         [ClipNames.StartWalk] = new(2),
         [ClipNames.StopWalk] = new(2),
         [ClipNames.WalkLoop] = new(4, Fps: 16),
+        [ClipNames.LookTurn] = new(2),
+        [ClipNames.LookLoop] = new(4),
+        [ClipNames.LookBlink] = new(4),
     });
 
     private static readonly TimeSpan Never = TimeSpan.FromHours(1);
@@ -208,6 +211,43 @@ public class ClipPlayerTests
 
         player.Play(ClipNames.Land, ClipNames.IdleLoop);
         Assert.Equal(1, replaced);
+    }
+
+    [Fact]
+    public void ReplacesWhatComesNextAndTheLoopAfterIt()
+    {
+        ClipPlayer player = Player(Calm);
+        player.PlayNext([ClipNames.StartWalk]);
+        Frames(player, 2);
+
+        player.ReplaceNext([ClipNames.LookTurn], ClipNames.LookLoop);
+        Frames(player, 2);
+        Assert.Equal(ClipNames.LookTurn, player.CurrentClip);
+
+        Frames(player, 2);
+        Assert.Equal(ClipNames.LookLoop, player.CurrentClip);
+
+        Frames(player, 4);
+        Assert.Equal(ClipNames.LookLoop, player.CurrentClip);
+    }
+
+    [Fact]
+    public void DoesNotFidgetWhileLookingAtYou()
+    {
+        RondaSettings settings = Calm with
+        {
+            FidgetEveryMin = TimeSpan.FromMilliseconds(500),
+            FidgetEveryMax = TimeSpan.FromMilliseconds(500),
+            FidgetWeights = new Dictionary<string, int> { ["yawn"] = 1 },
+        };
+        ClipPlayer player = Player(settings);
+        player.Play(ClipNames.LookTurn, ClipNames.LookLoop);
+
+        for (int i = 0; i < 400; i++)
+        {
+            player.Tick();
+            Assert.NotEqual("yawn", player.CurrentClip);
+        }
     }
 
     [Fact]

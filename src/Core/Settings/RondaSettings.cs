@@ -1,3 +1,4 @@
+using Core.Animation;
 using Core.Energy;
 using Core.Wander;
 
@@ -12,6 +13,26 @@ public record RondaSettings
     public int PixelDiffOnDragTurn { get; init; } = 4;
 
     public int DragStartDistance { get; init; } = 2;
+
+    public TimeSpan ClickMaxDuration { get; init; } = TimeSpan.FromMilliseconds(250);
+
+    public TimeSpan MenuPopIn { get; init; } = TimeSpan.FromSeconds(0.32);
+
+    public TimeSpan MenuPopOut { get; init; } = TimeSpan.FromSeconds(0.18);
+
+    public TimeSpan MenuPopLongestFrame { get; init; } = TimeSpan.FromMilliseconds(50);
+
+    public double MenuPopStartScale { get; init; } = 0.2;
+
+    public CubicBezier MenuPopEasing { get; init; } = new(0.2, 1.5, 0.4, 1);
+
+    public bool CloseMenuOnDrag { get; init; } = true;
+
+    public TimeOnly NightStarts { get; init; } = new(20, 0);
+
+    public TimeOnly NightEnds { get; init; } = new(7, 0);
+
+    public TimeSpan DayNightCheckInterval { get; init; } = TimeSpan.FromMinutes(1);
 
     public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(62.5);
 

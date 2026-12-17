@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="App.Views.MenuPages.BehaviourPage">
+
+    <Canvas Width="428"
+            Height="634">
+        <StackPanel Canvas.Left="20"
+                    Canvas.Top="335"
+                    Width="388">
+            <Border Classes="row">
+                <Panel>
+                    <TextBlock Classes="label" Text="Walks around" />
+                    <ToggleButton IsChecked="True" AutomationProperties.Name="Walks around" />
+                </Panel>
+            </Border>
+            <Border Classes="row">
+                <Panel>
+                    <TextBlock Classes="label" Text="Gaming bark" />
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <Button Classes="small text" Width="38" Height="38" AutomationProperties.Name="Less">
+                            <TextBlock Text="-" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,2" />
+                        </Button>
+                        <TextBlock Classes="label" Width="34" Text="2 h" TextAlignment="Center" />
+                        <Button Classes="small text" Width="38" Height="38" AutomationProperties.Name="More">
+                            <TextBlock Text="+" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,2" />
+                        </Button>
+                        <ToggleButton IsChecked="True" Margin="4,0,0,0" AutomationProperties.Name="Gaming bark" />
+                    </StackPanel>
+                </Panel>
+            </Border>
+            <Border Classes="row">
+                <Panel>
+                    <TextBlock Classes="label" Text="Start with Windows" />
+                    <ToggleButton IsChecked="True" AutomationProperties.Name="Start with Windows" />
+                </Panel>
+            </Border>
+        </StackPanel>
+    </Canvas>
+
+</UserControl>

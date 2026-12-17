@@ -10,6 +10,7 @@ using Core.Animation;
 using Core.DragAndDrop;
 using Core.Ground;
 using Core.Interfaces;
+using Core.Menu;
 using Core.Pet;
 using Core.Settings;
 using Core.Sound;
@@ -52,6 +53,10 @@ sealed class Program
         services.AddSingleton<Drag>();
         services.AddSingleton<Fall>();
         services.AddSingleton<GrabAndDrop>();
+        services.AddSingleton<PetMenu>();
+        services.AddSingleton<MenuNavigation>();
+        services.AddSingleton<LookAtYou>();
+        services.AddSingleton<DayNightClock>();
         services.AddSingleton<RefreshLoop>();
         services.AddSingleton<SpriteLoader>();
         services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")));
@@ -66,6 +71,8 @@ sealed class Program
         services.AddSingleton<SoundChooser>();
         services.AddSingleton<FrameSounds>();
         services.AddSingleton<PetWindow>();
+        services.AddSingleton<MenuViewModel>();
+        services.AddSingleton<MenuWindow>();
         services.AddSingleton<TrayViewModel>();
         services.AddTransient<SettingsViewModel>();
         services.AddTransient<SettingsWindow>();

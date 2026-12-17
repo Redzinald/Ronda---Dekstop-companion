@@ -37,7 +37,7 @@ public class GrabAndDropTests
         RondaSettings settings = new() { Gravity = 2000 };
         Turning turning = new(settings);
         _player = new ClipPlayer(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, settings);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, _time, settings);
     }
 
     private void Press(int cursorX, int cursorY)
@@ -113,6 +113,59 @@ public class GrabAndDropTests
         Assert.False(_grabAndDrop.IsFalling);
         Assert.Equal(PetState.Idle, _pet.State);
         Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void ReportsAQuickPressAndReleaseAsAClick()
+    {
+        int clicks = 0;
+        _grabAndDrop.Clicked += () => clicks++;
+
+        Press(500, 500);
+        _time.Advance(TimeSpan.FromMilliseconds(250));
+        Hold(502, 501);
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal(1, clicks);
+    }
+
+    [Fact]
+    public void ALongPressIsNotAClick()
+    {
+        int clicks = 0;
+        _grabAndDrop.Clicked += () => clicks++;
+
+        Press(500, 500);
+        _time.Advance(TimeSpan.FromMilliseconds(251));
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal(0, clicks);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void ADragIsNotAClick()
+    {
+        int clicks = 0;
+        _grabAndDrop.Clicked += () => clicks++;
+
+        PickUp();
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal(0, clicks);
+    }
+
+    [Fact]
+    public void CatchingHimMidAirIsNotAClick()
+    {
+        int clicks = 0;
+        _grabAndDrop.Clicked += () => clicks++;
+        _grabAndDrop.Drop(new Coordinates(500, 100));
+
+        Press(500, 500);
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal(0, clicks);
     }
 
     [Fact]

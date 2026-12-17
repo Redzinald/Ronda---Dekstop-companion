@@ -1,0 +1,303 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:App.ViewModels"
+        xmlns:pages="using:App.Views.MenuPages"
+        xmlns:menu="using:Core.Menu"
+        x:Class="App.Views.MenuWindow"
+        x:DataType="vm:MenuViewModel"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        CanResize="False"
+        WindowStartupLocation="Manual"
+        ShowActivated="False"
+        RequestedThemeVariant="{Binding Theme}"
+        FontFamily="{StaticResource Figtree}"
+        Foreground="{DynamicResource MenuInk}">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Styles/MenuColors.axaml" />
+                <ResourceInclude Source="/Styles/MenuControls.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Theme" Value="{StaticResource MenuButton}" />
+        </Style>
+        <!-- TODO menu step 3: drop IsHitTestVisible and Focusable when the settings work. -->
+        <Style Selector="ToggleButton">
+            <Setter Property="Theme" Value="{StaticResource MenuSwitch}" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+        <Style Selector="Path.icon">
+            <Setter Property="Fill" Value="{Binding $parent[Button].Foreground}" />
+        </Style>
+        <Style Selector="Path.lock">
+            <Setter Property="Fill" Value="{DynamicResource MenuOff}" />
+        </Style>
+        <Style Selector="Rectangle.locked">
+            <Setter Property="Width" Value="121.33" />
+            <Setter Property="Height" Value="154" />
+            <Setter Property="RadiusX" Value="16" />
+            <Setter Property="RadiusY" Value="16" />
+            <Setter Property="Stroke" Value="{DynamicResource MenuLine}" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="StrokeDashArray" Value="3,2" />
+        </Style>
+        <Style Selector="Border.row">
+            <Setter Property="Height" Value="68" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="0,0,0,-1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MenuLine}" />
+        </Style>
+        <Style Selector="Border.row:nth-last-child(1)">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,1" />
+        </Style>
+        <Style Selector="Button.page Border.underline">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Button.page.selected Border.underline">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="Canvas.tail.mirrored">
+            <Setter Property="RenderTransform" Value="scaleX(-1)" />
+        </Style>
+    </Window.Styles>
+
+    <Canvas>
+        <Canvas x:Name="Card"
+                Width="428"
+                Height="634"
+                RenderTransform="{Binding PopTransform}"
+                RenderTransformOrigin="{Binding PopOrigin}"
+                Opacity="{Binding PopOpacity}"
+                RenderOptions.BitmapInterpolationMode="None"
+                TextOptions.TextRenderingMode="Antialias">
+
+            <Border Canvas.Left="-2"
+                    Canvas.Top="-2"
+                    Width="432"
+                    Height="638"
+                    CornerRadius="24"
+                    BorderThickness="2"
+                    BorderBrush="{DynamicResource MenuEdge}"
+                    Background="{DynamicResource MenuBg}"
+                    BoxShadow="{DynamicResource MenuShadow}" />
+
+            <Canvas Classes="tail"
+                    Classes.mirrored="{Binding IsRightOfPet}"
+                    Canvas.Top="{Binding TailShift}"
+                    Width="428"
+                    Height="634">
+                <Path Data="M429,529 L457,550 L429,571 Z"
+                      Fill="{DynamicResource MenuEdge}" />
+                <Path Data="M427,532 L453,550 L427,568 Z"
+                      Fill="{DynamicResource MenuBg}" />
+            </Canvas>
+
+            <Canvas Width="428"
+                    Height="236"
+                    Clip="M0,22 A22,22 0 0 1 22,0 L406,0 A22,22 0 0 1 428,22 L428,236 L0,236 Z">
+                <Image Source="/Assets/Menu/sky_day.png" Width="428" Height="216" IsVisible="{DynamicResource MenuIsDay}" />
+                <Image Source="/Assets/Menu/sky_night.png" Width="428" Height="216" IsVisible="{DynamicResource MenuIsNight}" />
+
+                <Image Canvas.Left="155" Canvas.Top="-40" Width="128" Height="128" IsVisible="{DynamicResource MenuIsDay}">
+                    <Image.Source>
+                        <CroppedBitmap Source="/Assets/Menu/sun_day_16f.png" SourceRect="0,0,64,64" />
+                    </Image.Source>
+                </Image>
+                <Image Source="/Assets/Menu/clouds_day.png" Width="428" Height="216" IsVisible="{DynamicResource MenuIsDay}" />
+
+                <Panel IsVisible="{DynamicResource MenuIsNight}">
+                    <Image Width="428" Height="144">
+                        <Image.Source>
+                            <CroppedBitmap Source="/Assets/Menu/stars1_night_6f.png" SourceRect="0,0,214,72" />
+                        </Image.Source>
+                    </Image>
+                    <Image Width="428" Height="144">
+                        <Image.Source>
+                            <CroppedBitmap Source="/Assets/Menu/stars2_night_6f.png" SourceRect="0,0,214,72" />
+                        </Image.Source>
+                    </Image>
+                    <Image Width="428" Height="144">
+                        <Image.Source>
+                            <CroppedBitmap Source="/Assets/Menu/stars3_night_6f.png" SourceRect="0,0,214,72" />
+                        </Image.Source>
+                    </Image>
+                </Panel>
+
+                <Image Source="/Assets/Menu/foreground_day.png" Width="428" Height="236" IsVisible="{DynamicResource MenuIsDay}" />
+                <Image Source="/Assets/Menu/foreground_night.png" Width="428" Height="236" IsVisible="{DynamicResource MenuIsNight}" />
+
+                <Image Source="/Assets/Menu/energy_day.png" Canvas.Left="20" Canvas.Top="152" Width="124" Height="34" IsVisible="{DynamicResource MenuIsDay}" />
+                <Image Source="/Assets/Menu/energy_night.png" Canvas.Left="20" Canvas.Top="152" Width="124" Height="34" IsVisible="{DynamicResource MenuIsNight}" />
+
+                <Image Canvas.Top="152" Width="428" Height="84" IsVisible="{DynamicResource MenuIsDay}">
+                    <Image.Source>
+                        <CroppedBitmap Source="/Assets/Menu/grass_day_24f.png" SourceRect="0,0,214,42" />
+                    </Image.Source>
+                </Image>
+                <Image Canvas.Top="152" Width="428" Height="84" IsVisible="{DynamicResource MenuIsNight}">
+                    <Image.Source>
+                        <CroppedBitmap Source="/Assets/Menu/grass_night_24f.png" SourceRect="0,0,214,42" />
+                    </Image.Source>
+                </Image>
+
+                <Image Canvas.Left="120" Canvas.Top="108" Width="96" Height="52" IsVisible="{DynamicResource MenuIsDay}">
+                    <Image.Source>
+                        <CroppedBitmap Source="/Assets/Menu/butterflies_day_24f.png" SourceRect="0,0,48,26" />
+                    </Image.Source>
+                </Image>
+
+                <Canvas IsVisible="{DynamicResource MenuIsNight}"
+                        Opacity="0.15">
+                    <Image Source="/Assets/Menu/fireflies1_night.png" Canvas.Left="-6" Canvas.Top="110" Width="214" Height="120" />
+                    <Image Source="/Assets/Menu/fireflies1_night.png" Canvas.Left="208" Canvas.Top="110" Width="214" Height="120" />
+                    <Image Source="/Assets/Menu/fireflies2_night.png" Canvas.Left="6" Canvas.Top="102" Width="214" Height="120" />
+                    <Image Source="/Assets/Menu/fireflies2_night.png" Canvas.Left="220" Canvas.Top="102" Width="214" Height="120" />
+                </Canvas>
+
+                <Image Source="/Assets/Menu/sign_day.png" Canvas.Left="12" Width="208" Height="84" IsVisible="{DynamicResource MenuIsDay}" />
+                <Image Source="/Assets/Menu/sign_night.png" Canvas.Left="12" Width="208" Height="84" IsVisible="{DynamicResource MenuIsNight}" />
+            </Canvas>
+
+            <Button Classes="small"
+                    Canvas.Left="378"
+                    Canvas.Top="12"
+                    Width="38"
+                    Height="38"
+                    Command="{Binding CloseCommand}"
+                    AutomationProperties.Name="Close">
+                <Viewbox Width="16" Height="16" Stretch="Fill">
+                    <Canvas Width="8" Height="8">
+                        <Path Classes="icon" Data="{StaticResource CloseIcon}" RenderOptions.EdgeMode="Aliased" />
+                    </Canvas>
+                </Viewbox>
+            </Button>
+
+            <Border Canvas.Left="20"
+                    Canvas.Top="236"
+                    Width="388"
+                    Height="52"
+                    CornerRadius="16"
+                    Background="{DynamicResource MenuSoft}" />
+
+            <Button Classes="tab"
+                    Classes.selected="{Binding ShowsInteractives}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Interactives}"
+                    AutomationProperties.Name="Interactives"
+                    Canvas.Left="24"
+                    Canvas.Top="240"
+                    Width="188"
+                    Height="44">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Viewbox Width="20" Height="16" Stretch="Fill">
+                        <Canvas Width="16" Height="13">
+                            <Path Classes="icon" Data="{StaticResource PawIcon}" RenderOptions.EdgeMode="Aliased" />
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="Interactives" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="tab"
+                    Classes.selected="{Binding ShowsOptions}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Options}"
+                    AutomationProperties.Name="Options"
+                    Canvas.Left="216"
+                    Canvas.Top="240"
+                    Width="188"
+                    Height="44">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Viewbox Width="18" Height="15" Stretch="Fill">
+                        <Canvas Width="12" Height="10">
+                            <Path Classes="icon" Data="{StaticResource SlidersIcon}" RenderOptions.EdgeMode="Aliased" />
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="Options" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <pages:InteractivesPage IsVisible="{Binding ShowsInteractives}" />
+
+            <Canvas Width="428"
+                    Height="634"
+                    IsVisible="{Binding ShowsOptions}">
+                <Button Classes="page"
+                        Classes.selected="{Binding ShowsSound}"
+                        Command="{Binding ShowOptionsPageCommand}"
+                        CommandParameter="{x:Static menu:OptionsPage.Sound}"
+                        Canvas.Left="20"
+                        Canvas.Top="292"
+                        Width="129"
+                        Height="42">
+                    <Panel>
+                        <TextBlock Text="Sound" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
+                        <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                    </Panel>
+                </Button>
+                <Button Classes="page"
+                        Classes.selected="{Binding ShowsBehaviour}"
+                        Command="{Binding ShowOptionsPageCommand}"
+                        CommandParameter="{x:Static menu:OptionsPage.Behaviour}"
+                        Canvas.Left="149"
+                        Canvas.Top="292"
+                        Width="130"
+                        Height="42">
+                    <Panel>
+                        <TextBlock Text="Behaviour" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
+                        <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                    </Panel>
+                </Button>
+                <Button Classes="page"
+                        Classes.selected="{Binding ShowsSkin}"
+                        Command="{Binding ShowOptionsPageCommand}"
+                        CommandParameter="{x:Static menu:OptionsPage.Skin}"
+                        Canvas.Left="279"
+                        Canvas.Top="292"
+                        Width="129"
+                        Height="42">
+                    <Panel>
+                        <TextBlock Text="Skin" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
+                        <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                    </Panel>
+                </Button>
+                <Border Canvas.Left="20"
+                        Canvas.Top="334"
+                        Width="388"
+                        Height="1"
+                        Background="{DynamicResource MenuLine}" />
+
+                <pages:SoundPage IsVisible="{Binding ShowsSound}" />
+                <pages:BehaviourPage IsVisible="{Binding ShowsBehaviour}" />
+                <pages:SkinPage IsVisible="{Binding ShowsSkin}" />
+            </Canvas>
+        </Canvas>
+    </Canvas>
+
+</Window>

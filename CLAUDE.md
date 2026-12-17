@@ -16,6 +16,7 @@ Ronda is a desktop companion app (a desktop pet) with an optional LLM "brain". C
 - `docs/state-machine.md` – every state, transition, priority and default timing. This is the exact table to implement; don't invent transitions or timings.
 - `docs/sprite-spec.md` – sprite format, poses, animation clips and their rules.
 - `docs/tech-decisions.md` – stack, AI modes, versions, implementation notes, open questions.
+- `docs/menu/MENU_SPEC.md` – Ronda's menu (opens when he's clicked), built one step at a time; `docs/menu/preview/` holds the approved pictures.
 
 These are copies of the docs in the claude.ai Project "Ronda: AI Desktop Dog" (copied 2026-12-01). When a decision changes, update the doc here, and the claude.ai Project too if it's still in use. The live previews ("Ronda Idle Player") and the state map whiteboard ("Ronda state map") are artifacts on claude.ai, not files in this repo.
 
@@ -46,3 +47,4 @@ The build treats warnings as errors (`Directory.Build.props`), so it must pass w
 - `src/App/Assets/Sounds/`: 44 WAV files (1–4 versions per sound) and `sounds.json` (which sound plays on which clip frame, plus state events, cooldowns and rules). Drop a new export's `sfx/` in here unchanged.
 - `tools/sprites/`: the Python generator (`export_v08.py` rebuilds everything, `sfx2.py` makes the sounds) and `previews/` (GIFs of every clip and transition, and `ronda_sounds_demo.mp4`).
 - The app plays idle (with blinks and fidgets) and the full grab-and-drop set: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`, with their sounds (mute in the tray). He also wanders (`start_walk`, `walk_loop`, `stop_walk`); how far and how often depends on the energy level picked in Settings (tray menu). The other states still need clips.
+- A click on him pops his menu in and out (step 1 of `docs/menu/MENU_SPEC.md`, 2026-12-17): both tabs and the Options pages (Sound, Behaviour, Skin) switch when clicked, the scene is still, and the buttons and settings don't do anything yet (the switches and the volume slider show the defaults). Its pictures are in `src/App/Assets/Menu/`, the Figtree font in `src/App/Assets/Fonts/`. The menu package also brought new strips, props and `docs/menu/new_clips.json`; those aren't used yet (new_clips.json isn't merged into `ronda_anim.json`). Exception: the look clips are in `ronda_anim.json` and used: while the menu is open he looks at you (`look_turn` → `look_loop` with `look_blink` → `look_back` when it closes), handled by `Core/Menu/LookAtYou.cs`.

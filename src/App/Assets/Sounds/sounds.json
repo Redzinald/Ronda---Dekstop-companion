@@ -157,6 +157,13 @@
         "frame": 5,
         "sound": "ear_flap"
       }
+    ],
+    "look_turn": [
+      {
+        "frame": 1,
+        "sound": "hm",
+        "chance": 0.4
+      }
     ]
   },
   "stateEvents": {
@@ -254,7 +261,7 @@
     },
     "hm": {
       "label": "Hm?",
-      "usedFor": "head tilt"
+      "usedFor": "head tilt, turns to look at you"
     },
     "yawn": {
       "label": "Yawn",

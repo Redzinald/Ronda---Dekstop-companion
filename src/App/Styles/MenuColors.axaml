@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="MenuBg" Color="#F6FAEE" />
+            <SolidColorBrush x:Key="MenuInk" Color="#22331F" />
+            <SolidColorBrush x:Key="MenuLine" Color="#D6E2C6" />
+            <SolidColorBrush x:Key="MenuSoft" Color="#E2ECD3" />
+            <SolidColorBrush x:Key="MenuSoft2" Color="#CFDFB8" />
+            <SolidColorBrush x:Key="MenuAcc" Color="#3C7A3A" />
+            <SolidColorBrush x:Key="MenuOn" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="MenuOff" Color="#7C9373" />
+            <SolidColorBrush x:Key="MenuVol" Color="#DD7A1F" />
+            <SolidColorBrush x:Key="MenuTrack" Color="#CBDCB3" />
+            <SolidColorBrush x:Key="MenuEdge" Color="#B5CB9C" />
+            <BoxShadows x:Key="MenuShadow">0 16 36 0 #591E3219</BoxShadows>
+            <x:Boolean x:Key="MenuIsDay">True</x:Boolean>
+            <x:Boolean x:Key="MenuIsNight">False</x:Boolean>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="MenuBg" Color="#16213F" />
+            <SolidColorBrush x:Key="MenuInk" Color="#EEF2FF" />
+            <SolidColorBrush x:Key="MenuLine" Color="#2B3A63" />
+            <SolidColorBrush x:Key="MenuSoft" Color="#263560" />
+            <SolidColorBrush x:Key="MenuSoft2" Color="#34457A" />
+            <SolidColorBrush x:Key="MenuAcc" Color="#FFC861" />
+            <SolidColorBrush x:Key="MenuOn" Color="#2A1C05" />
+            <SolidColorBrush x:Key="MenuOff" Color="#5F70A0" />
+            <SolidColorBrush x:Key="MenuVol" Color="#FFC861" />
+            <SolidColorBrush x:Key="MenuTrack" Color="#34457A" />
+            <SolidColorBrush x:Key="MenuEdge" Color="#5068A8" />
+            <BoxShadows x:Key="MenuShadow">0 16 36 0 #99040814</BoxShadows>
+            <x:Boolean x:Key="MenuIsDay">False</x:Boolean>
+            <x:Boolean x:Key="MenuIsNight">True</x:Boolean>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

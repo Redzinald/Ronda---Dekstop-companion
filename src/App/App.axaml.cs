@@ -9,6 +9,8 @@ using App.Services;
 using App.ViewModels;
 using App.Views;
 
+using Core.Menu;
+
 namespace App;
 
 public partial class App(IServiceProvider services) : Application
@@ -26,7 +28,10 @@ public partial class App(IServiceProvider services) : Application
         {
             DataContext = services.GetRequiredService<TrayViewModel>();
             services.GetRequiredService<FrameSounds>().Start();
+            _ = services.GetRequiredService<LookAtYou>();   // he looks at you while the menu is open
+            desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
+            services.GetRequiredService<MenuWindow>().RenderOnceOffScreen();
         }
 
         base.OnFrameworkInitializationCompleted();

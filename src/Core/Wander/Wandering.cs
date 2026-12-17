@@ -1,5 +1,6 @@
 using Core.Animation;
 using Core.Ground;
+using Core.Menu;
 using Core.Pet;
 using Core.Settings;
 
@@ -12,6 +13,7 @@ public class Wandering
     private readonly ClipPlayer _player;
     private readonly ClipCatalog _clips;
     private readonly Turning _turning;
+    private readonly PetMenu _menu;
     private readonly RondaSettings _settings;
     private readonly CurrentUserSettings _user;
     private readonly TimeProvider _time;
@@ -24,13 +26,14 @@ public class Wandering
     private double _walked;
     private double _moveWhenFrameEnds;
 
-    public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
+    public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, PetMenu menu, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
     {
         _pet = pet;
         _planner = planner;
         _player = player;
         _clips = clips;
         _turning = turning;
+        _menu = menu;
         _settings = settings;
         _user = user;
         _time = time;
@@ -43,6 +46,14 @@ public class Wandering
                 WaitForNextWalk();
             }
         };
+        _menu.Opened += StandStill;
+        _menu.Closed += () =>
+        {
+            if (_pet.State == PetState.Idle)
+            {
+                WaitForNextWalk();
+            }
+        };
         WaitForNextWalk();
     }
 
@@ -50,7 +61,7 @@ public class Wandering
     {
         WanderHabit habit = _settings.WanderHabits[_user.Value.Energy];
         TimeSpan wait = habit.EveryMin + ((habit.EveryMax - habit.EveryMin) * _waitShare);
-        if (_pet.State == PetState.Idle && _time.GetElapsedTime(_waitingSince) >= wait)
+        if (_pet.State == PetState.Idle && !_menu.IsOpen && _time.GetElapsedTime(_waitingSince) >= wait)
         {
             SetOff(habit, position, workArea, window);
         }
@@ -93,6 +104,24 @@ public class Wandering
 
         int distance = window.ToScreen(_walked);
         return position with { X = _direction == Facing.Right ? _startX + distance : _startX - distance };
+    }
+
+    private void StandStill()
+    {
+        if (_pet.State != PetState.Walk)
+        {
+            return;
+        }
+
+        if (_player.CurrentClip is ClipNames.StartWalk or ClipNames.WalkLoop)
+        {
+            _player.ReplaceNext([ClipNames.StopWalk]);
+        }
+        else if (_player.CurrentClip != ClipNames.StopWalk)
+        {
+            _player.ReplaceNext([]);
+            _pet.Handle(PetEvent.Arrived);
+        }
     }
 
     private void WaitForNextWalk()

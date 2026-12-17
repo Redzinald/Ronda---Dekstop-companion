@@ -21,6 +21,25 @@
                                         ToggleType="CheckBox"
                                         IsChecked="{Binding IsMuted, Mode=OneWay}"
                                         Command="{Binding ToggleMuteCommand}" />
+                        <NativeMenuItem Header="Menu look (debug)"
+                                        IsVisible="{x:Static vm:TrayViewModel.IsDebugBuild}">
+                            <NativeMenuItem.Menu>
+                                <NativeMenu>
+                                    <NativeMenuItem Header="By the clock"
+                                                    ToggleType="Radio"
+                                                    IsChecked="{Binding LooksByTheClock, Mode=OneWay}"
+                                                    Command="{Binding FollowTheClockCommand}" />
+                                    <NativeMenuItem Header="Day"
+                                                    ToggleType="Radio"
+                                                    IsChecked="{Binding LooksLikeDay, Mode=OneWay}"
+                                                    Command="{Binding ForceDayCommand}" />
+                                    <NativeMenuItem Header="Night"
+                                                    ToggleType="Radio"
+                                                    IsChecked="{Binding LooksLikeNight, Mode=OneWay}"
+                                                    Command="{Binding ForceNightCommand}" />
+                                </NativeMenu>
+                            </NativeMenuItem.Menu>
+                        </NativeMenuItem>
                         <NativeMenuItemSeparator />
                         <NativeMenuItem Header="Quit"
                                         Click="OnQuitClicked" />

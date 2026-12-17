@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="App.Views.MenuPages.SkinPage">
+
+    <Canvas Width="428"
+            Height="634">
+        <Border Canvas.Left="20"
+                Canvas.Top="353"
+                Width="121"
+                Height="154"
+                CornerRadius="16"
+                Background="{DynamicResource MenuAcc}" />
+        <Border Canvas.Left="24"
+                Canvas.Top="357"
+                Width="113"
+                Height="108"
+                CornerRadius="12,12,0,0"
+                Background="{DynamicResource MenuSoft}" />
+        <Image Canvas.Left="25"
+               Canvas.Top="361"
+               Width="112"
+               Height="104"
+               Source="/Assets/Menu/skin_blue.png" />
+        <Border Canvas.Left="24"
+                Canvas.Top="465"
+                Width="113"
+                Height="38">
+            <TextBlock Text="Blue"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource MenuOn}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+
+        <Rectangle Classes="locked" Canvas.Left="153.33" Canvas.Top="353" />
+        <Viewbox Canvas.Left="199" Canvas.Top="415" Width="30" Height="30" Stretch="Fill">
+            <Canvas Width="10" Height="10">
+                <Path Classes="lock" Data="{DynamicResource LockIcon}" RenderOptions.EdgeMode="Aliased" />
+            </Canvas>
+        </Viewbox>
+
+        <Rectangle Classes="locked" Canvas.Left="286.67" Canvas.Top="353" />
+        <Viewbox Canvas.Left="332" Canvas.Top="415" Width="30" Height="30" Stretch="Fill">
+            <Canvas Width="10" Height="10">
+                <Path Classes="lock" Data="{DynamicResource LockIcon}" RenderOptions.EdgeMode="Aliased" />
+            </Canvas>
+        </Viewbox>
+
+        <TextBlock Canvas.Left="20"
+                   Canvas.Top="546"
+                   Width="388"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   Text="More skins are coming later" />
+    </Canvas>
+
+</UserControl>

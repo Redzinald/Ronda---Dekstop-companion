@@ -14,4 +14,8 @@ public static class ClipNames
     public const string StartWalk = "start_walk";
     public const string WalkLoop = "walk_loop";
     public const string StopWalk = "stop_walk";
+    public const string LookTurn = "look_turn";
+    public const string LookLoop = "look_loop";
+    public const string LookBlink = "look_blink";
+    public const string LookBack = "look_back";
 }

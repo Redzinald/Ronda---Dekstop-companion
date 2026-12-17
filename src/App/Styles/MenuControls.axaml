@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <FontFamily x:Key="Figtree">avares://Ronda/Assets/Fonts#Figtree</FontFamily>
+
+    <StreamGeometry x:Key="CloseIcon">M0 0h2v1h-2zM6 0h2v1h-2zM0 1h3v1h-3zM5 1h3v1h-3zM1 2h6v1h-6zM2 3h4v2h-4zM1 5h6v1h-6zM0 6h3v1h-3zM5 6h3v1h-3zM0 7h2v1h-2zM6 7h2v1h-2z</StreamGeometry>
+    <StreamGeometry x:Key="PawIcon">M4 0h2v1h-2zM10 0h2v1h-2zM3 1h4v3h-4zM9 1h4v3h-4zM1 4h2v1h-2zM4 4h2v1h-2zM10 4h2v1h-2zM13 4h2v1h-2zM0 5h4v2h-4zM12 5h4v2h-4zM6 6h4v1h-4zM1 7h2v1h-2zM5 7h6v1h-6zM13 7h2v1h-2zM4 8h8v1h-8zM3 9h10v3h-10zM4 12h3v1h-3zM9 12h3v1h-3z</StreamGeometry>
+    <StreamGeometry x:Key="SlidersIcon">M3 0h2v1h-2zM3 1h2v1h-2zM0 2h12v1h-12zM3 3h2v1h-2zM3 4h2v1h-2zM8 5h2v1h-2zM8 6h2v1h-2zM0 7h12v1h-12zM8 8h2v1h-2zM8 9h2v1h-2z</StreamGeometry>
+    <StreamGeometry x:Key="PlayIcon">M0 0h2v1h-2zM0 1h4v1h-4zM0 2h6v1h-6zM0 3h8v2h-8zM0 5h6v1h-6zM0 6h4v1h-4zM0 7h2v1h-2z</StreamGeometry>
+    <StreamGeometry x:Key="LockIcon">M3 0h4v1h-4zM2 1h2v1h-2zM6 1h2v1h-2zM1 2h2v2h-2zM7 2h2v2h-2zM0 4h10v2h-10zM0 6h4v2h-4zM6 6h4v2h-4zM0 8h10v2h-10z</StreamGeometry>
+
+    <ControlTheme x:Key="MenuButton"
+                  TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource MenuSoft}" />
+        <Setter Property="Foreground" Value="{DynamicResource MenuInk}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_FocusRing"
+                            Margin="-5"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsVisible="False" />
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Background="{TemplateBinding Background}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="RenderTransform" Value="translateY(2px)" />
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^.tab">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+
+        <Style Selector="^.tab:pointerover">
+            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
+        </Style>
+
+        <Style Selector="^.tab:pressed">
+            <Setter Property="RenderTransform" Value="{x:Null}" />
+        </Style>
+
+        <Style Selector="^.tab.selected">
+            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
+
+        <Style Selector="^.page">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+
+        <Style Selector="^.page:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^.page:pressed">
+            <Setter Property="RenderTransform" Value="{x:Null}" />
+        </Style>
+
+        <Style Selector="^.page.selected">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <Style Selector="^.tile">
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+
+        <Style Selector="^.small">
+            <Setter Property="CornerRadius" Value="11" />
+        </Style>
+
+        <Style Selector="^.small.text">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuSwitch"
+                  TargetType="ToggleButton">
+        <Setter Property="Width" Value="50" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Background" Value="{DynamicResource MenuOff}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="14"
+                        Padding="4">
+                    <Ellipse Name="PART_Knob"
+                             Width="20"
+                             Height="20"
+                             HorizontalAlignment="Left"
+                             Fill="{TemplateBinding Foreground}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:checked">
+            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
+
+        <Style Selector="^:checked /template/ Ellipse#PART_Knob">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

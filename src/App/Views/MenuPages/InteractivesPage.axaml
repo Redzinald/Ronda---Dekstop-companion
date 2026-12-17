@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="App.Views.MenuPages.InteractivesPage">
+
+    <Canvas Width="428"
+            Height="634">
+        <Button Classes="tile" AutomationProperties.Name="Feed" Canvas.Left="20" Canvas.Top="302" Width="188" Height="150">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_feed.png" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
+                <TextBlock Text="Feed" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+            </Panel>
+        </Button>
+        <Button Classes="tile" AutomationProperties.Name="Play ball" Canvas.Left="220" Canvas.Top="302" Width="188" Height="150">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_play.png" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
+                <TextBlock Text="Play ball" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+            </Panel>
+        </Button>
+        <Button Classes="tile" AutomationProperties.Name="Pet" Canvas.Left="20" Canvas.Top="464" Width="188" Height="150">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_pet.png" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
+                <TextBlock Text="Pet" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+            </Panel>
+        </Button>
+        <Button Classes="tile" AutomationProperties.Name="Rest" Canvas.Left="220" Canvas.Top="464" Width="188" Height="150">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_rest.png" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
+                <TextBlock Text="Rest" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+            </Panel>
+        </Button>
+    </Canvas>
+
+</UserControl>

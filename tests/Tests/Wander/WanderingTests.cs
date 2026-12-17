@@ -2,6 +2,7 @@ using Core.Animation;
 using Core.DragAndDrop;
 using Core.Energy;
 using Core.Ground;
+using Core.Menu;
 using Core.Pet;
 using Core.Settings;
 using Core.Wander;
@@ -54,6 +55,8 @@ public class WanderingTests
     private readonly CurrentUserSettings _user = new(new FakeSettingsStore(new UserSettings { Energy = EnergyLevel.High }));
     private readonly Turning _turning = new(OneCycleEveryTenSeconds);
     private readonly ClipPlayer _player;
+    private readonly GrabAndDrop _grabAndDrop;
+    private readonly PetMenu _menu;
     private readonly Wandering _wandering;
     private Coordinates _position = new(0, 846);
 
@@ -65,7 +68,9 @@ public class WanderingTests
     public WanderingTests()
     {
         _player = new ClipPlayer(Clips, OneCycleEveryTenSeconds, new Random(1));
-        _wandering = new Wandering(_pet, new WalkPlanner(Clips, new Random(1)), _player, Clips, _turning, OneCycleEveryTenSeconds, _user, _time, new Random(1));
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips, _time, OneCycleEveryTenSeconds);
+        _menu = new PetMenu(_grabAndDrop, _pet, OneCycleEveryTenSeconds);
+        _wandering = new Wandering(_pet, new WalkPlanner(Clips, new Random(1)), _player, Clips, _turning, _menu, OneCycleEveryTenSeconds, _user, _time, new Random(1));
     }
 
     private void ChooseEnergy(EnergyLevel level)
@@ -165,22 +170,79 @@ public class WanderingTests
         WaitUntilStartWalk();
         Frames(6);
         int grabbedAt = _position.X;
-        GrabAndDrop grabAndDrop = new(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips, OneCycleEveryTenSeconds);
 
-        grabAndDrop.Press(new Coordinates(grabbedAt + 90, 900), _position, Window);
-        grabAndDrop.Hold(new Coordinates(grabbedAt + 90, 890), _position, WorkArea, Window);
+        _grabAndDrop.Press(new Coordinates(grabbedAt + 90, 900), _position, Window);
+        _grabAndDrop.Hold(new Coordinates(grabbedAt + 90, 890), _position, WorkArea, Window);
         Frames(20);
         Assert.Equal(PetState.Dragged, _pet.State);
         Assert.Equal(ClipNames.DraggedLoop, _player.CurrentClip);
         Assert.Equal(grabbedAt, _position.X);
 
-        grabAndDrop.Release(_position);
+        _grabAndDrop.Release(_position);
         _time.Advance(TimeSpan.FromSeconds(1));
-        grabAndDrop.FallStep(WorkArea, Window);
+        _grabAndDrop.FallStep(WorkArea, Window);
         Frames(40);
         Assert.Equal(PetState.Idle, _pet.State);
         Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
         Assert.Equal(grabbedAt, _position.X);
+    }
+
+    [Fact]
+    public void DoesNotSetOffWhileTheMenuIsOpen()
+    {
+        _menu.Open();
+
+        Frames(400);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(0, _position.X);
+    }
+
+    [Fact]
+    public void WaitsAgainAfterTheMenuCloses()
+    {
+        Frames(70);
+        _menu.Open();
+        Frames(20);
+        _menu.Close();
+
+        Frames(79);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(1);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
+    public void StopsAfterTheTrotCycleItIsOnWhenTheMenuOpens()
+    {
+        ChooseEnergy(EnergyLevel.Strong);
+        WaitUntilStartWalk();
+        Frames(6);
+        Assert.Equal(ClipNames.WalkLoop, _player.CurrentClip);
+
+        _menu.Open();
+        Frames(16);
+        Assert.Equal(ClipNames.StopWalk, _player.CurrentClip);
+
+        Frames(8);
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+        Assert.Equal(44 * 2, _position.X);
+    }
+
+    [Fact]
+    public void DoesNotStartTheWalkWhenTheMenuOpensBeforeTheFirstStep()
+    {
+        Frames(80);
+        Assert.Equal(PetState.Walk, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+
+        _menu.Open();
+        Frames(IdleFrames + 100);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(0, _position.X);
     }
 
     [Fact]

@@ -35,7 +35,8 @@ public partial class PetWindow : Window
         _cursor = cursor;
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
-        clickThroughWatcher.Start(this);
+        clickThroughWatcher.Watch(this, mouse =>
+            _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, Position.ToCoordinates(), this.Dimensions(), _turning.Facing, _grabAndDrop.IsPressed));
         frameTicker.Start(NextFrame);
     }
 

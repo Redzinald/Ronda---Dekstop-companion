@@ -387,6 +387,69 @@
           28.0
         ]
       ]
+    },
+    "look_turn": {
+      "file": "strips/look_turn.png",
+      "frames": 6,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "look_loop": {
+      "file": "strips/look_loop.png",
+      "frames": 12,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "look_blink": {
+      "file": "strips/look_blink.png",
+      "frames": 12,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "look_back": {
+      "file": "strips/look_back.png",
+      "frames": 5,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   },
   "behavior": {
@@ -440,6 +503,19 @@
       "gravityScreenPxPerSec2": 2200,
       "grabOffsetFadeSec": 0.3
     },
-    "switchRule": "switch clips only after a loop cycle or a clip ends; every clip starts and ends on a rest frame"
+    "switchRule": "switch clips only after a loop cycle or a clip ends; every clip starts and ends on a rest frame",
+    "look": {
+      "when": "the menu is open (a click on him): he stands still and looks at you",
+      "sequence": [
+        "look_turn",
+        "look_loop (look_blink instead of one cycle every 3-6 s)",
+        "look_back",
+        "idle_loop"
+      ],
+      "turn": "look_turn starts on the idle rest pose (head 1 px up) and eases the head round to face you in 6 frames: 30, 20, 11 and 4 degrees, then face-on",
+      "back": "look_back turns the head away again (4, 11, 20, 30 degrees) and its last frame is the exact idle rest frame",
+      "switch": "from idle_loop or idle_blink, look_turn may start at once (it begins on the rest pose); from a fidget it waits for the fidget to end. When the menu closes, look_back may start at once from look_loop or look_blink; during look_turn it waits for the turn to finish.",
+      "walking": "clicked while walking: he finishes with stop_walk, then turns to you"
+    }
   }
 }
