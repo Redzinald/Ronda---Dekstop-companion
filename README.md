@@ -43,7 +43,7 @@ src/
   App/               Avalonia UI: pet window, sprites, tray menu, settings
 tests/
   Tests/             unit tests, same folders as Core
-tools/sprites/       sprite pipeline (Python), not part of the app
+PythonAnimations/    makes the sprites and sounds (Python), not part of the app
 docs/                design notes
 ```
 

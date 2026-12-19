@@ -56,7 +56,7 @@ Ronda/
 │     ├─ App.axaml(.cs)           # tray icon, startup
 │     └─ Program.cs               # composition root: all DI registrations
 ├─ tests/Tests/                   # namespace Tests – same folders as Core
-├─ tools/sprites/                 # Python sprite pipeline, not part of the app
+├─ PythonAnimations/              # Python: makes the sprites and sounds, not part of the app
 └─ docs/                          # state-machine.md, sprite-spec.md, tech-decisions.md
 ```
 
