@@ -1,5 +1,6 @@
 using Core.Animation;
 using Core.Energy;
+using Core.Menu.Scene;
 using Core.Wander;
 
 namespace Core.Settings;
@@ -33,6 +34,12 @@ public record RondaSettings
     public TimeOnly NightEnds { get; init; } = new(7, 0);
 
     public TimeSpan DayNightCheckInterval { get; init; } = TimeSpan.FromMinutes(1);
+
+    public SceneSettings Scene { get; init; } = new();
+
+    public int EnergyHighAbove { get; init; } = 50;
+
+    public int EnergyLowBelow { get; init; } = 20;
 
     public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(62.5);
 

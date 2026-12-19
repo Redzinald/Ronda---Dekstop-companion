@@ -18,6 +18,11 @@ public class DayNightClock(TimeProvider time, RondaSettings settings)
         }
     }
 
+    public void SwitchLook()
+    {
+        Forced = Now() == DayOrNight.Day ? DayOrNight.Night : DayOrNight.Day;
+    }
+
     public DayOrNight Now()
     {
         if (Forced is { } forced)

@@ -32,11 +32,9 @@
                             Width="38"
                             Height="38"
                             AutomationProperties.Name="Play a test bark">
-                        <Viewbox Width="14" Height="14" Stretch="Fill">
-                            <Canvas Width="8" Height="8">
-                                <Path Classes="icon" Data="{DynamicResource PlayIcon}" RenderOptions.EdgeMode="Aliased" />
-                            </Canvas>
-                        </Viewbox>
+                        <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Classes="icon" Data="{DynamicResource PlayIcon}" />
+                        </Canvas>
                     </Button>
                 </Grid>
             </Border>

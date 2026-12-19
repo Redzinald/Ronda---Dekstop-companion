@@ -11,6 +11,7 @@ internal static class NativeMethods
     internal const uint CreateWaitableTimerHighResolution = 0x2;
     internal const uint TimerAllAccess = 0x1F0003;
     internal const uint Infinite = 0xFFFFFFFF;
+    internal const uint SpiGetClientAreaAnimation = 0x1042;
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmFlush();
@@ -38,4 +39,8 @@ internal static class NativeMethods
 
     [DllImport("kernel32.dll")]
     internal static extern uint WaitForSingleObject(nint handle, uint milliseconds);
+
+    [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SystemParametersInfo(uint action, uint parameter, [MarshalAs(UnmanagedType.Bool)] out bool value, uint update);
 }

@@ -34,10 +34,11 @@ Ronda/
 │  │  ├─ Gaming/                  # GamingWatcher
 │  │  ├─ Wander/                  # where and when to walk
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
+│  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures
 │  │  ├─ Sound/                   # SoundChooser: which sound on which frame (cooldowns, versions, pitch)
 │  │  ├─ Settings/                # RondaSettings: every timing, with defaults
-│  │  └─ Interfaces/              # IIdleMonitor, IForegroundAppMonitor, IAutostart, ISecretStore
+│  │  └─ Interfaces/              # IIdleMonitor, IForegroundAppMonitor, IAutostart, ISecretStore, ISystemAnimations
 │  ├─ Platform.Windows/           # namespace Platform.Windows – WindowsIdleMonitor, RegistryAutostart,
 │  │                              # CredentialManagerSecretStore, WindowsSoundOutput (NAudio), NativeMethods
 │  ├─ AI/                         # (later) namespace AI – IChatClient setup, prompt + personality
@@ -48,6 +49,7 @@ Ronda/
 │     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
 │     ├─ Views/                   # PetWindow, MenuWindow, SettingsWindow (.axaml + .cs)
 │     │  └─ MenuPages/            # the menu's pages: Interactives, Sound, Behaviour, Skin
+│     ├─ Controls/                # SceneView: draws the menu's living background in its own Render
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # JsonSettingsStore, AssetFiles, SpriteLoader, SoundLoader
 │     ├─ App.axaml(.cs)           # tray icon, startup

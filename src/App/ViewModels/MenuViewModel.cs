@@ -25,19 +25,24 @@ public partial class MenuViewModel : ObservableObject
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, SceneViewModel scene, RondaSettings settings)
     {
         _menu = menu;
         _navigation = navigation;
         _navigation.Changed += ShowPage;
         _clock = clock;
-        _theme = clock.Now().ToThemeVariant();
+        Scene = scene;
+        DayOrNight look = clock.Now();
+        _theme = look.ToThemeVariant();
+        scene.Show(look);
         clock.ForcedChanged += CheckDayOrNight;
 
         DispatcherTimer timer = new() { Interval = settings.DayNightCheckInterval };
         timer.Tick += (_, _) => CheckDayOrNight();
         timer.Start();
     }
+
+    public SceneViewModel Scene { get; }
 
     public ThemeVariant Theme
     {
@@ -100,6 +105,12 @@ public partial class MenuViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void SwitchDayAndNight()
+    {
+        _clock.SwitchLook();
+    }
+
+    [RelayCommand]
     private void Close()
     {
         _menu.Close();
@@ -128,6 +139,8 @@ public partial class MenuViewModel : ObservableObject
 
     private void CheckDayOrNight()
     {
-        Theme = _clock.Now().ToThemeVariant();
+        DayOrNight look = _clock.Now();
+        Theme = look.ToThemeVariant();
+        Scene.Show(look);
     }
 }

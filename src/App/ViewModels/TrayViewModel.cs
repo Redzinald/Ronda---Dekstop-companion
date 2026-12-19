@@ -6,7 +6,7 @@ using Core.Settings;
 
 namespace App.ViewModels;
 
-public partial class TrayViewModel(CurrentUserSettings user, DayNightClock clock) : ObservableObject
+public partial class TrayViewModel : ObservableObject
 {
 #if DEBUG
     public const bool IsDebugBuild = true;
@@ -14,18 +14,33 @@ public partial class TrayViewModel(CurrentUserSettings user, DayNightClock clock
     public const bool IsDebugBuild = false;
 #endif
 
-    public bool IsMuted => user.Value.IsMuted;
+    private readonly CurrentUserSettings _user;
+    private readonly DayNightClock _clock;
 
-    public bool LooksByTheClock => clock.Forced is null;
+    public TrayViewModel(CurrentUserSettings user, DayNightClock clock)
+    {
+        _user = user;
+        _clock = clock;
+        clock.ForcedChanged += () =>
+        {
+            OnPropertyChanged(nameof(LooksByTheClock));
+            OnPropertyChanged(nameof(LooksLikeDay));
+            OnPropertyChanged(nameof(LooksLikeNight));
+        };
+    }
 
-    public bool LooksLikeDay => clock.Forced == DayOrNight.Day;
+    public bool IsMuted => _user.Value.IsMuted;
 
-    public bool LooksLikeNight => clock.Forced == DayOrNight.Night;
+    public bool LooksByTheClock => _clock.Forced is null;
+
+    public bool LooksLikeDay => _clock.Forced == DayOrNight.Day;
+
+    public bool LooksLikeNight => _clock.Forced == DayOrNight.Night;
 
     [RelayCommand]
     private void ToggleMute()
     {
-        user.Change(user.Value with { IsMuted = !IsMuted });
+        _user.Change(_user.Value with { IsMuted = !IsMuted });
         OnPropertyChanged(nameof(IsMuted));
     }
 
@@ -49,9 +64,6 @@ public partial class TrayViewModel(CurrentUserSettings user, DayNightClock clock
 
     private void ForceLook(DayOrNight? look)
     {
-        clock.Forced = look;
-        OnPropertyChanged(nameof(LooksByTheClock));
-        OnPropertyChanged(nameof(LooksLikeDay));
-        OnPropertyChanged(nameof(LooksLikeNight));
+        _clock.Forced = look;
     }
 }

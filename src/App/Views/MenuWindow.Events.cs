@@ -12,6 +12,13 @@ public partial class MenuWindow
             _menu.Close();
             e.Handled = true;
         }
+#if DEBUG
+        else if (e.Key == Key.T)
+        {
+            _viewModel.SwitchDayAndNightCommand.Execute(null);
+            e.Handled = true;
+        }
+#endif
 
         base.OnKeyDown(e);
     }

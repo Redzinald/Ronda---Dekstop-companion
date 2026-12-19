@@ -58,4 +58,27 @@ public class DayNightClockTests
 
         Assert.Equal(1, changes);
     }
+
+    [Theory]
+    [InlineData(12, DayOrNight.Night)]
+    [InlineData(22, DayOrNight.Day)]
+    public void SwitchesToTheOtherLook(int hour, DayOrNight expected)
+    {
+        SetLocalTime(hour, 0);
+
+        _clock.SwitchLook();
+
+        Assert.Equal(expected, _clock.Now());
+    }
+
+    [Fact]
+    public void SwitchesBackOnTheSecondPress()
+    {
+        SetLocalTime(12, 0);
+
+        _clock.SwitchLook();
+        _clock.SwitchLook();
+
+        Assert.Equal(DayOrNight.Day, _clock.Now());
+    }
 }

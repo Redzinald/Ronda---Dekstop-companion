@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:App.ViewModels"
         xmlns:pages="using:App.Views.MenuPages"
+        xmlns:controls="using:App.Controls"
         xmlns:menu="using:Core.Menu"
         x:Class="App.Views.MenuWindow"
         x:DataType="vm:MenuViewModel"
@@ -43,8 +44,16 @@
         <Style Selector="Path.icon">
             <Setter Property="Fill" Value="{Binding $parent[Button].Foreground}" />
         </Style>
+        <Style Selector="Path.line">
+            <Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}" />
+            <Setter Property="StrokeLineCap" Value="Round" />
+            <Setter Property="StrokeJoin" Value="Round" />
+        </Style>
         <Style Selector="Path.lock">
-            <Setter Property="Fill" Value="{DynamicResource MenuOff}" />
+            <Setter Property="Stroke" Value="{DynamicResource MenuOff}" />
+            <Setter Property="StrokeThickness" Value="2.5" />
+            <Setter Property="StrokeLineCap" Value="Round" />
+            <Setter Property="StrokeJoin" Value="Round" />
         </Style>
         <Style Selector="Rectangle.locked">
             <Setter Property="Width" Value="121.33" />
@@ -112,71 +121,18 @@
                       Fill="{DynamicResource MenuBg}" />
             </Canvas>
 
-            <Canvas Width="428"
-                    Height="236"
-                    Clip="M0,22 A22,22 0 0 1 22,0 L406,0 A22,22 0 0 1 428,22 L428,236 L0,236 Z">
-                <Image Source="/Assets/Menu/sky_day.png" Width="428" Height="216" IsVisible="{DynamicResource MenuIsDay}" />
-                <Image Source="/Assets/Menu/sky_night.png" Width="428" Height="216" IsVisible="{DynamicResource MenuIsNight}" />
-
-                <Image Canvas.Left="155" Canvas.Top="-40" Width="128" Height="128" IsVisible="{DynamicResource MenuIsDay}">
-                    <Image.Source>
-                        <CroppedBitmap Source="/Assets/Menu/sun_day_16f.png" SourceRect="0,0,64,64" />
-                    </Image.Source>
-                </Image>
-                <Image Source="/Assets/Menu/clouds_day.png" Width="428" Height="216" IsVisible="{DynamicResource MenuIsDay}" />
-
-                <Panel IsVisible="{DynamicResource MenuIsNight}">
-                    <Image Width="428" Height="144">
-                        <Image.Source>
-                            <CroppedBitmap Source="/Assets/Menu/stars1_night_6f.png" SourceRect="0,0,214,72" />
-                        </Image.Source>
-                    </Image>
-                    <Image Width="428" Height="144">
-                        <Image.Source>
-                            <CroppedBitmap Source="/Assets/Menu/stars2_night_6f.png" SourceRect="0,0,214,72" />
-                        </Image.Source>
-                    </Image>
-                    <Image Width="428" Height="144">
-                        <Image.Source>
-                            <CroppedBitmap Source="/Assets/Menu/stars3_night_6f.png" SourceRect="0,0,214,72" />
-                        </Image.Source>
-                    </Image>
-                </Panel>
-
-                <Image Source="/Assets/Menu/foreground_day.png" Width="428" Height="236" IsVisible="{DynamicResource MenuIsDay}" />
-                <Image Source="/Assets/Menu/foreground_night.png" Width="428" Height="236" IsVisible="{DynamicResource MenuIsNight}" />
-
-                <Image Source="/Assets/Menu/energy_day.png" Canvas.Left="20" Canvas.Top="152" Width="124" Height="34" IsVisible="{DynamicResource MenuIsDay}" />
-                <Image Source="/Assets/Menu/energy_night.png" Canvas.Left="20" Canvas.Top="152" Width="124" Height="34" IsVisible="{DynamicResource MenuIsNight}" />
-
-                <Image Canvas.Top="152" Width="428" Height="84" IsVisible="{DynamicResource MenuIsDay}">
-                    <Image.Source>
-                        <CroppedBitmap Source="/Assets/Menu/grass_day_24f.png" SourceRect="0,0,214,42" />
-                    </Image.Source>
-                </Image>
-                <Image Canvas.Top="152" Width="428" Height="84" IsVisible="{DynamicResource MenuIsNight}">
-                    <Image.Source>
-                        <CroppedBitmap Source="/Assets/Menu/grass_night_24f.png" SourceRect="0,0,214,42" />
-                    </Image.Source>
-                </Image>
-
-                <Image Canvas.Left="120" Canvas.Top="108" Width="96" Height="52" IsVisible="{DynamicResource MenuIsDay}">
-                    <Image.Source>
-                        <CroppedBitmap Source="/Assets/Menu/butterflies_day_24f.png" SourceRect="0,0,48,26" />
-                    </Image.Source>
-                </Image>
-
-                <Canvas IsVisible="{DynamicResource MenuIsNight}"
-                        Opacity="0.15">
-                    <Image Source="/Assets/Menu/fireflies1_night.png" Canvas.Left="-6" Canvas.Top="110" Width="214" Height="120" />
-                    <Image Source="/Assets/Menu/fireflies1_night.png" Canvas.Left="208" Canvas.Top="110" Width="214" Height="120" />
-                    <Image Source="/Assets/Menu/fireflies2_night.png" Canvas.Left="6" Canvas.Top="102" Width="214" Height="120" />
-                    <Image Source="/Assets/Menu/fireflies2_night.png" Canvas.Left="220" Canvas.Top="102" Width="214" Height="120" />
-                </Canvas>
-
-                <Image Source="/Assets/Menu/sign_day.png" Canvas.Left="12" Width="208" Height="84" IsVisible="{DynamicResource MenuIsDay}" />
-                <Image Source="/Assets/Menu/sign_night.png" Canvas.Left="12" Width="208" Height="84" IsVisible="{DynamicResource MenuIsNight}" />
-            </Canvas>
+            <controls:SceneView Width="428"
+                                Height="236"
+                                Clip="M0,22 A22,22 0 0 1 22,0 L406,0 A22,22 0 0 1 428,22 L428,236 L0,236 Z"
+                                Draws="{Binding Scene.Draws}"
+                                Pictures="{Binding Scene.Pictures}" />
+            <Border Canvas.Left="20"
+                    Canvas.Top="152"
+                    Width="124"
+                    Height="34"
+                    Background="Transparent"
+                    ToolTip.Tip="{Binding Scene.EnergyText}"
+                    AutomationProperties.Name="{Binding Scene.EnergyText}" />
 
             <Button Classes="small"
                     Canvas.Left="378"
@@ -185,11 +141,9 @@
                     Height="38"
                     Command="{Binding CloseCommand}"
                     AutomationProperties.Name="Close">
-                <Viewbox Width="16" Height="16" Stretch="Fill">
-                    <Canvas Width="8" Height="8">
-                        <Path Classes="icon" Data="{StaticResource CloseIcon}" RenderOptions.EdgeMode="Aliased" />
-                    </Canvas>
-                </Viewbox>
+                <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path Classes="line" StrokeThickness="2.5" Data="{StaticResource CloseIcon}" />
+                </Canvas>
             </Button>
 
             <Border Canvas.Left="20"
@@ -212,11 +166,9 @@
                             Spacing="8"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                    <Viewbox Width="20" Height="16" Stretch="Fill">
-                        <Canvas Width="16" Height="13">
-                            <Path Classes="icon" Data="{StaticResource PawIcon}" RenderOptions.EdgeMode="Aliased" />
-                        </Canvas>
-                    </Viewbox>
+                    <Canvas Width="20" Height="18">
+                        <Path Classes="icon" Data="{StaticResource PawIcon}" />
+                    </Canvas>
                     <TextBlock Text="Interactives" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
@@ -234,11 +186,9 @@
                             Spacing="8"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                    <Viewbox Width="18" Height="15" Stretch="Fill">
-                        <Canvas Width="12" Height="10">
-                            <Path Classes="icon" Data="{StaticResource SlidersIcon}" RenderOptions.EdgeMode="Aliased" />
-                        </Canvas>
-                    </Viewbox>
+                    <Canvas Width="20" Height="18">
+                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource SlidersIcon}" />
+                    </Canvas>
                     <TextBlock Text="Options" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>

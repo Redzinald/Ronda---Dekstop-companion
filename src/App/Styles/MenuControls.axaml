@@ -3,11 +3,11 @@
 
     <FontFamily x:Key="Figtree">avares://Ronda/Assets/Fonts#Figtree</FontFamily>
 
-    <StreamGeometry x:Key="CloseIcon">M0 0h2v1h-2zM6 0h2v1h-2zM0 1h3v1h-3zM5 1h3v1h-3zM1 2h6v1h-6zM2 3h4v2h-4zM1 5h6v1h-6zM0 6h3v1h-3zM5 6h3v1h-3zM0 7h2v1h-2zM6 7h2v1h-2z</StreamGeometry>
-    <StreamGeometry x:Key="PawIcon">M4 0h2v1h-2zM10 0h2v1h-2zM3 1h4v3h-4zM9 1h4v3h-4zM1 4h2v1h-2zM4 4h2v1h-2zM10 4h2v1h-2zM13 4h2v1h-2zM0 5h4v2h-4zM12 5h4v2h-4zM6 6h4v1h-4zM1 7h2v1h-2zM5 7h6v1h-6zM13 7h2v1h-2zM4 8h8v1h-8zM3 9h10v3h-10zM4 12h3v1h-3zM9 12h3v1h-3z</StreamGeometry>
-    <StreamGeometry x:Key="SlidersIcon">M3 0h2v1h-2zM3 1h2v1h-2zM0 2h12v1h-12zM3 3h2v1h-2zM3 4h2v1h-2zM8 5h2v1h-2zM8 6h2v1h-2zM0 7h12v1h-12zM8 8h2v1h-2zM8 9h2v1h-2z</StreamGeometry>
-    <StreamGeometry x:Key="PlayIcon">M0 0h2v1h-2zM0 1h4v1h-4zM0 2h6v1h-6zM0 3h8v2h-8zM0 5h6v1h-6zM0 6h4v1h-4zM0 7h2v1h-2z</StreamGeometry>
-    <StreamGeometry x:Key="LockIcon">M3 0h4v1h-4zM2 1h2v1h-2zM6 1h2v1h-2zM1 2h2v2h-2zM7 2h2v2h-2zM0 4h10v2h-10zM0 6h4v2h-4zM6 6h4v2h-4zM0 8h10v2h-10z</StreamGeometry>
+    <StreamGeometry x:Key="CloseIcon">M3 3L13 13M13 3L3 13</StreamGeometry>
+    <StreamGeometry x:Key="PawIcon">M4.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM10.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM.79 8.79a1.9 2.5 -18 1 0 3.61 -1.17a1.9 2.5 -18 1 0 -3.61 1.17zM15.59 7.61a1.9 2.5 18 1 0 3.61 1.17a1.9 2.5 18 1 0 -3.61 -1.17zM10 8.4c-2.6 0-5.4 3.2-5.4 5.9 0 1.7 1.1 2.8 2.6 2.8 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.5 0 2.6-1.1 2.6-2.8 0-2.7-2.8-5.9-5.4-5.9z</StreamGeometry>
+    <StreamGeometry x:Key="SlidersIcon">M1.5 5h3M10 5h8.5M1.5 13h8.5M15.5 13h3M4.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0zM10.4 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0z</StreamGeometry>
+    <StreamGeometry x:Key="PlayIcon">M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z</StreamGeometry>
+    <StreamGeometry x:Key="LockIcon">M7.5 12V8.5a5.5 5.5 0 0 1 11 0V12M6.5 12h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM13 17v3</StreamGeometry>
 
     <ControlTheme x:Key="MenuButton"
                   TargetType="Button">
