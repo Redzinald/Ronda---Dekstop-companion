@@ -17,6 +17,8 @@ public class SpriteLoader
     private readonly Dictionary<string, Bitmap> _strips = [];
     private readonly Dictionary<(string Clip, int Frame), IImage> _frames = [];
     private readonly Dictionary<string, BodyShape[]> _shapes = [];
+    private readonly Dictionary<string, Bitmap> _props = [];
+    private readonly Dictionary<(string File, int Frame), IImage> _propFrames = [];
 
     public IImage FrameOf(string clip, int frame)
     {
@@ -26,6 +28,24 @@ public class SpriteLoader
             int frameSize = strip.PixelSize.Height;
             image = new CroppedBitmap { Source = strip, SourceRect = new PixelRect(frame * frameSize, 0, frameSize, frameSize) };
             _frames[(clip, frame)] = image;
+        }
+
+        return image;
+    }
+
+    public IImage PropFrameOf(string file, int frame, int frameWidth)
+    {
+        if (!_propFrames.TryGetValue((file, frame), out IImage? image))
+        {
+            if (!_props.TryGetValue(file, out Bitmap? strip))
+            {
+                using Stream stream = AssetFiles.Open($"Sprites/props/{file}");
+                strip = new Bitmap(stream);
+                _props[file] = strip;
+            }
+
+            image = new CroppedBitmap { Source = strip, SourceRect = new PixelRect(frame * frameWidth, 0, frameWidth, strip.PixelSize.Height) };
+            _propFrames[(file, frame)] = image;
         }
 
         return image;

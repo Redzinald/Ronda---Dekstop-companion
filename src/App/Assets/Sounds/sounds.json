@@ -164,6 +164,18 @@
         "sound": "hm",
         "chance": 0.4
       }
+    ],
+    "bowl_lands": [
+      {
+        "frame": 3,
+        "sound": "bowl"
+      }
+    ],
+    "eat_loop": [
+      {
+        "frame": 2,
+        "sound": "crunch"
+      }
     ]
   },
   "stateEvents": {

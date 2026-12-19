@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using App.Extensions;
 
+using Core.Feeding;
 using Core.Ground;
 using Core.Menu;
 using Core.Pet;
@@ -20,13 +21,15 @@ public partial class MenuViewModel : ObservableObject
     private readonly PetMenu _menu;
     private readonly MenuNavigation _navigation;
     private readonly DayNightClock _clock;
+    private readonly Feeding _feeding;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
     {
+        _feeding = feeding;
         Options = options;
         _menu = menu;
         _navigation = navigation;
@@ -111,6 +114,13 @@ public partial class MenuViewModel : ObservableObject
     private void SwitchDayAndNight()
     {
         _clock.SwitchLook();
+    }
+
+    [RelayCommand]
+    private void Feed()
+    {
+        _feeding.Serve();
+        _menu.Close();
     }
 
     [RelayCommand]

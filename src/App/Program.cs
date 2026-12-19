@@ -8,6 +8,7 @@ using App.Views;
 
 using Core.Animation;
 using Core.DragAndDrop;
+using Core.Feeding;
 using Core.Ground;
 using Core.Interfaces;
 using Core.Menu;
@@ -70,6 +71,7 @@ sealed class Program
         services.AddSingleton<TickSchedule>();
         services.AddSingleton<WalkPlanner>();
         services.AddSingleton<Wandering>();
+        services.AddSingleton<Feeding>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<SoundLoader>();

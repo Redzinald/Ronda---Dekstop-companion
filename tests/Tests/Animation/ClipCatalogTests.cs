@@ -83,11 +83,37 @@ public class ClipCatalogTests
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
 
-        string[] names = [ClipNames.IdleLoop, ClipNames.IdleBlink, ClipNames.PickUp, ClipNames.DraggedLoop, ClipNames.DraggedBlink, ClipNames.Regrab, ClipNames.FallStart, ClipNames.FallLoop, ClipNames.Land, ClipNames.StartWalk, ClipNames.WalkLoop, ClipNames.StopWalk];
+        string[] names = [ClipNames.IdleLoop, ClipNames.IdleBlink, ClipNames.PickUp, ClipNames.DraggedLoop, ClipNames.DraggedBlink, ClipNames.Regrab, ClipNames.FallStart, ClipNames.FallLoop, ClipNames.Land, ClipNames.StartWalk, ClipNames.WalkLoop, ClipNames.StopWalk, ClipNames.BowlLands, ClipNames.EatStart, ClipNames.EatLoop, ClipNames.LickBowl, ClipNames.PushLoop, ClipNames.PushEnd];
         foreach (string name in names)
         {
             Assert.True(clips.FramesOf(name) > 0, name);
         }
+    }
+
+    [Fact]
+    public void ReadsTheBowlOfTheRealFeedingClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(5, clips.BowlXOf(ClipNames.BowlLands, 0));
+        Assert.Equal(-28, clips.BowlYOf(ClipNames.BowlLands, 0));
+        Assert.Equal(-6, clips.BowlXOf(ClipNames.LickBowl, 6));
+        Assert.Equal(-38, clips.BowlXOf(ClipNames.PushEnd, 5));
+        Assert.Null(clips.BowlXOf(ClipNames.PushEnd, 6));
+        Assert.Equal(0, clips.BiteFrameOf(ClipNames.EatLoop));
+        Assert.Null(clips.BiteFrameOf(ClipNames.LickBowl));
+        Assert.Null(clips.BowlXOf(ClipNames.IdleLoop, 0));
+        Assert.Equal(0, clips.BowlYOf(ClipNames.IdleLoop, 0));
+        Assert.Equal(16, clips.DistanceOf(ClipNames.PushLoop));
+        Assert.Equal(6, clips.FramesOf(ClipNames.EatLoop));
+    }
+
+    [Fact]
+    public void HasTheBowlTopRowOfTheRealFile()
+    {
+        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(SpriteFacts.BowlTopRow, document.RootElement.GetProperty("bowl").GetProperty("top").GetInt32());
     }
 
     [Fact]

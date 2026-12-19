@@ -71,7 +71,7 @@ public partial class MenuWindow : Window
         Screen? screen = Screens.ScreenFromWindow(_pet);
         if (screen is not null)
         {
-            Position = _viewModel.Place(_pet.Position.ToCoordinates(), _pet.Dimensions(), screen.ToSpaceWithoutTaskbar(), _pet.RenderScaling).ToPixelPoint();
+            Position = _viewModel.Place(_pet.DogPosition, _pet.DogDimensions, screen.ToSpaceWithoutTaskbar(), _pet.RenderScaling).ToPixelPoint();
         }
     }
 

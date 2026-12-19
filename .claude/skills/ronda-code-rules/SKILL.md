@@ -33,6 +33,7 @@ Ronda/
 │  │  ├─ Todos/                   # TodoItem, TodoList
 │  │  ├─ Gaming/                  # GamingWatcher
 │  │  ├─ Wander/                  # where and when to walk
+│  │  ├─ Feeding/                 # Feeding: the meal (eat in place, push the bowl off the nearer edge), BowlLook
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures

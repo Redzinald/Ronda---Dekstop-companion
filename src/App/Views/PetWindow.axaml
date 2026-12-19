@@ -12,13 +12,27 @@
         SizeToContent="WidthAndHeight"
         WindowStartupLocation="CenterScreen">
 
-    <Image x:Name="Dog"
-           Width="192"
-           Height="192"
-           RenderOptions.BitmapInterpolationMode="None"
-           Cursor="Hand"
-           PointerPressed="OnDogPressed"
-           PointerReleased="OnDogReleased"
-           PointerCaptureLost="OnDogCaptureLost" />
+    <Canvas Width="352"
+            Height="192"
+            RenderOptions.BitmapInterpolationMode="None">
+        <Image x:Name="BowlBack"
+               Width="48"
+               Height="34"
+               IsVisible="False"
+               IsHitTestVisible="False" />
+        <Image x:Name="Dog"
+               Canvas.Left="80"
+               Width="192"
+               Height="192"
+               Cursor="Hand"
+               PointerPressed="OnDogPressed"
+               PointerReleased="OnDogReleased"
+               PointerCaptureLost="OnDogCaptureLost" />
+        <Image x:Name="BowlFront"
+               Width="48"
+               Height="34"
+               IsVisible="False"
+               IsHitTestVisible="False" />
+    </Canvas>
 
 </Window>

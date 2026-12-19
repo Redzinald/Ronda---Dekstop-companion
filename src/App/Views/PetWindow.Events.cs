@@ -1,7 +1,5 @@
 using Avalonia.Input;
 
-using App.Extensions;
-
 using Core.Pet;
 
 namespace App.Views;
@@ -11,7 +9,7 @@ public partial class PetWindow
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
-        _grabAndDrop.Drop(Position.ToCoordinates());
+        _grabAndDrop.Drop(DogPosition);
         StartMoving();
     }
 
@@ -20,7 +18,7 @@ public partial class PetWindow
         Coordinates? cursor = _cursor.GetPosition();
         if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && cursor is not null)
         {
-            _grabAndDrop.Press(cursor, Position.ToCoordinates(), this.Dimensions());
+            _grabAndDrop.Press(cursor, DogPosition, DogDimensions);
             e.Pointer.Capture(Dog);
             StartMoving();
         }
@@ -33,7 +31,7 @@ public partial class PetWindow
 
     private void OnDogCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        _grabAndDrop.Release(Position.ToCoordinates());
+        _grabAndDrop.Release(DogPosition);
         StartMoving();
     }
 }

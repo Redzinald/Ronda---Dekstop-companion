@@ -60,11 +60,20 @@ public class SoundCatalogTests
     }
 
     [Fact]
+    public void CrunchesOnEveryBite()
+    {
+        SoundCatalog sounds = SoundCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(new SoundCue(2, "crunch"), sounds.CueAt(ClipNames.EatLoop, 2));
+    }
+
+    [Fact]
     public void EverySoundTheSettingsNameIsInTheRealFile()
     {
         SoundCatalog sounds = SoundCatalog.Parse(File.ReadAllText(RealFile));
 
-        foreach (string sound in new RondaSettings().SoundCooldowns.Keys.Append(SoundNames.Whine))
+        RondaSettings settings = new();
+        foreach (string sound in settings.SoundCooldowns.Keys.Concat(settings.SoundLoudness.Keys).Append(SoundNames.Whine))
         {
             Assert.NotEmpty(sounds.FilesOf(sound));
         }

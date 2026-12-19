@@ -2,6 +2,11 @@ namespace Core.Menu;
 
 public class MenuNavigation
 {
+    public MenuNavigation(PetMenu menu)
+    {
+        menu.Opened += () => Show(MenuTab.Interactives);
+    }
+
     public MenuTab Tab { get; private set; } = MenuTab.Interactives;
 
     public OptionsPage OptionsPage { get; private set; } = OptionsPage.Sound;

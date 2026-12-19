@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform;
 
@@ -6,6 +7,8 @@ using App.Services;
 
 using Core.Animation;
 using Core.DragAndDrop;
+using Core.Feeding;
+using Core.Ground;
 using Core.Interfaces;
 using Core.Pet;
 using Core.Wander;
@@ -14,30 +17,56 @@ namespace App.Views;
 
 public partial class PetWindow : Window
 {
+    private const double DogLeft = 80;
+    private const double SpriteScale = 2;
+    private const string BowlBackFile = "bowl_food_back.png";
+    private const string BowlFrontFile = "bowl_food_front.png";
+
     private readonly GrabAndDrop _grabAndDrop;
     private readonly Wandering _wandering;
+    private readonly Feeding _feeding;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
     private readonly IMouseCursor _cursor;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
         _grabAndDrop = grabAndDrop;
         _wandering = wandering;
+        _feeding = feeding;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
         _sprites = sprites;
         _cursor = cursor;
+        BowlFront.Source = _sprites.PropFrameOf(BowlFrontFile, 0, SpriteFacts.BowlWidth);
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
         clickThroughWatcher.Watch(this, mouse =>
-            _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, Position.ToCoordinates(), this.Dimensions(), _turning.Facing, _grabAndDrop.IsPressed));
+            _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
         frameTicker.Start(NextFrame);
+    }
+
+    public Coordinates DogPosition => new(Position.X + DogMargin, Position.Y);
+
+    public DogWindowDimensions DogDimensions
+    {
+        get
+        {
+            PixelSize size = PixelSize.FromSize(new Size(Dog.Width, Dog.Height), RenderScaling);
+            return new(size.Width, size.Height);
+        }
+    }
+
+    private int DogMargin => (int)Math.Round(DogLeft * RenderScaling);
+
+    private void MoveDogTo(Coordinates dog)
+    {
+        Position = new PixelPoint(dog.X - DogMargin, dog.Y);
     }
 
     private void NextFrame()
@@ -45,7 +74,9 @@ public partial class PetWindow : Window
         Screen? screen = Screens.ScreenFromWindow(this);
         if (screen is not null)
         {
-            Position = _wandering.Step(Position.ToCoordinates(), screen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
+            SpaceWithoutTaskbar workArea = screen.ToSpaceWithoutTaskbar();
+            Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
+            MoveDogTo(_wandering.Step(dog, workArea, DogDimensions));
         }
 
         ShowFrame();
@@ -64,7 +95,7 @@ public partial class PetWindow : Window
             Screen? screen = cursor is null ? null : Screens.ScreenFromPoint(cursor.ToPixelPoint()) ?? Screens.ScreenFromWindow(this);
             if (cursor is not null && screen is not null)
             {
-                Position = _grabAndDrop.Hold(cursor, Position.ToCoordinates(), screen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
+                MoveDogTo(_grabAndDrop.Hold(cursor, DogPosition, screen.ToSpaceWithoutTaskbar(), DogDimensions));
                 Dog.ShowFacing(_turning.Facing);
             }
 
@@ -77,7 +108,7 @@ public partial class PetWindow : Window
             return false;
         }
 
-        Position = _grabAndDrop.FallStep(fallScreen.ToSpaceWithoutTaskbar(), this.Dimensions()).ToPixelPoint();
+        MoveDogTo(_grabAndDrop.FallStep(fallScreen.ToSpaceWithoutTaskbar(), DogDimensions));
         return _grabAndDrop.IsFalling;
     }
 
@@ -85,5 +116,26 @@ public partial class PetWindow : Window
     {
         Dog.Source = _sprites.FrameOf(_player.CurrentClip, _player.CurrentFrame);
         Dog.ShowFacing(_turning.Facing);
+        ShowBowl(_feeding.Bowl);
+    }
+
+    private void ShowBowl(BowlLook? bowl)
+    {
+        BowlBack.IsVisible = bowl is not null;
+        BowlFront.IsVisible = bowl is not null;
+        if (bowl is null)
+        {
+            return;
+        }
+
+        double left = DogLeft + (SpriteScale * bowl.LeftInFrame(_turning.Facing));
+        double top = SpriteScale * bowl.Y;
+        BowlBack.Source = _sprites.PropFrameOf(BowlBackFile, bowl.FoodState, SpriteFacts.BowlWidth);
+        foreach (Image layer in new[] { BowlBack, BowlFront })
+        {
+            Canvas.SetLeft(layer, left);
+            Canvas.SetTop(layer, top);
+            layer.ShowFacing(_turning.Facing);
+        }
     }
 }

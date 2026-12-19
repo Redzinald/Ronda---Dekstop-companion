@@ -18,4 +18,10 @@ public static class ClipNames
     public const string LookLoop = "look_loop";
     public const string LookBlink = "look_blink";
     public const string LookBack = "look_back";
+    public const string BowlLands = "bowl_lands";
+    public const string EatStart = "eat_start";
+    public const string EatLoop = "eat_loop";
+    public const string LickBowl = "lick_bowl";
+    public const string PushLoop = "push_loop";
+    public const string PushEnd = "push_end";
 }

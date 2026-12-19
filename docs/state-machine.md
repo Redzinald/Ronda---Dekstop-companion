@@ -9,7 +9,8 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | standing | walk | start_walk → walk_loop → stop_walk | none |
 | standing | bark | bark | alert (!) |
 | standing | happy | play bow | heart |
-| standing | eating | eating (bowl prop) | none |
+| standing | eating (built 2026-12-19, `Feeding`) | bowl_lands → eat_start → eat_loop × 40 → lick_bowl, where he stands | none |
+| standing | pushing the bowl (part of the meal) | push_loop … → push_end, to the nearer edge; can't be grabbed or clicked | none |
 | standing | ball_bow | play bow + ball on the floor | none |
 | standing | ball_carry (fetch) | ball in mouth | none |
 | sitting | sit_focus | sit | timer |
@@ -25,14 +26,14 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Bored after **3 min** without input; sleep after **5 more min**.
 - Wander (built 2026-12-14): how often and how far depends on the energy level the user picks (table in Wandering); never past the screen edge. The wait starts again each time he becomes idle (after a walk or a landing). Where he goes: see Wandering.
 - Walking speed: **2 sprite px a frame at 16 fps** while trotting (32 px/s at 1x). Start and stop ease in and out: start moves 0.5, 0.5, 1, 1, 1.5, 1.5 px; stop moves 1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0 px. Every other clip stays at 8 fps.
-- Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **~8 s**; ball_bow waits **10 s** for a throw.
+- Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites, see Feeding); ball_bow waits **10 s** for a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
 - Gravity (`RondaSettings.Gravity`): **1500 sprite px/s²**, accelerating from a standstill (about 0.75 s from the top of a 1080p screen at 2x). The v0.7 sprite README suggests 2200 screen px/s²; we keep 1500 sprite px/s² (decided 2026-12-05).
 - Press vs. drag (2026-12-17): a press alone doesn't lift him. He's picked up once the pointer moves **2 sprite px** (`DragStartDistance`; 4 screen px at 2x, the same distance Windows uses to start a drag) with the button held. A press released without that, within **250 ms** (`ClickMaxDuration`, from `docs/menu/MENU_SPEC.md`), is a click: it leaves him where he is and opens or closes his menu (built 2026-12-17). A longer press that doesn't move does nothing. Caught mid-air, he's grabbed straight away.
 - Grab: the window stays put where he's picked up, then slides so his scruff is under the cursor over **0.3 s** (`GrabOffsetFade`; the offset fades as e^(−t/0.3 s)). While held, `dragged_blink` replaces one swing every **3–6 swings**. While falling, the window moves **once per screen refresh** (144 times a second on a 144 Hz screen); sprite frames stay at 8 fps.
 - Menu (built 2026-12-17, step 1 of `docs/menu/MENU_SPEC.md`): pops in over **0.32 s** and out over **0.18 s** (`MenuPopIn`, `MenuPopOut`). While it's open he starts no walks. A walk he's on stops at the next step that `stop_walk` can follow without his legs jumping: after `walk_loop` frame 14, 15, 0, 1, 2 or 3 (`StopWalkCanFollowFrames`, changed 2026-12-17), so within 0.6 s and 0.2 s on average, instead of finishing the 1 s trot cycle. Cutting in mid-stride would swap his leg pairs in one frame. If he's still in `start_walk`, `stop_walk` follows it. The wait for the next walk starts again when the menu closes. Starting a drag closes it (`CloseMenuOnDrag`). Night look from **20:00 to 7:00** local time (`NightStarts`, `NightEnds`), checked every minute.
 - Click-through: the cursor is checked every **30 ms** to decide whether his window catches the mouse (only on his body, or while dragged).
-- Sounds (`RondaSettings`, defaults from `sounds.json` v0.8): cooldowns yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, hm 6 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s. He whines once per hold after **6 s** held. Volume **50%** by default (the user's setting), pitch varies by up to **±5%**.
+- Sounds (`RondaSettings`, defaults from `sounds.json` v0.8): cooldowns yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, hm 6 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s. He whines once per hold after **6 s** held. Per-sound loudness (`SoundLoudness`, on top of the user's volume): crunch **0.35**. Volume **50%** by default (the user's setting), pitch varies by up to **±5%**.
 
 ## Ground (decided 2026-12-01)
 - Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.
@@ -59,6 +60,14 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - The window moves by each frame's `movePxPerFrame` as that frame ends, in step with the pictures and not on every screen refresh, so his planted paws don't slide.
 - Grabbing him stops the walk at once; after landing he doesn't finish it.
 
+## Feeding (built 2026-12-19)
+- "Feed" in the menu asks for a meal (`Core/Feeding/Feeding.Serve`) and closes the menu. It's ignored while he eats or pushes the bowl, is held or falls. If he's walking, the meal starts once he's idle again. (Changed 2026-12-19: he used to walk to the edge first; now he eats where he stands.)
+- At the next clean moment (the current idle cycle or fidget ends; if he was looking at you, `look_back` first) the bowl lands where he stands: `bowl_lands` (the bowl drops in front of him), `eat_start`, `eat_loop` × **40** (`FeedBites`; one crumb a loop on `biteOnFrame`, so 40 × 6 frames at 8 fps = **30 s**), `lick_bowl`. As the bowl lands he faces the **nearer** edge of his monitor's usable area, so the bowl is on that side.
+- Then he pushes the bowl all the way to that edge: `push_loop` (2 px a frame, 16 sprite px a second) until his frame is **15 sprite px** or less from the edge (`PushEndWithin`), checked as each loop's last frame starts, then `push_end`: the bowl slides off the screen, and its last frame is the idle rest frame, so he's idle again (`MealDone`). From the middle of a 1920 px screen at 2x that's about 27 s of pushing.
+- He moves by each frame's `movePxPerFrame` as that frame ends, like walking.
+- While eating (state `Feeding`), grabbing him ends the meal at once and the bowl goes away; a click opens the menu. Once the push starts (state `Pushing`, event `PushStarted`), he can't be disturbed: presses, drags and clicks on him are ignored until the bowl is gone (`PetStateMachine.IgnoresTouch`). While he eats or pushes he doesn't wander or turn to look at you; if the menu is still open when the meal ends, he turns to you again.
+- Energy (+10 while eating, `docs/menu/MENU_SPEC.md`) comes later, with the energy meter.
+
 ## Priority (when events clash)
 dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.
 
@@ -69,7 +78,6 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 |---|---|---|---|
 | idle | wander timer, or a target (bowl, ball) | walk | start_walk |
 | walk | arrived / stopped | idle | stop_walk |
-| walk | reached the bowl | eating | stop_walk → head_down |
 | walk | reached the ball | ball_carry | stop_walk → pick_up_ball |
 | idle | no input for 3 min | bored | lie_down |
 | bored | any input | idle | get_up |
@@ -90,13 +98,14 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | bark | ~3 s, or you click him | the state before it | cut, or that posture's clip |
 | idle | petted (click), task done | happy | bow_down |
 | happy | 1.5 s | idle | bow_up |
-| idle | "Feed" in the menu (bowl appears) | walk → eating | start_walk … head_down |
-| eating | bowl empty | idle | head_up |
+| idle | "Feed" in the menu | eating, where he stands | bowl_lands |
+| eating | bowl licked | pushing the bowl (ignores touch) | push_loop |
+| pushing the bowl | bowl pushed off the screen | idle | push_end (ends on the idle rest frame) |
 | idle | "Play" in the menu | ball_bow | bow_down |
 | ball_bow | ball thrown | walk (runs) → ball_carry | jump_up |
 | ball_bow | no throw for 10 s | idle | bow_up |
 | ball_carry | brought back to you | ball_bow | drop_ball → bow_down |
-| any | drag starts | dragged | pick_up (regrab if falling) |
+| any but pushing the bowl | drag starts | dragged | pick_up (regrab if falling) |
 | dragged | dropped | falling | fall_start |
 | falling | reached the ground | idle | land |
 
@@ -112,7 +121,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | crash | tired (sit) → sleep (lie) | to do |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
-| head_down / head_up | standing ⇄ eating | to do |
+| bowl_lands, eat_start / lick_bowl, push_loop, push_end | idle → eating → idle (see Feeding) | done (2026-12-19) |
 | pick_up / regrab / fall_start / land | any → dragged → falling → idle | done (v0.7) |
 | jump_up, pick_up_ball, drop_ball | ball play | to do |
 

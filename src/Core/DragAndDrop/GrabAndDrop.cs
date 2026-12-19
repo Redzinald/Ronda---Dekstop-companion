@@ -20,6 +20,11 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
     public void Press(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window)
     {
+        if (pet.IgnoresTouch)
+        {
+            return;
+        }
+
         _pressedAt = cursor;
         _pressedTime = time.GetTimestamp();
         if (IsFalling)
@@ -32,7 +37,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
     {
         if (!IsHeld)
         {
-            if (!IsPulled(cursor, window))
+            if (pet.IgnoresTouch || !IsPulled(cursor, window))
             {
                 return windowPosition;
             }
@@ -45,7 +50,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
     public void Release(Coordinates windowPosition)
     {
-        bool isClick = IsPressed && !IsHeld && time.GetElapsedTime(_pressedTime) <= settings.ClickMaxDuration;
+        bool isClick = IsPressed && !IsHeld && !pet.IgnoresTouch && time.GetElapsedTime(_pressedTime) <= settings.ClickMaxDuration;
         _pressedAt = null;
         if (IsHeld)
         {

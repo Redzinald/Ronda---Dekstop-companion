@@ -4,17 +4,22 @@ public class PetStateMachine
 {
     public PetState State { get; private set; } = PetState.Idle;
 
+    public bool IgnoresTouch => State == PetState.Pushing;
+
     public event Action<PetState>? Entered;
 
     public void Handle(PetEvent petEvent)
     {
         PetState next = (State, petEvent) switch
         {
-            (_, PetEvent.DragStarted) => PetState.Dragged,
+            (_, PetEvent.DragStarted) when !IgnoresTouch => PetState.Dragged,
             (PetState.Idle or PetState.Dragged, PetEvent.Dropped) => PetState.Falling,
             (PetState.Falling, PetEvent.Landed) => PetState.Idle,
             (PetState.Idle, PetEvent.WanderDue) => PetState.Walk,
             (PetState.Walk, PetEvent.Arrived) => PetState.Idle,
+            (PetState.Idle, PetEvent.FoodServed) => PetState.Feeding,
+            (PetState.Feeding, PetEvent.PushStarted) => PetState.Pushing,
+            (PetState.Pushing, PetEvent.MealDone) => PetState.Idle,
             _ => State,
         };
 

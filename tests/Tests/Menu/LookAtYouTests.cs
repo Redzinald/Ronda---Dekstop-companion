@@ -31,6 +31,7 @@ public class LookAtYouTests
         [ClipNames.DraggedBlink] = new(3, [Scruff, Scruff, Scruff], [94, 94, 94]),
         [ClipNames.FallStart] = new(2),
         [ClipNames.FallLoop] = new(2),
+        [ClipNames.PushEnd] = new(3),
     });
 
     private static readonly RondaSettings Calm = new()
@@ -186,6 +187,24 @@ public class LookAtYouTests
         Assert.NotEqual(ClipNames.LookTurn, player.CurrentClip);
 
         pet.Handle(PetEvent.Arrived);
+        Assert.Equal(ClipNames.LookTurn, player.CurrentClip);
+    }
+
+    [Fact]
+    public void TurnsToYouAgainWhenTheMealEndsWithTheMenuOpen()
+    {
+        (ClipPlayer player, PetMenu menu, _, PetStateMachine pet) = Start(Calm);
+        menu.Open();
+        pet.Handle(PetEvent.FoodServed);
+        pet.Handle(PetEvent.PushStarted);
+        player.Play(ClipNames.PushEnd, ClipNames.IdleLoop);
+        Frames(player, 2);
+        Assert.Equal(ClipNames.PushEnd, player.CurrentClip);
+
+        pet.Handle(PetEvent.MealDone);
+        Assert.Equal(ClipNames.PushEnd, player.CurrentClip);
+
+        Frames(player, 1);
         Assert.Equal(ClipNames.LookTurn, player.CurrentClip);
     }
 

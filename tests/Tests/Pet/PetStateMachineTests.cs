@@ -67,6 +67,72 @@ public class PetStateMachineTests
     }
 
     [Fact]
+    public void EatsWhenFoodIsServedThenPushesTheBowlAndStandsIdleAfterTheMeal()
+    {
+        Handle(PetEvent.FoodServed);
+        Assert.Equal(PetState.Feeding, _pet.State);
+
+        Handle(PetEvent.MealDone);
+        Assert.Equal(PetState.Feeding, _pet.State);
+
+        Handle(PetEvent.PushStarted);
+        Assert.Equal(PetState.Pushing, _pet.State);
+
+        Handle(PetEvent.MealDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void ADragEndsTheMeal()
+    {
+        Handle(PetEvent.FoodServed, PetEvent.DragStarted);
+
+        Assert.Equal(PetState.Dragged, _pet.State);
+    }
+
+    [Fact]
+    public void IgnoresTouchWhilePushingTheBowl()
+    {
+        Handle(PetEvent.FoodServed);
+        Assert.False(_pet.IgnoresTouch);
+
+        Handle(PetEvent.PushStarted, PetEvent.DragStarted, PetEvent.WanderDue);
+
+        Assert.Equal(PetState.Pushing, _pet.State);
+        Assert.True(_pet.IgnoresTouch);
+    }
+
+    [Fact]
+    public void PushesOnlyWhileEating()
+    {
+        Handle(PetEvent.PushStarted);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Theory]
+    [InlineData(PetEvent.WanderDue)]
+    [InlineData(PetEvent.DragStarted)]
+    [InlineData(PetEvent.DragStarted, PetEvent.Dropped)]
+    public void IsServedOnlyWhileIdle(params PetEvent[] before)
+    {
+        Handle(before);
+        PetState state = _pet.State;
+
+        Handle(PetEvent.FoodServed);
+
+        Assert.Equal(state, _pet.State);
+    }
+
+    [Fact]
+    public void DoesNotWanderWhileEating()
+    {
+        Handle(PetEvent.FoodServed, PetEvent.WanderDue, PetEvent.Arrived);
+
+        Assert.Equal(PetState.Feeding, _pet.State);
+    }
+
+    [Fact]
     public void TellsWhichStateItEntersOnlyWhenItChanges()
     {
         List<PetState> entered = [];

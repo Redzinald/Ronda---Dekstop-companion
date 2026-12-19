@@ -152,6 +152,16 @@ public class SoundChooserTests
         Assert.NotNull(_chooser.TestBark());
     }
 
+    [Fact]
+    public void PlaysASoundWithItsOwnLoudnessQuieter()
+    {
+        RondaSettings settings = new() { SoundLoudness = new Dictionary<string, double> { ["land"] = 0.6 } };
+        SoundChooser chooser = new(Sounds, settings, _user, new QuietTimes(_user, _foreground, new FakeMicrophone(), settings, _time), _time, new Random(1));
+
+        Assert.Equal(0.3, chooser.ForFrame(ClipNames.Land, 0)!.Volume, 6);
+        Assert.Equal(0.5, chooser.ForFrame(ClipNames.PickUp, 0)!.Volume, 6);
+    }
+
     [Theory]
     [InlineData(80, 0.8)]
     [InlineData(100, 1.0)]

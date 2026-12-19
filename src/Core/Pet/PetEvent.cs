@@ -7,4 +7,7 @@ public enum PetEvent
     DragStarted,
     Dropped,
     Landed,
+    FoodServed,
+    PushStarted,
+    MealDone,
 }

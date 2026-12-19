@@ -1,10 +1,30 @@
+using Core.Animation;
+using Core.DragAndDrop;
+using Core.Ground;
 using Core.Menu;
+using Core.Pet;
+using Core.Settings;
+
+using Microsoft.Extensions.Time.Testing;
 
 namespace Tests.Menu;
 
 public class MenuNavigationTests
 {
-    private readonly MenuNavigation _navigation = new();
+    private readonly PetMenu _menu;
+    private readonly MenuNavigation _navigation;
+
+    public MenuNavigationTests()
+    {
+        RondaSettings settings = new();
+        FakeTimeProvider time = new();
+        PetStateMachine pet = new();
+        ClipCatalog clips = new(new Dictionary<string, ClipInfo> { [ClipNames.IdleLoop] = new(4) });
+        ClipPlayer player = new(clips, settings, new Random(1));
+        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, clips, time, settings);
+        _menu = new PetMenu(grabAndDrop, pet, settings);
+        _navigation = new MenuNavigation(_menu);
+    }
 
     [Fact]
     public void StartsOnInteractivesWithTheSoundPageReady()
@@ -44,6 +64,32 @@ public class MenuNavigationTests
         _navigation.Show(MenuTab.Options);
 
         Assert.Equal(OptionsPage.Skin, _navigation.OptionsPage);
+    }
+
+    [Fact]
+    public void AlwaysOpensOnInteractives()
+    {
+        _menu.Open();
+        _navigation.Show(MenuTab.Options);
+        _menu.Close();
+
+        _menu.Open();
+
+        Assert.Equal(MenuTab.Interactives, _navigation.Tab);
+    }
+
+    [Fact]
+    public void KeepsTheLastOptionsPageForWhenOptionsIsPickedAgain()
+    {
+        _menu.Open();
+        _navigation.Show(MenuTab.Options);
+        _navigation.Show(OptionsPage.Behaviour);
+        _menu.Close();
+
+        _menu.Open();
+        _navigation.Show(MenuTab.Options);
+
+        Assert.Equal(OptionsPage.Behaviour, _navigation.OptionsPage);
     }
 
     [Fact]

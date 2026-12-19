@@ -451,7 +451,200 @@
         0,
         0
       ]
+    },
+    "bowl_lands": {
+      "file": "strips/bowl_lands.png",
+      "frames": 6,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bowlX": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "bowlY": [
+        -28,
+        -15,
+        -4,
+        0,
+        -1,
+        0
+      ]
+    },
+    "eat_start": {
+      "file": "strips/eat_start.png",
+      "frames": 5,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bowlX": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "bowlY": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "eat_loop": {
+      "file": "strips/eat_loop.png",
+      "frames": 6,
+      "loop": true,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bowlX": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "bowlY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "biteOnFrame": 0
+    },
+    "lick_bowl": {
+      "file": "strips/lick_bowl.png",
+      "frames": 7,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bowlX": [
+        3,
+        1,
+        0,
+        -2,
+        -4,
+        -5,
+        -6
+      ],
+      "bowlY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "push_loop": {
+      "file": "strips/push_loop.png",
+      "frames": 8,
+      "loop": true,
+      "movePxPerFrame": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "bowlX": [
+        -7,
+        -8,
+        -8,
+        -6,
+        -7,
+        -8,
+        -8,
+        -6
+      ],
+      "bowlY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "push_end": {
+      "file": "strips/push_end.png",
+      "frames": 7,
+      "loop": false,
+      "movePxPerFrame": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bowlX": [
+        -9,
+        -16,
+        -23,
+        -29,
+        -34,
+        -38,
+        null
+      ],
+      "bowlY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
+  },
+  "bowl": {
+    "back": "props/bowl_food_back.png",
+    "front": "props/bowl_food_front.png",
+    "width": 24,
+    "height": 17,
+    "foodStates": 41,
+    "top": 76,
+    "draw": "at 2x: bowl back (frame = food state = bites eaten so far), then Ronda, then bowl front. Bowl left edge = bowlX in his 96 px frame, top = top + bowlY. Facing right: mirror the bowl too, x = 96 - bowlX - width. bowlX null: no bowl."
   },
   "behavior": {
     "idle": {
@@ -517,6 +710,15 @@
       "back": "look_back runs the same views the other way: 9 and 20 degrees, the foreshortened side head twice, a last small foreshortening, and its last frame is the exact idle rest frame",
       "switch": "from idle_loop or idle_blink, look_turn may start at once (it begins on the rest pose); from a fidget it waits for the fidget to end. When the menu closes, look_back may start at once from look_loop or look_blink; during look_turn it waits for the turn to finish.",
       "walking": "clicked while walking: he finishes with stop_walk, then turns to you"
-    }
+    },
+    "feed": [
+      "Feed pressed: at the next clean moment (after a fidget or look_back) he faces the nearer screen edge",
+      "walk (start_walk, walk_loop x n, stop_walk) until his frame is about 40 sprite px from that edge; already closer: no walk",
+      "bowl_lands (6 frames): the bowl drops in front of him, he glances down",
+      "eat_start (5) -> eat_loop x 40: each loop takes one crumb on biteOnFrame (food state +1); 40 x 6 frames at 8 fps = 30 s",
+      "lick_bowl (7): licks scoot the bowl forward until his nose rests on its rim",
+      "push_loop (8, moves 2 px a frame) until his frame is 15 sprite px or less from the edge (check at each loop end)",
+      "push_end (7): last shove, the bowl slides 32 px more and leaves the screen; the last frame is the idle rest frame -> idle"
+    ]
   }
 }

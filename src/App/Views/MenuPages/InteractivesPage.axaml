@@ -1,10 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="App.Views.MenuPages.InteractivesPage">
+             xmlns:vm="using:App.ViewModels"
+             x:Class="App.Views.MenuPages.InteractivesPage"
+             x:DataType="vm:MenuViewModel">
 
     <Canvas Width="428"
             Height="634">
-        <Button Classes="tile" AutomationProperties.Name="Feed" Canvas.Left="20" Canvas.Top="302" Width="188" Height="150">
+        <Button Classes="tile" Command="{Binding FeedCommand}" AutomationProperties.Name="Feed" Canvas.Left="20" Canvas.Top="302" Width="188" Height="150">
             <Panel>
                 <Image Source="/Assets/Menu/icon_feed.png" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
                 <TextBlock Text="Feed" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />

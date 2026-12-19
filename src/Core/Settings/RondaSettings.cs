@@ -69,6 +69,10 @@ public record RondaSettings
         [EnergyLevel.VeryLow] = new(TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(4), CyclesMin: 1, CyclesMax: 2),
     };
 
+    public int FeedBites { get; init; } = 40;
+
+    public double PushEndWithin { get; init; } = 15;
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);
@@ -82,6 +86,11 @@ public record RondaSettings
     public TimeSpan QuietRecheckAfter { get; init; } = TimeSpan.FromSeconds(2);
 
     public TimeSpan WhineAfterHeld { get; init; } = TimeSpan.FromSeconds(6);
+
+    public IReadOnlyDictionary<string, double> SoundLoudness { get; init; } = new Dictionary<string, double>
+    {
+        ["crunch"] = 0.35,
+    };
 
     public IReadOnlyDictionary<string, TimeSpan> SoundCooldowns { get; init; } = new Dictionary<string, TimeSpan>
     {

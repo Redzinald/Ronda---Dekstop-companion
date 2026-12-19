@@ -6,4 +6,6 @@ public enum PetState
     Walk,
     Dragged,
     Falling,
+    Feeding,
+    Pushing,
 }

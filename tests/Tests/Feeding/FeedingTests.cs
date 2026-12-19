@@ -1,0 +1,324 @@
+using Core.Animation;
+using Core.Feeding;
+using Core.Ground;
+using Core.Pet;
+using Core.Settings;
+
+using Meal = Core.Feeding.Feeding;
+
+namespace Tests.Feeding;
+
+public class FeedingTests
+{
+    private const int IdleFrames = 4;
+
+    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
+    private static readonly DogWindowDimensions Window = new(192, 192);
+    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
+    private static readonly double?[] Bowl5 = [5, 5, 5, 5, 5, 5, 5, 5];
+
+    private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
+    {
+        [ClipNames.IdleLoop] = new(IdleFrames),
+        [ClipNames.IdleBlink] = new(IdleFrames),
+        [ClipNames.LookLoop] = new(4),
+        [ClipNames.LookBlink] = new(4),
+        [ClipNames.LookBack] = new(3),
+        [ClipNames.PickUp] = new(3),
+        [ClipNames.DraggedLoop] = new(8),
+        [ClipNames.StartWalk] = new(6, Moves: [0.5, 0.5, 1, 1, 1.5, 1.5], Fps: 16),
+        [ClipNames.WalkLoop] = new(16, Moves: [.. Enumerable.Repeat(2.0, 16)], Fps: 16),
+        [ClipNames.StopWalk] = new(8, Moves: [1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0], Fps: 16),
+        [ClipNames.BowlLands] = new(6, BowlX: Bowl5[..6], BowlY: [-28, -15, -4, 0, -1, 0]),
+        [ClipNames.EatStart] = new(5, BowlX: Bowl5[..5], BowlY: [0, 0, 0, 0, 0]),
+        [ClipNames.EatLoop] = new(6, BowlX: Bowl5[..6], BowlY: [0, 0, 0, 0, 0, 0], BiteOnFrame: 0),
+        [ClipNames.LickBowl] = new(7, BowlX: [3, 1, 0, -2, -4, -5, -6], BowlY: [0, 0, 0, 0, 0, 0, 0]),
+        [ClipNames.PushLoop] = new(8, Moves: [.. Enumerable.Repeat(2.0, 8)], BowlX: [-7, -8, -8, -6, -7, -8, -8, -6], BowlY: [0, 0, 0, 0, 0, 0, 0, 0]),
+        [ClipNames.PushEnd] = new(7, Moves: [1, 0, 0, 0, 0, 0, 0], BowlX: [-9, -16, -23, -29, -34, -38, null], BowlY: [0, 0, 0, 0, 0, 0, 0]),
+    });
+
+    private static readonly RondaSettings Quiet = new()
+    {
+        BlinkEveryMin = Never,
+        BlinkEveryMax = Never,
+        FidgetEveryMin = Never,
+        FidgetEveryMax = Never,
+    };
+
+    private readonly PetStateMachine _pet = new();
+    private readonly Turning _turning = new(Quiet);
+    private readonly ClipPlayer _player;
+    private readonly Meal _feeding;
+    private readonly List<string> _started = [];
+    private Coordinates _position = new(300, 846);
+
+    public FeedingTests()
+    {
+        _player = new ClipPlayer(Clips, Quiet, new Random(1));
+        _feeding = new Meal(_pet, _player, Clips, _turning, Quiet);
+        _player.FrameStarted += (clip, frame) =>
+        {
+            if (frame == 0)
+            {
+                _started.Add(clip);
+            }
+        };
+    }
+
+    private void Frames(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            NextFrame();
+        }
+    }
+
+    private void NextFrame()
+    {
+        while (!_player.Tick())
+        {
+        }
+
+        _position = _feeding.Step(_position, WorkArea, Window);
+    }
+
+    private void Until(Func<bool> done)
+    {
+        for (int i = 0; i < 5000 && !done(); i++)
+        {
+            NextFrame();
+        }
+
+        Assert.True(done());
+    }
+
+    private void ServeAndStart()
+    {
+        _feeding.Serve();
+        _position = _feeding.Step(_position, WorkArea, Window);
+    }
+
+    private void EatWholeMeal()
+    {
+        ServeAndStart();
+        Until(() => _pet.State == PetState.Idle);
+    }
+
+    private List<string> MealClips()
+    {
+        return [.. _started.SkipWhile(clip => clip is ClipNames.IdleLoop or ClipNames.IdleBlink).TakeWhile(clip => clip != ClipNames.IdleLoop)];
+    }
+
+    [Theory]
+    [InlineData(300, Facing.Left)]
+    [InlineData(1500, Facing.Right)]
+    public void FacesTheNearerEdge(int x, Facing expected)
+    {
+        _position = new Coordinates(x, 846);
+        _turning.Face(expected == Facing.Left ? Facing.Right : Facing.Left);
+
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.BowlLands);
+
+        Assert.Equal(expected, _turning.Facing);
+    }
+
+    [Fact]
+    public void EatsWhereHeStands()
+    {
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.PushLoop);
+
+        Assert.Equal(300, _position.X);
+        Assert.DoesNotContain(ClipNames.StartWalk, _started);
+    }
+
+    [Fact]
+    public void LandsTheBowlThenEats40BitesThenLicks()
+    {
+        EatWholeMeal();
+
+        List<string> meal = MealClips();
+        List<string> expected = [ClipNames.BowlLands, ClipNames.EatStart, .. Enumerable.Repeat(ClipNames.EatLoop, 40), ClipNames.LickBowl];
+        Assert.Equal(expected, meal.Take(expected.Count));
+    }
+
+    [Fact]
+    public void TakesOneBitePerLoop()
+    {
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.EatStart);
+        Assert.Equal(0, _feeding.Bites);
+
+        Until(() => _player.CurrentClip == ClipNames.EatLoop);
+        Assert.Equal(1, _feeding.Bites);
+
+        Frames(6);
+        Assert.Equal(2, _feeding.Bites);
+
+        Until(() => _player.CurrentClip == ClipNames.LickBowl);
+        Assert.Equal(40, _feeding.Bites);
+        Assert.Equal(40, _feeding.Bowl!.FoodState);
+    }
+
+    [Fact]
+    public void ShowsTheBowlOnlyDuringTheMeal()
+    {
+        ServeAndStart();
+        Assert.Null(_feeding.Bowl);
+
+        Until(() => _player.CurrentClip == ClipNames.BowlLands);
+        Assert.Equal(new BowlLook(5, 76 - 28, 0), _feeding.Bowl);
+        NextFrame();
+        Assert.Equal(new BowlLook(5, 76 - 15, 0), _feeding.Bowl);
+
+        Until(() => _player.CurrentClip == ClipNames.LickBowl);
+        Assert.Equal(new BowlLook(3, 76, 40), _feeding.Bowl);
+
+        Until(() => _player.CurrentClip == ClipNames.PushEnd && _player.CurrentFrame == 5);
+        Assert.Equal(new BowlLook(-38, 76, 40), _feeding.Bowl);
+
+        NextFrame();
+        Assert.Null(_feeding.Bowl);
+    }
+
+    [Theory]
+    [InlineData(300, 9)]
+    [InlineData(100, 3)]
+    [InlineData(1500, 7)]
+    [InlineData(20, 0)]
+    public void PushesTheBowlUntilWithin15PixelsOfTheNearerEdgeThenGivesALastShove(int x, int pushes)
+    {
+        _position = new Coordinates(x, 846);
+
+        EatWholeMeal();
+
+        List<string> meal = MealClips();
+        Assert.Equal(pushes, meal.Count(clip => clip == ClipNames.PushLoop));
+        string[] ending = [ClipNames.LickBowl, .. Enumerable.Repeat(ClipNames.PushLoop, pushes), ClipNames.PushEnd];
+        Assert.Equal(ending, meal.TakeLast(pushes + 2));
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Theory]
+    [InlineData(300, 300 - (2 * ((9 * 16) + 1)))]
+    [InlineData(1500, 1500 + (2 * ((7 * 16) + 1)))]
+    public void EndsAtTheEdgeAfterPushing(int x, int expected)
+    {
+        _position = new Coordinates(x, 846);
+
+        EatWholeMeal();
+
+        Assert.Equal(expected, _position.X);
+    }
+
+    [Fact]
+    public void CannotBeGrabbedOnceHeStartsPushing()
+    {
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.LickBowl);
+        Assert.Equal(PetState.Feeding, _pet.State);
+
+        Until(() => _player.CurrentClip == ClipNames.PushLoop);
+        Assert.Equal(PetState.Pushing, _pet.State);
+        _pet.Handle(PetEvent.DragStarted);
+        Assert.Equal(PetState.Pushing, _pet.State);
+
+        Until(() => _pet.State == PetState.Idle);
+        Assert.Equal(300 - (2 * ((9 * 16) + 1)), _position.X);
+    }
+
+    [Fact]
+    public void GoesBackToIdleClipsAfterTheMeal()
+    {
+        EatWholeMeal();
+
+        NextFrame();
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void ADragEndsTheMealAndTheBowlGoesAway()
+    {
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.EatLoop);
+        Coordinates heldAt = _position;
+
+        _player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
+        _pet.Handle(PetEvent.DragStarted);
+        Frames(20);
+
+        Assert.Equal(0, _feeding.Bites);
+        Assert.Null(_feeding.Bowl);
+        Assert.Equal(heldAt, _position);
+        Assert.DoesNotContain(ClipNames.EatLoop, _started.SkipWhile(clip => clip != ClipNames.PickUp));
+    }
+
+    [Fact]
+    public void IgnoresServeWhileEatingOrHeld()
+    {
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.EatLoop);
+        _feeding.Serve();
+        Until(() => _pet.State == PetState.Pushing);
+        _feeding.Serve();
+        Until(() => _pet.State == PetState.Idle);
+        Frames(40);
+        Assert.Single(_started, ClipNames.BowlLands);
+
+        _pet.Handle(PetEvent.DragStarted);
+        _feeding.Serve();
+        _pet.Handle(PetEvent.Dropped);
+        _pet.Handle(PetEvent.Landed);
+        Frames(40);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void StartsAfterAWalkThatWasAlreadyGoing()
+    {
+        _pet.Handle(PetEvent.WanderDue);
+        ServeAndStart();
+        Frames(10);
+        Assert.Equal(PetState.Walk, _pet.State);
+
+        _pet.Handle(PetEvent.Arrived);
+        NextFrame();
+
+        Assert.Equal(PetState.Feeding, _pet.State);
+    }
+
+    [Fact]
+    public void EatsAWholeMealWithTheRealClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
+        PetStateMachine pet = new();
+        ClipPlayer player = new(clips, Quiet, new Random(1));
+        Meal feeding = new(pet, player, clips, new Turning(Quiet), Quiet);
+        Coordinates position = new(700, 846);
+
+        feeding.Serve();
+        for (int i = 0; i < 5000 && (pet.State != PetState.Idle || i == 0); i++)
+        {
+            position = feeding.Step(position, WorkArea, Window);
+            while (!player.Tick())
+            {
+            }
+        }
+
+        Assert.Equal(PetState.Idle, pet.State);
+        Assert.Equal(40, feeding.Bites);
+        Assert.InRange(position.X, 0, 2 * 15);
+    }
+
+    [Fact]
+    public void TurnsBackFromLookingAtYouFirst()
+    {
+        _player.Play(ClipNames.LookLoop, ClipNames.LookLoop);
+
+        EatWholeMeal();
+
+        string[] expected = [ClipNames.LookBack, ClipNames.BowlLands];
+        Assert.Equal(expected, MealClips().SkipWhile(clip => clip is ClipNames.LookLoop or ClipNames.LookBlink).Take(2));
+    }
+}

@@ -31,6 +31,21 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return clips[clip].Moves?.Sum() ?? 0;
     }
 
+    public double? BowlXOf(string clip, int frame)
+    {
+        return clips[clip].BowlX?[frame];
+    }
+
+    public double BowlYOf(string clip, int frame)
+    {
+        return clips[clip].BowlY?[frame] ?? 0;
+    }
+
+    public int? BiteFrameOf(string clip)
+    {
+        return clips[clip].BiteOnFrame;
+    }
+
     public TimeSpan FrameDurationOf(string clip)
     {
         return TimeSpan.FromSeconds(1 / clips[clip].Fps);
@@ -46,10 +61,13 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
                 clip.Value.Anchor?.Select(point => new SpritePoint(point[0], point[1])).ToList(),
                 clip.Value.LowestRow,
                 clip.Value.MovePxPerFrame,
-                clip.Value.Fps ?? SpriteFacts.Fps)));
+                clip.Value.Fps ?? SpriteFacts.Fps,
+                clip.Value.BowlX,
+                clip.Value.BowlY,
+                clip.Value.BiteOnFrame)));
     }
 
     private sealed record AnimationFile(Dictionary<string, ClipJson> Clips);
 
-    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps);
+    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame);
 }

@@ -156,6 +156,40 @@ public class GrabAndDropTests
     }
 
     [Fact]
+    public void CannotBeGrabbedOrClickedWhilePushingTheBowl()
+    {
+        int clicks = 0;
+        _grabAndDrop.Clicked += () => clicks++;
+        _pet.Handle(PetEvent.FoodServed);
+        _pet.Handle(PetEvent.PushStarted);
+
+        Press(500, 500);
+        Assert.False(_grabAndDrop.IsPressed);
+        Assert.Equal(WindowPosition, Hold(500, 400));
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal(0, clicks);
+        Assert.Equal(PetState.Pushing, _pet.State);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+    }
+
+    [Fact]
+    public void APressFromBeforeThePushCannotGrabOrClickHim()
+    {
+        int clicks = 0;
+        _grabAndDrop.Clicked += () => clicks++;
+        _pet.Handle(PetEvent.FoodServed);
+        Press(500, 500);
+
+        _pet.Handle(PetEvent.PushStarted);
+        Assert.Equal(WindowPosition, Hold(500, 400));
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal(0, clicks);
+        Assert.Equal(PetState.Pushing, _pet.State);
+    }
+
+    [Fact]
     public void CatchingHimMidAirIsNotAClick()
     {
         int clicks = 0;

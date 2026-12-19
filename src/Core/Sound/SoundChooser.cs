@@ -28,7 +28,7 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
         }
 
         _lastPlayedAt[sound] = time.GetTimestamp();
-        return new SoundToPlay(PickVersion(sound), Volume, PickPitch());
+        return new SoundToPlay(PickVersion(sound), Volume * settings.SoundLoudness.GetValueOrDefault(sound, 1), PickPitch());
     }
 
     public SoundToPlay? TestBark()
