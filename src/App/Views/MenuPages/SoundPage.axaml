@@ -40,13 +40,13 @@
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Quiet in fullscreen games" />
-                    <ToggleButton Classes="later" IsChecked="True" AutomationProperties.Name="Quiet in fullscreen games" />
+                    <ToggleButton IsChecked="{Binding Options.QuietInFullscreen}" AutomationProperties.Name="Quiet in fullscreen games" />
                 </Panel>
             </Border>
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Quiet during calls" />
-                    <ToggleButton Classes="later" IsChecked="True" AutomationProperties.Name="Quiet during calls" />
+                    <ToggleButton IsChecked="{Binding Options.QuietDuringCalls}" AutomationProperties.Name="Quiet during calls" />
                 </Panel>
             </Border>
         </StackPanel>

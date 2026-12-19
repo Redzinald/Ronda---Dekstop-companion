@@ -25,6 +25,7 @@ public class Wandering
     private int _startX;
     private double _walked;
     private double _moveWhenFrameEnds;
+    private bool _walksAround;
 
     public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, PetMenu menu, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
     {
@@ -38,7 +39,9 @@ public class Wandering
         _user = user;
         _time = time;
         _random = random;
+        _walksAround = user.Value.WalksAround;
 
+        _user.Changed += FollowWalksAround;
         _pet.Entered += state =>
         {
             if (state == PetState.Idle)
@@ -61,7 +64,7 @@ public class Wandering
     {
         WanderHabit habit = _settings.WanderHabits[_user.Value.Energy];
         TimeSpan wait = habit.EveryMin + ((habit.EveryMax - habit.EveryMin) * _waitShare);
-        if (_pet.State == PetState.Idle && !_menu.IsOpen && _time.GetElapsedTime(_waitingSince) >= wait)
+        if (_pet.State == PetState.Idle && !_menu.IsOpen && _walksAround && _time.GetElapsedTime(_waitingSince) >= wait)
         {
             SetOff(habit, position, workArea, window);
         }
@@ -126,6 +129,24 @@ public class Wandering
         {
             _player.ReplaceNext([]);
             _pet.Handle(PetEvent.Arrived);
+        }
+    }
+
+    private void FollowWalksAround()
+    {
+        if (_user.Value.WalksAround == _walksAround)
+        {
+            return;
+        }
+
+        _walksAround = _user.Value.WalksAround;
+        if (_walksAround)
+        {
+            WaitForNextWalk();
+        }
+        else
+        {
+            StandStill();
         }
     }
 

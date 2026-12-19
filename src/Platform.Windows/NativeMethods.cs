@@ -12,6 +12,10 @@ internal static class NativeMethods
     internal const uint TimerAllAccess = 0x1F0003;
     internal const uint Infinite = 0xFFFFFFFF;
     internal const uint SpiGetClientAreaAnimation = 0x1042;
+    internal const int QunsBusy = 2;
+    internal const int QunsRunningD3dFullScreen = 3;
+    internal const int QunsPresentationMode = 4;
+    internal const uint MonitorDefaultToNull = 0;
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmFlush();
@@ -43,4 +47,30 @@ internal static class NativeMethods
     [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool SystemParametersInfo(uint action, uint parameter, [MarshalAs(UnmanagedType.Bool)] out bool value, uint update);
+
+    [DllImport("shell32.dll")]
+    internal static extern int SHQueryUserNotificationState(out int state);
+
+    [DllImport("user32.dll")]
+    internal static extern nint GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    internal static extern nint GetShellWindow();
+
+    [DllImport("user32.dll")]
+    internal static extern nint GetDesktopWindow();
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetWindowRect(nint window, out NativeRect rect);
+
+    [DllImport("user32.dll")]
+    internal static extern nint MonitorFromWindow(nint window, uint flags);
+
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetMonitorInfo(nint monitor, ref NativeMonitorInfo info);
+
+    [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)]
+    internal static extern int GetClassName(nint window, char[] name, int length);
 }

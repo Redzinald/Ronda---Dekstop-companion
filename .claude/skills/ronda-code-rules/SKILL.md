@@ -38,7 +38,7 @@ Ronda/
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures
 │  │  ├─ Sound/                   # SoundChooser: which sound on which frame (cooldowns, versions, pitch)
 │  │  ├─ Settings/                # RondaSettings: every timing, with defaults
-│  │  └─ Interfaces/              # IIdleMonitor, IForegroundAppMonitor, IAutostart, ISecretStore, ISystemAnimations
+│  │  └─ Interfaces/              # IIdleMonitor, IForegroundApp, IMicrophone, IAutostart, ISecretStore, ISystemAnimations
 │  ├─ Platform.Windows/           # namespace Platform.Windows – WindowsIdleMonitor, RegistryAutostart,
 │  │                              # CredentialManagerSecretStore, WindowsSoundOutput (NAudio), NativeMethods
 │  ├─ AI/                         # (later) namespace AI – IChatClient setup, prompt + personality

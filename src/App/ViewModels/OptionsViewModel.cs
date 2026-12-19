@@ -42,6 +42,24 @@ public partial class OptionsViewModel : ObservableObject
         set => _user.Change(_user.Value with { IsMuted = value });
     }
 
+    public bool QuietInFullscreen
+    {
+        get => _user.Value.QuietInFullscreen;
+        set => _user.Change(_user.Value with { QuietInFullscreen = value });
+    }
+
+    public bool QuietDuringCalls
+    {
+        get => _user.Value.QuietDuringCalls;
+        set => _user.Change(_user.Value with { QuietDuringCalls = value });
+    }
+
+    public bool WalksAround
+    {
+        get => _user.Value.WalksAround;
+        set => _user.Change(_user.Value with { WalksAround = value });
+    }
+
     public bool StartsWithWindows
     {
         get => _user.Value.StartsWithWindows;

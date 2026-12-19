@@ -74,6 +74,7 @@ sealed class Program
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<SoundLoader>();
         services.AddSingleton(_ => SoundCatalog.Parse(AssetFiles.ReadText("Sounds/sounds.json")));
+        services.AddSingleton<QuietTimes>();
         services.AddSingleton<SoundChooser>();
         services.AddSingleton<SoundPlayer>();
         services.AddSingleton<FrameSounds>();
@@ -94,6 +95,8 @@ sealed class Program
             services.AddSingleton<ISoundOutput, WindowsSoundOutput>();
             services.AddSingleton<ISystemAnimations, WindowsSystemAnimations>();
             services.AddSingleton<IAutostart, RegistryAutostart>();
+            services.AddSingleton<IForegroundApp, WindowsForegroundApp>();
+            services.AddSingleton<IMicrophone, WindowsMicrophone>();
         }
 
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true });

@@ -188,6 +188,46 @@ public class WanderingTests
     }
 
     [Fact]
+    public void NeverSetsOffWhenWalkingAroundIsOff()
+    {
+        _user.Change(_user.Value with { WalksAround = false });
+
+        Frames(1000);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(0, _position.X);
+    }
+
+    [Fact]
+    public void StopsAtTheNextCleanStepWhenWalkingAroundIsTurnedOff()
+    {
+        ChooseEnergy(EnergyLevel.Strong);
+        WaitUntilStartWalk();
+        Frames(6 + 16 + 4);
+
+        _user.Change(_user.Value with { WalksAround = false });
+        Frames(11);
+        Assert.Equal(ClipNames.StopWalk, _player.CurrentClip);
+
+        Frames(8 + 1000);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void WaitsAFullRestWhenWalkingAroundIsTurnedBackOn()
+    {
+        _user.Change(_user.Value with { WalksAround = false });
+        Frames(500);
+
+        _user.Change(_user.Value with { WalksAround = true });
+        Frames(79);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(1);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
     public void DoesNotSetOffWhileTheMenuIsOpen()
     {
         _menu.Open();

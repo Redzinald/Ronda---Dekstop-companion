@@ -79,6 +79,8 @@ public record RondaSettings
 
     public double SoundPitchJitter { get; init; } = 0.05;
 
+    public TimeSpan QuietRecheckAfter { get; init; } = TimeSpan.FromSeconds(2);
+
     public TimeSpan WhineAfterHeld { get; init; } = TimeSpan.FromSeconds(6);
 
     public IReadOnlyDictionary<string, TimeSpan> SoundCooldowns { get; init; } = new Dictionary<string, TimeSpan>

@@ -10,5 +10,11 @@ public record UserSettings
 
     public bool IsMuted { get; init; }
 
+    public bool QuietInFullscreen { get; init; } = true;
+
+    public bool QuietDuringCalls { get; init; } = true;
+
+    public bool WalksAround { get; init; } = true;
+
     public bool StartsWithWindows { get; init; } = true;
 }

@@ -3,7 +3,7 @@ using Core.Settings;
 
 namespace Core.Sound;
 
-public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
+public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, QuietTimes quiet, TimeProvider time, Random random)
 {
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];
@@ -17,7 +17,7 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
     public SoundToPlay? ForFrame(string clip, int frame)
     {
         string? sound = SoundFor(clip, frame);
-        if (sound is null || !CanPlay || IsCoolingDown(sound))
+        if (sound is null || !CanPlay || IsCoolingDown(sound) || quiet.IsQuiet)
         {
             return null;
         }

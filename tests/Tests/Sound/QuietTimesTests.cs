@@ -1,0 +1,79 @@
+using Core.Settings;
+using Core.Sound;
+
+using Microsoft.Extensions.Time.Testing;
+
+using Tests.Settings;
+
+namespace Tests.Sound;
+
+public class QuietTimesTests
+{
+    private readonly FakeTimeProvider _time = new();
+    private readonly CurrentUserSettings _user = new(new FakeSettingsStore());
+    private readonly FakeForegroundApp _foreground = new();
+    private readonly FakeMicrophone _microphone = new();
+    private readonly QuietTimes _quiet;
+
+    public QuietTimesTests()
+    {
+        _quiet = new QuietTimes(_user, _foreground, _microphone, new RondaSettings(), _time);
+    }
+
+    [Fact]
+    public void IsNotQuietWhenNothingIsGoingOn()
+    {
+        Assert.False(_quiet.IsQuiet);
+    }
+
+    [Fact]
+    public void IsQuietWhileAFullscreenAppIsInFront()
+    {
+        _foreground.IsFullscreen = true;
+
+        Assert.True(_quiet.IsQuiet);
+    }
+
+    [Fact]
+    public void IsQuietDuringACall()
+    {
+        _microphone.IsInUse = true;
+
+        Assert.True(_quiet.IsQuiet);
+    }
+
+    [Fact]
+    public void IgnoresFullscreenAppsWhenThatSettingIsOff()
+    {
+        _user.Change(_user.Value with { QuietInFullscreen = false });
+        _foreground.IsFullscreen = true;
+
+        Assert.False(_quiet.IsQuiet);
+        Assert.Equal(0, _foreground.Asked);
+    }
+
+    [Fact]
+    public void IgnoresCallsWhenThatSettingIsOff()
+    {
+        _user.Change(_user.Value with { QuietDuringCalls = false });
+        _microphone.IsInUse = true;
+
+        Assert.False(_quiet.IsQuiet);
+        Assert.Equal(0, _microphone.Asked);
+    }
+
+    [Fact]
+    public void AsksWindowsAgainOnlyAfterTwoSeconds()
+    {
+        Assert.False(_quiet.IsQuiet);
+        _microphone.IsInUse = true;
+
+        _time.Advance(TimeSpan.FromSeconds(1.9));
+        Assert.False(_quiet.IsQuiet);
+        Assert.Equal(1, _microphone.Asked);
+
+        _time.Advance(TimeSpan.FromSeconds(0.1));
+        Assert.True(_quiet.IsQuiet);
+        Assert.Equal(2, _microphone.Asked);
+    }
+}

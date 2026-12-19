@@ -28,11 +28,13 @@ public class SoundChooserTests
 
     private readonly FakeTimeProvider _time = new();
     private readonly CurrentUserSettings _user = new(new FakeSettingsStore());
+    private readonly FakeForegroundApp _foreground = new();
     private readonly SoundChooser _chooser;
 
     public SoundChooserTests()
     {
-        _chooser = new SoundChooser(Sounds, new RondaSettings(), _user, _time, new Random(1));
+        RondaSettings settings = new();
+        _chooser = new SoundChooser(Sounds, settings, _user, new QuietTimes(_user, _foreground, new FakeMicrophone(), settings, _time), _time, new Random(1));
     }
 
     [Fact]
@@ -139,6 +141,15 @@ public class SoundChooserTests
         Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
         Assert.Null(_chooser.TestBark());
         Assert.False(_chooser.CanPlay);
+    }
+
+    [Fact]
+    public void KeepsQuietWhileAFullscreenAppIsInFrontButStillPlaysTheTestBark()
+    {
+        _foreground.IsFullscreen = true;
+
+        Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
+        Assert.NotNull(_chooser.TestBark());
     }
 
     [Theory]

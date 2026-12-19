@@ -148,6 +148,10 @@
             <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
         </Style>
 
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+
         <Style Selector="^:checked /template/ Ellipse#PART_Knob">
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
