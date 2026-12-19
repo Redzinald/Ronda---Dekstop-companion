@@ -18,13 +18,10 @@ public class Wandering
     private readonly CurrentUserSettings _user;
     private readonly TimeProvider _time;
     private readonly Random _random;
+    private readonly Stride _stride;
 
     private long _waitingSince;
     private double _waitShare;
-    private Facing _direction;
-    private int _startX;
-    private double _walked;
-    private double _moveWhenFrameEnds;
     private bool _walksAround;
 
     public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, PetMenu menu, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
@@ -39,6 +36,7 @@ public class Wandering
         _user = user;
         _time = time;
         _random = random;
+        _stride = new Stride(clips);
         _walksAround = user.Value.WalksAround;
 
         _user.Changed += FollowWalksAround;
@@ -81,10 +79,7 @@ public class Wandering
             return;
         }
 
-        _direction = plan.Facing;
-        _startX = position.X;
-        _walked = 0;
-        _moveWhenFrameEnds = 0;
+        _stride.Begin(position.X, plan.Facing);
         _player.PlayNext([ClipNames.StartWalk, .. Enumerable.Repeat(ClipNames.WalkLoop, plan.Cycles), ClipNames.StopWalk]);
         _pet.Handle(PetEvent.WanderDue);
     }
@@ -95,18 +90,16 @@ public class Wandering
         int frame = _player.CurrentFrame;
         if (clip == ClipNames.StartWalk)
         {
-            _turning.Face(_direction);
+            _turning.Face(_stride.Direction);
         }
 
-        _walked += _moveWhenFrameEnds;
-        _moveWhenFrameEnds = _clips.MoveOf(clip, frame);
+        _stride.Step(clip, frame);
         if (clip == ClipNames.StopWalk && frame == _clips.FramesOf(clip) - 1)
         {
             _pet.Handle(PetEvent.Arrived);
         }
 
-        int distance = window.ToScreen(_walked);
-        return position with { X = _direction == Facing.Right ? _startX + distance : _startX - distance };
+        return position with { X = _stride.XAfter(_stride.Moved, window) };
     }
 
     private void StandStill()

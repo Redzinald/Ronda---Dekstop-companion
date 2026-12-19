@@ -33,7 +33,7 @@ public partial class App(IServiceProvider services) : Application
             // Debug builds write the Run key only when the switch is flipped, so a dev build never starts with Windows by itself.
             services.GetRequiredService<StartWithWindows>().Apply();
 #endif
-            _ = services.GetRequiredService<LookAtYou>();   // he looks at you while the menu is open
+            _ = services.GetRequiredService<LookAtYou>();
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
             services.GetRequiredService<MenuWindow>().RenderOnceOffScreen();

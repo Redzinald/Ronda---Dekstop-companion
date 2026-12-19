@@ -15,8 +15,6 @@
             <SolidColorBrush x:Key="MenuTrack" Color="#CBDCB3" />
             <SolidColorBrush x:Key="MenuEdge" Color="#B5CB9C" />
             <BoxShadows x:Key="MenuShadow">0 16 36 0 #591E3219</BoxShadows>
-            <x:Boolean x:Key="MenuIsDay">True</x:Boolean>
-            <x:Boolean x:Key="MenuIsNight">False</x:Boolean>
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="Dark">
@@ -32,8 +30,6 @@
             <SolidColorBrush x:Key="MenuTrack" Color="#34457A" />
             <SolidColorBrush x:Key="MenuEdge" Color="#5068A8" />
             <BoxShadows x:Key="MenuShadow">0 16 36 0 #99040814</BoxShadows>
-            <x:Boolean x:Key="MenuIsDay">False</x:Boolean>
-            <x:Boolean x:Key="MenuIsNight">True</x:Boolean>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 

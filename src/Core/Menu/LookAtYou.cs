@@ -39,12 +39,10 @@ public class LookAtYou
         _looking = true;
         if (_player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink)
         {
-            // look_turn starts on the idle rest pose, so he can turn at once
             _player.Play(ClipNames.LookTurn, ClipNames.LookLoop);
         }
         else
         {
-            // a fidget or the end of a walk: turn when it ends
             _player.ReplaceNext([ClipNames.LookTurn], ClipNames.LookLoop);
         }
     }
@@ -64,7 +62,6 @@ public class LookAtYou
 
         if (_player.CurrentClip is ClipNames.LookLoop or ClipNames.LookBlink)
         {
-            // look_back starts on the head pose of the watching loop, so he can turn back at once
             _player.Play(ClipNames.LookBack, ClipNames.IdleLoop);
         }
         else if (_player.CurrentClip == ClipNames.LookTurn)
@@ -73,7 +70,6 @@ public class LookAtYou
         }
         else
         {
-            // closed before he started turning: he never turns
             _player.ReplaceNext([], ClipNames.IdleLoop);
         }
     }

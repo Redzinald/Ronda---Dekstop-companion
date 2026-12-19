@@ -33,18 +33,6 @@ public class PetMenu
 
     public event Action? Closed;
 
-    public void Toggle()
-    {
-        if (IsOpen)
-        {
-            Close();
-        }
-        else
-        {
-            Open();
-        }
-    }
-
     public void Open()
     {
         if (!IsOpen)
@@ -73,5 +61,17 @@ public class PetMenu
         double eased = _settings.MenuPopEasing.Ease(_progress);
         double startScale = _settings.MenuPopStartScale;
         return new PopLook(startScale + ((1 - startScale) * eased), Math.Clamp(eased, 0, 1));
+    }
+
+    private void Toggle()
+    {
+        if (IsOpen)
+        {
+            Close();
+        }
+        else
+        {
+            Open();
+        }
     }
 }

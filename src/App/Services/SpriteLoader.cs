@@ -14,10 +14,9 @@ public class SpriteLoader
     private const int BytesPerPixel = 4;
     private const int AlphaByte = 3;
 
-    private readonly Dictionary<string, Bitmap> _strips = [];
+    private readonly Dictionary<string, Bitmap> _bitmaps = [];
     private readonly Dictionary<(string Clip, int Frame), IImage> _frames = [];
     private readonly Dictionary<string, BodyShape[]> _shapes = [];
-    private readonly Dictionary<string, Bitmap> _props = [];
     private readonly Dictionary<(string File, int Frame), IImage> _propFrames = [];
 
     public IImage FrameOf(string clip, int frame)
@@ -37,13 +36,7 @@ public class SpriteLoader
     {
         if (!_propFrames.TryGetValue((file, frame), out IImage? image))
         {
-            if (!_props.TryGetValue(file, out Bitmap? strip))
-            {
-                using Stream stream = AssetFiles.Open($"Sprites/props/{file}");
-                strip = new Bitmap(stream);
-                _props[file] = strip;
-            }
-
+            Bitmap strip = BitmapAt($"Sprites/props/{file}");
             image = new CroppedBitmap { Source = strip, SourceRect = new PixelRect(frame * frameWidth, 0, frameWidth, strip.PixelSize.Height) };
             _propFrames[(file, frame)] = image;
         }
@@ -64,14 +57,19 @@ public class SpriteLoader
 
     private Bitmap StripOf(string clip)
     {
-        if (!_strips.TryGetValue(clip, out Bitmap? strip))
+        return BitmapAt($"Sprites/strips/{clip}.png");
+    }
+
+    private Bitmap BitmapAt(string path)
+    {
+        if (!_bitmaps.TryGetValue(path, out Bitmap? bitmap))
         {
-            using Stream stream = AssetFiles.Open($"Sprites/strips/{clip}.png");
-            strip = new Bitmap(stream);
-            _strips[clip] = strip;
+            using Stream stream = AssetFiles.Open(path);
+            bitmap = new Bitmap(stream);
+            _bitmaps[path] = bitmap;
         }
 
-        return strip;
+        return bitmap;
     }
 
     private static BodyShape[] ReadShapes(Bitmap strip)

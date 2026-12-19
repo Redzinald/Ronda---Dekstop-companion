@@ -47,23 +47,18 @@ public partial class TrayViewModel : ObservableObject
     [RelayCommand]
     private void FollowTheClock()
     {
-        ForceLook(null);
+        _clock.Forced = null;
     }
 
     [RelayCommand]
     private void ForceDay()
     {
-        ForceLook(DayOrNight.Day);
+        _clock.Forced = DayOrNight.Day;
     }
 
     [RelayCommand]
     private void ForceNight()
     {
-        ForceLook(DayOrNight.Night);
-    }
-
-    private void ForceLook(DayOrNight? look)
-    {
-        _clock.Forced = look;
+        _clock.Forced = DayOrNight.Night;
     }
 }

@@ -36,7 +36,7 @@ Ronda/
 │  │  ├─ Feeding/                 # Feeding: the meal (eat in place, push the bowl off the nearer edge), BowlLook
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
-│  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures
+│  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures; Stride: how far a clip's moves have taken him
 │  │  ├─ Sound/                   # SoundChooser: which sound on which frame (cooldowns, versions, pitch)
 │  │  ├─ Settings/                # RondaSettings: every timing, with defaults
 │  │  └─ Interfaces/              # IIdleMonitor, IForegroundApp, IMicrophone, IAutostart, ISecretStore, ISystemAnimations

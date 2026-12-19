@@ -12,13 +12,10 @@ public class Feeding
     private readonly ClipCatalog _clips;
     private readonly Turning _turning;
     private readonly RondaSettings _settings;
+    private readonly Stride _stride;
 
     private bool _requested;
-    private Facing _direction;
     private bool _faced;
-    private int _startX;
-    private double _moved;
-    private double _moveWhenFrameEnds;
 
     public Feeding(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, RondaSettings settings)
     {
@@ -27,6 +24,7 @@ public class Feeding
         _clips = clips;
         _turning = turning;
         _settings = settings;
+        _stride = new Stride(clips);
 
         _player.FrameStarted += CountBite;
         _pet.Entered += state =>
@@ -52,7 +50,7 @@ public class Feeding
         }
     }
 
-    public double Shift => IsEating && _moved < 0 ? (_direction == Facing.Left ? -_moved : _moved) : 0;
+    public double Shift => IsEating && _stride.Moved < 0 ? (_stride.Direction == Facing.Left ? -_stride.Moved : _stride.Moved) : 0;
 
     private bool IsEating => _pet.State is PetState.Feeding or PetState.Pushing;
 
@@ -78,7 +76,6 @@ public class Feeding
     {
         int leftRoom = position.X - workArea.X;
         int rightRoom = workArea.Right - position.X - window.Width;
-        _direction = leftRoom <= rightRoom ? Facing.Left : Facing.Right;
 
         List<string> meal = [];
         if (_player.CurrentClip is ClipNames.LookTurn or ClipNames.LookLoop or ClipNames.LookBlink)
@@ -92,9 +89,7 @@ public class Feeding
         _requested = false;
         _faced = false;
         Bites = 0;
-        _startX = position.X;
-        _moved = 0;
-        _moveWhenFrameEnds = 0;
+        _stride.Begin(position.X, leftRoom <= rightRoom ? Facing.Left : Facing.Right);
         _pet.Handle(PetEvent.FoodServed);
     }
 
@@ -104,7 +99,7 @@ public class Feeding
         int frame = _player.CurrentFrame;
         if (!_faced && clip == ClipNames.BowlLands)
         {
-            _turning.Face(_direction);
+            _turning.Face(_stride.Direction);
             _faced = true;
         }
 
@@ -113,12 +108,11 @@ public class Feeding
             _pet.Handle(PetEvent.PushStarted);
         }
 
-        _moved += _moveWhenFrameEnds;
-        _moveWhenFrameEnds = _clips.MoveOf(clip, frame);
+        _stride.Step(clip, frame);
         bool lastFrame = frame == _clips.FramesOf(clip) - 1;
         if (lastFrame && clip is ClipNames.LickBowl or ClipNames.PushLoop)
         {
-            bool nearTheEdge = RoomAhead(_moved + _moveWhenFrameEnds, workArea, window) <= _settings.PushEndWithin;
+            bool nearTheEdge = RoomAhead(_stride.MovedWhenFrameEnds, workArea, window) <= _settings.PushEndWithin;
             _player.PlayNext([nearTheEdge ? ClipNames.PushEnd : ClipNames.PushLoop]);
         }
         else if (lastFrame && clip == ClipNames.PushEnd)
@@ -126,20 +120,14 @@ public class Feeding
             _pet.Handle(PetEvent.MealDone);
         }
 
-        return position with { X = XAfter(_moved, window) };
+        return position with { X = _stride.XAfter(_stride.Moved, window) };
     }
 
     private double RoomAhead(double moved, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
-        int x = XAfter(moved, window);
-        int room = _direction == Facing.Left ? x - workArea.X : workArea.Right - x - window.Width;
+        int x = _stride.XAfter(moved, window);
+        int room = _stride.Direction == Facing.Left ? x - workArea.X : workArea.Right - x - window.Width;
         return room / window.Scale;
-    }
-
-    private int XAfter(double moved, DogWindowDimensions window)
-    {
-        int distance = window.ToScreen(moved);
-        return _direction == Facing.Left ? _startX - distance : _startX + distance;
     }
 
     private void CountBite(string clip, int frame)
