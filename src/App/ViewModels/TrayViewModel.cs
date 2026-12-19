@@ -21,6 +21,7 @@ public partial class TrayViewModel : ObservableObject
     {
         _user = user;
         _clock = clock;
+        user.Changed += () => OnPropertyChanged(nameof(IsMuted));
         clock.ForcedChanged += () =>
         {
             OnPropertyChanged(nameof(LooksByTheClock));
@@ -41,7 +42,6 @@ public partial class TrayViewModel : ObservableObject
     private void ToggleMute()
     {
         _user.Change(_user.Value with { IsMuted = !IsMuted });
-        OnPropertyChanged(nameof(IsMuted));
     }
 
     [RelayCommand]

@@ -49,6 +49,7 @@ sealed class Program
         services.AddSingleton<RondaSettings>();
         services.AddSingleton<ISettingsStore, JsonSettingsStore>();
         services.AddSingleton<CurrentUserSettings>();
+        services.AddSingleton<StartWithWindows>();
         services.AddSingleton<PetStateMachine>();
         services.AddSingleton<Turning>();
         services.AddSingleton<Drag>();
@@ -74,7 +75,9 @@ sealed class Program
         services.AddSingleton<SoundLoader>();
         services.AddSingleton(_ => SoundCatalog.Parse(AssetFiles.ReadText("Sounds/sounds.json")));
         services.AddSingleton<SoundChooser>();
+        services.AddSingleton<SoundPlayer>();
         services.AddSingleton<FrameSounds>();
+        services.AddSingleton<OptionsViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<MenuViewModel>();
         services.AddSingleton<MenuWindow>();
@@ -90,6 +93,7 @@ sealed class Program
             services.AddSingleton<IClickThrough, WindowsClickThrough>();
             services.AddSingleton<ISoundOutput, WindowsSoundOutput>();
             services.AddSingleton<ISystemAnimations, WindowsSystemAnimations>();
+            services.AddSingleton<IAutostart, RegistryAutostart>();
         }
 
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true });

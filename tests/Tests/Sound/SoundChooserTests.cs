@@ -17,6 +17,7 @@ public class SoundChooserTests
             ["land"] = ["land_1.wav"],
             ["hm"] = ["hm_1.wav"],
             [SoundNames.Whine] = ["whine_1.wav"],
+            [SoundNames.Bark] = ["bark_1.wav", "bark_2.wav", "bark_3.wav"],
         },
         new Dictionary<string, IReadOnlyList<SoundCue>>
         {
@@ -43,7 +44,7 @@ public class SoundChooserTests
     }
 
     [Fact]
-    public void PlaysAtTheSettingsVolumeWithASmallPitchChange()
+    public void PlaysAtHalfVolumeByDefaultWithASmallPitchChange()
     {
         for (int i = 0; i < 100; i++)
         {
@@ -136,5 +137,47 @@ public class SoundChooserTests
         _user.Change(_user.Value with { IsMuted = true });
 
         Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
+        Assert.Null(_chooser.TestBark());
+        Assert.False(_chooser.CanPlay);
+    }
+
+    [Theory]
+    [InlineData(80, 0.8)]
+    [InlineData(100, 1.0)]
+    [InlineData(5, 0.05)]
+    [InlineData(150, 1.0)]
+    public void PlaysAtTheUsersVolume(int volume, double expected)
+    {
+        _user.Change(_user.Value with { Volume = volume });
+
+        Assert.Equal(expected, _chooser.ForFrame(ClipNames.Land, 0)!.Volume, 6);
+        Assert.Equal(expected, _chooser.TestBark()!.Volume, 6);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-10)]
+    public void PlaysNothingAtZeroVolume(int volume)
+    {
+        _user.Change(_user.Value with { Volume = volume });
+
+        Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
+        Assert.Null(_chooser.TestBark());
+        Assert.False(_chooser.CanPlay);
+    }
+
+    [Fact]
+    public void TestBarkIsARandomBarkEveryTime()
+    {
+        string? last = null;
+        for (int i = 0; i < 30; i++)
+        {
+            SoundToPlay bark = _chooser.TestBark()!;
+
+            Assert.StartsWith("bark_", bark.File);
+            Assert.NotEqual(last, bark.File);
+            Assert.InRange(bark.Pitch, 0.95, 1.05);
+            last = bark.File;
+        }
     }
 }

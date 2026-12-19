@@ -77,8 +77,6 @@ public record RondaSettings
 
     public int DraggedBlinkEverySwingsMax { get; init; } = 6;
 
-    public double SoundVolume { get; init; } = 0.5;
-
     public double SoundPitchJitter { get; init; } = 0.05;
 
     public TimeSpan WhineAfterHeld { get; init; } = TimeSpan.FromSeconds(6);

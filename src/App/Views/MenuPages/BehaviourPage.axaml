@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="App.Views.MenuPages.BehaviourPage">
+             xmlns:vm="using:App.ViewModels"
+             x:Class="App.Views.MenuPages.BehaviourPage"
+             x:DataType="vm:MenuViewModel">
 
     <Canvas Width="428"
             Height="634">
@@ -10,7 +12,7 @@
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Walks around" />
-                    <ToggleButton IsChecked="True" AutomationProperties.Name="Walks around" />
+                    <ToggleButton Classes="later" IsChecked="True" AutomationProperties.Name="Walks around" />
                 </Panel>
             </Border>
             <Border Classes="row">
@@ -27,14 +29,14 @@
                         <Button Classes="small text" Width="38" Height="38" AutomationProperties.Name="More">
                             <TextBlock Text="+" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,2" />
                         </Button>
-                        <ToggleButton IsChecked="True" Margin="4,0,0,0" AutomationProperties.Name="Gaming bark" />
+                        <ToggleButton Classes="later" IsChecked="True" Margin="4,0,0,0" AutomationProperties.Name="Gaming bark" />
                     </StackPanel>
                 </Panel>
             </Border>
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Start with Windows" />
-                    <ToggleButton IsChecked="True" AutomationProperties.Name="Start with Windows" />
+                    <ToggleButton IsChecked="{Binding Options.StartsWithWindows}" AutomationProperties.Name="Start with Windows" />
                 </Panel>
             </Border>
         </StackPanel>

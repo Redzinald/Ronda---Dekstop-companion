@@ -36,4 +36,27 @@ public class CurrentUserSettingsTests
 
         Assert.Equal(0, store.Saves);
     }
+
+    [Fact]
+    public void TellsWhenSomethingChanged()
+    {
+        CurrentUserSettings user = new(new FakeSettingsStore());
+        int changes = 0;
+        user.Changed += () => changes++;
+
+        user.Change(user.Value with { Volume = 70 });
+        user.Change(user.Value with { Volume = 70 });
+
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
+    public void DefaultsMatchTheMenuSpec()
+    {
+        UserSettings defaults = new();
+
+        Assert.Equal(50, defaults.Volume);
+        Assert.False(defaults.IsMuted);
+        Assert.True(defaults.StartsWithWindows);
+    }
 }

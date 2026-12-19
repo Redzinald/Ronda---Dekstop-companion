@@ -25,8 +25,9 @@ public partial class MenuViewModel : ObservableObject
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, SceneViewModel scene, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
     {
+        Options = options;
         _menu = menu;
         _navigation = navigation;
         _navigation.Changed += ShowPage;
@@ -43,6 +44,8 @@ public partial class MenuViewModel : ObservableObject
     }
 
     public SceneViewModel Scene { get; }
+
+    public OptionsViewModel Options { get; }
 
     public ThemeVariant Theme
     {

@@ -10,6 +10,7 @@ using App.ViewModels;
 using App.Views;
 
 using Core.Menu;
+using Core.Settings;
 
 namespace App;
 
@@ -28,6 +29,10 @@ public partial class App(IServiceProvider services) : Application
         {
             DataContext = services.GetRequiredService<TrayViewModel>();
             services.GetRequiredService<FrameSounds>().Start();
+#if !DEBUG
+            // Debug builds write the Run key only when the switch is flipped, so a dev build never starts with Windows by itself.
+            services.GetRequiredService<StartWithWindows>().Apply();
+#endif
             _ = services.GetRequiredService<LookAtYou>();   // he looks at you while the menu is open
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = services.GetRequiredService<PetWindow>();

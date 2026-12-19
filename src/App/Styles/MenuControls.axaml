@@ -55,6 +55,10 @@
             <Setter Property="IsVisible" Value="True" />
         </Style>
 
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+
         <Style Selector="^.tab">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="CornerRadius" Value="12" />
@@ -110,19 +114,34 @@
         <Setter Property="Height" Value="28" />
         <Setter Property="Background" Value="{DynamicResource MenuOff}" />
         <Setter Property="Foreground" Value="White" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}"
-                        CornerRadius="14"
-                        Padding="4">
-                    <Ellipse Name="PART_Knob"
-                             Width="20"
-                             Height="20"
-                             HorizontalAlignment="Left"
-                             Fill="{TemplateBinding Foreground}" />
-                </Border>
+                <Panel>
+                    <Border Name="PART_FocusRing"
+                            Margin="-5"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            CornerRadius="19"
+                            IsVisible="False" />
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="14"
+                            Padding="4">
+                        <Ellipse Name="PART_Knob"
+                                 Width="20"
+                                 Height="20"
+                                 HorizontalAlignment="Left"
+                                 Fill="{TemplateBinding Foreground}" />
+                    </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
 
         <Style Selector="^:checked">
             <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
@@ -131,6 +150,80 @@
 
         <Style Selector="^:checked /template/ Ellipse#PART_Knob">
             <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuSliderBar"
+                  TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="Transparent">
+                    <Border Height="8"
+                            VerticalAlignment="Center"
+                            Background="{TemplateBinding Background}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuSliderKnob"
+                  TargetType="Thumb">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Ellipse Width="24"
+                         Height="24"
+                         Fill="{DynamicResource MenuBg}"
+                         Stroke="{DynamicResource MenuVol}"
+                         StrokeThickness="4" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuSlider"
+                  TargetType="Slider">
+        <Setter Property="Minimum" Value="0" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="SmallChange" Value="5" />
+        <Setter Property="LargeChange" Value="10" />
+        <Setter Property="TickFrequency" Value="1" />
+        <Setter Property="IsSnapToTickEnabled" Value="True" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Height="28">
+                    <Border Name="PART_FocusRing"
+                            Margin="-5"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            CornerRadius="19"
+                            IsVisible="False" />
+                    <Track Name="PART_Track"
+                           Orientation="Horizontal"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_DecreaseButton"
+                                          Theme="{StaticResource MenuSliderBar}"
+                                          Background="{DynamicResource MenuVol}" />
+                        </Track.DecreaseButton>
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_IncreaseButton"
+                                          Theme="{StaticResource MenuSliderBar}"
+                                          Background="{DynamicResource MenuTrack}" />
+                        </Track.IncreaseButton>
+                        <Thumb Name="thumb"
+                               Theme="{StaticResource MenuSliderKnob}" />
+                    </Track>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
     </ControlTheme>
 

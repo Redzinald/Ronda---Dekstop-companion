@@ -4,6 +4,8 @@ namespace Core.Settings;
 
 public class CurrentUserSettings(ISettingsStore store)
 {
+    public event Action? Changed;
+
     public UserSettings Value { get; private set; } = store.Load();
 
     public void Change(UserSettings settings)
@@ -12,6 +14,7 @@ public class CurrentUserSettings(ISettingsStore store)
         {
             Value = settings;
             store.Save(settings);
+            Changed?.Invoke();
         }
     }
 }

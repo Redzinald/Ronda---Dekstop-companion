@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="App.Views.MenuPages.SoundPage">
+             xmlns:vm="using:App.ViewModels"
+             x:Class="App.Views.MenuPages.SoundPage"
+             x:DataType="vm:MenuViewModel">
 
     <Canvas Width="428"
             Height="634">
@@ -10,27 +12,18 @@
             <Border Classes="row">
                 <Grid ColumnDefinitions="Auto,*,44,Auto">
                     <TextBlock Classes="label" Text="Volume" />
-                    <Grid Grid.Column="1"
-                          Margin="8,0"
-                          ColumnDefinitions="*,*"
-                          VerticalAlignment="Center"
-                          AutomationProperties.Name="Volume">
-                        <Border Height="8" Background="{DynamicResource MenuVol}" />
-                        <Border Grid.Column="1" Height="8" Background="{DynamicResource MenuTrack}" />
-                        <Ellipse Grid.ColumnSpan="2"
-                                 Width="24"
-                                 Height="24"
-                                 HorizontalAlignment="Center"
-                                 Fill="{DynamicResource MenuBg}"
-                                 Stroke="{DynamicResource MenuVol}"
-                                 StrokeThickness="4" />
-                    </Grid>
-                    <TextBlock Grid.Column="2" Classes="label" Text="50%" TextAlignment="Right" />
+                    <Slider Grid.Column="1"
+                            Margin="8,0"
+                            VerticalAlignment="Center"
+                            Value="{Binding Options.Volume}"
+                            AutomationProperties.Name="Volume" />
+                    <TextBlock Grid.Column="2" Classes="label" Text="{Binding Options.VolumeText}" TextAlignment="Right" />
                     <Button Grid.Column="3"
                             Classes="small"
                             Margin="8,0,0,0"
                             Width="38"
                             Height="38"
+                            Command="{Binding Options.PlayTestBarkCommand}"
                             AutomationProperties.Name="Play a test bark">
                         <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Path Classes="icon" Data="{DynamicResource PlayIcon}" />
@@ -41,19 +34,19 @@
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Mute" />
-                    <ToggleButton IsChecked="False" AutomationProperties.Name="Mute" />
+                    <ToggleButton IsChecked="{Binding Options.IsMuted}" AutomationProperties.Name="Mute" />
                 </Panel>
             </Border>
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Quiet in fullscreen games" />
-                    <ToggleButton IsChecked="True" AutomationProperties.Name="Quiet in fullscreen games" />
+                    <ToggleButton Classes="later" IsChecked="True" AutomationProperties.Name="Quiet in fullscreen games" />
                 </Panel>
             </Border>
             <Border Classes="row">
                 <Panel>
                     <TextBlock Classes="label" Text="Quiet during calls" />
-                    <ToggleButton IsChecked="True" AutomationProperties.Name="Quiet during calls" />
+                    <ToggleButton Classes="later" IsChecked="True" AutomationProperties.Name="Quiet during calls" />
                 </Panel>
             </Border>
         </StackPanel>

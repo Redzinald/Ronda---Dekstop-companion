@@ -10,10 +10,14 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
     private long _heldSince;
     private bool _whinedThisHold;
 
+    public bool CanPlay => !user.Value.IsMuted && user.Value.Volume > 0;
+
+    private double Volume => Math.Clamp(user.Value.Volume, 0, 100) / 100.0;
+
     public SoundToPlay? ForFrame(string clip, int frame)
     {
         string? sound = SoundFor(clip, frame);
-        if (sound is null || user.Value.IsMuted || IsCoolingDown(sound))
+        if (sound is null || !CanPlay || IsCoolingDown(sound))
         {
             return null;
         }
@@ -24,7 +28,12 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
         }
 
         _lastPlayedAt[sound] = time.GetTimestamp();
-        return new SoundToPlay(PickVersion(sound), settings.SoundVolume, PickPitch());
+        return new SoundToPlay(PickVersion(sound), Volume, PickPitch());
+    }
+
+    public SoundToPlay? TestBark()
+    {
+        return CanPlay ? new SoundToPlay(PickVersion(SoundNames.Bark), Volume, PickPitch()) : null;
     }
 
     private string? SoundFor(string clip, int frame)
