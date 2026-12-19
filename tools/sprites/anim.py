@@ -3,8 +3,10 @@
 Every frame is the v0.4 idle pose re-rendered with small offsets, so legs stay planted and the
 coat texture (anchored to the canvas) never swims.
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image, ImageDraw
 from dog import Layer, compose, spline, rotsprite, W, H
@@ -147,4 +149,4 @@ if __name__ == '__main__':
     t = time.time()
     allf = {n: render(n) for n in SEQ}
     print({n: len(v) for n, v in allf.items()}, round(time.time() - t, 1), 's')
-    np.save('/home/claude/v3/anim_cache.npy', {n: np.stack(v) for n, v in allf.items()}, allow_pickle=True)
+    np.save(HERE + '/anim_cache.npy', {n: np.stack(v) for n, v in allf.items()}, allow_pickle=True)

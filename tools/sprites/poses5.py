@@ -1,6 +1,8 @@
 """v0.5 additions: eating, ball carry, ball play bow, look at camera. Same canvas rules as poses3."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import math
 import numpy as np
 from dog import Layer, compose, spline, SRC, W, H
@@ -131,4 +133,4 @@ if __name__ == '__main__':
     out = Image.new('RGBA', (96 * S * len(names), 96 * S), (162, 204, 130, 255))
     for i, n in enumerate(names):
         out.alpha_composite(Image.fromarray(POSES[n](), 'RGBA').resize((96 * S, 96 * S), Image.NEAREST), (i * 96 * S, 0))
-    out.save('/home/claude/v3/pv5.png'); print(out.size)
+    out.save(HERE + '/pv5.png'); print(out.size)

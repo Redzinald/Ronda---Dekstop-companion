@@ -7,8 +7,10 @@ modes: ground (idle_loop) -> drag (pick_up | regrab -> dragged_loop) -> fall (fa
 - release: fall_start, then fall_loop under gravity; lowest row reaches the floor -> snap row 92 onto it, play land
 - land ends on the idle rest frame -> idle_loop
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, math
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image, ImageDraw
 import anim, fall, grab, walk

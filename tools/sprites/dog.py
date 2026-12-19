@@ -4,11 +4,13 @@ Head, paws and tail are the reference pixels; body and legs are shapes built to 
 (withers 44px, body 49px = 10:9, chest depth 24px, legs 7-9px thick) and textured with patches
 sampled from the reference coat / leg pixels.
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import math, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 from parts import SRC, build                      # noqa: E402
 from rig import rotsprite, darken, C, PAL         # noqa: E402
 from heads import head as head_px                 # noqa: E402

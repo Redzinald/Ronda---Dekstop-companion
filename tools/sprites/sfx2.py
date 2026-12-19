@@ -6,6 +6,8 @@ and closes during a bark), lip radiation, and a short room reverb so it sounds r
 Effects (claw taps, thumps, crunch, bowl, squeaky ball) are modelled as impacts and resonances.
 44.1 kHz, 16-bit mono WAV.
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, os, json
 import numpy as np
 from scipy import signal
@@ -500,4 +502,4 @@ def build(out_dir):
 
 
 if __name__ == '__main__':
-    build(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/v3/sfx_out')
+    build(sys.argv[1] if len(sys.argv) > 1 else HERE + '/sfx_out')

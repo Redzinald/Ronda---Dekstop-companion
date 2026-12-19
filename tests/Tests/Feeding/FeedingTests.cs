@@ -32,7 +32,7 @@ public class FeedingTests
         [ClipNames.BowlLands] = new(6, BowlX: Bowl5[..6], BowlY: [-28, -15, -4, 0, -1, 0]),
         [ClipNames.EatStart] = new(5, BowlX: Bowl5[..5], BowlY: [0, 0, 0, 0, 0]),
         [ClipNames.EatLoop] = new(6, BowlX: Bowl5[..6], BowlY: [0, 0, 0, 0, 0, 0], BiteOnFrame: 0),
-        [ClipNames.LickBowl] = new(7, BowlX: [3, 1, 0, -2, -4, -5, -6], BowlY: [0, 0, 0, 0, 0, 0, 0]),
+        [ClipNames.LickBowl] = new(12, Moves: [0, 0, 0, 0, 0, 0, -2, -2, -2, -2, -2, -2], BowlX: [5, 5, 5, 5, 5, 5, 5, 3, 1, -1, -3, -5], BowlY: [.. Enumerable.Repeat(0.0, 12)]),
         [ClipNames.PushLoop] = new(8, Moves: [.. Enumerable.Repeat(2.0, 8)], BowlX: [-7, -8, -8, -6, -7, -8, -8, -6], BowlY: [0, 0, 0, 0, 0, 0, 0, 0]),
         [ClipNames.PushEnd] = new(7, Moves: [1, 0, 0, 0, 0, 0, 0], BowlX: [-9, -16, -23, -29, -34, -38, null], BowlY: [0, 0, 0, 0, 0, 0, 0]),
     });
@@ -127,10 +127,33 @@ public class FeedingTests
     public void EatsWhereHeStands()
     {
         ServeAndStart();
-        Until(() => _player.CurrentClip == ClipNames.PushLoop);
+        Until(() => _player.CurrentClip == ClipNames.LickBowl);
 
         Assert.Equal(300, _position.X);
         Assert.DoesNotContain(ClipNames.StartWalk, _started);
+    }
+
+    [Theory]
+    [InlineData(300, 24)]
+    [InlineData(1500, -24)]
+    public void KeepsHisWindowStillWhileHeBacksUpToTheBowl(int x, int backedUp)
+    {
+        _position = new Coordinates(x, 846);
+        ServeAndStart();
+        Until(() => _player.CurrentClip == ClipNames.LickBowl);
+
+        List<int> drawn = [];
+        while (_player.CurrentClip != ClipNames.PushLoop || _feeding.Shift != 0)
+        {
+            NextFrame();
+            Assert.Equal(x, _position.X - Window.ToScreen(_feeding.Shift));
+            drawn.Add(_position.X - x);
+        }
+
+        Assert.Equal(backedUp, drawn.MaxBy(Math.Abs));
+        NextFrame();
+        Assert.Equal(0, _feeding.Shift);
+        Assert.NotEqual(x, _position.X);
     }
 
     [Fact]
@@ -173,7 +196,7 @@ public class FeedingTests
         Assert.Equal(new BowlLook(5, 76 - 15, 0), _feeding.Bowl);
 
         Until(() => _player.CurrentClip == ClipNames.LickBowl);
-        Assert.Equal(new BowlLook(3, 76, 40), _feeding.Bowl);
+        Assert.Equal(new BowlLook(5, 76, 40), _feeding.Bowl);
 
         Until(() => _player.CurrentClip == ClipNames.PushEnd && _player.CurrentFrame == 5);
         Assert.Equal(new BowlLook(-38, 76, 40), _feeding.Bowl);
@@ -183,10 +206,10 @@ public class FeedingTests
     }
 
     [Theory]
-    [InlineData(300, 9)]
+    [InlineData(300, 10)]
     [InlineData(100, 3)]
     [InlineData(1500, 7)]
-    [InlineData(20, 0)]
+    [InlineData(20, 1)]
     public void PushesTheBowlUntilWithin15PixelsOfTheNearerEdgeThenGivesALastShove(int x, int pushes)
     {
         _position = new Coordinates(x, 846);
@@ -201,8 +224,8 @@ public class FeedingTests
     }
 
     [Theory]
-    [InlineData(300, 300 - (2 * ((9 * 16) + 1)))]
-    [InlineData(1500, 1500 + (2 * ((7 * 16) + 1)))]
+    [InlineData(300, 300 - (2 * ((10 * 16) - 12 + 1)))]
+    [InlineData(1500, 1500 + (2 * ((7 * 16) - 12 + 1)))]
     public void EndsAtTheEdgeAfterPushing(int x, int expected)
     {
         _position = new Coordinates(x, 846);
@@ -225,7 +248,7 @@ public class FeedingTests
         Assert.Equal(PetState.Pushing, _pet.State);
 
         Until(() => _pet.State == PetState.Idle);
-        Assert.Equal(300 - (2 * ((9 * 16) + 1)), _position.X);
+        Assert.Equal(300 - (2 * ((10 * 16) - 12 + 1)), _position.X);
     }
 
     [Fact]

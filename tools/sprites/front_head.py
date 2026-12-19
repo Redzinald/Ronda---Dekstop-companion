@@ -1,13 +1,15 @@
 """Front-facing Ronda head (looking at the camera), built in the reference's palette and pixel style.
 Left half is drawn by hand, the right half is its mirror; ears are the reference's near-ear pixels."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
-sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from rig import C            # palette letters -> RGBA
 from parts import SRC
 import string
 
-LAB = np.load('/home/claude/v2/lab.npy')
+LAB = np.load(HERE + '/lab.npy')
 CH = string.ascii_lowercase + string.ascii_uppercase
 
 FW, FH = 27, 29              # face grid; centre column 13
@@ -90,4 +92,4 @@ if __name__ == '__main__':
     out = Image.new('RGBA', (FW * S * 2 + 20, FH * S), (162, 204, 130, 255))
     for i, m in enumerate(['closed', 'tongue']):
         out.alpha_composite(Image.fromarray(build(m), 'RGBA').resize((FW * S, FH * S), Image.NEAREST), (i * (FW * S + 20), 0))
-    out.save('/home/claude/v3/front_head.png')
+    out.save(HERE + '/front_head.png')

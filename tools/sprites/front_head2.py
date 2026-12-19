@@ -1,8 +1,10 @@
 """Front-facing Ronda head v2 (longer muzzle, big nose low on it, dog lips instead of a cat-style w mouth): same layout idea as v1 but every area is filled with speckle sampled from
 the matching area of the reference head (mask, blaze, muzzle, cheek), so it matches the art style.
 Region codes: # mask, + blaze, % tan, = muzzle, - muzzle side shade, @ outline; letters = exact palette pixels."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
-sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from rig import C, darken
 from parts import SRC
@@ -114,4 +116,4 @@ if __name__ == '__main__':
     out = Image.new('RGBA', (FW * S * 3 + 40, 29 * S), (162, 204, 130, 255))
     for i, a in enumerate(ims):
         out.alpha_composite(Image.fromarray(a, 'RGBA').resize((a.shape[1] * S, a.shape[0] * S), Image.NEAREST), (i * (FW * S + 20), 0))
-    out.save('/home/claude/v3/front_head2.png')
+    out.save(HERE + '/front_head2.png')

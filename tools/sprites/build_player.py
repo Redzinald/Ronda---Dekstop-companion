@@ -1,6 +1,8 @@
 """Fill player_template.html with every clip strip (idle, walk, drag and drop) -> ronda_idle_player.html"""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import base64, io, json, sys
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image
 import anim, walk, fall, grab, sfx_map, subprocess, os, glob
@@ -25,7 +27,7 @@ for n, fr in clips.items():
         spec[n]['low'] = [fall.lowest_row(f) for f in fr]      # lowest opaque row: floor contact / clamp
     if n in grab.SEQ:
         spec[n]['anchor'] = [list(a) for a in grab.anchors(n)]  # scruff pixel kept under the pointer
-SFX_DIR = '/home/claude/v3/sfx_out'
+SFX_DIR = HERE + '/sfx_out'
 
 
 def mp3_url(wav):
@@ -40,11 +42,11 @@ for path in sorted(glob.glob(f'{SFX_DIR}/*.wav')):
     sfx.setdefault(name, []).append(mp3_url(path))
 sfx_ev = {c: [dict(frame=f, sound=s, **({} if p == 1.0 else {'chance': p})) for f, s, p in ev] for c, ev in sfx_map.CLIP_EVENTS.items()}
 sfx_ui = {'voice': [[n, *sfx_map.LABELS[n]] for n in sfx_map.VOICE], 'effects': [[n, *sfx_map.LABELS[n]] for n in sfx_map.EFFECTS]}
-html = open('/home/claude/v3/player_template.html').read()
+html = open(HERE + '/player_template.html').read()
 html = html.replace('__SFXEV__', json.dumps(sfx_ev)).replace('__SFXUI__', json.dumps(sfx_ui)).replace('__SFXCD__', json.dumps(sfx_map.COOLDOWN))
 html = html.replace('__SFX__', json.dumps(sfx))
 html = html.replace('__SPRITES__', json.dumps({n: data_url(f) for n, f in clips.items()}))
 html = html.replace('__SPEC__', json.dumps(spec))
-open('/home/claude/v3/ronda_idle_player.html', 'w').write(html)
+open(HERE + '/ronda_idle_player.html', 'w').write(html)
 print('clips', {n: s['frames'] for n, s in spec.items()})
 print('low', {n: s['low'] for n, s in spec.items() if 'low' in s}, 'bytes', len(html))

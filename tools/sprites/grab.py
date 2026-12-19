@@ -8,8 +8,10 @@
 Every frame has an ANCHOR: the scruff pixel the app keeps under the cursor (dangle frames all use (47, 28)).
 Frames drawn from the standing body reuse fall.frame (body pitch + paws in world space).
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, math
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from dog import Layer, compose, spline, rot
 import poses3 as P
@@ -157,5 +159,5 @@ if __name__ == '__main__':
             d.ellipse([ax - 4, ay - 4, ax + 4, ay + 4], outline=(230, 30, 40), width=2)
             ys, xs = np.nonzero(f[..., 3])
             d.text((x + 6, 96 * S + 3), f'{i} anchor={a} x{xs.min()}-{xs.max()} y{ys.min()}-{ys.max()}', fill=(0, 0, 0))
-        out.save(f'/home/claude/v3/cs_{name}.png')
+        out.save(f'{HERE}/cs_{name}.png')
         print(name, len(fr), an)

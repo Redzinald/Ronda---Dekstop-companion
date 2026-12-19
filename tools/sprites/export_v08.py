@@ -1,5 +1,7 @@
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import json, os, shutil, sys
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import poses3, poses5, anim, walk, fall, grab, sfx2, sfx_map
@@ -8,8 +10,8 @@ from props import BOWL_IMG, BALL_IMG
 from emotes import EMOTES
 
 FS = 96
-OUT = '/home/claude/out10/ronda_v0.8'
-shutil.rmtree('/home/claude/out10', ignore_errors=True)
+OUT = HERE + '/out/ronda_v0.8'
+shutil.rmtree(HERE + '/out', ignore_errors=True)
 for d in ('states', 'states@2x', 'props', 'emotes', 'anim/strips', 'anim/gifs', 'src'):
     os.makedirs(f'{OUT}/{d}', exist_ok=True)
 
@@ -83,11 +85,11 @@ for n in ('fall_start', 'fall_loop') + tuple(grab.SEQ):
 for n in grab.SEQ:
     spec['clips'][n]['anchor'] = [list(a) for a in grab.anchors(n)]
 json.dump(spec, open(f'{OUT}/anim/ronda_anim.json', 'w'), indent=2)
-subprocess.run([sys.executable, '/home/claude/v3/make_grab_gifs.py', f'{OUT}/anim/gifs'], check=True)
+subprocess.run([sys.executable, HERE + '/make_grab_gifs.py', f'{OUT}/anim/gifs'], check=True)
 # ---------------- sounds: WAVs, the event map, and the demo video with sound
 sfx_files = sfx2.build(f'{OUT}/sfx')
 json.dump(sfx_map.as_json(sfx_files), open(f'{OUT}/sfx/sounds.json', 'w'), indent=2)
-subprocess.run([sys.executable, '/home/claude/v3/make_sound_video.py', f'{OUT}/anim/ronda_sounds_demo.mp4'], check=True)
+subprocess.run([sys.executable, HERE + '/make_sound_video.py', f'{OUT}/anim/ronda_sounds_demo.mp4'], check=True)
 
 # ---------------- GIFs (exact palette, 8 fps, walk clips 16 fps)
 BG = (162, 204, 130)
@@ -125,9 +127,9 @@ print('walk demo distance', dist, 'px; frames', len(seq))
 for f in ('dog.py', 'poses3.py', 'poses5.py', 'front_head.py', 'front_head2.py', 'props.py', 'anim.py', 'walk.py', 'fall.py',
           'grab.py', 'sim.py', 'make_grab_gifs.py', 'build_player.py', 'player_template.html', 'sfx2.py', 'sfx_map.py',
           'make_sound_video.py', 'export_v08.py', 'README_v08.md'):
-    shutil.copy(f'/home/claude/v3/{f}', f'{OUT}/src/{f}')
+    shutil.copy(f'{HERE}/{f}', f'{OUT}/src/{f}')
 for f in ('parts.py', 'rig.py', 'heads.py', 'emotes.py', 'pix_emote.py', 'nat.png', 'pal30.npy'):
-    shutil.copy(f'/home/claude/v2/{f}', f'{OUT}/src/{f}')
+    shutil.copy(f'{HERE}/{f}', f'{OUT}/src/{f}')
 
 # ---------------- states board
 S = 3
@@ -149,5 +151,5 @@ for i, n in enumerate(names):
         board.alpha_composite(emotes[em].resize((20 * S, 20 * S), Image.NEAREST), (cx + pos[0] * S, cy + pos[1] * S))
     d.text((cx + 4, cy + cw + 6), n, font=f_name, fill=(235, 238, 240))
     d.text((cx + 4, cy + cw + 28), STATES[n][3], font=f_trig, fill=(160, 168, 176))
-board.save('/home/claude/out10/ronda_states_v0.8.png'); print('board', board.size)
-shutil.copy('/home/claude/v3/README_v08.md', f'{OUT}/README.md')
+board.save(HERE + '/out/ronda_states_v0.8.png'); print('board', board.size)
+shutil.copy(HERE + '/README_v08.md', f'{OUT}/README.md')

@@ -3,6 +3,8 @@
 Proportions (standing): withers 44px high, body (point of chest -> buttock) 49px (10:9),
 chest depth 24px down to the elbow, legs 7px wide (+outline), cat feet from the reference.
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 from dog import (Layer, compose, spline, capsule, ell, rasterize, rot, head_layer, TAIL, TAIL_BASE, SRC,
                  FPAW_BIG, FPAW_BIG_PIV, FPAW_SM, FPAW_SM_PIV, HPAW, HPAW_PIV, HLOW, HLOW_PIV, HLOW_TOP, W, H)
 import math
@@ -246,11 +248,11 @@ if __name__ == '__main__':
     import sys
     S = 6
     names = sys.argv[1].split(',') if len(sys.argv) > 1 else list(POSES)
-    ref = Image.open('/home/claude/v2/nat.png')
+    ref = Image.open(HERE + '/nat.png')
     sheet = Image.new('RGBA', (96 * S * (len(names) + 1), 96 * S), (162, 204, 130, 255))
     c = Image.new('RGBA', (96, 96)); c.alpha_composite(ref, (10, 29))
     sheet.alpha_composite(c.resize((96 * S, 96 * S), Image.NEAREST), (0, 0))
     for i, n in enumerate(names):
         sheet.alpha_composite(_img(POSES[n]()).resize((96 * S, 96 * S), Image.NEAREST), ((i + 1) * 96 * S, 0))
-    sheet.save('/home/claude/v3/pv.png')
+    sheet.save(HERE + '/pv.png')
     print(sheet.size)

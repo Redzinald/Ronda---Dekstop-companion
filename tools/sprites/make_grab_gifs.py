@@ -1,10 +1,12 @@
 """Preview GIFs for the grab / drop set: loops in place (3x, green) and transitions through the app simulator (2x, desktop)."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, os
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 from PIL import Image
 import sim, anim, fall, grab
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/v3/gifs'
+OUT = sys.argv[1] if len(sys.argv) > 1 else HERE + '/gifs'
 os.makedirs(OUT, exist_ok=True)
 
 

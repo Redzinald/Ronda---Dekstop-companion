@@ -97,7 +97,9 @@ public class ClipCatalogTests
 
         Assert.Equal(5, clips.BowlXOf(ClipNames.BowlLands, 0));
         Assert.Equal(-28, clips.BowlYOf(ClipNames.BowlLands, 0));
-        Assert.Equal(-6, clips.BowlXOf(ClipNames.LickBowl, 6));
+        Assert.Equal(5, clips.BowlXOf(ClipNames.LickBowl, 6));
+        Assert.Equal(-5, clips.BowlXOf(ClipNames.LickBowl, 11));
+        Assert.Equal(-2, clips.MoveOf(ClipNames.LickBowl, 11));
         Assert.Equal(-38, clips.BowlXOf(ClipNames.PushEnd, 5));
         Assert.Null(clips.BowlXOf(ClipNames.PushEnd, 6));
         Assert.Equal(0, clips.BiteFrameOf(ClipNames.EatLoop));
@@ -106,6 +108,16 @@ public class ClipCatalogTests
         Assert.Equal(0, clips.BowlYOf(ClipNames.IdleLoop, 0));
         Assert.Equal(16, clips.DistanceOf(ClipNames.PushLoop));
         Assert.Equal(6, clips.FramesOf(ClipNames.EatLoop));
+    }
+
+    [Fact]
+    public void KeepsTheBowlInFrontOfHisNoseWhileHePushes()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        double?[] bowl = [.. Enumerable.Range(0, clips.FramesOf(ClipNames.PushLoop)).Select(frame => clips.BowlXOf(ClipNames.PushLoop, frame))];
+
+        Assert.All(bowl, x => Assert.Equal(-7, x));
     }
 
     [Fact]

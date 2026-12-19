@@ -30,6 +30,7 @@ public partial class PetWindow : Window
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
     private readonly IMouseCursor _cursor;
+    private double _shift;
 
     public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
@@ -51,7 +52,7 @@ public partial class PetWindow : Window
         frameTicker.Start(NextFrame);
     }
 
-    public Coordinates DogPosition => new(Position.X + DogMargin, Position.Y);
+    public Coordinates DogPosition => new(Position.X + DogMargin + DogDimensions.ToScreen(_shift), Position.Y);
 
     public DogWindowDimensions DogDimensions
     {
@@ -66,7 +67,9 @@ public partial class PetWindow : Window
 
     private void MoveDogTo(Coordinates dog)
     {
-        Position = new PixelPoint(dog.X - DogMargin, dog.Y);
+        _shift = _feeding.Shift;
+        Position = new PixelPoint(dog.X - DogMargin - DogDimensions.ToScreen(_shift), dog.Y);
+        Canvas.SetLeft(Dog, DogLeft + (SpriteScale * _shift));
     }
 
     private void NextFrame()
@@ -128,7 +131,7 @@ public partial class PetWindow : Window
             return;
         }
 
-        double left = DogLeft + (SpriteScale * bowl.LeftInFrame(_turning.Facing));
+        double left = DogLeft + (SpriteScale * (_shift + bowl.LeftInFrame(_turning.Facing)));
         double top = SpriteScale * bowl.Y;
         BowlBack.Source = _sprites.PropFrameOf(BowlBackFile, bowl.FoodState, SpriteFacts.BowlWidth);
         foreach (Image layer in new[] { BowlBack, BowlFront })

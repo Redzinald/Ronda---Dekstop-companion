@@ -52,6 +52,8 @@ public class Feeding
         }
     }
 
+    public double Shift => IsEating && _moved < 0 ? (_direction == Facing.Left ? -_moved : _moved) : 0;
+
     private bool IsEating => _pet.State is PetState.Feeding or PetState.Pushing;
 
     public void Serve()

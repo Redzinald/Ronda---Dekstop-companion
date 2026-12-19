@@ -1,8 +1,10 @@
 """Cut the reference sprite (nat.png, 84x67) into rig parts."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
 
-SRC = np.array(Image.open('/home/claude/v2/nat.png').convert('RGBA'))
+SRC = np.array(Image.open(HERE + '/nat.png').convert('RGBA'))
 SH, SW = SRC.shape[:2]
 
 # polygons in source pixel coords (pixel centres)
@@ -64,4 +66,4 @@ if __name__ == '__main__':
     for y in range(0, SH, 5):
         d.line([(0, y * S), (SW * S, y * S)], fill=(80, 0, 0) if y % 10 == 0 else (150, 90, 90))
         if y % 10 == 0: d.text((2, y * S + 2), str(y), fill=(0, 0, 0))
-    big.save('/home/claude/v2/seg.png')
+    big.save(HERE + '/seg.png')

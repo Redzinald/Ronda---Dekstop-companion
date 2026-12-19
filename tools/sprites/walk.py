@@ -4,8 +4,10 @@ Legs are driven per frame: each paw has a heel x (sprite px), a lift (px off the
 bobs. Planted paws slide back 2 px a frame, so the app moves Ronda 2 px a frame to keep them still.
 At 8 fps a swinging paw jumped 6-10 px a frame, wider than the leg, and the eye read it as flicker;
 16 fps halves the jump at the same speed."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, math
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from dog import Layer, compose, capsule, rot, darken
 import poses3 as P
@@ -185,5 +187,5 @@ if __name__ == '__main__':
         for i, f in enumerate(fr):
             out.alpha_composite(Image.fromarray(f, 'RGBA').crop((10, 22, 82, 94)).resize((72 * S, 72 * S), Image.NEAREST), (i * 72 * S, 0))
             d.text((i * 72 * S + 4, 4), str(i), fill=(0, 0, 0))
-        out.save(f'/home/claude/v3/cs_{name}.png')
+        out.save(f'{HERE}/cs_{name}.png')
         print(name, len(fr))

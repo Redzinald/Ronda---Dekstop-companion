@@ -8,8 +8,10 @@ Clips:  fall_start (2)  dragged -> falling, body swings level, legs reach down
         fall_loop  (4)  falling, legs paddle, ears and tail blown up        (loops)
         land       (9)  hind paws touch, front paws, squash, rebound, head shake, idle rest frame
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, math
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from dog import Layer, compose, spline, capsule, rot
 import poses3 as P
@@ -202,5 +204,5 @@ if __name__ == '__main__':
             out.alpha_composite(Image.fromarray(f, 'RGBA').resize((96 * S, 96 * S), Image.NEAREST), (x, 0))
             d.rectangle([x, 0, x + 96 * S - 1, 96 * S - 1], outline=(140, 180, 110))
             d.text((x + 6, 96 * S + 4), f'{i}  low={lowest_row(f)}', fill=(0, 0, 0))
-        out.save(f'/home/claude/v3/cs_{name}.png')
+        out.save(f'{HERE}/cs_{name}.png')
         print(name, len(fr), [lowest_row(f) for f in fr])

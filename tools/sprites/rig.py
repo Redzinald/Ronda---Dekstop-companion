@@ -1,4 +1,6 @@
 """Cut-out rig built from the reference sprite: RotSprite rotation, compositing, outline repair."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import math
 import numpy as np
 from PIL import Image, ImageDraw
@@ -8,7 +10,7 @@ CW = CH = 96
 GROUND = 92                       # y of the paw-bottom outline row
 PARTS = {k: part_img(m) for k, m in build().items()}
 
-PAL = np.load('/home/claude/v2/pal30.npy').astype(np.uint8)
+PAL = np.load(HERE + '/pal30.npy').astype(np.uint8)
 L = 'abcdefghijklmnopqrstuvwxyzABCD'
 C = {ch: tuple(int(v) for v in PAL[i]) + (255,) for i, ch in enumerate(L)}
 C['_'] = (0, 0, 0, 0)

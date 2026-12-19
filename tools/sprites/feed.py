@@ -7,8 +7,10 @@ the eating pose's, so every in-between is a clean silhouette.
 
 The bowl is a separate prop (bowl.py) in two layers: BACK behind his head, FRONT in front of it.
 """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, math
-sys.path.insert(0, '/home/claude/feed'); sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from dog import Layer, compose, spline
 import poses3 as P
@@ -115,8 +117,9 @@ def frame(s=0.0, dx=0.0, dy=0.0, dtilt=0.0, eyes='half', mouth='closed', tail_=(
         P.front_leg(far, (33, 67), (32, 80), (34.5, 91), dark=True, paw='small')
         P.hind_leg(far, (60, 69), (66, 78), (70, 91), (71, 61), dark=True)
     else:
-        WK.front_leg_w(far, up(WK.FF_ELBOW), (legs['ff'][0], WK.GROUND['ff']), legs['ff'][1], dark=True, paw='small')
-        WK.hind_leg_w(far, up(WK.FH_STIFLE), up(WK.FH_BACK), (legs['fh'][0], WK.GROUND['fh']), legs['fh'][1], WK.NEUTRAL['fh'], dark=True)
+        at = (0, -int(round(bob)))                     # walk.py pins each leg's texture to the body and paw (whole px)
+        WK.front_leg_w(far, up(WK.FF_ELBOW), (legs['ff'][0], WK.GROUND['ff']), legs['ff'][1], at, dark=True, paw='small')
+        WK.hind_leg_w(far, up(WK.FH_STIFLE), up(WK.FH_BACK), (legs['fh'][0], WK.GROUND['fh']), legs['fh'][1], WK.NEUTRAL['fh'], at, dark=True)
     layers.append(far)
     layers.append(body_layer(s, bob))
     nhl = Layer(sep=True, side=True)
@@ -125,8 +128,8 @@ def frame(s=0.0, dx=0.0, dy=0.0, dtilt=0.0, eyes='half', mouth='closed', tail_=(
         P.hind_leg(nhl, (64, 70), (71, 79), (75, 92), (76, 61))
         P.front_leg(nfl, (38.5, 68), (38.5, 81), (42, 92), paw='big')
     else:
-        WK.hind_leg_w(nhl, up(WK.NH_STIFLE), up(WK.NH_BACK), (legs['nh'][0], WK.GROUND['nh']), legs['nh'][1], WK.NEUTRAL['nh'])
-        WK.front_leg_w(nfl, up(WK.NF_ELBOW), (legs['nf'][0], WK.GROUND['nf']), legs['nf'][1], paw='big')
+        WK.hind_leg_w(nhl, up(WK.NH_STIFLE), up(WK.NH_BACK), (legs['nh'][0], WK.GROUND['nh']), legs['nh'][1], WK.NEUTRAL['nh'], at)
+        WK.front_leg_w(nfl, up(WK.NF_ELBOW), (legs['nf'][0], WK.GROUND['nf']), legs['nf'][1], at, paw='big')
     nhl.merge_poly([(62, 58 - bob), (79, 55 - bob), (79, 64 - bob), (70, 66.5 - bob), (63, 66.5 - bob)])
     nfl.merge_poly([(28, 56 - bob), (46, 56 - bob), (46, 70.2 - bob), (28, 70.2 - bob)])
     layers += [nhl, nfl]
@@ -250,23 +253,37 @@ EAT_START = [F_(0.16, eyes='open', tail_=('hang', -36)),
              F_(0.90, eyes='half', tail_=('up', 70)),
              F_(1.0, eyes='half', **EAT[5])]
 EAT_LOOP = [F_(1.0, eyes='half', bite=(i == 0), **e) for i, e in enumerate(EAT)]
-LICK = [F_(1.0, bowl=3, dx=-0.5, dy=1.0, dtilt=-1, mouth='tongue', eyes='half', tail_=('up', 46)),
-        F_(1.0, bowl=1, dx=-1.0, dy=0.0, dtilt=1, mouth='tongue', eyes='half', tail_=('up', 52)),
-        F_(1.0, bowl=0, dx=0.0, dy=-1.0, dtilt=4, mouth='closed', eyes='half', tail_=('up', 56)),
-        F_(1.0, bowl=-2, dx=-0.5, dy=0.5, dtilt=2, mouth='tongue', eyes='half', tail_=('up', 52)),
-        F_(1.0, bowl=-4, dx=-0.5, dy=0.0, dtilt=4, mouth='tongue', eyes='open', tail_=('up', 46)),
-        F_(1.0, bowl=-5, dx=0.0, dy=-0.5, dtilt=6, mouth='closed', eyes='open', tail_=('up', 42)),  # nose meets the rim
-        F_(1.0, bowl=PUSH_BX, dtilt=PUSH_TILT, mouth='closed', eyes='open', tail_=('up', 46))]
-# two nudges a cycle, nose always on the rim: each shove moves the bowl 3, 3, 2, 0 px while he walks 2 px a frame
+# licks the empty bowl (the bowl stays put), lifts his head out, then backs up 12 px with his head over the rim and
+# puts his nose on the near rim, so the bowl only ever moves when his nose pushes it (changed 2026-12-19: the first
+# version slid the bowl 11 px toward his nose while he licked, as if it moved by itself)
+LICK_HEAD = [dict(dx=-0.5, dy=1.0, dtilt=-1, mouth='tongue', eyes='half', tail_=('up', 46)),
+             dict(dx=-1.0, dy=0.0, dtilt=1, mouth='tongue', eyes='half', tail_=('up', 52)),
+             dict(dx=0.0, dy=-1.0, dtilt=4, mouth='closed', eyes='half', tail_=('up', 56)),
+             dict(dx=-0.5, dy=0.5, dtilt=2, mouth='tongue', eyes='half', tail_=('up', 52)),
+             dict(dx=-0.5, dy=0.0, dtilt=4, mouth='tongue', eyes='open', tail_=('up', 46))]
+LICK = [F_(1.0, bowl=BX, **h) for h in LICK_HEAD]
+LICK.append(F_(0.9, bowl=BX, dtilt=4, mouth='closed', eyes='open', tail_=('up', 42)))       # head out of the bowl
+# backing up: legs run the push steps backwards (phase 6 .. 1), so planted paws stay put while he moves -2 px a frame;
+# the bowl stays where it is, so in his frame it moves 2 px a frame toward his nose: x 5, 5, 3, 1, -1, -3, -5, then -7
+BACK = [(0.80, 3, 0.0, 44), (0.75, 2, 0.0, 48), (0.74, 2, 0.0, 52), (0.76, 3, 0.0, 50), (0.82, 5, 0.0, 46), (0.93, 7, -0.3, 44)]
+for i, (s, dt, dx, wag) in enumerate(BACK):
+    LICK.append(F_(s, bowl=BX - 2 * i, move=-2, legs=push_legs(6 - i),
+                   dx=dx, dtilt=dt, mouth='closed', eyes='open', tail_=('up', wag)))
+
+# the bowl moves with him, 2 px a frame, nose on the rim (changed 2026-12-19: the old 3, 3, 2, 0 px nudges
+# made the bowl stop dead for a frame and then jump while his body kept moving, which looked like a glitch)
 C = PUSH_BX
-PUSH_BOWL = [C - 1, C - 2, C - 2, C, C - 1, C - 2, C - 2, C]
-PUSH_DX = [-1.0, -1.0, -0.5, 0.0, -1.0, -1.0, -0.5, 0.0]
+PUSH_BOWL = [C - 1] * 8
+# his head stays still against his body (changed 2026-12-19: a bob of [-1, -1, -0.5, 0] made it move 2, 2, 1.5, 2.5 px a
+# frame on screen against a torso moving exactly 2). At -0.5 his muzzle front is x 15: one pixel onto the bowl's near rim
+PUSH_DX = [-0.5] * 8
 PUSH_TAIL = [48, 54, 58, 54, 48, 42, 38, 42]
 PUSH_LOOP = [F_(1.0, bowl=PUSH_BOWL[k], move=2, legs=push_legs(k), dx=PUSH_DX[k], dtilt=PUSH_TILT, mouth='closed',
                 eyes='open', tail_=('up', PUSH_TAIL[k])) for k in range(8)]
 # last shove: the bowl slides 34 px on its own (off the screen) while he stops and lifts his head (licks his lips)
 L0 = push_legs(0)
-PUSH_END = [F_(1.0, bowl=C - 3, move=1, legs=mix_legs(L0, REST_LEGS, 0.3), dx=-2.0, dtilt=PUSH_TILT, eyes='open', tail_=('up', 50)),
+# frame 0 dx -1.0 (was -2.0, which made his nose lurch 3.5 px into the shove, then 1.6): it eases out 2, 2.5, 2.6, 3.2 px
+PUSH_END = [F_(1.0, bowl=C - 3, move=1, legs=mix_legs(L0, REST_LEGS, 0.3), dx=-1.0, dtilt=PUSH_TILT, eyes='open', tail_=('up', 50)),
             F_(0.96, bowl=C - 10, legs=mix_legs(L0, REST_LEGS, 0.65), dx=-1.5, dtilt=PUSH_TILT * 0.9, eyes='open', tail_=('up', 56)),
             F_(0.78, bowl=C - 17, legs=mix_legs(L0, REST_LEGS, 0.9), dtilt=PUSH_TILT * 0.7, eyes='open', tail_=('up', 52)),
             F_(0.55, bowl=C - 23, legs=REST_LEGS, dtilt=PUSH_TILT * 0.45, mouth='tongue', eyes='open', tail_=('up', 70)),

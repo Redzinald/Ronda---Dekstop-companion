@@ -1,14 +1,16 @@
 """Short MP4 with sound: idle, a sniff, a walk with paw steps, an ear flick, picked up (yip), carried, dropped (whoosh),
 caught mid-air (yip), dropped again, lands (thump, huff, head shake), then a yawn. Uses the app simulator so the timing
 of every sound matches the frames."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys, os, glob, shutil, subprocess, random
-sys.path.insert(0, '/home/claude/v3'); sys.path.insert(0, '/home/claude/v2')
+sys.path.insert(0, HERE)
 import numpy as np
 from scipy.io import wavfile
 import sim, sfx_map
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/v3/ronda_sounds_demo.mp4'
-SFX = '/home/claude/v3/sfx_out'
+OUT = sys.argv[1] if len(sys.argv) > 1 else HERE + '/ronda_sounds_demo.mp4'
+SFX = HERE + '/sfx_out'
 W, H, S = 720, 780, 3
 FLOOR = H - 52
 X0 = W - 96 * S - 30
