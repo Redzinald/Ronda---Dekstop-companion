@@ -11,18 +11,20 @@ public class Feeding
     private readonly ClipPlayer _player;
     private readonly ClipCatalog _clips;
     private readonly Turning _turning;
+    private readonly Hunger _hunger;
     private readonly RondaSettings _settings;
     private readonly Stride _stride;
 
     private bool _requested;
     private bool _faced;
 
-    public Feeding(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, RondaSettings settings)
+    public Feeding(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, Hunger hunger, RondaSettings settings)
     {
         _pet = pet;
         _player = player;
         _clips = clips;
         _turning = turning;
+        _hunger = hunger;
         _settings = settings;
         _stride = new Stride(clips);
 
@@ -56,7 +58,7 @@ public class Feeding
 
     public void Serve()
     {
-        if (!IsEating && _pet.State is not (PetState.Dragged or PetState.Falling))
+        if (!IsEating && !_hunger.IsFull && _pet.State is not (PetState.Dragged or PetState.Falling))
         {
             _requested = true;
         }
@@ -132,9 +134,13 @@ public class Feeding
 
     private void CountBite(string clip, int frame)
     {
-        if (_pet.State == PetState.Feeding && clip == ClipNames.EatLoop && frame == _clips.BiteFrameOf(clip))
+        if (_pet.State == PetState.Feeding && clip == ClipNames.EatLoop && frame == _clips.BiteFrameOf(clip) && Bites < _settings.FeedBites)
         {
-            Bites = Math.Min(Bites + 1, _settings.FeedBites);
+            Bites++;
+            if (Bites == _settings.FeedBites)
+            {
+                _hunger.Ate();
+            }
         }
     }
 

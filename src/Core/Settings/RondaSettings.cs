@@ -71,6 +71,10 @@ public record RondaSettings
 
     public int FeedBites { get; init; } = 40;
 
+    public TimeSpan MealEvery { get; init; } = TimeSpan.FromHours(6);
+
+    public TimeSpan HungerCheckInterval { get; init; } = TimeSpan.FromSeconds(1);
+
     public double PushEndWithin { get; init; } = 15;
 
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };

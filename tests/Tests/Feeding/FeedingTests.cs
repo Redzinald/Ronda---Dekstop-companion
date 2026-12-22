@@ -1,8 +1,12 @@
+using Microsoft.Extensions.Time.Testing;
+
 using Core.Animation;
 using Core.Feeding;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
+
+using Tests.Pet;
 
 using Meal = Core.Feeding.Feeding;
 
@@ -47,6 +51,8 @@ public class FeedingTests
 
     private readonly PetStateMachine _pet = new();
     private readonly Turning _turning = new(Quiet);
+    private readonly FakeTimeProvider _time = new();
+    private readonly Hunger _hunger;
     private readonly ClipPlayer _player;
     private readonly Meal _feeding;
     private readonly List<string> _started = [];
@@ -55,7 +61,8 @@ public class FeedingTests
     public FeedingTests()
     {
         _player = new ClipPlayer(Clips, Quiet, new Random(1));
-        _feeding = new Meal(_pet, _player, Clips, _turning, Quiet);
+        _hunger = new Hunger(new FakePetMemoryStore(), _time, Quiet);
+        _feeding = new Meal(_pet, _player, Clips, _turning, _hunger, Quiet);
         _player.FrameStarted += (clip, frame) =>
         {
             if (frame == 0)
@@ -278,7 +285,7 @@ public class FeedingTests
     }
 
     [Fact]
-    public void IgnoresServeWhileEatingOrHeld()
+    public void IgnoresServeWhileEating()
     {
         ServeAndStart();
         Until(() => _player.CurrentClip == ClipNames.EatLoop);
@@ -286,15 +293,66 @@ public class FeedingTests
         Until(() => _pet.State == PetState.Pushing);
         _feeding.Serve();
         Until(() => _pet.State == PetState.Idle);
+        _time.Advance(Quiet.MealEvery);
         Frames(40);
-        Assert.Single(_started, ClipNames.BowlLands);
 
+        Assert.Single(_started, ClipNames.BowlLands);
+    }
+
+    [Fact]
+    public void IgnoresServeWhileHeld()
+    {
         _pet.Handle(PetEvent.DragStarted);
         _feeding.Serve();
         _pet.Handle(PetEvent.Dropped);
         _pet.Handle(PetEvent.Landed);
         Frames(40);
+
         Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void WaitsSixHoursAfterAMealBeforeEatingAgain()
+    {
+        EatWholeMeal();
+
+        _time.Advance(Quiet.MealEvery - TimeSpan.FromSeconds(1));
+        ServeAndStart();
+        Frames(40);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        ServeAndStart();
+        Frames(40);
+        Assert.Equal(PetState.Feeding, _pet.State);
+    }
+
+    [Fact]
+    public void TheWaitStartsWithTheLastBite()
+    {
+        ServeAndStart();
+        Until(() => _feeding.Bites == Quiet.FeedBites - 1);
+        Assert.False(_hunger.IsFull);
+
+        Until(() => _feeding.Bites == Quiet.FeedBites);
+        Assert.Equal(Quiet.MealEvery, _hunger.FullFor);
+    }
+
+    [Fact]
+    public void AMealCutShortByADragDoesNotCount()
+    {
+        ServeAndStart();
+        Until(() => _feeding.Bites == 10);
+
+        _player.Play(ClipNames.PickUp, ClipNames.DraggedLoop);
+        _pet.Handle(PetEvent.DragStarted);
+        _pet.Handle(PetEvent.Dropped);
+        _pet.Handle(PetEvent.Landed);
+        ServeAndStart();
+        Frames(20);
+
+        Assert.False(_hunger.IsFull);
+        Assert.Equal(PetState.Feeding, _pet.State);
     }
 
     [Fact]
@@ -317,7 +375,7 @@ public class FeedingTests
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
         PetStateMachine pet = new();
         ClipPlayer player = new(clips, Quiet, new Random(1));
-        Meal feeding = new(pet, player, clips, new Turning(Quiet), Quiet);
+        Meal feeding = new(pet, player, clips, new Turning(Quiet), new Hunger(new FakePetMemoryStore(), new FakeTimeProvider(), Quiet), Quiet);
         Coordinates position = new(700, 846);
 
         feeding.Serve();

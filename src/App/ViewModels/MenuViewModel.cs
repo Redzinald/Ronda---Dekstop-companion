@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using App.Extensions;
+using App.Services;
 
 using Core.Feeding;
 using Core.Ground;
@@ -18,18 +19,25 @@ namespace App.ViewModels;
 
 public partial class MenuViewModel : ObservableObject
 {
+    private const string FeedLabel = "Feed";
+
     private readonly PetMenu _menu;
     private readonly MenuNavigation _navigation;
     private readonly DayNightClock _clock;
     private readonly Feeding _feeding;
+    private readonly Hunger _hunger;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
     private MenuSpot? _spot;
+    private bool _canFeed = true;
+    private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
     {
         _feeding = feeding;
+        _hunger = hunger;
+        Icons = icons;
         Options = options;
         _menu = menu;
         _navigation = navigation;
@@ -44,9 +52,21 @@ public partial class MenuViewModel : ObservableObject
         DispatcherTimer timer = new() { Interval = settings.DayNightCheckInterval };
         timer.Tick += (_, _) => CheckDayOrNight();
         timer.Start();
+
+        DispatcherTimer hungerTimer = new() { Interval = settings.HungerCheckInterval };
+        hungerTimer.Tick += (_, _) => CheckHunger();
+        menu.Opened += () =>
+        {
+            CheckHunger();
+            hungerTimer.Start();
+        };
+        menu.Closed += hungerTimer.Stop;
+        CheckHunger();
     }
 
     public SceneViewModel Scene { get; }
+
+    public MenuIcons Icons { get; }
 
     public OptionsViewModel Options { get; }
 
@@ -54,6 +74,24 @@ public partial class MenuViewModel : ObservableObject
     {
         get => _theme;
         private set => SetProperty(ref _theme, value);
+    }
+
+    public bool CanFeed
+    {
+        get => _canFeed;
+        private set
+        {
+            if (SetProperty(ref _canFeed, value))
+            {
+                FeedCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    public string FeedText
+    {
+        get => _feedText;
+        private set => SetProperty(ref _feedText, value);
     }
 
     public ITransform PopTransform
@@ -116,7 +154,7 @@ public partial class MenuViewModel : ObservableObject
         _clock.SwitchLook();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanFeed))]
     private void Feed()
     {
         _feeding.Serve();
@@ -148,6 +186,13 @@ public partial class MenuViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsSound));
         OnPropertyChanged(nameof(ShowsBehaviour));
         OnPropertyChanged(nameof(ShowsSkin));
+    }
+
+    private void CheckHunger()
+    {
+        TimeSpan fullFor = _hunger.FullFor;
+        CanFeed = fullFor == TimeSpan.Zero;
+        FeedText = CanFeed ? FeedLabel : $"{FeedLabel} in {fullFor.ToWaitText()}";
     }
 
     private void CheckDayOrNight()

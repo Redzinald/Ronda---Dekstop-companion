@@ -39,7 +39,7 @@
 - **Idle time and game detection:** OS calls (on Windows, `GetLastInputInfo` and the foreground window's process).
 - **AI code:** one interface for every provider (e.g. `IChatClient` from Microsoft.Extensions.AI). "No AI" means no client is registered.
 - **"Connect your AI" options to choose from:** Sign in with OpenRouter (OAuth PKCE; the app gets an API key tied to the user's own account, with access to many models), or paste an API key (OpenAI, Anthropic, Gemini). Store keys in the OS credential store, not in a config file.
-- **User data (settings built 2026-12-14):** what the user chooses is in `Core/Settings/UserSettings` (energy level, volume, mute, start with Windows), saved to `%APPDATA%\Ronda\settings.json` by `App/Services/JsonSettingsStore` (`ISettingsStore`). A missing or unreadable file means the defaults. `RondaSettings` stays the fixed table of timings. To-dos: suggested `%APPDATA%\Ronda\*.json` (not decided).
+- **User data (settings built 2026-12-14):** what the user chooses is in `Core/Settings/UserSettings` (energy level, volume, mute, start with Windows), saved to `%APPDATA%\Ronda\settings.json` by `App/Services/JsonSettingsStore` (`ISettingsStore`). A missing or unreadable file means the defaults. What Ronda remembers between runs is in `Core/Pet/PetMemory` (so far the time of his last meal, 2026-12-22; energy goes here later), saved to `%APPDATA%\Ronda\pet.json` by `App/Services/JsonPetMemoryStore` (`IPetMemoryStore`). Both stores use `App/Services/JsonFile`. `RondaSettings` stays the fixed table of timings. To-dos: suggested `%APPDATA%\Ronda\*.json` (not decided).
 
 ## Open questions
 - How the energy meter (100 → tired below 20, `docs/state-machine.md`) should work together with the energy level the user picks by hand.

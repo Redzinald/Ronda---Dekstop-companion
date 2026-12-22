@@ -1,0 +1,61 @@
+using Microsoft.Extensions.Time.Testing;
+
+using Core.Feeding;
+using Core.Pet;
+using Core.Settings;
+
+using Tests.Pet;
+
+namespace Tests.Feeding;
+
+public class HungerTests
+{
+    private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 12, 22, 12, 0, 0, TimeSpan.Zero));
+    private readonly FakePetMemoryStore _store = new();
+    private readonly RondaSettings _settings = new();
+
+    private Hunger NewHunger() => new(_store, _time, _settings);
+
+    [Fact]
+    public void IsHungryIfHeHasNeverEaten()
+    {
+        Hunger hunger = NewHunger();
+
+        Assert.False(hunger.IsFull);
+        Assert.Equal(TimeSpan.Zero, hunger.FullFor);
+    }
+
+    [Fact]
+    public void StaysFullForSixHoursAfterAMeal()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+
+        _time.Advance(TimeSpan.FromHours(6) - TimeSpan.FromSeconds(1));
+        Assert.True(hunger.IsFull);
+        Assert.Equal(TimeSpan.FromSeconds(1), hunger.FullFor);
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.False(hunger.IsFull);
+    }
+
+    [Fact]
+    public void RemembersTheLastMealAfterARestart()
+    {
+        NewHunger().Ate();
+        _time.Advance(TimeSpan.FromHours(2));
+
+        Hunger afterRestart = NewHunger();
+
+        Assert.Equal(_time.GetUtcNow() - TimeSpan.FromHours(2), _store.Saved.LastMealAt);
+        Assert.Equal(TimeSpan.FromHours(4), afterRestart.FullFor);
+    }
+
+    [Fact]
+    public void IsHungryIfTheClockWentBackBeforeHisLastMeal()
+    {
+        _store.Save(new PetMemory { LastMealAt = _time.GetUtcNow() + TimeSpan.FromDays(2) });
+
+        Assert.False(NewHunger().IsFull);
+    }
+}

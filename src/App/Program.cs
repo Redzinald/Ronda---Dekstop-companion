@@ -46,6 +46,7 @@ sealed class Program
         services.AddSingleton(Random.Shared);
         services.AddSingleton<RondaSettings>();
         services.AddSingleton<ISettingsStore, JsonSettingsStore>();
+        services.AddSingleton<IPetMemoryStore, JsonPetMemoryStore>();
         services.AddSingleton<CurrentUserSettings>();
         services.AddSingleton<StartWithWindows>();
         services.AddSingleton<PetStateMachine>();
@@ -68,6 +69,7 @@ sealed class Program
         services.AddSingleton<TickSchedule>();
         services.AddSingleton<WalkPlanner>();
         services.AddSingleton<Wandering>();
+        services.AddSingleton<Hunger>();
         services.AddSingleton<Feeding>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
@@ -81,6 +83,7 @@ sealed class Program
         services.AddSingleton<FrameSounds>();
         services.AddSingleton<OptionsViewModel>();
         services.AddSingleton<PetWindow>();
+        services.AddSingleton<MenuIcons>();
         services.AddSingleton<MenuViewModel>();
         services.AddSingleton<MenuWindow>();
         services.AddSingleton<TrayViewModel>();
