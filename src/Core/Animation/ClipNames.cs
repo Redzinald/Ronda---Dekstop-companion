@@ -74,4 +74,13 @@ public static class ClipNames
     public const string WaitBowStart = "wait_bow_start";
     public const string WaitBowLoop = "wait_bow_loop";
     public const string WaitBowEnd = "wait_bow_end";
+    public const string LieDown = "lie_down";
+    public const string RestLoop = "rest_loop";
+    public const string DozeOff = "doze_off";
+    public const string SleepLoop = "sleep_loop";
+    public const string SleepLoopZzz = "sleep_loop_zzz";
+    public const string SleepDream = "sleep_dream";
+    public const string SleepDreamZzz = "sleep_dream_zzz";
+    public const string WakeUp = "wake_up";
+    public const string GetUp = "get_up";
 }

@@ -98,8 +98,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | stop_walk (8 frames, 16 fps) | walk → idle | done (v0.5) |
 | jump_forward (14 frames, 16 fps) | idle → idle on the next monitor (wandering, and fetching a ball on that monitor) | done (2026-12-22) |
 | sit_down / stand_up | standing ⇄ sitting | to do |
-| lie_down / get_up | standing ⇄ lying | to do |
-| doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch) | to do |
+| lie_down / get_up | standing ⇄ lying (lie_down sniffs, turns round twice, then folds down) | drawn 2026-12-23, not wired |
+| doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | drawn 2026-12-23, not wired |
 | crash | tired (sit) → sleep (lie) | to do |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |

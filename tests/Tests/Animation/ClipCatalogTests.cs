@@ -250,6 +250,37 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsTheRealSleepClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(72, clips.FramesOf(ClipNames.LieDown));
+        Assert.Equal(24, clips.FramesOf(ClipNames.RestLoop));
+        Assert.Equal(16, clips.FramesOf(ClipNames.DozeOff));
+        Assert.Equal(24, clips.FramesOf(ClipNames.SleepLoop));
+        Assert.Equal(24, clips.FramesOf(ClipNames.SleepLoopZzz));
+        Assert.Equal(24, clips.FramesOf(ClipNames.SleepDream));
+        Assert.Equal(24, clips.FramesOf(ClipNames.SleepDreamZzz));
+        Assert.Equal(31, clips.FramesOf(ClipNames.WakeUp));
+        Assert.Equal(6, clips.FramesOf(ClipNames.GetUp));
+        foreach (string name in new[] { ClipNames.RestLoop, ClipNames.DozeOff, ClipNames.SleepLoop, ClipNames.SleepLoopZzz })
+        {
+            Assert.Equal(TimeSpan.FromMilliseconds(125), clips.FrameDurationOf(name));
+        }
+
+        foreach (string name in new[] { ClipNames.LieDown, ClipNames.SleepDream, ClipNames.SleepDreamZzz, ClipNames.WakeUp, ClipNames.GetUp })
+        {
+            Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(name));
+        }
+
+        string[] sleeping = [ClipNames.LieDown, ClipNames.RestLoop, ClipNames.DozeOff, ClipNames.SleepLoop, ClipNames.SleepLoopZzz, ClipNames.SleepDream, ClipNames.SleepDreamZzz, ClipNames.WakeUp, ClipNames.GetUp];
+        foreach (string name in sleeping)
+        {
+            Assert.Equal(0, clips.DistanceOf(name));
+        }
+    }
+
+    [Fact]
     public void HasABallPointForEveryFrameOfTheRealBallClips()
     {
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));
