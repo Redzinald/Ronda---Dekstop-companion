@@ -4,5 +4,5 @@ namespace Core.Interfaces;
 
 public interface IForegroundApp
 {
-    MonitorBounds? FullscreenMonitor { get; }
+    IReadOnlyList<MonitorBounds> FullscreenMonitors { get; }
 }

@@ -20,6 +20,8 @@ public class PetStateMachine
             (PetState.Idle, PetEvent.FoodServed) => PetState.Feeding,
             (PetState.Feeding, PetEvent.PushStarted) => PetState.Pushing,
             (PetState.Pushing, PetEvent.MealDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.ChaseStarted) => PetState.Fetching,
+            (PetState.Fetching, PetEvent.FetchDone) => PetState.Idle,
             _ => State,
         };
 

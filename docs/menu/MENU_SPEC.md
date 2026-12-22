@@ -285,7 +285,7 @@ One thing at a time. A new press replaces the one that is running. The button is
 | button | what he does | energy |
 |---|---|---|
 | **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, see Feeding in `docs/state-machine.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) | +10 while eating |
-| **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle | -15 |
+| **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle (built so far, 2026-12-22: the throw, high, head height or low; he runs after it, catches it, holds it and drops it where he caught it; no bow, no bringing it back, no energy cost) | -15 |
 | **Pet** | `happy_loop` 2.6 s with hearts → idle | 0 |
 | **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz until his energy is 100 (at least 5 s) → `lie_loop` 0.7 s → idle | +8 a minute |
 

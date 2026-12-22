@@ -10,4 +10,6 @@ public enum PetEvent
     FoodServed,
     PushStarted,
     MealDone,
+    ChaseStarted,
+    FetchDone,
 }

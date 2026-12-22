@@ -1,0 +1,155 @@
+using Core.Animation;
+using Core.DragAndDrop;
+using Core.Energy;
+using Core.Ground;
+using Core.Menu;
+using Core.Pet;
+using Core.Play;
+using Core.Settings;
+using Core.Wander;
+
+using Microsoft.Extensions.Time.Testing;
+
+using Tests.Settings;
+
+namespace Tests.Play;
+
+public class FetchScene
+{
+    public const int StandingTop = 1032 - 186;
+    public const int Floor = 1032 - 18;
+
+    public static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
+    public static readonly DogWindowDimensions Window = new(192, 192);
+    public static readonly ClipCatalog Clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
+
+    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
+
+    public FetchScene(string throwFor, int dogX = 500, bool walksAround = false, IReadOnlyList<SpaceWithoutTaskbar>? workAreas = null)
+    {
+        WorkAreas = workAreas ?? [WorkArea];
+        Settings = new RondaSettings
+        {
+            BallThrowWeights = new Dictionary<string, int> { [throwFor] = 1 },
+            BlinkEveryMin = Never,
+            BlinkEveryMax = Never,
+            FidgetEveryMin = Never,
+            FidgetEveryMax = Never,
+        };
+        Turning = new Turning(Settings);
+        Player = new ClipPlayer(Clips, Settings, new Random(1));
+        GrabAndDrop grabAndDrop = new(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, Time, Settings);
+        Menu = new PetMenu(grabAndDrop, Pet, Settings);
+        CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
+        Wandering = new Wandering(Pet, new WalkPlanner(Clips, new Random(1)), Player, Clips, Turning, Menu, Settings, user, Time, new Random(1));
+        Ball = new Ball(Time, Settings);
+        Planner = new CatchPlanner(Clips, Settings);
+        Play = new BallPlay(Ball, Turning, Pet, Player, Planner, Settings, new Random(1));
+        Fetch = new Fetch(Pet, Player, Clips, Turning, Ball, Planner, Wandering, Menu, Settings);
+        Position = new Coordinates(dogX, StandingTop);
+        Player.FrameStarted += (clip, frame) =>
+        {
+            if (frame == 0)
+            {
+                Started.Add(clip);
+            }
+        };
+    }
+
+    public RondaSettings Settings { get; }
+
+    public IReadOnlyList<SpaceWithoutTaskbar> WorkAreas { get; }
+
+    public SpaceWithoutTaskbar AreaUnderHim => WorkAreas.MaxBy(area => Overlap(area, Position))!;
+
+    public FakeTimeProvider Time { get; } = new();
+
+    public PetStateMachine Pet { get; } = new();
+
+    public Turning Turning { get; }
+
+    public ClipPlayer Player { get; }
+
+    public PetMenu Menu { get; }
+
+    public Wandering Wandering { get; }
+
+    public Ball Ball { get; }
+
+    public CatchPlanner Planner { get; }
+
+    public BallPlay Play { get; }
+
+    public Fetch Fetch { get; }
+
+    public List<string> Started { get; } = [];
+
+    public List<(string Clip, int Frame, int X)> Track { get; } = [];
+
+    public Coordinates Position { get; private set; }
+
+    public Coordinates? BallOnTheCatchFrame { get; private set; }
+
+    public Coordinates? MouthOnTheCatchFrame { get; private set; }
+
+    public IEnumerable<string> StartedSinceTheRun => Started.SkipWhile(clip => clip != ClipNames.StartRun);
+
+    public void Frames(int count)
+    {
+        for (int started = 0; started < count;)
+        {
+            for (int refresh = 0; refresh < 4; refresh++)
+            {
+                Time.Advance(Settings.TickInterval / 4);
+                _ = Ball.Step(WorkAreas);
+            }
+
+            if (Player.Tick())
+            {
+                started++;
+                NextFrame();
+            }
+        }
+    }
+
+    public void FramesUntil(Func<bool> done)
+    {
+        for (int frame = 0; !done(); frame++)
+        {
+            Assert.True(frame < 1000, "it never happened");
+            Frames(1);
+        }
+    }
+
+    public void LetTheBallComeToRest()
+    {
+        while (Ball.IsMoving)
+        {
+            Time.Advance(Settings.TickInterval);
+            _ = Ball.Step(WorkAreas);
+        }
+    }
+
+    private void NextFrame()
+    {
+        bool catchFrame = Clips.CatchFrameOf(Player.CurrentClip) == Player.CurrentFrame;
+        Coordinates ball = Ball.Center;
+        SpaceWithoutTaskbar area = AreaUnderHim;
+        Play.Step(Position, area, Window);
+        Position = Fetch.Step(Position, area, WorkAreas, Window);
+        Position = Wandering.Step(Position, area, [.. WorkAreas], Window);
+        Track.Add((Player.CurrentClip, Player.CurrentFrame, Position.X));
+        if (catchFrame && Ball.IsWithRonda)
+        {
+            BallOnTheCatchFrame = ball;
+            MouthOnTheCatchFrame = Ball.Center;
+        }
+    }
+
+    private static int Overlap(SpaceWithoutTaskbar area, Coordinates dog)
+    {
+        int width = Math.Min(area.Right, dog.X + Window.Width) - Math.Max(area.X, dog.X);
+        int height = Math.Min(area.Bottom, dog.Y + Window.Height) - Math.Max(area.Y, dog.Y);
+        return Math.Max(0, width) * Math.Max(0, height);
+    }
+}

@@ -7,17 +7,17 @@ public class FakeForegroundApp : IForegroundApp
 {
     public static readonly MonitorBounds MainMonitor = new(0, 0, 1920, 1080);
 
-    private MonitorBounds? _fullscreenMonitor;
+    private IReadOnlyList<MonitorBounds> _fullscreenMonitors = [];
 
     public int Asked { get; private set; }
 
-    public MonitorBounds? FullscreenMonitor
+    public IReadOnlyList<MonitorBounds> FullscreenMonitors
     {
         get
         {
             Asked++;
-            return _fullscreenMonitor;
+            return _fullscreenMonitors;
         }
-        set => _fullscreenMonitor = value;
+        set => _fullscreenMonitors = value;
     }
 }

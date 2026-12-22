@@ -33,9 +33,9 @@ Ronda/
 │  │  ├─ Todos/                   # TodoItem, TodoList
 │  │  ├─ Gaming/                  # GamingWatcher
 │  │  ├─ Wander/                  # where and when to walk
-│  │  ├─ Hiding/                  # FullscreenHiding: hidden while a fullscreen app is in front
+│  │  ├─ Hiding/                  # FullscreenHiding: hidden while a fullscreen app is in front; FullscreenFinder: which monitors have one on top
 │  │  ├─ Feeding/                 # Feeding: the meal (eat in place, push the bowl off the nearer edge), BowlLook, Hunger (one meal every 6 h)
-│  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung), Fling, BallPlay (throws it from his paws)
+│  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung, predicted), Fling, BallPlay (throws it from his paws), CatchPlanner + Fetch (runs after it and catches it), EdgeRunPlanner (runs to the edge to jump to its monitor)
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures; Stride: how far a clip's moves have taken him

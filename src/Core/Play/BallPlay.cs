@@ -1,10 +1,11 @@
 using Core.Animation;
 using Core.Ground;
 using Core.Pet;
+using Core.Settings;
 
 namespace Core.Play;
 
-public class BallPlay(Ball ball, Turning turning)
+public class BallPlay(Ball ball, Turning turning, PetStateMachine pet, ClipPlayer player, CatchPlanner planner, RondaSettings settings, Random random)
 {
     private bool _requested;
 
@@ -15,16 +16,44 @@ public class BallPlay(Ball ball, Turning turning)
 
     public void Step(Coordinates dog, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
-        if (!_requested)
+        if (!_requested || pet.State != PetState.Idle || player.CurrentClip is not (ClipNames.IdleLoop or ClipNames.IdleBlink))
         {
             return;
         }
 
         _requested = false;
-        int leftInFrame = turning.Facing == Facing.Left ? SpriteFacts.BallStartLeft : SpriteFacts.FrameSize - SpriteFacts.BallStartLeft - SpriteFacts.BallSize;
+        int leftRoom = dog.X - workArea.X;
+        int rightRoom = workArea.Right - dog.X - window.Width;
+        Facing toward = leftRoom > rightRoom ? Facing.Left : Facing.Right;
+        turning.Face(toward);
+
+        int leftInFrame = toward == Facing.Left ? SpriteFacts.BallStartLeft : SpriteFacts.FrameSize - SpriteFacts.BallStartLeft - SpriteFacts.BallSize;
         Coordinates from = new(dog.X + window.ToScreen(leftInFrame), dog.Y + window.ToScreen(SpriteFacts.StandingBottomRow - SpriteFacts.BallSize));
-        int leftRoom = from.X - workArea.X;
-        int rightRoom = workArea.Right - from.X - window.ToScreen(SpriteFacts.BallSize);
-        ball.Throw(from, leftRoom > rightRoom ? Facing.Left : Facing.Right, workArea, window.Scale);
+        string throwFor = PickCatch();
+        double stride = settings.AimedStrideMin + (random.NextDouble() * (settings.AimedStrideMax - settings.AimedStrideMin));
+        if (throwFor != ClipNames.CatchLow && planner.AimFor(throwFor, dog, toward, stride, window, workArea) is { } aim)
+        {
+            ball.ThrowTo(from, aim.Target, aim.In, workArea, window.Scale);
+        }
+        else
+        {
+            ball.Throw(from, toward, workArea, window.Scale);
+        }
+    }
+
+    private string PickCatch()
+    {
+        int roll = random.Next(settings.BallThrowWeights.Values.Sum());
+        foreach ((string clip, int weight) in settings.BallThrowWeights)
+        {
+            if (roll < weight)
+            {
+                return clip;
+            }
+
+            roll -= weight;
+        }
+
+        return ClipNames.CatchLow;
     }
 }

@@ -49,11 +49,11 @@ public class FullscreenHidingTests
     [Fact]
     public void HidesWhileAFullscreenAppIsInFrontOnHisMonitorAndComesBackAfter()
     {
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
         _hiding.Check(OnMain);
         Assert.True(_hiding.IsHidden);
 
-        _foreground.FullscreenMonitor = null;
+        _foreground.FullscreenMonitors = [];
         _hiding.Check(OnMain);
         Assert.False(_hiding.IsHidden);
     }
@@ -62,7 +62,7 @@ public class FullscreenHidingTests
     public void StaysWhenTheFullscreenAppIsOnAnotherMonitor()
     {
         _menu.Open();
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
 
         _hiding.Check(OnLeft);
 
@@ -73,7 +73,7 @@ public class FullscreenHidingTests
     [Fact]
     public void HidesWhenHeIsMovedOntoTheFullscreenMonitor()
     {
-        _foreground.FullscreenMonitor = LeftMonitor;
+        _foreground.FullscreenMonitors = [LeftMonitor];
         _hiding.Check(OnMain);
         Assert.False(_hiding.IsHidden);
 
@@ -88,13 +88,13 @@ public class FullscreenHidingTests
         _hiding.Changed += () => changes++;
 
         _hiding.Check(OnMain);
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
         _hiding.Check(OnMain);
         _hiding.Check(OnMain);
-        _foreground.FullscreenMonitor = LeftMonitor;
+        _foreground.FullscreenMonitors = [LeftMonitor];
         _hiding.Check(OnMain);
         _hiding.Check(OnMain);
-        _foreground.FullscreenMonitor = null;
+        _foreground.FullscreenMonitors = [];
         _hiding.Check(OnMain);
 
         Assert.Equal(3, changes);
@@ -105,7 +105,7 @@ public class FullscreenHidingTests
     {
         _menu.Open();
 
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
         _hiding.Check(OnMain);
 
         Assert.False(_menu.IsOpen);
@@ -116,7 +116,7 @@ public class FullscreenHidingTests
     public void StaysWhileHeld()
     {
         _pet.Handle(PetEvent.DragStarted);
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
 
         _hiding.Check(OnMain);
         Assert.False(_hiding.IsHidden);
@@ -129,7 +129,7 @@ public class FullscreenHidingTests
     [Fact]
     public void CoversOnlyTheFullscreenMonitor()
     {
-        _foreground.FullscreenMonitor = LeftMonitor;
+        _foreground.FullscreenMonitors = [LeftMonitor];
         _hiding.Check(OnMain);
 
         Assert.True(_hiding.Covers(OnLeft));
@@ -146,9 +146,37 @@ public class FullscreenHidingTests
 
         Assert.Equal([main, left], _hiding.WithoutFullscreen([main, left]));
 
-        _foreground.FullscreenMonitor = LeftMonitor;
+        _foreground.FullscreenMonitors = [LeftMonitor];
         _hiding.Check(OnMain);
 
         Assert.Equal([main], _hiding.WithoutFullscreen([main, left]));
+    }
+
+    [Fact]
+    public void HidesOnEveryMonitorWithAFullscreenApp()
+    {
+        SpaceWithoutTaskbar main = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar left = new(-1920, 0, 1920, 1032);
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor, LeftMonitor];
+
+        _hiding.Check(OnLeft);
+
+        Assert.True(_hiding.IsHidden);
+        Assert.True(_hiding.Covers(OnMain));
+        Assert.Empty(_hiding.WithoutFullscreen([main, left]));
+    }
+
+    [Fact]
+    public void DoesNotTellAgainWhenTheSameMonitorsComeInAnotherOrder()
+    {
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor, LeftMonitor];
+        _hiding.Check(OnMain);
+        int changes = 0;
+        _hiding.Changed += () => changes++;
+
+        _foreground.FullscreenMonitors = [LeftMonitor, FakeForegroundApp.MainMonitor];
+        _hiding.Check(OnMain);
+
+        Assert.Equal(0, changes);
     }
 }

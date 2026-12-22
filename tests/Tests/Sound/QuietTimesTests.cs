@@ -29,7 +29,7 @@ public class QuietTimesTests
     [Fact]
     public void IsQuietWhileAFullscreenAppIsInFront()
     {
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
 
         Assert.True(_quiet.IsQuiet);
     }
@@ -46,7 +46,7 @@ public class QuietTimesTests
     public void IgnoresFullscreenAppsWhenThatSettingIsOff()
     {
         _user.Change(_user.Value with { QuietInFullscreen = false });
-        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
 
         Assert.False(_quiet.IsQuiet);
         Assert.Equal(0, _foreground.Asked);

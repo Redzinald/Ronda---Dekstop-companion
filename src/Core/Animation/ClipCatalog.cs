@@ -46,6 +46,17 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return clips[clip].BiteOnFrame;
     }
 
+    public SpritePoint? BallPointOf(string clip, int frame)
+    {
+        ClipInfo info = clips[clip];
+        return info.BallX?[frame] is { } x && info.BallY?[frame] is { } y ? new SpritePoint(x, y) : null;
+    }
+
+    public int? CatchFrameOf(string clip)
+    {
+        return clips[clip].CatchFrame;
+    }
+
     public TimeSpan FrameDurationOf(string clip)
     {
         return TimeSpan.FromSeconds(1 / clips[clip].Fps);
@@ -64,10 +75,13 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
                 clip.Value.Fps ?? SpriteFacts.Fps,
                 clip.Value.BowlX,
                 clip.Value.BowlY,
-                clip.Value.BiteOnFrame)));
+                clip.Value.BiteOnFrame,
+                clip.Value.BallX,
+                clip.Value.BallY,
+                clip.Value.CatchFrame)));
     }
 
     private sealed record AnimationFile(Dictionary<string, ClipJson> Clips);
 
-    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame);
+    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame, double?[]? BallX, double?[]? BallY, int? CatchFrame);
 }

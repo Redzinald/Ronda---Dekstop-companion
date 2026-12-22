@@ -99,6 +99,37 @@ public record RondaSettings
 
     public double BallMaxFlingSpeed { get; init; } = 1500;
 
+    public IReadOnlyDictionary<string, int> BallThrowWeights { get; init; } = new Dictionary<string, int>
+    {
+        [ClipNames.CatchHigh] = 1,
+        [ClipNames.CatchMid] = 1,
+        [ClipNames.CatchLow] = 1,
+    };
+
+    public int AimedThrowLoops { get; init; } = 1;
+
+    public double AimedStrideMin { get; init; } = 0.85;
+
+    public double AimedStrideMax { get; init; } = 1.2;
+
+    public int FetchCommitStrides { get; init; } = 3;
+
+    public double RunStretchMin { get; init; } = 0.8;
+
+    public double RunStretchMax { get; init; } = 1.25;
+
+    public double PounceStretchMax { get; init; } = 2;
+
+    public double CatchPlanReach { get; init; } = 8;
+
+    public double CatchReach { get; init; } = 32;
+
+    public TimeSpan FetchLookAhead { get; init; } = TimeSpan.FromSeconds(6);
+
+    public int FetchTries { get; init; } = 3;
+
+    public int BallHoldLoops { get; init; } = 2;
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);

@@ -143,4 +143,30 @@ public class PetStateMachineTests
         PetState[] expected = [PetState.Walk, PetState.Dragged];
         Assert.Equal(expected, entered);
     }
+
+    [Fact]
+    public void FetchesFromIdleAndStandsIdleWhenDone()
+    {
+        Handle(PetEvent.ChaseStarted);
+        Assert.Equal(PetState.Fetching, _pet.State);
+
+        Handle(PetEvent.FetchDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void CanBePickedUpWhileFetching()
+    {
+        Handle(PetEvent.ChaseStarted, PetEvent.DragStarted);
+
+        Assert.Equal(PetState.Dragged, _pet.State);
+    }
+
+    [Fact]
+    public void DoesNotFetchWhileWalking()
+    {
+        Handle(PetEvent.WanderDue, PetEvent.ChaseStarted);
+
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
 }

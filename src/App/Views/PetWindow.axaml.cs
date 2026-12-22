@@ -28,6 +28,7 @@ public partial class PetWindow : Window
     private readonly Wandering _wandering;
     private readonly Feeding _feeding;
     private readonly BallPlay _ballPlay;
+    private readonly Fetch _fetch;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
@@ -36,7 +37,7 @@ public partial class PetWindow : Window
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, BallPlay ballPlay, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, FullscreenWatcher fullscreenWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, BallPlay ballPlay, Fetch fetch, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, FullscreenWatcher fullscreenWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -44,6 +45,7 @@ public partial class PetWindow : Window
         _wandering = wandering;
         _feeding = feeding;
         _ballPlay = ballPlay;
+        _fetch = fetch;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
@@ -85,10 +87,11 @@ public partial class PetWindow : Window
         if (screen is not null)
         {
             SpaceWithoutTaskbar workArea = screen.ToSpaceWithoutTaskbar();
-            Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
             List<SpaceWithoutTaskbar> workAreas = _hiding.WithoutFullscreen(Screens.All.Select(each => each.ToSpaceWithoutTaskbar()));
+            Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
+            _ballPlay.Step(dog, workArea, DogDimensions);
+            dog = _fetch.Step(dog, workArea, workAreas, DogDimensions);
             MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
-            _ballPlay.Step(DogPosition, workArea, DogDimensions);
         }
 
         ShowFrame();

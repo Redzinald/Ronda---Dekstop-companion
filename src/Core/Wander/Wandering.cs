@@ -19,14 +19,10 @@ public class Wandering
     private readonly TimeProvider _time;
     private readonly Random _random;
     private readonly Stride _stride;
+    private readonly JumpAcross _jump;
 
     private long _waitingSince;
     private double _waitShare;
-    private SpaceWithoutTaskbar _startArea = new(0, 0, 0, 0);
-    private SpaceWithoutTaskbar? _jumpsOnto;
-    private double _jumpStretch = 1;
-    private int _jumpStartY;
-    private int _floorChange;
     private bool _walksAround;
 
     public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, PetMenu menu, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
@@ -42,6 +38,7 @@ public class Wandering
         _time = time;
         _random = random;
         _stride = new Stride(clips);
+        _jump = new JumpAcross(clips);
         _walksAround = user.Value.WalksAround;
 
         _user.Changed += FollowWalksAround;
@@ -85,8 +82,7 @@ public class Wandering
         }
 
         _stride.Begin(position.X, plan.Facing);
-        _startArea = workArea;
-        _jumpsOnto = plan.JumpsOnto;
+        _jump.Aim(workArea, plan.JumpsOnto);
         _player.PlayNext(plan.Clips);
         _pet.Handle(PetEvent.WanderDue);
     }
@@ -100,46 +96,31 @@ public class Wandering
             _turning.Face(_stride.Direction);
         }
 
-        bool jumping = clip == ClipNames.JumpForward && _jumpsOnto is not null;
-        _stride.Step(clip, frame, jumping ? _jumpStretch : 1);
+        bool jumping = clip == ClipNames.JumpForward && _jump.Onto is not null;
+        _stride.Step(clip, frame, jumping ? _jump.Stretch : 1);
         int x = _stride.XAfter(_stride.Moved, window);
         if (jumping && frame == 0)
         {
-            TakeOff(x, position.Y, _jumpsOnto!, window);
+            _jump.TakeOff(x, position.Y, _stride.Direction, window);
         }
 
-        string lastClip = _jumpsOnto is null ? ClipNames.StopWalk : ClipNames.JumpForward;
+        string lastClip = _jump.Onto is null ? ClipNames.StopWalk : ClipNames.JumpForward;
         if (clip == lastClip && frame == _clips.FramesOf(clip) - 1)
         {
             _pet.Handle(PetEvent.Arrived);
         }
 
-        return jumping ? new Coordinates(x, YInTheJump(frame)) : position with { X = x };
+        return jumping ? new Coordinates(x, _jump.YAt(frame)) : position with { X = x };
     }
 
-    private void TakeOff(int x, int y, SpaceWithoutTaskbar landing, DogWindowDimensions window)
-    {
-        double distance = _clips.DistanceOf(ClipNames.JumpForward);
-        double gap = JumpTakeOff.RoomToEdge(x, _stride.Direction, _startArea, window);
-        _jumpStretch = Math.Max(0, distance + gap) / distance;
-        _jumpStartY = y;
-        _floorChange = GroundPlacement.TopTouchingGround(landing, window) - y;
-    }
-
-    private int YInTheJump(int frame)
-    {
-        int changesDone = Math.Clamp(frame - SpriteFacts.JumpFloorChangeFirstFrame, 0, SpriteFacts.JumpFloorChangeFrames);
-        return _jumpStartY + (int)Math.Round(_floorChange * changesDone / (double)SpriteFacts.JumpFloorChangeFrames);
-    }
-
-    private void StandStill()
+    public void StandStill()
     {
         if (_pet.State != PetState.Walk || _player.CurrentClip == ClipNames.JumpForward)
         {
             return;
         }
 
-        _jumpsOnto = null;
+        _jump.Cancel();
         if (_player.CurrentClip == ClipNames.WalkLoop)
         {
             _player.ReplaceNext([ClipNames.StopWalk]);

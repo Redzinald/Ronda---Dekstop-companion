@@ -74,6 +74,8 @@ sealed class Program
         services.AddSingleton<Feeding>();
         services.AddSingleton<Ball>();
         services.AddSingleton<BallPlay>();
+        services.AddSingleton<CatchPlanner>();
+        services.AddSingleton<Fetch>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<FullscreenHiding>();

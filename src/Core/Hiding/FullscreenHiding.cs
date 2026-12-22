@@ -7,7 +7,7 @@ namespace Core.Hiding;
 
 public class FullscreenHiding(IForegroundApp foreground, PetStateMachine pet, PetMenu menu)
 {
-    private MonitorBounds? _fullscreen;
+    private IReadOnlyList<MonitorBounds> _fullscreen = [];
 
     public bool IsHidden { get; private set; }
 
@@ -15,9 +15,9 @@ public class FullscreenHiding(IForegroundApp foreground, PetStateMachine pet, Pe
 
     public void Check(Coordinates ronda)
     {
-        MonitorBounds? fullscreen = foreground.FullscreenMonitor;
-        bool hide = pet.State != PetState.Dragged && fullscreen is not null && fullscreen.Contains(ronda);
-        if (hide == IsHidden && fullscreen == _fullscreen)
+        IReadOnlyList<MonitorBounds> fullscreen = foreground.FullscreenMonitors;
+        bool hide = pet.State != PetState.Dragged && fullscreen.Any(monitor => monitor.Contains(ronda));
+        if (hide == IsHidden && fullscreen.Count == _fullscreen.Count && fullscreen.All(_fullscreen.Contains))
         {
             return;
         }
@@ -34,7 +34,7 @@ public class FullscreenHiding(IForegroundApp foreground, PetStateMachine pet, Pe
 
     public bool Covers(Coordinates point)
     {
-        return _fullscreen is not null && _fullscreen.Contains(point);
+        return _fullscreen.Any(monitor => monitor.Contains(point));
     }
 
     public List<SpaceWithoutTaskbar> WithoutFullscreen(IEnumerable<SpaceWithoutTaskbar> workAreas)

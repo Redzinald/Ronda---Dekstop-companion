@@ -8,4 +8,5 @@ public enum PetState
     Falling,
     Feeding,
     Pushing,
+    Fetching,
 }

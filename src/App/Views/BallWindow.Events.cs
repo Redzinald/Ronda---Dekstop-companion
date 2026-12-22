@@ -25,6 +25,5 @@ public partial class BallWindow
     private void OnBallCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
         _ball.Release();
-        StartMoving();
     }
 }

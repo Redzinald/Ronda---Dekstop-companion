@@ -1,4 +1,3 @@
-using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
@@ -8,56 +7,73 @@ namespace Core.Play;
 public class Ball(TimeProvider time, RondaSettings settings)
 {
     private readonly Fling _fling = new(time, settings);
-    private SpaceWithoutTaskbar _workArea = new(0, 0, 0, 0);
-    private double _scale;
-    private double _x;
-    private double _y;
-    private double _speedX;
-    private double _speedY;
-    private bool _rolling;
+    private readonly BallFlight _flight = new(settings);
     private long _lastStep;
     private TimeSpan _notSimulated;
     private Coordinates _grabOffset = new(0, 0);
 
-    public event Action? Thrown;
+    public event Action? Launched;
+
+    public event Action? Carried;
 
     public bool IsOut { get; private set; }
 
-    public bool IsMoving { get; private set; }
+    public bool IsMoving => _flight.IsMoving;
 
     public bool IsHeld { get; private set; }
 
-    public Coordinates Position => new((int)Math.Round(_x), (int)Math.Round(_y));
+    public bool IsWithRonda { get; private set; }
 
-    public Coordinates Center => new((int)Math.Round(_x + (Size / 2)), (int)Math.Round(_y + (Size / 2)));
+    public int Throws { get; private set; }
 
-    private double Size => SpriteFacts.BallSize * _scale;
+    public Coordinates Position => new((int)Math.Round(_flight.X), (int)Math.Round(_flight.Y));
 
-    private double Floor => _workArea.Bottom - Size;
-
-    private double RightWall => _workArea.Right - Size;
-
-    private double Gravity => settings.Gravity * _scale;
+    public Coordinates Center => new((int)Math.Round(_flight.Center.X), (int)Math.Round(_flight.Center.Y));
 
     public void Throw(Coordinates from, Facing toward, SpaceWithoutTaskbar workArea, double scale)
     {
-        _workArea = workArea;
-        _scale = scale;
-        _x = Math.Clamp(from.X, workArea.X, RightWall);
-        _y = Math.Min(from.Y, Floor);
+        Place(from, workArea, scale);
+        double upSpeed = Math.Sqrt(2 * _flight.Gravity * settings.BallThrowHeight * scale);
+        double flight = 2 * upSpeed / _flight.Gravity;
+        ThrowWith(settings.BallThrowDistance * scale / flight * (toward == Facing.Left ? -1 : 1), -upSpeed);
+    }
 
-        double upSpeed = Math.Sqrt(2 * Gravity * settings.BallThrowHeight * scale);
-        double flight = 2 * upSpeed / Gravity;
-        Launch(settings.BallThrowDistance * scale / flight * (toward == Facing.Left ? -1 : 1), -upSpeed);
-        IsHeld = false;
-        IsOut = true;
-        Thrown?.Invoke();
+    public void ThrowTo(Coordinates from, BallPoint target, TimeSpan flight, SpaceWithoutTaskbar workArea, double scale)
+    {
+        Place(from, workArea, scale);
+        double step = settings.BallSimulationStep.TotalSeconds;
+        double steps = Math.Round(flight / settings.BallSimulationStep);
+        double seconds = steps * step;
+        double fallen = _flight.Gravity * step * step * steps * (steps + 1) / 2;
+        BallPoint start = _flight.Center;
+        ThrowWith((target.X - start.X) / seconds, (target.Y - start.Y - fallen) / seconds);
+    }
+
+    public IReadOnlyList<BallPoint> Predict(IReadOnlyCollection<SpaceWithoutTaskbar> workAreas, TimeSpan every, int count)
+    {
+        BallFlight flight = _flight.Copy();
+        TimeSpan behind = _notSimulated + (IsMoving ? time.GetElapsedTime(_lastStep) : TimeSpan.Zero);
+        TimeSpan simulated = TimeSpan.Zero;
+        List<BallPoint> path = new(count);
+        for (int i = 0; i < count; i++)
+        {
+            TimeSpan due = behind + (every * i);
+            while (flight.IsMoving && simulated + settings.BallSimulationStep <= due)
+            {
+                flight.Simulate(settings.BallSimulationStep.TotalSeconds, workAreas);
+                simulated += settings.BallSimulationStep;
+            }
+
+            path.Add(flight.Center);
+        }
+
+        return path;
     }
 
     public bool CatchesMouse(Coordinates cursor)
     {
         Coordinates ball = Position;
-        int size = (int)Math.Round(Size);
+        int size = (int)Math.Round(_flight.Size);
         return IsHeld || (IsOut && cursor.X >= ball.X && cursor.X < ball.X + size && cursor.Y >= ball.Y && cursor.Y < ball.Y + size);
     }
 
@@ -69,17 +85,18 @@ public class Ball(TimeProvider time, RondaSettings settings)
         }
 
         IsHeld = true;
-        IsMoving = false;
+        IsWithRonda = false;
+        _flight.Stop();
         _grabOffset = cursor - Position;
         _fling.Start(Position);
     }
 
     public Coordinates Hold(Coordinates cursor, SpaceWithoutTaskbar workArea)
     {
-        _workArea = workArea;
+        _flight.WorkArea = workArea;
         Coordinates wanted = cursor - _grabOffset;
-        _x = Math.Clamp(wanted.X, workArea.X, RightWall);
-        _y = Math.Clamp(wanted.Y, workArea.Y, Floor);
+        _flight.X = Math.Clamp(wanted.X, workArea.X, _flight.RightWall);
+        _flight.Y = Math.Clamp(wanted.Y, workArea.Y, _flight.Floor);
         _fling.Add(Position);
         return Position;
     }
@@ -94,10 +111,41 @@ public class Ball(TimeProvider time, RondaSettings settings)
         _fling.Add(Position);
         (double speedX, double speedY) = _fling.SpeedPerSecond();
         double speed = Math.Sqrt((speedX * speedX) + (speedY * speedY));
-        double fastest = settings.BallMaxFlingSpeed * _scale;
+        double fastest = settings.BallMaxFlingSpeed * _flight.Scale;
         double kept = speed > fastest ? fastest / speed : 1;
-        Launch(speedX * kept, speedY * kept);
         IsHeld = false;
+        ThrowWith(speedX * kept, speedY * kept);
+    }
+
+    public void CarryAt(BallPoint center, SpaceWithoutTaskbar workArea)
+    {
+        if (!IsOut || IsHeld)
+        {
+            return;
+        }
+
+        IsWithRonda = true;
+        _flight.Stop();
+        _flight.WorkArea = workArea;
+        _flight.X = center.X - (_flight.Size / 2);
+        _flight.Y = center.Y - (_flight.Size / 2);
+        Carried?.Invoke();
+    }
+
+    public void LetGo()
+    {
+        IsWithRonda = false;
+    }
+
+    public void Drop()
+    {
+        if (!IsWithRonda)
+        {
+            return;
+        }
+
+        IsWithRonda = false;
+        Launch(0, 0);
     }
 
     public Coordinates Step(IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)
@@ -114,78 +162,34 @@ public class Ball(TimeProvider time, RondaSettings settings)
         while (IsMoving && _notSimulated >= settings.BallSimulationStep)
         {
             _notSimulated -= settings.BallSimulationStep;
-            Simulate(settings.BallSimulationStep.TotalSeconds, workAreas);
+            _flight.Simulate(settings.BallSimulationStep.TotalSeconds, workAreas);
         }
 
         return Position;
     }
 
+    private void Place(Coordinates from, SpaceWithoutTaskbar workArea, double scale)
+    {
+        _flight.WorkArea = workArea;
+        _flight.Scale = scale;
+        _flight.X = Math.Clamp(from.X, workArea.X, _flight.RightWall);
+        _flight.Y = Math.Min(from.Y, _flight.Floor);
+        IsHeld = false;
+        IsWithRonda = false;
+        IsOut = true;
+    }
+
+    private void ThrowWith(double speedX, double speedY)
+    {
+        Throws++;
+        Launch(speedX, speedY);
+    }
+
     private void Launch(double speedX, double speedY)
     {
-        _speedX = speedX;
-        _speedY = speedY;
-        _rolling = false;
+        _flight.Launch(speedX, speedY);
         _notSimulated = TimeSpan.Zero;
         _lastStep = time.GetTimestamp();
-        IsMoving = true;
-    }
-
-    private void Simulate(double seconds, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)
-    {
-        if (_rolling)
-        {
-            Roll(seconds);
-        }
-        else
-        {
-            Fly(seconds);
-        }
-
-        if (_y < _workArea.Y && _speedY < 0)
-        {
-            _y = _workArea.Y;
-            _speedY = -_speedY * settings.BallWallBounce;
-        }
-
-        Facing? edge = (_x < _workArea.X && _speedX < 0) ? Facing.Left : (_x > RightWall && _speedX > 0) ? Facing.Right : null;
-        if (edge is null)
-        {
-            return;
-        }
-
-        if (MonitorBeyond.Edge(_workArea, edge.Value, workAreas, _y, _y + Size) is { } next)
-        {
-            _workArea = next;
-            _rolling = _rolling && _y >= Floor;
-            return;
-        }
-
-        _x = Math.Clamp(_x, _workArea.X, RightWall);
-        _speedX = -_speedX * settings.BallWallBounce;
-    }
-
-    private void Fly(double seconds)
-    {
-        _speedY += Gravity * seconds;
-        _x += _speedX * seconds;
-        _y += _speedY * seconds;
-        if (_y < Floor)
-        {
-            return;
-        }
-
-        _y = Floor;
-        _speedX *= settings.BallSpeedKeptOnBounce;
-        double bounce = _speedY * settings.BallBounce;
-        _rolling = bounce < settings.BallRollsBelowSpeed * _scale;
-        _speedY = _rolling ? 0 : -bounce;
-    }
-
-    private void Roll(double seconds)
-    {
-        double speed = Math.Max(Math.Abs(_speedX) - (settings.BallRollFriction * _scale * seconds), 0);
-        _speedX = Math.CopySign(speed, _speedX);
-        _x += _speedX * seconds;
-        IsMoving = speed > 0;
+        Launched?.Invoke();
     }
 }

@@ -34,7 +34,7 @@ public class BallTests
     {
         Ball ball = new(_time, _settings);
         int thrown = 0;
-        ball.Thrown += () => thrown++;
+        ball.Launched += () => thrown++;
 
         ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
 
@@ -233,6 +233,106 @@ public class BallTests
 
         Assert.True(ball.IsMoving);
         Assert.True(position.X < 500);
+    }
+
+    [Fact]
+    public void KnowsWhereItWillBeAtEachFrameToCome()
+    {
+        Ball ball = new(_time, _settings);
+        TimeSpan every = TimeSpan.FromMilliseconds(62.5);
+        ball.Throw(new Coordinates(1500, Floor), Facing.Right, WorkArea, Scale);
+        _ = Fly(ball, TimeSpan.FromMilliseconds(48), Frame);
+        _time.Advance(TimeSpan.FromMilliseconds(5));
+
+        IReadOnlyList<BallPoint> path = ball.Predict([WorkArea], every, 48);
+
+        for (int i = 1; i < path.Count; i++)
+        {
+            _ = StepEvery(ball, _time, every / 4, 4);
+            Coordinates center = ball.Center;
+            Assert.InRange(center.X - path[i].X, -1, 1);
+            Assert.InRange(center.Y - path[i].Y, -1, 1);
+        }
+
+        Assert.False(ball.IsMoving);
+    }
+
+    [Fact]
+    public void AnAimedThrowIsWhereItWasAimedWhenItWasAimed()
+    {
+        Ball ball = new(_time, _settings);
+
+        ball.ThrowTo(new Coordinates(900, Floor), new BallPoint(1400, 700), TimeSpan.FromSeconds(1.25), WorkArea, Scale);
+        _ = Fly(ball, TimeSpan.FromSeconds(1.25), TimeSpan.FromMilliseconds(12.5));
+
+        Assert.InRange(ball.Center.X, 1399, 1401);
+        Assert.InRange(ball.Center.Y, 699, 701);
+    }
+
+    [Fact]
+    public void StaysInHisMouthUntilHeLetsGo()
+    {
+        Ball ball = new(_time, _settings);
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        int carried = 0;
+        ball.Carried += () => carried++;
+
+        ball.CarryAt(new BallPoint(1000, 900), WorkArea);
+        _ = Fly(ball, TimeSpan.FromSeconds(1), Frame);
+
+        Assert.True(ball.IsWithRonda);
+        Assert.False(ball.IsMoving);
+        Assert.Equal(new Coordinates(1000, 900), ball.Center);
+        Assert.Equal(1, carried);
+
+        ball.LetGo();
+
+        Assert.False(ball.IsWithRonda);
+        Assert.Equal(new Coordinates(1000, 900), ball.Center);
+    }
+
+    [Fact]
+    public void FallsWhenHeDropsItWithoutCountingAsAThrow()
+    {
+        Ball ball = new(_time, _settings);
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        ball.CarryAt(new BallPoint(1000, 900), WorkArea);
+        int launched = 0;
+        ball.Launched += () => launched++;
+
+        ball.Drop();
+        Coordinates landed = Fly(ball, TimeSpan.FromSeconds(2), Frame)[^1];
+
+        Assert.False(ball.IsWithRonda);
+        Assert.Equal(Floor, landed.Y);
+        Assert.Equal(1, launched);
+        Assert.Equal(1, ball.Throws);
+    }
+
+    [Fact]
+    public void CountsThrowsAndFlings()
+    {
+        Ball ball = new(_time, _settings);
+
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        ball.ThrowTo(new Coordinates(900, Floor), new BallPoint(1400, 700), TimeSpan.FromSeconds(1), WorkArea, Scale);
+        ball.Grab(ball.Center);
+        ball.Release();
+
+        Assert.Equal(3, ball.Throws);
+    }
+
+    [Fact]
+    public void GrabbingItTakesItOutOfHisMouth()
+    {
+        Ball ball = new(_time, _settings);
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        ball.CarryAt(new BallPoint(1000, 900), WorkArea);
+
+        ball.Grab(ball.Center);
+
+        Assert.False(ball.IsWithRonda);
+        Assert.True(ball.IsHeld);
     }
 
     private List<Coordinates> Fly(Ball ball, TimeSpan howLong, TimeSpan frame, params SpaceWithoutTaskbar[] monitors)

@@ -1,6 +1,5 @@
-using System.Runtime.InteropServices;
-
 using Core.Ground;
+using Core.Hiding;
 using Core.Interfaces;
 
 namespace Platform.Windows;
@@ -9,60 +8,57 @@ public class WindowsForegroundApp : IForegroundApp
 {
     private static readonly string[] DesktopClasses = ["Progman", "WorkerW"];
 
-    public MonitorBounds? FullscreenMonitor
+    public IReadOnlyList<MonitorBounds> FullscreenMonitors
     {
         get
         {
             if (!OperatingSystem.IsWindows())
             {
-                return null;
+                return [];
             }
 
-            return MonitorCoveredBy(NativeMethods.GetForegroundWindow()) ?? (ShellSaysFullscreen() ? FirstCoveredMonitor() : null);
+            return FullscreenFinder.Find(Monitors(), WindowsFrontToBack());
         }
     }
 
-    private static bool ShellSaysFullscreen()
+    private static List<MonitorBounds> Monitors()
     {
-        return NativeMethods.SHQueryUserNotificationState(out int state) == 0
-            && state is NativeMethods.QunsBusy or NativeMethods.QunsRunningD3dFullScreen or NativeMethods.QunsPresentationMode;
+        List<MonitorBounds> monitors = [];
+        _ = NativeMethods.EnumDisplayMonitors(0, 0, (nint _, nint _, ref NativeRect bounds, nint _) =>
+        {
+            monitors.Add(new MonitorBounds(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom));
+            return true;
+        }, 0);
+        return monitors;
     }
 
-    private static MonitorBounds? FirstCoveredMonitor()
+    private static List<ScreenWindow> WindowsFrontToBack()
     {
-        MonitorBounds? covered = null;
+        uint ownProcess = (uint)Environment.ProcessId;
+        List<ScreenWindow> windows = [];
         _ = NativeMethods.EnumWindows((window, _) =>
         {
-            covered = MonitorCoveredBy(window);
-            return covered is null;
+            int extended = NativeMethods.GetWindowLong(window, NativeMethods.GwlExStyle);
+            if (CanBeSeen(window, extended, ownProcess) && NativeMethods.GetWindowRect(window, out NativeRect rect))
+            {
+                bool topmost = (extended & NativeMethods.WsExTopmost) != 0;
+                windows.Add(new ScreenWindow(rect.Left, rect.Top, rect.Right, rect.Bottom, topmost, NativeMethods.IsZoomed(window)));
+            }
+
+            return true;
         }, 0);
-        return covered;
+        return windows;
     }
 
-    private static MonitorBounds? MonitorCoveredBy(nint window)
+    private static bool CanBeSeen(nint window, int extended, uint ownProcess)
     {
-        if (window == 0
-            || window == NativeMethods.GetShellWindow()
-            || window == NativeMethods.GetDesktopWindow()
-            || !NativeMethods.IsWindowVisible(window)
-            || NativeMethods.IsIconic(window)
-            || NativeMethods.IsZoomed(window)
-            || IsCloaked(window)
-            || IsDesktop(window))
-        {
-            return null;
-        }
-
-        nint monitor = NativeMethods.MonitorFromWindow(window, NativeMethods.MonitorDefaultToNull);
-        NativeMonitorInfo info = new() { Size = Marshal.SizeOf<NativeMonitorInfo>() };
-        if (monitor == 0 || !NativeMethods.GetWindowRect(window, out NativeRect rect) || !NativeMethods.GetMonitorInfo(monitor, ref info))
-        {
-            return null;
-        }
-
-        NativeRect bounds = info.Monitor;
-        bool covers = rect.Left <= bounds.Left && rect.Top <= bounds.Top && rect.Right >= bounds.Right && rect.Bottom >= bounds.Bottom;
-        return covers ? new MonitorBounds(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom) : null;
+        _ = NativeMethods.GetWindowThreadProcessId(window, out uint process);
+        return process != ownProcess
+            && (extended & (NativeMethods.WsExToolWindow | NativeMethods.WsExTransparent)) == 0
+            && NativeMethods.IsWindowVisible(window)
+            && !NativeMethods.IsIconic(window)
+            && !IsCloaked(window)
+            && !IsDesktop(window);
     }
 
     private static bool IsCloaked(nint window)

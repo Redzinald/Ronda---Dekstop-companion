@@ -57,6 +57,41 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsWhereTheBallIsInHisMouthAndWhenHeCatchesIt()
+    {
+        ClipCatalog clips = ClipCatalog.Parse("""{ "clips": { "snap": { "frames": 3, "ballX": [null, 8.2, 11.3], "ballY": [null, 52.1, 51.4], "catchFrame": 1 }, "wag": { "frames": 2 } } }""");
+
+        Assert.Null(clips.BallPointOf("snap", 0));
+        Assert.Equal(new SpritePoint(11.3, 51.4), clips.BallPointOf("snap", 2));
+        Assert.Equal(1, clips.CatchFrameOf("snap"));
+        Assert.Null(clips.BallPointOf("wag", 1));
+        Assert.Null(clips.CatchFrameOf("wag"));
+    }
+
+    [Fact]
+    public void EveryCatchHasTheBallInHisMouthFromItsCatchFrameAndRunsAtTheRunsSpeed()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+        TimeSpan runFrame = clips.FrameDurationOf(ClipNames.RunLoop);
+
+        Assert.Equal(runFrame, clips.FrameDurationOf(ClipNames.StartRun));
+        foreach (string catchClip in new RondaSettings().BallThrowWeights.Keys)
+        {
+            int catchFrame = Assert.NotNull(clips.CatchFrameOf(catchClip));
+            Assert.Null(clips.BallPointOf(catchClip, catchFrame - 1));
+            for (int frame = catchFrame; frame < clips.FramesOf(catchClip); frame++)
+            {
+                Assert.NotNull(clips.BallPointOf(catchClip, frame));
+            }
+
+            Assert.Equal(runFrame, clips.FrameDurationOf(catchClip));
+        }
+
+        Assert.NotNull(clips.BallPointOf(ClipNames.BallHoldLoop, 0));
+        Assert.NotNull(clips.BallPointOf(ClipNames.BallDrop, clips.FramesOf(ClipNames.BallDrop) - 1));
+    }
+
+    [Fact]
     public void ReadsTheRealAnimationFile()
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
