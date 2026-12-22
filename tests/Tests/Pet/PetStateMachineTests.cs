@@ -133,6 +133,42 @@ public class PetStateMachineTests
     }
 
     [Fact]
+    public void IsPettedFromIdleAndStandsIdleWhenThePettingIsDone()
+    {
+        Handle(PetEvent.PettingStarted);
+        Assert.Equal(PetState.BeingPetted, _pet.State);
+
+        Handle(PetEvent.WanderDue, PetEvent.FoodServed, PetEvent.ChaseStarted);
+        Assert.Equal(PetState.BeingPetted, _pet.State);
+
+        Handle(PetEvent.PettingDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void ADragEndsThePetting()
+    {
+        Handle(PetEvent.PettingStarted, PetEvent.DragStarted);
+
+        Assert.Equal(PetState.Dragged, _pet.State);
+    }
+
+    [Theory]
+    [InlineData(PetEvent.WanderDue)]
+    [InlineData(PetEvent.FoodServed)]
+    [InlineData(PetEvent.ChaseStarted)]
+    [InlineData(PetEvent.DragStarted)]
+    public void IsPettedOnlyWhileIdle(PetEvent before)
+    {
+        Handle(before);
+        PetState state = _pet.State;
+
+        Handle(PetEvent.PettingStarted);
+
+        Assert.Equal(state, _pet.State);
+    }
+
+    [Fact]
     public void TellsWhichStateItEntersOnlyWhenItChanges()
     {
         List<PetState> entered = [];

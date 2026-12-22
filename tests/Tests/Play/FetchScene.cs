@@ -38,14 +38,15 @@ public class FetchScene
         };
         Turning = new Turning(Settings);
         Player = new ClipPlayer(Clips, Settings, new Random(1));
-        GrabAndDrop grabAndDrop = new(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, Time, Settings);
-        Menu = new PetMenu(grabAndDrop, Pet, Settings);
+        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, Time, Settings);
+        Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
         Wandering = new Wandering(Pet, new WalkPlanner(Clips, new Random(1)), Player, Clips, Turning, Menu, Settings, user, Time, new Random(1));
         Ball = new Ball(Time, Settings);
         Planner = new CatchPlanner(Clips, Settings);
         Play = new BallPlay(Ball, Turning, Pet, Player, Planner, Settings, new Random(1));
         Fetch = new Fetch(Pet, Player, Clips, Turning, Ball, Planner, Wandering, Menu, Settings);
+        PutAway = new BallPutAway(Ball, Pet, Time, Settings);
         Position = new Coordinates(dogX, StandingTop);
         Player.FrameStarted += (clip, frame) =>
         {
@@ -70,6 +71,8 @@ public class FetchScene
 
     public ClipPlayer Player { get; }
 
+    public GrabAndDrop GrabAndDrop { get; }
+
     public PetMenu Menu { get; }
 
     public Wandering Wandering { get; }
@@ -81,6 +84,8 @@ public class FetchScene
     public BallPlay Play { get; }
 
     public Fetch Fetch { get; }
+
+    public BallPutAway PutAway { get; }
 
     public List<string> Started { get; } = [];
 
@@ -137,6 +142,7 @@ public class FetchScene
         SpaceWithoutTaskbar area = AreaUnderHim;
         Play.Step(Position, area, Window);
         Position = Fetch.Step(Position, area, WorkAreas, Window);
+        PutAway.Step();
         Position = Wandering.Step(Position, area, [.. WorkAreas], Window);
         Track.Add((Player.CurrentClip, Player.CurrentFrame, Position.X));
         if (catchFrame && Ball.IsWithRonda)

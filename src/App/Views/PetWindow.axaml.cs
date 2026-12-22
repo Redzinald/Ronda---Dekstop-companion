@@ -12,6 +12,7 @@ using Core.Ground;
 using Core.Hiding;
 using Core.Interfaces;
 using Core.Pet;
+using Core.Petting;
 using Core.Play;
 using Core.Wander;
 
@@ -27,8 +28,10 @@ public partial class PetWindow : Window
     private readonly GrabAndDrop _grabAndDrop;
     private readonly Wandering _wandering;
     private readonly Feeding _feeding;
+    private readonly Stroking _stroking;
     private readonly BallPlay _ballPlay;
     private readonly Fetch _fetch;
+    private readonly BallPutAway _ballPutAway;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
@@ -37,15 +40,17 @@ public partial class PetWindow : Window
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, BallPlay ballPlay, Fetch fetch, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, BallPlay ballPlay, Fetch fetch, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
         _grabAndDrop = grabAndDrop;
         _wandering = wandering;
         _feeding = feeding;
+        _stroking = stroking;
         _ballPlay = ballPlay;
         _fetch = fetch;
+        _ballPutAway = ballPutAway;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
@@ -60,6 +65,7 @@ public partial class PetWindow : Window
             _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
         alwaysOnTopWatcher.Watch(this, WindowLayer.Pet);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
+        pettingWatcher.Watch(() => DogPosition, () => DogDimensions);
         frameTicker.Start(NextFrame);
     }
 
@@ -91,8 +97,10 @@ public partial class PetWindow : Window
             SpaceWithoutTaskbar workArea = screen.ToSpaceWithoutTaskbar();
             List<SpaceWithoutTaskbar> workAreas = _hiding.WithoutFullscreen(Screens.All.Select(each => each.ToSpaceWithoutTaskbar()));
             Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
+            _stroking.Step();
             _ballPlay.Step(dog, workArea, DogDimensions);
             dog = _fetch.Step(dog, workArea, workAreas, DogDimensions);
+            _ballPutAway.Step();
             MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
         }
 

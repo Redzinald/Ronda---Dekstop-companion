@@ -16,6 +16,8 @@ public class Ball(TimeProvider time, RondaSettings settings)
 
     public event Action? Carried;
 
+    public event Action? Gone;
+
     public bool IsOut { get; private set; }
 
     public bool IsMoving => _flight.IsMoving;
@@ -146,6 +148,20 @@ public class Ball(TimeProvider time, RondaSettings settings)
 
         IsWithRonda = false;
         Launch(0, 0);
+    }
+
+    public void PutAway()
+    {
+        if (!IsOut)
+        {
+            return;
+        }
+
+        _flight.Stop();
+        IsOut = false;
+        IsHeld = false;
+        IsWithRonda = false;
+        Gone?.Invoke();
     }
 
     public Coordinates Step(IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)

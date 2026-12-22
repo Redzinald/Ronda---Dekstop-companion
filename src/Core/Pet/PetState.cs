@@ -9,4 +9,5 @@ public enum PetState
     Feeding,
     Pushing,
     Fetching,
+    BeingPetted,
 }

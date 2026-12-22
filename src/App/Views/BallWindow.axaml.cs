@@ -29,6 +29,7 @@ public partial class BallWindow : Window
         _cursor = cursor;
         _ball.Launched += Fly;
         _ball.Carried += ShowInHisMouth;
+        _ball.Gone += ShowWhileOut;
         _hiding.Changed += ShowWhileOut;
         clickThroughWatcher.Watch(this, _ball.CatchesMouse);
         alwaysOnTopWatcher.Watch(this, WindowLayer.Ball);

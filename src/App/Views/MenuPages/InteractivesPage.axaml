@@ -19,7 +19,7 @@
                 <TextBlock Text="Play ball" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
             </Panel>
         </Button>
-        <Button Classes="tile" AutomationProperties.Name="Pet" Canvas.Left="20" Canvas.Top="464" Width="188" Height="150">
+        <Button Classes="tile" Command="{Binding PetCommand}" AutomationProperties.Name="Pet" Canvas.Left="20" Canvas.Top="464" Width="188" Height="150">
             <Panel>
                 <Image Source="/Assets/Menu/icon_pet.png" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
                 <TextBlock Text="Pet" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />

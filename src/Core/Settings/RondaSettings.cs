@@ -1,6 +1,7 @@
 using Core.Animation;
 using Core.Energy;
 using Core.Menu.Scene;
+using Core.Petting;
 using Core.Wander;
 
 namespace Core.Settings;
@@ -131,6 +132,31 @@ public record RondaSettings
     public int FetchTries { get; init; } = 3;
 
     public int BallHoldLoops { get; init; } = 2;
+
+    public TimeSpan BallPutAwayAfter { get; init; } = TimeSpan.FromSeconds(15);
+
+    public int PetLoops { get; init; } = 3;
+
+    public IReadOnlyDictionary<PetKind, int> PetKindWeights { get; init; } = new Dictionary<PetKind, int>
+    {
+        [PetKind.Strokes] = 1,
+        [PetKind.Pats] = 1,
+        [PetKind.Belly] = 1,
+    };
+
+    public int CursorPetLoops { get; init; } = 1;
+
+    public TimeSpan CursorPetFirstFor { get; init; } = TimeSpan.FromSeconds(1.2);
+
+    public RubArea RubArea { get; init; } = new(6, 14, 46, 50);
+
+    public double RubDistance { get; init; } = 40;
+
+    public int RubTurns { get; init; } = 1;
+
+    public TimeSpan RubWithin { get; init; } = TimeSpan.FromSeconds(1.2);
+
+    public TimeSpan RubKeepsPettingFor { get; init; } = TimeSpan.FromSeconds(0.8);
 
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 

@@ -10,9 +10,10 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - grab and fall: yip (`pick_up` and `regrab`, 0), whoosh (`fall_start`, 0), land (`land`, 0), ear_flap (`land`, 5, the head shake), whine (held over **6 s**, once per hold);
   - walking and jumping: step (`walk_loop` 0 and 8, `stop_walk` 4, `jump_forward` 8 and 9), whoosh (`jump_forward`, 3);
   - feeding: bowl (`bowl_lands`, 3), crunch (`eat_loop`, 2, every bite);
-  - fetch: steps on `start_run`, `run_loop` and `stop_run`, whoosh and steps in `catch_high`, squeak on each catch frame and on `ball_give` 1, bounce (`ball_drop`, 4).
+  - fetch: steps on `start_run`, `run_loop` and `stop_run`, whoosh and steps in `catch_high`, squeak on each catch frame and on `ball_give` 1, bounce (`ball_drop`, 4);
+  - petting: hm (`pet_start` 4, `pat_start` 4, `pet_cursor_start` 2, `belly_start` 18, half the time), sigh (`pet_end`, `pat_end`, `pet_cursor_end`, 6), land (`belly_start` 10, the roll), ear_flap (`belly_end` 14, the shake).
 - **Crunch** plays on every bite (at 70% of bites, gaps of 2 s and more sounded like he'd stopped) at **0.35** loudness (`SoundLoudness`, on top of the user's volume), because it peaked much louder than the steps.
-- **Still to come**, with their states: bark, happy_bark, pant, boof, sigh, growl, snore.
+- **Still to come**, with their states: bark, happy_bark, pant, boof, sigh (bored), growl, snore.
 - **Rules:** a random version, never the same one twice in a row; pitch varies by up to **±5%** (played slightly faster or slower); each sound has a cooldown so repeats don't stack; loops make no sound of their own except paw steps.
 - **Cooldowns** (`RondaSettings`, defaults from `sounds.json`): yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, hm 6 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s.
   - To change when their clips are wired in: bark to **0.9 s** (the 3 s bark plays `bark_loop` 3 times; at 1.5 s every other pass would be silent), happy_bark to **0.45 s** (happy barks come half a second apart).

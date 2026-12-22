@@ -13,6 +13,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | standing | pushing the bowl (part of the meal) | push_loop … → push_end, to the nearer edge; can't be grabbed or clicked | none |
 | standing | ball_bow | play bow + ball on the floor | none |
 | standing | ball_carry (fetch) | ball in mouth | none |
+| standing (belly rub: on his back) | being petted (built 2026-12-22, `features/petting.md`) | one kind, start → loop × n → end, where he stands: strokes (pet_), head pats (pat_), belly rub (belly_), or the cursor (pet_cursor_); the hand and hearts are in the strips | hearts (in the strips) |
 | standing | fetching (built 2026-12-22, `features/ball-and-fetch.md`) | start_run → run_loop × n → catch_high / catch_mid / catch_low → ball_hold_loop × 2 → ball_drop (or ball_give, or stop_run) | none |
 | sitting | sit_focus | sit | timer |
 | sitting | think | sit, head up | think (...) |
@@ -36,7 +37,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Being dragged, falling and landing: `docs/features/drag-and-drop.md`.
 
 ## Priority (when events clash)
-dragged > bark > chat (look_camera / think) > focus > eating / play > wander / idle. A lower event waits in a queue until the higher one ends.
+dragged > bark > chat (look_camera / think) > focus > eating / play / petting > wander / idle. A lower event waits in a queue until the higher one ends.
 
 ## Transitions
 "cut" = same posture, only the head or eyes change; no clip needed.
@@ -68,7 +69,11 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | idle | reminder due, or gaming limit hit | bark | cut |
 | sitting / lying state | reminder due, or gaming limit hit | bark | stand_up / get_up (wake_up first if asleep) |
 | bark | ~3 s, or you click him | the state before it | cut, or that posture's clip |
-| idle | petted (click), task done | happy | bow_down |
+| idle | task done | happy | bow_down |
+| idle | "Pet" in the menu | being petted | a random kind's start: pet_start, pat_start or belly_start (no belly_start while a ball needs him); look_back first if he's looking at you |
+| idle (menu closed) | the cursor rubs his head | being petted | pet_cursor_start |
+| being petted | a loop ends, more loops due ("Pet" again, or still rubbed for the cursor kind) | being petted | the same kind's loop |
+| being petted | the end clip's last frame starts | idle | pet_end / pat_end / belly_end / pet_cursor_end (each ends on the idle rest frame) |
 | happy | 1.5 s | idle | bow_up |
 | idle | "Feed" in the menu | eating, where he stands | bowl_lands |
 | eating | bowl licked | pushing the bowl (ignores touch) | push_loop |
@@ -100,6 +105,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | start_run (2), run_loop (8, loop), stop_run (4), all 16 fps | idle → fetching (running) → idle | done (2026-12-22) |
 | catch_high (18), catch_mid (4), catch_low (6), 16 fps | running → holding the ball; each follows a full run_loop | done (2026-12-22) |
 | ball_hold_loop (12, 8 fps, loop), ball_drop (12), ball_give (8) | holding → idle | done (2026-12-22) |
+| pet_start (10) / pet_loop (24, loop) / pet_end (10); pat_ (10 / 24 / 10); belly_ (24 / 24 / 18); pet_cursor_ (8 / 24 / 10), all 16 fps | idle → being petted → idle | done (2026-12-22) |
 
 ## Rules
 - Switch clips only at the end of a loop cycle, or at a clip's last frame. Every clip starts and ends on its state's rest frame.

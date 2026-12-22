@@ -39,7 +39,14 @@ What the app does now and where it lives. Details for each feature: `docs/featur
   - `catch_high`, `catch_mid` or `catch_low` by the ball's height; he holds it (`ball_hold_loop`) and drops it in front of him (`ball_drop`);
   - take it from his mouth and he lets go (`ball_give`).
 - A ball on another monitor: he runs to the edge and jumps across, then fetches it there (`EdgeRunPlanner`).
+- A ball left alone for 15 s disappears (`BallPutAway`).
 - Not yet: bowing, bringing it back, ball sounds (the clips' squeak and step cues play).
+
+## Pet (2026-12-22, `Core/Petting/`)
+
+- "Pet" in the menu closes it and a drawn hand pets him, a random kind each time: strokes, head pats or a belly rub (`pet_`, `pat_`, `belly_` clips, start → loop × 3 → end). No belly rub while a ball needs him.
+- Rubbing the cursor back and forth over his head pets him too (`pet_cursor_` clips, no hand drawn); he goes on while you rub (`CursorPetting`, `CursorRub`, `App/Services/PettingWatcher`).
+- Hearts, hm and sigh cues; a grab stops any kind; if he's busy, a menu Pet waits until he's idle.
 
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 

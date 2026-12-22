@@ -202,6 +202,54 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsTheRealPettingClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(10, clips.FramesOf(ClipNames.PetStart));
+        Assert.Equal(24, clips.FramesOf(ClipNames.PetLoop));
+        Assert.Equal(10, clips.FramesOf(ClipNames.PetEnd));
+        Assert.Equal(8, clips.FramesOf(ClipNames.PetCursorStart));
+        Assert.Equal(24, clips.FramesOf(ClipNames.PetCursorLoop));
+        Assert.Equal(10, clips.FramesOf(ClipNames.PetCursorEnd));
+        Assert.Equal(10, clips.FramesOf(ClipNames.PatStart));
+        Assert.Equal(24, clips.FramesOf(ClipNames.PatLoop));
+        Assert.Equal(10, clips.FramesOf(ClipNames.PatEnd));
+        Assert.Equal(24, clips.FramesOf(ClipNames.BellyStart));
+        Assert.Equal(24, clips.FramesOf(ClipNames.BellyLoop));
+        Assert.Equal(18, clips.FramesOf(ClipNames.BellyEnd));
+        string[] petting =
+        [
+            ClipNames.PetStart, ClipNames.PetLoop, ClipNames.PetEnd, ClipNames.PetCursorStart, ClipNames.PetCursorLoop, ClipNames.PetCursorEnd,
+            ClipNames.PatStart, ClipNames.PatLoop, ClipNames.PatEnd, ClipNames.BellyStart, ClipNames.BellyLoop, ClipNames.BellyEnd,
+        ];
+        foreach (string name in petting)
+        {
+            Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(name));
+            Assert.Equal(0, clips.DistanceOf(name));
+        }
+    }
+
+    [Fact]
+    public void ReadsTheRealWaitingForTheThrowClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(2, clips.FramesOf(ClipNames.WaitFeetStart));
+        Assert.Equal(16, clips.FramesOf(ClipNames.WaitFeetLoop));
+        Assert.Equal(4, clips.FramesOf(ClipNames.WaitFeetEnd));
+        Assert.Equal(4, clips.FramesOf(ClipNames.WaitBowStart));
+        Assert.Equal(24, clips.FramesOf(ClipNames.WaitBowLoop));
+        Assert.Equal(5, clips.FramesOf(ClipNames.WaitBowEnd));
+        string[] waiting = [ClipNames.WaitFeetStart, ClipNames.WaitFeetLoop, ClipNames.WaitFeetEnd, ClipNames.WaitBowStart, ClipNames.WaitBowLoop, ClipNames.WaitBowEnd];
+        foreach (string name in waiting)
+        {
+            Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(name));
+            Assert.Equal(0, clips.DistanceOf(name));
+        }
+    }
+
+    [Fact]
     public void HasABallPointForEveryFrameOfTheRealBallClips()
     {
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));

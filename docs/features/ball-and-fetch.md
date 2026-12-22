@@ -1,6 +1,6 @@
 # Ball and fetch
 
-"Play ball" in his menu: he throws a ball, you can grab and fling it, and he fetches every throw, on another monitor too. Code: `Core/Play/` (`Ball`, `BallFlight`, `Fling`, `BallPlay`, `CatchPlanner`, `Fetch`, `EdgeRunPlanner`), `App/Views/BallWindow`. Clip details (frames, moves, `catchFrame`, ball points): `docs/sprite-spec.md`, Run and ball play.
+"Play ball" in his menu: he throws a ball, you can grab and fling it, and he fetches every throw, on another monitor too. Code: `Core/Play/` (`Ball`, `BallFlight`, `Fling`, `BallPlay`, `CatchPlanner`, `Fetch`, `EdgeRunPlanner`, `BallPutAway`), `App/Views/BallWindow`. Clip details (frames, moves, `catchFrame`, ball points): `docs/sprite-spec.md`, Run and ball play.
 
 ## The ball
 
@@ -10,6 +10,7 @@
   - **low** (for `catch_low`): the ordinary bouncing throw below.
 - **The low throw** (sprite px, ×2 on screen): rises **55 px** (`BallThrowHeight`) and first lands **170 px** away (`BallThrowDistance`), with his gravity (`Gravity`, 1500 sprite px/s²), so the first hop takes about 0.54 s. From the middle of the screen at 2x: hops of 110, 39, 14 and 5 px, at rest about 580 px away after about 1.4 s.
 - **Bounces** keep **0.6** of the upward speed (`BallBounce`) and **0.7** of the sideways speed (`BallSpeedKeptOnBounce`). Once a bounce would be slower than **60 px/s** (`BallRollsBelowSpeed`) it rolls instead, slowing by **400 px/s²** (`BallRollFriction`) until it stops. It stays where it stops.
+- **Put away:** left alone for **15 s** (`BallPutAwayAfter`): not moving, not held, not in his mouth and he isn't chasing it, it disappears (`BallPutAway`). The count starts again whenever it's played with; "Play ball" brings a new one.
 - **Floor and ceiling:** the floor is the bottom of the usable area, like his. The top is a ceiling: it bounces down off it keeping **0.6** of its speed, so a hard fling never takes it off the screen.
 - **Side edges:** it bounces back keeping **0.6** (`BallWallBounce`), unless a monitor is right beyond that edge and covers the ball's height where it crosses (`MonitorBeyond`, for the ball's own top and bottom). Then it goes on to that monitor and uses its floor, edges and ceiling (a lower floor there: it falls to it). It never leaves the screens, and doesn't go onto a fullscreen app's monitor by itself.
 - **Steps:** simulated in **1 ms** steps (`BallSimulationStep`), so it moves the same at any frame rate; a frame longer than **50 ms** (`BallLongestFrame`) counts as 50 ms, so it doesn't jump after a pause.
@@ -58,7 +59,8 @@
 - **`Fetch`** asks on setting off (commit at once only if the catch can't wait until he's running) and at each stride start (3 strides at most), committing only if waiting one more stride would no longer work (the same call from where he'll be after it, with the path shifted by 8 frames).
 - **Aimed throws:** `AimFor` works backwards for a random stride, and `Ball.ThrowTo` launches the ball to reach that point after exactly that many 1 ms steps. It accounts for the semi-implicit Euler step (`g·dt²·n(n+1)/2`); a plain `½gt²` misses by about 2 px over a second.
 - **Timing:** the run and catch clips play at 16 fps, so a chase frame is one 62.5 ms tick. Plans count frames from the one the chase starts on, which is why `start_run` cuts the idle clip at once (`ClipPlayer.Play` restarts the tick schedule then and there).
-- **Order in `PetWindow.NextFrame`:** `Feeding` → `BallPlay` → `Fetch` → `Wandering`, so a menu throw and the run start on the same frame.
+- **Order in `PetWindow.NextFrame`:** `Feeding` → `BallPlay` → `Fetch` → `BallPutAway` → `Wandering`, so a menu throw and the run start on the same frame.
+- **Putting it away:** `BallPutAway.Step` runs on the 62.5 ms tick (the ball window's refresh loop stops while it rests) and calls `Ball.PutAway`; its `Gone` event hides the ball window.
 - **Noticing throws:** `Ball.Throws` counts throws and flings (not his drop). `Ball.Launched` fires on every launch, the let-go included; the ball window starts its refresh loop from it.
 - **In his mouth** the ball doesn't move by itself: `Fetch` sets it on his mouth every frame (`Ball.CarryAt`; the `Carried` event moves the ball window), and the ball window always stays above his (the window order in `tech-decisions.md`), so his head never covers it.
 - **Another monitor:** `EdgeRunPlanner` tries each stride count toward the edge and solves the stretch that leaves his leading paw at it after `stop_run` (fewest sprite px left for the leap first, then the stretch nearest 1). `Fetch` commits only if the predicted path is still beyond that edge on his landing frame. `Fetch` gets the work areas without fullscreen monitors.

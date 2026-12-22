@@ -399,6 +399,84 @@
         "frame": 1,
         "sound": "squeak"
       }
+    ],
+    "pet_start": [
+      {
+        "frame": 4,
+        "sound": "hm",
+        "chance": 0.5
+      }
+    ],
+    "pet_end": [
+      {
+        "frame": 6,
+        "sound": "sigh"
+      }
+    ],
+    "pet_cursor_start": [
+      {
+        "frame": 2,
+        "sound": "hm",
+        "chance": 0.5
+      }
+    ],
+    "pet_cursor_end": [
+      {
+        "frame": 6,
+        "sound": "sigh"
+      }
+    ],
+    "pat_start": [
+      {
+        "frame": 4,
+        "sound": "hm",
+        "chance": 0.5
+      }
+    ],
+    "pat_end": [
+      {
+        "frame": 6,
+        "sound": "sigh"
+      }
+    ],
+    "belly_start": [
+      {
+        "frame": 10,
+        "sound": "land"
+      },
+      {
+        "frame": 18,
+        "sound": "hm",
+        "chance": 0.5
+      }
+    ],
+    "belly_end": [
+      {
+        "frame": 14,
+        "sound": "ear_flap"
+      }
+    ],
+    "wait_feet_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 11,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 15,
+        "sound": "step",
+        "chance": 0.5
+      }
     ]
   },
   "stateEvents": {

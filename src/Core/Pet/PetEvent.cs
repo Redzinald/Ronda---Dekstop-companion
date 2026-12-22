@@ -12,4 +12,6 @@ public enum PetEvent
     MealDone,
     ChaseStarted,
     FetchDone,
+    PettingStarted,
+    PettingDone,
 }

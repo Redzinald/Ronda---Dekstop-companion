@@ -56,4 +56,22 @@ public static class ClipNames
     public const string OfferUpEnd = "offer_up_end";
     public const string BallGive = "ball_give";
     public const string BallGiveUp = "ball_give_up";
+    public const string PetStart = "pet_start";
+    public const string PetLoop = "pet_loop";
+    public const string PetEnd = "pet_end";
+    public const string PetCursorStart = "pet_cursor_start";
+    public const string PetCursorLoop = "pet_cursor_loop";
+    public const string PetCursorEnd = "pet_cursor_end";
+    public const string PatStart = "pat_start";
+    public const string PatLoop = "pat_loop";
+    public const string PatEnd = "pat_end";
+    public const string BellyStart = "belly_start";
+    public const string BellyLoop = "belly_loop";
+    public const string BellyEnd = "belly_end";
+    public const string WaitFeetStart = "wait_feet_start";
+    public const string WaitFeetLoop = "wait_feet_loop";
+    public const string WaitFeetEnd = "wait_feet_end";
+    public const string WaitBowStart = "wait_bow_start";
+    public const string WaitBowLoop = "wait_bow_loop";
+    public const string WaitBowEnd = "wait_bow_end";
 }

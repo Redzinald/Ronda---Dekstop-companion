@@ -57,6 +57,8 @@ public class Fetch
         };
     }
 
+    public bool WantsBall => _wanted;
+
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
     {
         if (_ball.Throws != _throwsSeen)

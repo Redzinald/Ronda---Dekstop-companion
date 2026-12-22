@@ -1,4 +1,5 @@
-"""Rebuild the run, the ball-chase clips and the bring-it-back / offer clips into the app.
+"""Rebuild the run, the ball-chase clips, the bring-it-back / offer clips and the waiting-for-the-throw clips
+(ballwait.py) into the app.
 
     python ClaudeDrawItems/export_ball.py
 
@@ -7,13 +8,14 @@ replaces) each clip's entry in ronda_anim.json (with `ballX`/`ballY` per frame a
 and its sound cues in sounds.json's clipEvents (both files keep their formatting and every other entry), and draws
 GIF previews into ClaudeDrawItems/previews/. The strips are the dog only: the app draws the ball. The ball entry
 points at props/ball_red.png, the 9x9 ball BallWindow throws; ballX/ballY are its centre in his 96 px frame."""
-import os, sys, json
+import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image
 import ballchase as B
 import offer as O
+import ballwait as W
 import anim as A
 
 ASSETS = os.path.join(HERE, '..', 'src', 'App', 'Assets')
@@ -33,7 +35,7 @@ def check(name, fr, c):
     for k, f in enumerate(fr):
         ys, xs = np.nonzero(f[..., 3])
         assert ys.max() <= 92 and ys.min() >= 1 and xs.min() >= 2 and xs.max() <= 93, f'{name} frame {k} leaves the frame'
-    if name in ('stop_run', 'ball_drop', 'ball_give', 'ball_give_up'):
+    if name in ('stop_run', 'ball_drop', 'ball_give', 'ball_give_up', 'wait_feet_end', 'wait_bow_end'):
         assert np.array_equal(fr[-1], A.idle_frame()), f'{name} does not end on the idle rest frame'
 
 
@@ -123,7 +125,10 @@ def main():
     sounds = json.load(open(SOUNDS, encoding='utf-8'))
     clips = dict(B.clips())
     clips.update(O.clips())
+    waits = {n: dict(c, move=[0] * len(c['seq']), ball=None) for n, c in W.clips().items()}
+    clips.update(waits)
     render = {n: (O if n in O.clips() else B).render_one for n in clips}
+    render.update({n: (lambda k, f, with_ball=False: W.render_one(k, f)) for n in waits})
     strips = {}
     for name, c in clips.items():
         fr = [render[name](k, f, with_ball=False) for k, f in c['seq']]
@@ -141,7 +146,7 @@ def main():
         if 'catch' in c:
             entry['catchFrame'] = c['catch']
         anim['clips'][name] = entry
-        cues = RUN_CUES.get(name) or B.SOUNDS.get(name) or O.SOUNDS.get(name)
+        cues = RUN_CUES.get(name) or B.SOUNDS.get(name) or O.SOUNDS.get(name) or W.SOUNDS.get(name)
         if cues:
             sounds['clipEvents'][name] = cues
         print(f'{name}: {len(fr)} frames at {c["fps"]} fps, moves {sum(c["move"])} px' + (f', catch on frame {c["catch"]}' if 'catch' in c else ''))
@@ -162,6 +167,14 @@ def main():
         chase_preview(name, strips, clips)
     offer_preview(os.path.join(PREVIEWS, 'bring_offer.gif'), False, strips, clips)
     offer_preview(os.path.join(PREVIEWS, 'bring_offer_up.gif'), True, strips, clips)
+    ms = 60
+    held = lambda k: (20 + 5 * math.sin(k / 5), 12 + 2 * math.sin(k / 3))   # the ball in your hand, above his head
+    seq = (['wait_feet_start'] + ['wait_feet_loop'] * 2 + ['wait_bow_start'] + ['wait_bow_loop'] * 2 + ['wait_bow_end'])
+    fr, k = [], 0
+    for name in seq:
+        for f in range(len(strips[name])):
+            fr.append((strips[name][f], 0.0, held(k) if name != 'wait_bow_end' or f < 2 else None, ms)); k += 1
+    gif(fr, os.path.join(PREVIEWS, 'wait_for_throw.gif'))
     for name, gname in (('offer_loop', 'stamp_wait'), ('offer_up_loop', 'stamp_wait_up'),
                         ('offer_wait_loop', 'calm_wait'), ('offer_up_wait_loop', 'calm_wait_up')):
         ms = 1000 // clips[name]['fps'] - (2 if clips[name]['fps'] == 16 else 0)

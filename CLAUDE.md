@@ -19,6 +19,7 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `feeding.md`: the meal, 6 h hunger (`Core/Feeding`)
   - `ball-and-fetch.md`: ball physics, throws, catches, jumping after it (`Core/Play`)
   - `menu.md`: the menu window, looking at you, living scene, Options (`Core/Menu`)
+  - `petting.md`: the Pet button's random kinds (strokes, pats, belly rub) and rubbing his head with the cursor (`Core/Petting`)
   - `hiding.md`: hidden under a fullscreen app (`Core/Hiding`)
   - `sound.md`: cues, cooldowns, quiet times (`Core/Sound`)
 - `docs/sprite-spec.md`: sprite format, art rules, every clip.

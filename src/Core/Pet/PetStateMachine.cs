@@ -22,6 +22,8 @@ public class PetStateMachine
             (PetState.Pushing, PetEvent.MealDone) => PetState.Idle,
             (PetState.Idle, PetEvent.ChaseStarted) => PetState.Fetching,
             (PetState.Fetching, PetEvent.FetchDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.PettingStarted) => PetState.BeingPetted,
+            (PetState.BeingPetted, PetEvent.PettingDone) => PetState.Idle,
             _ => State,
         };
 
