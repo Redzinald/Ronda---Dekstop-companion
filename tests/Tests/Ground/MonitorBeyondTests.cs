@@ -1,8 +1,7 @@
 using Core.Ground;
 using Core.Pet;
-using Core.Wander;
 
-namespace Tests.Wander;
+namespace Tests.Ground;
 
 public class MonitorBeyondTests
 {
@@ -75,6 +74,28 @@ public class MonitorBeyondTests
         SpaceWithoutTaskbar next = new(1920, y, 1920, height);
 
         Assert.Null(MonitorBeyond.Edge(Main, Facing.Right, [Main, next]));
+    }
+
+    [Theory]
+    [InlineData(0, 1032, 500, 518)]
+    [InlineData(0, 1080, 1014, 1032)]
+    [InlineData(400, 1032, 400, 418)]
+    public void FindsTheMonitorBesideASpanItCovers(int y, int height, double top, double bottom)
+    {
+        SpaceWithoutTaskbar next = new(1920, y, 1920, height);
+
+        Assert.Equal(next, MonitorBeyond.Edge(Main, Facing.Right, [Main, next], top, bottom));
+    }
+
+    [Theory]
+    [InlineData(0, 1000, 1014, 1032)]
+    [InlineData(400, 1032, 399, 417)]
+    [InlineData(1032, 1032, 1014, 1032)]
+    public void FindsNothingBesideASpanItDoesNotCover(int y, int height, double top, double bottom)
+    {
+        SpaceWithoutTaskbar next = new(1920, y, 1920, height);
+
+        Assert.Null(MonitorBeyond.Edge(Main, Facing.Right, [Main, next], top, bottom));
     }
 
     [Fact]

@@ -26,7 +26,7 @@ Ronda/
 │  ├─ Core/                       # namespace Core – all logic: no Avalonia, no Windows calls
 │  │  ├─ Pet/                     # PetState, PetEvent, PetStateMachine, Turning, BodyShape
 │  │  ├─ DragAndDrop/             # GrabAndDrop, Drag: grab, hold by the scruff, drop
-│  │  ├─ Ground/                  # Fall, GroundPlacement: gravity and the floor (work area)
+│  │  ├─ Ground/                  # Fall, GroundPlacement: gravity and the floor (work area); MonitorBeyond: the monitor right beyond an edge
 │  │  ├─ Energy/                  # EnergyMeter
 │  │  ├─ Focus/                   # FocusTimer
 │  │  ├─ Reminders/               # Reminder, ReminderScheduler
@@ -35,6 +35,7 @@ Ronda/
 │  │  ├─ Wander/                  # where and when to walk
 │  │  ├─ Hiding/                  # FullscreenHiding: hidden while a fullscreen app is in front
 │  │  ├─ Feeding/                 # Feeding: the meal (eat in place, push the bowl off the nearer edge), BowlLook, Hunger (one meal every 6 h)
+│  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung), Fling, BallPlay (throws it from his paws)
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures; Stride: how far a clip's moves have taken him
@@ -49,7 +50,7 @@ Ronda/
 │     ├─ Assets/Sounds/           # sounds.json + <sound>_<n>.wav (AvaloniaResource)
 │     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Figtree font
 │     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
-│     ├─ Views/                   # PetWindow, MenuWindow, SettingsWindow (.axaml + .cs)
+│     ├─ Views/                   # PetWindow, MenuWindow, BallWindow, SettingsWindow (.axaml + .cs)
 │     │  └─ MenuPages/            # the menu's pages: Interactives, Sound, Behaviour, Skin
 │     ├─ Controls/                # SceneView: draws the menu's living background in its own Render
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel

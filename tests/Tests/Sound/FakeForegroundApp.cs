@@ -1,20 +1,23 @@
+using Core.Ground;
 using Core.Interfaces;
 
 namespace Tests.Sound;
 
 public class FakeForegroundApp : IForegroundApp
 {
-    private bool _isFullscreen;
+    public static readonly MonitorBounds MainMonitor = new(0, 0, 1920, 1080);
+
+    private MonitorBounds? _fullscreenMonitor;
 
     public int Asked { get; private set; }
 
-    public bool IsFullscreen
+    public MonitorBounds? FullscreenMonitor
     {
         get
         {
             Asked++;
-            return _isFullscreen;
+            return _fullscreenMonitor;
         }
-        set => _isFullscreen = value;
+        set => _fullscreenMonitor = value;
     }
 }

@@ -35,4 +35,25 @@ public static class ClipNames
     public const string HappyBow = "happy_bow";
     public const string HappyFeet = "happy_feet";
     public const string JumpForward = "jump_forward";
+    public const string StartRun = "start_run";
+    public const string RunLoop = "run_loop";
+    public const string StopRun = "stop_run";
+    public const string CatchHigh = "catch_high";
+    public const string CatchMid = "catch_mid";
+    public const string CatchLow = "catch_low";
+    public const string BallHoldLoop = "ball_hold_loop";
+    public const string BallDrop = "ball_drop";
+    public const string CarryStart = "carry_start";
+    public const string CarryLoop = "carry_loop";
+    public const string CarryStop = "carry_stop";
+    public const string OfferStart = "offer_start";
+    public const string OfferLoop = "offer_loop";
+    public const string OfferEnd = "offer_end";
+    public const string OfferWaitLoop = "offer_wait_loop";
+    public const string OfferUpStart = "offer_up_start";
+    public const string OfferUpLoop = "offer_up_loop";
+    public const string OfferUpWaitLoop = "offer_up_wait_loop";
+    public const string OfferUpEnd = "offer_up_end";
+    public const string BallGive = "ball_give";
+    public const string BallGiveUp = "ball_give_up";
 }

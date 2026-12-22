@@ -19,6 +19,10 @@ public class FullscreenHidingTests
         [ClipNames.IdleLoop] = new(4),
     });
 
+    private static readonly MonitorBounds LeftMonitor = new(-1920, 0, 0, 1080);
+    private static readonly Coordinates OnMain = new(900, 900);
+    private static readonly Coordinates OnLeft = new(-900, 900);
+
     private readonly FakeForegroundApp _foreground = new();
     private readonly PetStateMachine _pet = new();
     private readonly PetMenu _menu;
@@ -37,38 +41,63 @@ public class FullscreenHidingTests
     [Fact]
     public void ShowsWhenNothingIsFullscreen()
     {
-        _hiding.Check();
+        _hiding.Check(OnMain);
 
         Assert.False(_hiding.IsHidden);
     }
 
     [Fact]
-    public void HidesWhileAFullscreenAppIsInFrontAndComesBackAfter()
+    public void HidesWhileAFullscreenAppIsInFrontOnHisMonitorAndComesBackAfter()
     {
-        _foreground.IsFullscreen = true;
-        _hiding.Check();
+        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _hiding.Check(OnMain);
         Assert.True(_hiding.IsHidden);
 
-        _foreground.IsFullscreen = false;
-        _hiding.Check();
+        _foreground.FullscreenMonitor = null;
+        _hiding.Check(OnMain);
         Assert.False(_hiding.IsHidden);
     }
 
     [Fact]
-    public void TellsOnlyWhenItChanges()
+    public void StaysWhenTheFullscreenAppIsOnAnotherMonitor()
+    {
+        _menu.Open();
+        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+
+        _hiding.Check(OnLeft);
+
+        Assert.False(_hiding.IsHidden);
+        Assert.True(_menu.IsOpen);
+    }
+
+    [Fact]
+    public void HidesWhenHeIsMovedOntoTheFullscreenMonitor()
+    {
+        _foreground.FullscreenMonitor = LeftMonitor;
+        _hiding.Check(OnMain);
+        Assert.False(_hiding.IsHidden);
+
+        _hiding.Check(OnLeft);
+        Assert.True(_hiding.IsHidden);
+    }
+
+    [Fact]
+    public void TellsWhenHeHidesOrTheFullscreenMonitorChanges()
     {
         int changes = 0;
         _hiding.Changed += () => changes++;
 
-        _hiding.Check();
-        _foreground.IsFullscreen = true;
-        _hiding.Check();
-        _hiding.Check();
-        _foreground.IsFullscreen = false;
-        _hiding.Check();
-        _hiding.Check();
+        _hiding.Check(OnMain);
+        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _hiding.Check(OnMain);
+        _hiding.Check(OnMain);
+        _foreground.FullscreenMonitor = LeftMonitor;
+        _hiding.Check(OnMain);
+        _hiding.Check(OnMain);
+        _foreground.FullscreenMonitor = null;
+        _hiding.Check(OnMain);
 
-        Assert.Equal(2, changes);
+        Assert.Equal(3, changes);
     }
 
     [Fact]
@@ -76,8 +105,8 @@ public class FullscreenHidingTests
     {
         _menu.Open();
 
-        _foreground.IsFullscreen = true;
-        _hiding.Check();
+        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
+        _hiding.Check(OnMain);
 
         Assert.False(_menu.IsOpen);
         Assert.True(_menu.IsHidden);
@@ -87,13 +116,39 @@ public class FullscreenHidingTests
     public void StaysWhileHeld()
     {
         _pet.Handle(PetEvent.DragStarted);
-        _foreground.IsFullscreen = true;
+        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
 
-        _hiding.Check();
+        _hiding.Check(OnMain);
         Assert.False(_hiding.IsHidden);
 
         _pet.Handle(PetEvent.Dropped);
-        _hiding.Check();
+        _hiding.Check(OnMain);
         Assert.True(_hiding.IsHidden);
+    }
+
+    [Fact]
+    public void CoversOnlyTheFullscreenMonitor()
+    {
+        _foreground.FullscreenMonitor = LeftMonitor;
+        _hiding.Check(OnMain);
+
+        Assert.True(_hiding.Covers(OnLeft));
+        Assert.True(_hiding.Covers(new Coordinates(-1, 0)));
+        Assert.False(_hiding.Covers(new Coordinates(0, 0)));
+        Assert.False(_hiding.Covers(OnMain));
+    }
+
+    [Fact]
+    public void LeavesOutTheFullscreenMonitorsWorkArea()
+    {
+        SpaceWithoutTaskbar main = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar left = new(-1920, 0, 1920, 1032);
+
+        Assert.Equal([main, left], _hiding.WithoutFullscreen([main, left]));
+
+        _foreground.FullscreenMonitor = LeftMonitor;
+        _hiding.Check(OnMain);
+
+        Assert.Equal([main], _hiding.WithoutFullscreen([main, left]));
     }
 }

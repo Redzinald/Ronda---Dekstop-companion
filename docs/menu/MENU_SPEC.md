@@ -1,6 +1,6 @@
 # Ronda's menu: what to build
 
-A small pop-out window that opens when you click Ronda. It has a dog house scene on top, then two tabs: **Interactives** (Feed, Play ball, Pet, Rest) and **Options** (Sound, Behaviour, Skin).
+A small pop-out window that opens when you click Ronda. It has a dog house scene on top, then three tabs: **Interactives** (Feed, Play ball, Pet, Rest), **Clothes** (empty for now; added 2026-12-22, after the pictures in `preview`, which show two tabs) and **Options** (Sound, Behaviour, Skin).
 
 The pictures in `docs/menu/preview/` are the approved design. Match them. The hills and sky behind the window are only a fake desktop: don't build them.
 
@@ -83,8 +83,9 @@ All positions are `x, y, width, height` in px from the card's top left corner. T
 | energy sign | 20, 152, 124, 34 | `energy_day` / `energy_night`, behind the grass |
 | close button | 378, 12, 38, 38 | soft, radius 11, icon `close` |
 | tab bar | 20, 236, 388, 52 | soft, radius 16 |
-| tab Interactives | 24, 240, 188, 44 | radius 12, icon `paw`, 8 px gap, text 15 / 600 |
-| tab Options | 216, 240, 188, 44 | same, icon `sliders` |
+| tab Interactives | 24, 240, 124, 44 | radius 12, icon `paw`, 8 px gap, text 15 / 600 |
+| tab Clothes | 152, 240, 124, 44 | same, icon `shirt` (2026-12-22: the tabs were 188 wide at 24 and 216 before Clothes came in) |
+| tab Options | 280, 240, 124, 44 | same, icon `sliders` |
 
 A selected tab is acc with on-coloured text and icon. Not selected: no fill, soft2 on hover.
 
@@ -124,11 +125,12 @@ There are **no** settings for snoring, quiet hours, when he gets bored, when he 
 |---|---|---|---|
 | `paw` | 20 × 18 | filled | `M4.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM10.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM.79 8.79a1.9 2.5 -18 1 0 3.61 -1.17a1.9 2.5 -18 1 0 -3.61 1.17zM15.59 7.61a1.9 2.5 18 1 0 3.61 1.17a1.9 2.5 18 1 0 -3.61 -1.17zM10 8.4c-2.6 0-5.4 3.2-5.4 5.9 0 1.7 1.1 2.8 2.6 2.8 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.5 0 2.6-1.1 2.6-2.8 0-2.7-2.8-5.9-5.4-5.9z` |
 | `sliders` | 20 × 18 | line, 2 px | `M1.5 5h3M10 5h8.5M1.5 13h8.5M15.5 13h3M4.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0zM10.4 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0z` |
+| `shirt` | 20 × 18 | line, 2 px | `M7 1.5Q10 4.5 13 1.5L18.5 4.5L16.5 8.5L14.5 7.5V16.5H5.5V7.5L3.5 8.5L1.5 4.5Z` (added 2026-12-22) |
 | `close` | 16 × 16 | line, 2.5 px | `M3 3L13 13M13 3L3 13` |
 | `play` | 16 × 16 | filled | `M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z` |
 | `lock` | 26 × 28 | line, 2.5 px | `M7.5 12V8.5a5.5 5.5 0 0 1 11 0V12M6.5 12h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM13 17v3` |
 
-These five are **smooth** icons, not pixel art, so their lines look as thick as the letters next to them. Draw them with normal anti-aliasing at exactly this size: one unit in the path is 1 px. Never stretch them to another size. Lines have round ends and round corners (`StrokeLineCap="Round"`, `StrokeJoin="Round"`). Put each path in a box of the given size, so it keeps its place. Place the box on whole pixels (`UseLayoutRounding="True"`).
+These six are **smooth** icons, not pixel art, so their lines look as thick as the letters next to them. Draw them with normal anti-aliasing at exactly this size: one unit in the path is 1 px. Never stretch them to another size. Lines have round ends and round corners (`StrokeLineCap="Round"`, `StrokeJoin="Round"`). Put each path in a box of the given size, so it keeps its place. Place the box on whole pixels (`UseLayoutRounding="True"`).
 
 Everything must work with the keyboard: Tab moves through it, Space or Enter presses, a 3 px vol ring shows the focus. Give the icon-only buttons names for screen readers: "Close", "Play a test bark", "Less", "More".
 
@@ -289,7 +291,7 @@ One thing at a time. A new press replaces the one that is running. The button is
 
 - **Too tired:** below 20 energy, Play ball shows `tired_loop` for 2 s with the sweat drop and a bubble "Too tired...", then he does Rest.
 - **Waking him:** any button, a click or a drag wakes him up.
-- **The ball:** use `ball_red.png` at 2x. It starts at his front paws, flies about 340 px to the side with more room, 110 px high, in 0.4 s. He turns, runs there, takes it, turns and runs back. Never leave the screen. The ball needs its own small click-through window, or a bigger pet window.
+- **The ball:** use `ball_red.png` at 2x. It starts at his front paws, flies about 340 px to the side with more room, 110 px high, in 0.4 s. He turns, runs there, takes it, turns and runs back. Never leave the screen. The ball needs its own small click-through window, or a bigger pet window. Built so far (2026-12-22): the button closes the menu and throws the ball from his paws with gravity and bounces, in its own click-through window; he doesn't bow, chase or carry it yet (numbers in `docs/state-machine.md`, Ball).
 - **Hearts:** three `heart.png` at 2x, at (22, 46), (58, 30) and (94, 44) in his 192 × 192 box, 0.4 s apart. Each rises 42 px and fades in 1.2 s, again and again.
 - **zzz:** `zzz.png` at 2x at (66, 92), rises and fades in 2 s. **Sweat drop:** `sweat.png` at 2x at (72, 6).
 - Switch clips when a loop cycle ends, like the rest of the app. Dragging him stops everything at once.

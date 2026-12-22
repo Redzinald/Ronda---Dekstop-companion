@@ -9,8 +9,10 @@ using Core.Animation;
 using Core.DragAndDrop;
 using Core.Feeding;
 using Core.Ground;
+using Core.Hiding;
 using Core.Interfaces;
 using Core.Pet;
+using Core.Play;
 using Core.Wander;
 
 namespace App.Views;
@@ -25,31 +27,35 @@ public partial class PetWindow : Window
     private readonly GrabAndDrop _grabAndDrop;
     private readonly Wandering _wandering;
     private readonly Feeding _feeding;
+    private readonly BallPlay _ballPlay;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
+    private readonly FullscreenHiding _hiding;
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, FullscreenWatcher fullscreenWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, BallPlay ballPlay, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, FullscreenWatcher fullscreenWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
         _grabAndDrop = grabAndDrop;
         _wandering = wandering;
         _feeding = feeding;
+        _ballPlay = ballPlay;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
         _sprites = sprites;
+        _hiding = hiding;
         _cursor = cursor;
         BowlFront.Source = _sprites.PropFrameOf(BowlFrontFile, 0, SpriteFacts.BowlWidth);
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
         clickThroughWatcher.Watch(this, mouse =>
             _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
-        fullscreenWatcher.Watch(this);
+        fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         frameTicker.Start(NextFrame);
     }
 
@@ -80,8 +86,9 @@ public partial class PetWindow : Window
         {
             SpaceWithoutTaskbar workArea = screen.ToSpaceWithoutTaskbar();
             Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
-            List<SpaceWithoutTaskbar> workAreas = [.. Screens.All.Select(each => each.ToSpaceWithoutTaskbar())];
+            List<SpaceWithoutTaskbar> workAreas = _hiding.WithoutFullscreen(Screens.All.Select(each => each.ToSpaceWithoutTaskbar()));
             MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
+            _ballPlay.Step(DogPosition, workArea, DogDimensions);
         }
 
         ShowFrame();

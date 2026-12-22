@@ -13,6 +13,7 @@ using Core.Feeding;
 using Core.Ground;
 using Core.Menu;
 using Core.Pet;
+using Core.Play;
 using Core.Settings;
 
 namespace App.ViewModels;
@@ -26,6 +27,7 @@ public partial class MenuViewModel : ObservableObject
     private readonly DayNightClock _clock;
     private readonly Feeding _feeding;
     private readonly Hunger _hunger;
+    private readonly BallPlay _ballPlay;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
@@ -33,10 +35,11 @@ public partial class MenuViewModel : ObservableObject
     private bool _canFeed = true;
     private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
     {
         _feeding = feeding;
         _hunger = hunger;
+        _ballPlay = ballPlay;
         Icons = icons;
         Options = options;
         _menu = menu;
@@ -114,6 +117,8 @@ public partial class MenuViewModel : ObservableObject
 
     public bool ShowsInteractives => _navigation.Tab == MenuTab.Interactives;
 
+    public bool ShowsClothes => _navigation.Tab == MenuTab.Clothes;
+
     public bool ShowsOptions => _navigation.Tab == MenuTab.Options;
 
     public bool ShowsSound => _navigation.OptionsPage == OptionsPage.Sound;
@@ -162,6 +167,13 @@ public partial class MenuViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void PlayBall()
+    {
+        _ballPlay.Request();
+        _menu.Close();
+    }
+
+    [RelayCommand]
     private void Close()
     {
         _menu.Close();
@@ -182,6 +194,7 @@ public partial class MenuViewModel : ObservableObject
     private void ShowPage()
     {
         OnPropertyChanged(nameof(ShowsInteractives));
+        OnPropertyChanged(nameof(ShowsClothes));
         OnPropertyChanged(nameof(ShowsOptions));
         OnPropertyChanged(nameof(ShowsSound));
         OnPropertyChanged(nameof(ShowsBehaviour));

@@ -77,6 +77,28 @@ public record RondaSettings
 
     public double PushEndWithin { get; init; } = 15;
 
+    public double BallThrowHeight { get; init; } = 55;
+
+    public double BallThrowDistance { get; init; } = 170;
+
+    public double BallBounce { get; init; } = 0.6;
+
+    public double BallSpeedKeptOnBounce { get; init; } = 0.7;
+
+    public double BallWallBounce { get; init; } = 0.6;
+
+    public double BallRollsBelowSpeed { get; init; } = 60;
+
+    public double BallRollFriction { get; init; } = 400;
+
+    public TimeSpan BallSimulationStep { get; init; } = TimeSpan.FromMilliseconds(1);
+
+    public TimeSpan BallLongestFrame { get; init; } = TimeSpan.FromMilliseconds(50);
+
+    public TimeSpan BallFlingMeasuredOver { get; init; } = TimeSpan.FromMilliseconds(60);
+
+    public double BallMaxFlingSpeed { get; init; } = 1500;
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);

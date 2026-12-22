@@ -5,6 +5,7 @@
 
     <StreamGeometry x:Key="CloseIcon">M3 3L13 13M13 3L3 13</StreamGeometry>
     <StreamGeometry x:Key="PawIcon">M4.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM10.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM.79 8.79a1.9 2.5 -18 1 0 3.61 -1.17a1.9 2.5 -18 1 0 -3.61 1.17zM15.59 7.61a1.9 2.5 18 1 0 3.61 1.17a1.9 2.5 18 1 0 -3.61 -1.17zM10 8.4c-2.6 0-5.4 3.2-5.4 5.9 0 1.7 1.1 2.8 2.6 2.8 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.5 0 2.6-1.1 2.6-2.8 0-2.7-2.8-5.9-5.4-5.9z</StreamGeometry>
+    <StreamGeometry x:Key="ShirtIcon">M7 1.5Q10 4.5 13 1.5L18.5 4.5L16.5 8.5L14.5 7.5V16.5H5.5V7.5L3.5 8.5L1.5 4.5Z</StreamGeometry>
     <StreamGeometry x:Key="SlidersIcon">M1.5 5h3M10 5h8.5M1.5 13h8.5M15.5 13h3M4.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0zM10.4 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0z</StreamGeometry>
     <StreamGeometry x:Key="PlayIcon">M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z</StreamGeometry>
     <StreamGeometry x:Key="LockIcon">M7.5 12V8.5a5.5 5.5 0 0 1 11 0V12M6.5 12h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM13 17v3</StreamGeometry>

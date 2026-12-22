@@ -146,7 +146,7 @@ public class SoundChooserTests
     [Fact]
     public void KeepsQuietWhileAFullscreenAppIsInFrontButStillPlaysTheTestBark()
     {
-        _foreground.IsFullscreen = true;
+        _foreground.FullscreenMonitor = FakeForegroundApp.MainMonitor;
 
         Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
         Assert.NotNull(_chooser.TestBark());

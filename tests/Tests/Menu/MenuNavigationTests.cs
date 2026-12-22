@@ -33,11 +33,13 @@ public class MenuNavigationTests
         Assert.Equal(OptionsPage.Sound, _navigation.OptionsPage);
     }
 
-    [Fact]
-    public void SwitchesBetweenTheTabs()
+    [Theory]
+    [InlineData(MenuTab.Clothes)]
+    [InlineData(MenuTab.Options)]
+    public void SwitchesBetweenTheTabs(MenuTab tab)
     {
-        _navigation.Show(MenuTab.Options);
-        Assert.Equal(MenuTab.Options, _navigation.Tab);
+        _navigation.Show(tab);
+        Assert.Equal(tab, _navigation.Tab);
 
         _navigation.Show(MenuTab.Interactives);
         Assert.Equal(MenuTab.Interactives, _navigation.Tab);

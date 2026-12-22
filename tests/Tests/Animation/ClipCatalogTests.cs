@@ -145,6 +145,61 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsTheRealRunAndBallClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(8, clips.FramesOf(ClipNames.RunLoop));
+        Assert.Equal(112, clips.DistanceOf(ClipNames.RunLoop));
+        Assert.Equal(18, clips.FramesOf(ClipNames.CatchHigh));
+        Assert.Equal(6, clips.FramesOf(ClipNames.CarryLoop));
+        Assert.Equal(36, clips.DistanceOf(ClipNames.CarryLoop));
+        Assert.Equal(9, clips.DistanceOf(ClipNames.CarryStart));
+        Assert.Equal(9, clips.DistanceOf(ClipNames.CarryStop));
+        Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(ClipNames.CarryLoop));
+        Assert.Equal(24, clips.FramesOf(ClipNames.OfferWaitLoop));
+        Assert.Equal(TimeSpan.FromMilliseconds(125), clips.FrameDurationOf(ClipNames.OfferWaitLoop));
+        string[] onTheSpot = [ClipNames.BallHoldLoop, ClipNames.BallDrop, ClipNames.OfferStart, ClipNames.OfferLoop, ClipNames.OfferEnd, ClipNames.OfferWaitLoop, ClipNames.OfferUpStart, ClipNames.OfferUpLoop, ClipNames.OfferUpWaitLoop, ClipNames.OfferUpEnd, ClipNames.BallGive, ClipNames.BallGiveUp];
+        foreach (string name in onTheSpot)
+        {
+            Assert.Equal(0, clips.DistanceOf(name));
+        }
+    }
+
+    [Fact]
+    public void HasABallPointForEveryFrameOfTheRealBallClips()
+    {
+        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));
+        JsonElement root = document.RootElement;
+        JsonElement all = root.GetProperty("clips");
+
+        Assert.Equal("props/ball_red.png", root.GetProperty("ball").GetProperty("file").GetString());
+        string[] withBall = [ClipNames.CatchHigh, ClipNames.CatchMid, ClipNames.CatchLow, ClipNames.BallHoldLoop, ClipNames.BallDrop, ClipNames.CarryStart, ClipNames.CarryLoop, ClipNames.CarryStop, ClipNames.OfferStart, ClipNames.OfferLoop, ClipNames.OfferEnd, ClipNames.OfferWaitLoop, ClipNames.OfferUpStart, ClipNames.OfferUpLoop, ClipNames.OfferUpWaitLoop, ClipNames.OfferUpEnd, ClipNames.BallGive, ClipNames.BallGiveUp];
+        foreach (string name in withBall)
+        {
+            JsonElement clip = all.GetProperty(name);
+            int frames = clip.GetProperty("frames").GetInt32();
+            Assert.Equal(frames, clip.GetProperty("ballX").GetArrayLength());
+            Assert.Equal(frames, clip.GetProperty("ballY").GetArrayLength());
+        }
+
+        foreach (string name in new[] { ClipNames.CatchHigh, ClipNames.CatchMid, ClipNames.CatchLow })
+        {
+            JsonElement clip = all.GetProperty(name);
+            int caught = clip.GetProperty("catchFrame").GetInt32();
+            Assert.Equal(JsonValueKind.Null, clip.GetProperty("ballX")[caught - 1].ValueKind);
+            Assert.Equal(JsonValueKind.Number, clip.GetProperty("ballX")[caught].ValueKind);
+        }
+
+        foreach (string name in new[] { ClipNames.BallGive, ClipNames.BallGiveUp })
+        {
+            JsonElement ballX = all.GetProperty(name).GetProperty("ballX");
+            Assert.Equal(JsonValueKind.Number, ballX[0].ValueKind);
+            Assert.Equal(JsonValueKind.Null, ballX[1].ValueKind);
+        }
+    }
+
+    [Fact]
     public void HasTheBowlTopRowOfTheRealFile()
     {
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));

@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform;
 
@@ -12,8 +11,6 @@ namespace App.Views;
 
 public partial class MenuWindow : Window
 {
-    private const int OffScreen = -32000;
-
     private readonly PetMenu _menu;
     private readonly MenuViewModel _viewModel;
     private readonly PetWindow _pet;
@@ -46,15 +43,7 @@ public partial class MenuWindow : Window
 
     public void RenderOnceOffScreen()
     {
-        Position = new PixelPoint(OffScreen, OffScreen);
-        Show();
-        RequestAnimationFrame(_ => RequestAnimationFrame(_ =>
-        {
-            if (_menu.IsHidden)
-            {
-                Hide();
-            }
-        }));
+        this.RenderOffScreenThenHide(() => _menu.IsHidden);
     }
 
     private void PopIn()

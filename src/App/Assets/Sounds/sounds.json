@@ -271,6 +271,134 @@
         "frame": 9,
         "sound": "step"
       }
+    ],
+    "start_run": [
+      {
+        "frame": 1,
+        "sound": "step"
+      }
+    ],
+    "run_loop": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "step"
+      },
+      {
+        "frame": 5,
+        "sound": "step"
+      },
+      {
+        "frame": 6,
+        "sound": "step"
+      }
+    ],
+    "stop_run": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "step"
+      }
+    ],
+    "catch_high": [
+      {
+        "frame": 7,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 10,
+        "sound": "squeak"
+      },
+      {
+        "frame": 13,
+        "sound": "step"
+      },
+      {
+        "frame": 14,
+        "sound": "step"
+      }
+    ],
+    "catch_mid": [
+      {
+        "frame": 1,
+        "sound": "squeak"
+      }
+    ],
+    "catch_low": [
+      {
+        "frame": 2,
+        "sound": "squeak"
+      }
+    ],
+    "ball_drop": [
+      {
+        "frame": 4,
+        "sound": "bounce"
+      }
+    ],
+    "carry_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "carry_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "carry_stop": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "offer_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "offer_up_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "ball_give": [
+      {
+        "frame": 1,
+        "sound": "squeak"
+      }
+    ],
+    "ball_give_up": [
+      {
+        "frame": 1,
+        "sound": "squeak"
+      }
     ]
   },
   "stateEvents": {

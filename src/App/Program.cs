@@ -15,6 +15,7 @@ using Core.Interfaces;
 using Core.Menu;
 using Core.Menu.Scene;
 using Core.Pet;
+using Core.Play;
 using Core.Settings;
 using Core.Sound;
 using Core.Wander;
@@ -62,7 +63,7 @@ sealed class Program
         services.AddSingleton<SceneClock>();
         services.AddSingleton<ScenePictures>();
         services.AddSingleton<SceneViewModel>();
-        services.AddSingleton<RefreshLoop>();
+        services.AddTransient<RefreshLoop>();
         services.AddSingleton<SpriteLoader>();
         services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")));
         services.AddSingleton<ClipPlayer>();
@@ -71,6 +72,8 @@ sealed class Program
         services.AddSingleton<Wandering>();
         services.AddSingleton<Hunger>();
         services.AddSingleton<Feeding>();
+        services.AddSingleton<Ball>();
+        services.AddSingleton<BallPlay>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<FullscreenHiding>();
@@ -83,6 +86,7 @@ sealed class Program
         services.AddSingleton<FrameSounds>();
         services.AddSingleton<OptionsViewModel>();
         services.AddSingleton<PetWindow>();
+        services.AddSingleton<BallWindow>();
         services.AddSingleton<MenuIcons>();
         services.AddSingleton<MenuViewModel>();
         services.AddSingleton<MenuWindow>();

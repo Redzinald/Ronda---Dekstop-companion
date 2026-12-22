@@ -1,6 +1,8 @@
+using Core.Ground;
+
 namespace Core.Interfaces;
 
 public interface IForegroundApp
 {
-    bool IsFullscreen { get; }
+    MonitorBounds? FullscreenMonitor { get; }
 }

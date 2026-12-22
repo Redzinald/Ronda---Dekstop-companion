@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.BallWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual">
+
+    <Image x:Name="BallImage"
+           Source="/Assets/Sprites/props/ball_red.png"
+           Width="18"
+           Height="18"
+           HorizontalAlignment="Left"
+           VerticalAlignment="Top"
+           Cursor="Hand"
+           RenderOptions.BitmapInterpolationMode="None"
+           PointerPressed="OnBallPressed"
+           PointerReleased="OnBallReleased"
+           PointerCaptureLost="OnBallCaptureLost" />
+
+</Window>
