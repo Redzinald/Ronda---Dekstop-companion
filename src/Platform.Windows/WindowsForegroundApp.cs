@@ -19,7 +19,7 @@ public class WindowsForegroundApp : IForegroundApp
     private static bool ForegroundCoversItsMonitor()
     {
         nint window = NativeMethods.GetForegroundWindow();
-        if (window == 0 || window == NativeMethods.GetShellWindow() || window == NativeMethods.GetDesktopWindow() || IsDesktop(window))
+        if (window == 0 || window == NativeMethods.GetShellWindow() || window == NativeMethods.GetDesktopWindow() || IsDesktop(window) || NativeMethods.IsZoomed(window))
         {
             return false;
         }

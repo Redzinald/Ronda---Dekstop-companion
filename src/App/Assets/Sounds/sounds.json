@@ -176,6 +176,101 @@
         "frame": 2,
         "sound": "crunch"
       }
+    ],
+    "bark_loop": [
+      {
+        "frame": 0,
+        "sound": "bark"
+      }
+    ],
+    "happy_bark": [
+      {
+        "frame": 2,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 10,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 18,
+        "sound": "happy_bark"
+      }
+    ],
+    "happy_spin_bark": [
+      {
+        "frame": 3,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 13,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 26,
+        "sound": "happy_bark"
+      }
+    ],
+    "happy_spin_hop": [
+      {
+        "frame": 27,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 35,
+        "sound": "happy_bark"
+      }
+    ],
+    "happy_feet": [
+      {
+        "frame": 2,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 10,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 14,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 18,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 22,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 26,
+        "sound": "step",
+        "chance": 0.6
+      }
+    ],
+    "jump_forward": [
+      {
+        "frame": 3,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 8,
+        "sound": "step"
+      },
+      {
+        "frame": 9,
+        "sound": "step"
+      }
     ]
   },
   "stateEvents": {

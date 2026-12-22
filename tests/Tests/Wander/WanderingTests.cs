@@ -34,7 +34,11 @@ public class WanderingTests
         [ClipNames.StartWalk] = new(6, Moves: [0.5, 0.5, 1, 1, 1.5, 1.5], Fps: 16),
         [ClipNames.WalkLoop] = new(16, Moves: [.. Enumerable.Repeat(2.0, 16)], Fps: 16),
         [ClipNames.StopWalk] = new(8, Moves: [1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0], Fps: 16),
+        [ClipNames.JumpForward] = new(14, Moves: [0, 0, 0, 0, 11, 15, 12, 11, 11, 0, 0, 0, 0, 0], Fps: 16),
     });
+
+    private static readonly SpaceWithoutTaskbar NearTheRightEdge = new(1700, 0, 220, 1032);
+    private static readonly SpaceWithoutTaskbar LowerMonitorOnTheRight = new(1920, 0, 1920, 1080);
 
     private static readonly RondaSettings OneCycleEveryTenSeconds = new()
     {
@@ -85,7 +89,7 @@ public class WanderingTests
             _time.Advance(OneCycleEveryTenSeconds.TickInterval);
             if (_player.Tick())
             {
-                _position = _wandering.Step(_position, WorkArea, Window);
+                _position = _wandering.Step(_position, WorkArea, [WorkArea], Window);
                 started++;
             }
         }
@@ -366,7 +370,7 @@ public class WanderingTests
         SpaceWithoutTaskbar narrow = new(0, 0, 200, 1032);
         _time.Advance(TimeSpan.FromSeconds(30));
 
-        Assert.Equal(_position, _wandering.Step(_position, narrow, Window));
+        Assert.Equal(_position, _wandering.Step(_position, narrow, [narrow], Window));
         Assert.Equal(PetState.Idle, _pet.State);
     }
 
@@ -387,7 +391,7 @@ public class WanderingTests
             _time.Advance(OneCycleEveryTenSeconds.TickInterval);
             if (_player.Tick())
             {
-                position = _wandering.Step(position, workArea, window);
+                position = _wandering.Step(position, workArea, [workArea], window);
             }
 
             places.Add(position.X);
@@ -395,5 +399,70 @@ public class WanderingTests
         }
 
         Assert.True(places.Count > 50);
+    }
+
+    private List<Coordinates> JumpFrom(int x, Action? midAir = null)
+    {
+        Coordinates position = new(x, 846);
+        List<Coordinates> jump = [];
+        for (int i = 0; i < 2000 && (jump.Count == 0 || _player.CurrentClip == ClipNames.JumpForward); i++)
+        {
+            _time.Advance(OneCycleEveryTenSeconds.TickInterval);
+            if (_player.Tick())
+            {
+                position = _wandering.Step(position, NearTheRightEdge, [NearTheRightEdge, LowerMonitorOnTheRight], Window);
+                if (_player.CurrentClip == ClipNames.JumpForward)
+                {
+                    jump.Add(position);
+                    if (jump.Count == 6)
+                    {
+                        midAir?.Invoke();
+                    }
+                }
+            }
+        }
+
+        return [.. jump, position];
+    }
+
+    [Fact]
+    public void JumpsOntoTheNextMonitorFromTheEdge()
+    {
+        List<Coordinates> jump = JumpFrom(1709);
+
+        Assert.Equal(1920 - 123, jump[0].X);
+        int[] xs = [1797, 1797, 1797, 1797, 1797, 1819, 1849, 1873, 1895, 1917, 1917, 1917, 1917, 1917, 1917];
+        Assert.Equal(xs, jump.Select(position => position.X));
+        Assert.Equal(PetState.Idle, _pet.State);
+        Assert.Equal(Facing.Right, _turning.Facing);
+    }
+
+    [Fact]
+    public void SpreadsTheLowerFloorOverTheFlight()
+    {
+        List<Coordinates> jump = JumpFrom(1709);
+
+        int[] ys = [846, 846, 846, 846, 846, 858, 870, 882, 894, 894, 894, 894, 894, 894, 894];
+        Assert.Equal(ys, jump.Select(position => position.Y));
+    }
+
+    [Fact]
+    public void LeapsTheRestOfTheWayWhenHeStopsShortOfTheEdge()
+    {
+        List<Coordinates> jump = JumpFrom(1689);
+
+        Assert.Equal(1920 - 123 - 20, jump[0].X);
+        Assert.Equal(jump[0].X, jump[4].X);
+        Assert.Equal(1917, jump[^1].X);
+        Assert.Equal(894, jump[^1].Y);
+    }
+
+    [Fact]
+    public void FinishesTheJumpWhenTheMenuOpensMidAir()
+    {
+        List<Coordinates> jump = JumpFrom(1709, _menu.Open);
+
+        Assert.Equal(new Coordinates(1917, 894), jump[^1]);
+        Assert.Equal(PetState.Idle, _pet.State);
     }
 }

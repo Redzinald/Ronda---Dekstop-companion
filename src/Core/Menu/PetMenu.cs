@@ -51,6 +51,12 @@ public class PetMenu
         }
     }
 
+    public void CloseAtOnce()
+    {
+        _progress = 0;
+        Close();
+    }
+
     public PopLook Advance(TimeSpan sinceLastFrame)
     {
         TimeSpan step = sinceLastFrame < _settings.MenuPopLongestFrame ? sinceLastFrame : _settings.MenuPopLongestFrame;

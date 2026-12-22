@@ -21,10 +21,10 @@ public class Stride(ClipCatalog clips)
         _moveWhenFrameEnds = 0;
     }
 
-    public void Step(string clip, int frame)
+    public void Step(string clip, int frame, double stretch = 1)
     {
         Moved += _moveWhenFrameEnds;
-        _moveWhenFrameEnds = clips.MoveOf(clip, frame);
+        _moveWhenFrameEnds = clips.MoveOf(clip, frame) * stretch;
     }
 
     public int XAfter(double moved, DogWindowDimensions window)

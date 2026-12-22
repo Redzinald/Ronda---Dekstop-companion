@@ -33,6 +33,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Grab: the window stays put where he's picked up, then slides so his scruff is under the cursor over **0.3 s** (`GrabOffsetFade`; the offset fades as e^(−t/0.3 s)). While held, `dragged_blink` replaces one swing every **3–6 swings**. While falling, the window moves **once per screen refresh** (144 times a second on a 144 Hz screen); sprite frames stay at 8 fps.
 - Menu (built 2026-12-17, step 1 of `docs/menu/MENU_SPEC.md`): pops in over **0.32 s** and out over **0.18 s** (`MenuPopIn`, `MenuPopOut`). While it's open he starts no walks. A walk he's on stops at the next step that `stop_walk` can follow without his legs jumping: after `walk_loop` frame 14, 15, 0, 1, 2 or 3 (`StopWalkCanFollowFrames`, changed 2026-12-17), so within 0.6 s and 0.2 s on average, instead of finishing the 1 s trot cycle. Cutting in mid-stride would swap his leg pairs in one frame. If he's still in `start_walk`, `stop_walk` follows it. The wait for the next walk starts again when the menu closes. Starting a drag closes it (`CloseMenuOnDrag`). Night look from **20:00 to 7:00** local time (`NightStarts`, `NightEnds`), checked every minute.
 - Click-through: the cursor is checked every **30 ms** to decide whether his window catches the mouse (only on his body, or while dragged).
+- Fullscreen (decided 2026-12-22): while a fullscreen app is in front (a game, a fullscreen video, a presentation) he's hidden, always (no setting). Checked every **1 s** (`FullscreenCheckInterval`); he comes back within a second after it. Hiding closes his menu at once, without the pop-out. He isn't hidden while held. Everything else keeps going out of sight (a walk or a meal goes on), so he may come back somewhere else. His sounds while hidden follow Quiet in fullscreen games.
 - Sounds (`RondaSettings`, defaults from `sounds.json` v0.8): cooldowns yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, hm 6 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s. He whines once per hold after **6 s** held. Per-sound loudness (`SoundLoudness`, on top of the user's volume): crunch **0.35**. Volume **50%** by default (the user's setting), pitch varies by up to **±5%**.
 
 ## Ground (decided 2026-12-01)
@@ -55,7 +56,8 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 
 - If both sides have room for the level's shortest walk, he picks left or right at random; otherwise he goes to the side with more room. If not even one cycle fits, he stays and waits again.
 - Blinks and fidgets aren't counted down while he walks, so he doesn't yawn the moment he stops.
-- The walk is shortened to the cycles that fit between his window and the edge of his monitor's usable area. He never crosses to another monitor by himself.
+- The walk is shortened to the cycles that fit between his window and the edge of his monitor's usable area, and the next walk goes back the other way.
+- Jumping to the next monitor (changed 2026-12-22; he used to never cross by himself): if another monitor is right beyond the edge he walks toward (its usable area touches that edge and covers his floor height: its top is above his floor and its bottom is at his floor or lower), he jumps across instead of stopping short. Such a side counts as long enough when he picks a direction. If his walk would reach the edge, he walks the whole trot cycles that fit before his front paws are at the edge (his leading front paw, x **34.5** in his 96 px frame facing left, 61.5 facing right), then `stop_walk` and `jump_forward`; already that close, he jumps straight from where he stands. A walk that ends before the edge is an ordinary walk. The window moves by the jump's `movePxPerFrame` as each frame ends, like walking. Whole trot cycles leave him 0–32 sprite px short of the edge, so the leap is stretched by that much (only the flight frames move, so planted paws never slide) and he lands where a jump from the edge would put him. A lower floor on the new monitor is reached in four equal steps after frames 4–7. After landing his floor is the new monitor's, and he's idle. The menu opening mid-jump lets the jump finish; before it, the walk stops as usual and he doesn't jump.
 - He finishes the current idle cycle (or fidget), turns, then plays start_walk.
 - The window moves by each frame's `movePxPerFrame` as that frame ends, in step with the pictures and not on every screen refresh, so his planted paws don't slide.
 - Grabbing him stops the walk at once; after landing he doesn't finish it.
@@ -78,6 +80,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 |---|---|---|---|
 | idle | wander timer, or a target (bowl, ball) | walk | start_walk |
 | walk | arrived / stopped | idle | stop_walk |
+| walk | reached an edge with a monitor beyond | idle, on the next monitor | stop_walk → jump_forward |
 | walk | reached the ball | ball_carry | stop_walk → pick_up_ball |
 | idle | no input for 3 min | bored | lie_down |
 | bored | any input | idle | get_up |
@@ -115,6 +118,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play > wander / i
 | start_walk (6 frames, 16 fps) | idle → walk | done (v0.5) |
 | walk_loop (16 frames at 16 fps, trot) | walking | done (v0.5) |
 | stop_walk (8 frames, 16 fps) | walk → idle | done (v0.5) |
+| jump_forward (14 frames, 16 fps) | idle → idle on the next monitor | done (2026-12-22) |
 | sit_down / stand_up | standing ⇄ sitting | to do |
 | lie_down / get_up | standing ⇄ lying | to do |
 | doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch) | to do |

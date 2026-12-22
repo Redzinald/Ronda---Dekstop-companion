@@ -65,6 +65,10 @@ internal static class NativeMethods
     internal static extern bool GetWindowRect(nint window, out NativeRect rect);
 
     [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool IsZoomed(nint window);
+
+    [DllImport("user32.dll")]
     internal static extern nint MonitorFromWindow(nint window, uint flags);
 
     [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")]

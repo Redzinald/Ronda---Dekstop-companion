@@ -121,6 +121,30 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsTheRealBarkHappyAndJumpClips()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(3, clips.FramesOf(ClipNames.BarkStart));
+        Assert.Equal(8, clips.FramesOf(ClipNames.BarkLoop));
+        Assert.Equal(4, clips.FramesOf(ClipNames.BarkEnd));
+        Assert.Equal(TimeSpan.FromMilliseconds(125), clips.FrameDurationOf(ClipNames.BarkLoop));
+        string[] happy = [ClipNames.HappyTurn, ClipNames.HappyBark, ClipNames.HappySpin, ClipNames.HappySpinBark, ClipNames.HappySpinHop, ClipNames.HappyBow, ClipNames.HappyFeet];
+        foreach (string name in happy)
+        {
+            Assert.True(clips.FramesOf(name) > 0, name);
+            Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(name));
+            Assert.Equal(0, clips.DistanceOf(name));
+        }
+
+        Assert.Equal(14, clips.FramesOf(ClipNames.JumpForward));
+        Assert.Equal(60, clips.DistanceOf(ClipNames.JumpForward));
+        Assert.Equal(0, clips.MoveOf(ClipNames.JumpForward, 3));
+        Assert.Equal(11, clips.MoveOf(ClipNames.JumpForward, 4));
+        Assert.Equal(0, clips.MoveOf(ClipNames.JumpForward, 9));
+    }
+
+    [Fact]
     public void HasTheBowlTopRowOfTheRealFile()
     {
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(RealFile));

@@ -10,6 +10,7 @@ using Core.Animation;
 using Core.DragAndDrop;
 using Core.Feeding;
 using Core.Ground;
+using Core.Hiding;
 using Core.Interfaces;
 using Core.Menu;
 using Core.Menu.Scene;
@@ -70,6 +71,8 @@ sealed class Program
         services.AddSingleton<Feeding>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
+        services.AddSingleton<FullscreenHiding>();
+        services.AddSingleton<FullscreenWatcher>();
         services.AddSingleton<SoundLoader>();
         services.AddSingleton(_ => SoundCatalog.Parse(AssetFiles.ReadText("Sounds/sounds.json")));
         services.AddSingleton<QuietTimes>();

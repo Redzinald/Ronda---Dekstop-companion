@@ -32,7 +32,7 @@ public partial class PetWindow : Window
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, FullscreenWatcher fullscreenWatcher, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -49,6 +49,7 @@ public partial class PetWindow : Window
         _player.ClipReplaced += ShowFrame;
         clickThroughWatcher.Watch(this, mouse =>
             _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
+        fullscreenWatcher.Watch(this);
         frameTicker.Start(NextFrame);
     }
 
@@ -79,7 +80,8 @@ public partial class PetWindow : Window
         {
             SpaceWithoutTaskbar workArea = screen.ToSpaceWithoutTaskbar();
             Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
-            MoveDogTo(_wandering.Step(dog, workArea, DogDimensions));
+            List<SpaceWithoutTaskbar> workAreas = [.. Screens.All.Select(each => each.ToSpaceWithoutTaskbar())];
+            MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
         }
 
         ShowFrame();

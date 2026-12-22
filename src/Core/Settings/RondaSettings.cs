@@ -85,6 +85,8 @@ public record RondaSettings
 
     public TimeSpan QuietRecheckAfter { get; init; } = TimeSpan.FromSeconds(2);
 
+    public TimeSpan FullscreenCheckInterval { get; init; } = TimeSpan.FromSeconds(1);
+
     public TimeSpan WhineAfterHeld { get; init; } = TimeSpan.FromSeconds(6);
 
     public IReadOnlyDictionary<string, double> SoundLoudness { get; init; } = new Dictionary<string, double>

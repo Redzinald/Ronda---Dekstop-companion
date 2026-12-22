@@ -33,6 +33,7 @@ Ronda/
 │  │  ├─ Todos/                   # TodoItem, TodoList
 │  │  ├─ Gaming/                  # GamingWatcher
 │  │  ├─ Wander/                  # where and when to walk
+│  │  ├─ Hiding/                  # FullscreenHiding: hidden while a fullscreen app is in front
 │  │  ├─ Feeding/                 # Feeding: the meal (eat in place, push the bowl off the nearer edge), BowlLook
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar

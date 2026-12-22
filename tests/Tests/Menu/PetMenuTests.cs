@@ -241,4 +241,35 @@ public class PetMenuTests
         Assert.Equal(1, opened);
         Assert.Equal(1, closed);
     }
+
+    [Fact]
+    public void ClosesAtOnceWithoutPoppingOut()
+    {
+        int closed = 0;
+        _menu.Closed += () => closed++;
+        _menu.Open();
+        Frames(320);
+
+        _menu.CloseAtOnce();
+
+        Assert.False(_menu.IsOpen);
+        Assert.True(_menu.IsHidden);
+        Assert.False(_menu.IsPopping);
+        Assert.Equal(1, closed);
+        AssertLook(new PopLook(0.2, 0), Look());
+    }
+
+    [Fact]
+    public void ClosingAtOnceWhilePoppingOutEndsThePop()
+    {
+        _menu.Open();
+        Frames(320);
+        _menu.Close();
+        Frames(50);
+
+        _menu.CloseAtOnce();
+
+        Assert.True(_menu.IsHidden);
+        Assert.False(_menu.IsPopping);
+    }
 }

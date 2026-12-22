@@ -8,6 +8,7 @@
         Background="{x:Null}"
         Topmost="True"
         ShowInTaskbar="False"
+        ShowActivated="False"
         CanResize="False"
         SizeToContent="WidthAndHeight"
         WindowStartupLocation="CenterScreen">
