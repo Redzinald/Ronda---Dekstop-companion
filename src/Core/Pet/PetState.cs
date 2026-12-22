@@ -10,4 +10,5 @@ public enum PetState
     Pushing,
     Fetching,
     BeingPetted,
+    WaitingForThrow,
 }

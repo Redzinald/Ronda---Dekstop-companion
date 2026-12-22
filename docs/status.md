@@ -40,7 +40,8 @@ What the app does now and where it lives. Details for each feature: `docs/featur
   - take it from his mouth and he lets go (`ball_give`).
 - A ball on another monitor: he runs to the edge and jumps across, then fetches it there (`EdgeRunPlanner`).
 - A ball left alone for 15 s disappears (`BallPutAway`).
-- Not yet: bowing, bringing it back, ball sounds (the clips' squeak and step cues play).
+- Hold the ball and he waits for your throw: excited feet, then a play bow. After 10 s he gives up and walks away (`ThrowWait`, 2026-12-23).
+- Not yet: bringing it back, ball sounds (the clips' squeak and step cues play).
 
 ## Pet (2026-12-22, `Core/Petting/`)
 

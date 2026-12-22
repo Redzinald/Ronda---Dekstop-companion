@@ -80,6 +80,7 @@ sealed class Program
         services.AddSingleton<BallPlay>();
         services.AddSingleton<CatchPlanner>();
         services.AddSingleton<Fetch>();
+        services.AddSingleton<ThrowWait>();
         services.AddSingleton<BallPutAway>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();

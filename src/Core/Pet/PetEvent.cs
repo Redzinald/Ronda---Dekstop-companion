@@ -14,4 +14,6 @@ public enum PetEvent
     FetchDone,
     PettingStarted,
     PettingDone,
+    ThrowWaitStarted,
+    ThrowWaitDone,
 }

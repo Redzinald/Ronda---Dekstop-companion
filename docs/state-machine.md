@@ -15,6 +15,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | standing | ball_carry (fetch) | ball in mouth | none |
 | standing (belly rub: on his back) | being petted (built 2026-12-22, `features/petting.md`) | one kind, start → loop × n → end, where he stands: strokes (pet_), head pats (pat_), belly rub (belly_), or the cursor (pet_cursor_); the hand and hearts are in the strips | hearts (in the strips) |
 | standing | fetching (built 2026-12-22, `features/ball-and-fetch.md`) | start_run → run_loop × n → catch_high / catch_mid / catch_low → ball_hold_loop × 2 → ball_drop (or ball_give, or stop_run) | none |
+| standing | waiting for your throw (built 2026-12-23, `features/ball-and-fetch.md`) | wait_feet_start → wait_feet_loop × 2 → wait_bow_start → wait_bow_loop …, then wait_feet_end / wait_bow_end; the ball is in your hand | none |
 | sitting | sit_focus | sit | timer |
 | sitting | think | sit, head up | think (...) |
 | sitting | look_camera | sit, face to the viewer (tongue variant too) | none |
@@ -26,7 +27,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 
 ## Default timings (tweak in settings)
 - Bored after **3 min** without input; sleep after **5 more min**.
-- Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow waits **10 s** for a throw.
+- Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
@@ -52,6 +53,9 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle | a ball is thrown that he can reach (built 2026-12-22) | fetching | start_run (cuts idle_loop / idle_blink at once) |
 | fetching | ball dropped, given to you, or the chase stopped | idle | ball_drop / ball_give / stop_run (each ends on the idle rest frame) |
 | fetching | reached the edge with the ball on the monitor beyond (2026-12-22) | idle on the next monitor, then fetching again | stop_run → jump_forward |
+| idle (menu closed) | you hold the ball (longer than a click, once per hold) | waiting for your throw | wait_feet_start (cuts idle_loop / idle_blink at once) |
+| waiting for your throw | you throw | idle, then fetching | wait_feet_end / wait_bow_end at once, then start_run |
+| waiting for your throw | no throw for 10 s | walk, away from the cursor | the current clip finishes → wait_bow_end (or wait_feet_end) → start_walk |
 | idle | no input for 3 min | bored | lie_down |
 | bored | any input | idle | get_up |
 | bored | 5 more min without input | sleep | doze_off |
@@ -105,11 +109,12 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | start_run (2), run_loop (8, loop), stop_run (4), all 16 fps | idle → fetching (running) → idle | done (2026-12-22) |
 | catch_high (18), catch_mid (4), catch_low (6), 16 fps | running → holding the ball; each follows a full run_loop | done (2026-12-22) |
 | ball_hold_loop (12, 8 fps, loop), ball_drop (12), ball_give (8) | holding → idle | done (2026-12-22) |
+| wait_feet_start (2) / wait_feet_loop (16, loop) / wait_feet_end (4); wait_bow_start (4) / wait_bow_loop (24, loop) / wait_bow_end (5), all 16 fps | idle → waiting for your throw → idle | done (2026-12-23) |
 | pet_start (10) / pet_loop (24, loop) / pet_end (10); pat_ (10 / 24 / 10); belly_ (24 / 24 / 18); pet_cursor_ (8 / 24 / 10), all 16 fps | idle → being petted → idle | done (2026-12-22) |
 
 ## Rules
 - Switch clips only at the end of a loop cycle, or at a clip's last frame. Every clip starts and ends on its state's rest frame.
 - start_walk → walk_loop (repeat) → stop_walk → idle_loop is one fixed chain; stop only at the end of a trot cycle.
 - One-shot states (bark, happy, eating) return to the state they came from by themselves.
-- Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride.
+- Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride; waiting for your throw he also turns with the ball.
 - Facing while dragged: `docs/features/drag-and-drop.md`.

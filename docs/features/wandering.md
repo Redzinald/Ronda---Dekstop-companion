@@ -23,6 +23,7 @@ He walks around his monitor by himself, and at an edge with another monitor righ
 - Blinks and fidgets aren't counted down while he walks, so he doesn't yawn the moment he stops.
 - **Stopping early** (his menu opens, Walks around is turned off, a ball is thrown): he stops at the next step `stop_walk` can follow without his legs jumping, after `walk_loop` frame 14, 15, 0, 1, 2 or 3 (`StopWalkCanFollowFrames`): within 0.6 s, 0.2 s on average. Cutting in mid-stride would swap his leg pairs in one frame. Still in `start_walk`: `stop_walk` follows it. He starts no walks while the menu is open.
 - **Grabbed:** the walk stops at once; after landing he doesn't finish it.
+- **Walking away** when he gives up waiting for your throw (`ball-and-fetch.md`): at once, in the direction away from the ball, otherwise a walk like any other.
 - **Walks around** (Options, `UserSettings.WalksAround`) off: he never sets off. Turned back on, a fresh rest starts before the next walk.
 
 ### Jumping to the next monitor

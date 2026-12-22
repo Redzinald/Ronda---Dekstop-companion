@@ -66,15 +66,29 @@ public class Wandering
         TimeSpan wait = habit.EveryMin + ((habit.EveryMax - habit.EveryMin) * _waitShare);
         if (_pet.State == PetState.Idle && !_menu.IsOpen && _walksAround && _time.GetElapsedTime(_waitingSince) >= wait)
         {
-            SetOff(habit, position, workArea, workAreas, window);
+            SetOff(_planner.Plan(habit, position, workArea, workAreas, window), position, workArea);
         }
 
         return _pet.State == PetState.Walk ? Walk(position, window) : position;
     }
 
-    private void SetOff(WanderHabit habit, Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyList<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
+    public void WalkAwayFrom(int x, Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyList<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
     {
-        WalkPlan? plan = _planner.Plan(habit, position, workArea, workAreas, window);
+        if (_pet.State != PetState.Idle || _menu.IsOpen)
+        {
+            return;
+        }
+
+        Facing away = x < window.CenterOf(position).X ? Facing.Right : Facing.Left;
+        _turning.Face(away);
+        if (_walksAround)
+        {
+            SetOff(_planner.PlanToward(away, _settings.WanderHabits[_user.Value.Energy], position, workArea, workAreas, window), position, workArea);
+        }
+    }
+
+    private void SetOff(WalkPlan? plan, Coordinates position, SpaceWithoutTaskbar workArea)
+    {
         if (plan is null)
         {
             WaitForNextWalk();

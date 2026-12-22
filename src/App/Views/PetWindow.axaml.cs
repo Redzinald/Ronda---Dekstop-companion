@@ -31,6 +31,7 @@ public partial class PetWindow : Window
     private readonly Stroking _stroking;
     private readonly BallPlay _ballPlay;
     private readonly Fetch _fetch;
+    private readonly ThrowWait _throwWait;
     private readonly BallPutAway _ballPutAway;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
@@ -40,7 +41,7 @@ public partial class PetWindow : Window
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, BallPlay ballPlay, Fetch fetch, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -50,6 +51,7 @@ public partial class PetWindow : Window
         _stroking = stroking;
         _ballPlay = ballPlay;
         _fetch = fetch;
+        _throwWait = throwWait;
         _ballPutAway = ballPutAway;
         _turning = turning;
         _player = player;
@@ -100,6 +102,7 @@ public partial class PetWindow : Window
             _stroking.Step();
             _ballPlay.Step(dog, workArea, DogDimensions);
             dog = _fetch.Step(dog, workArea, workAreas, DogDimensions);
+            _throwWait.Step(dog, workArea, workAreas, DogDimensions);
             _ballPutAway.Step();
             MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
         }

@@ -133,6 +133,12 @@ public record RondaSettings
 
     public int BallHoldLoops { get; init; } = 2;
 
+    public int BallWaitFeetLoops { get; init; } = 2;
+
+    public double BallWaitTurnPast { get; init; } = 6;
+
+    public TimeSpan BallWaitGiveUpAfter { get; init; } = TimeSpan.FromSeconds(10);
+
     public TimeSpan BallPutAwayAfter { get; init; } = TimeSpan.FromSeconds(15);
 
     public int PetLoops { get; init; } = 3;

@@ -1,6 +1,6 @@
 # Ball and fetch
 
-"Play ball" in his menu: he throws a ball, you can grab and fling it, and he fetches every throw, on another monitor too. Code: `Core/Play/` (`Ball`, `BallFlight`, `Fling`, `BallPlay`, `CatchPlanner`, `Fetch`, `EdgeRunPlanner`, `BallPutAway`), `App/Views/BallWindow`. Clip details (frames, moves, `catchFrame`, ball points): `docs/sprite-spec.md`, Run and ball play.
+"Play ball" in his menu: he throws a ball, you can grab and fling it, and he fetches every throw, on another monitor too. Code: `Core/Play/` (`Ball`, `BallFlight`, `Fling`, `BallPlay`, `CatchPlanner`, `Fetch`, `ThrowWait`, `EdgeRunPlanner`, `BallPutAway`), `App/Views/BallWindow`. Clip details (frames, moves, `catchFrame`, ball points): `docs/sprite-spec.md`, Run and ball play.
 
 ## The ball
 
@@ -44,9 +44,19 @@
 - **The leap** and another floor height are wandering's (`JumpAcross`). After landing he's idle and sets off again from there. A jump isn't a try, so a ball two monitors away takes two jumps.
 - Grab the ball while he runs to the edge: he stops as usual; already in `stop_run` or the jump, he finishes it.
 
+## Waiting for your throw
+
+- **When:** you hold the ball (picked up, or taken from his mouth once `ball_give` ends), he's idle on `idle_loop`/`idle_blink` and his menu is closed. Busy (walking, eating, being petted…): he starts once he's idle, if you still hold it.
+- **A quick grab** and let go is just a throw: he starts only once you've held it longer than a click, **250 ms** (`ClickMaxDuration`).
+- **What:** he turns to the ball, then `wait_feet_start` → `wait_feet_loop` × **2** (`BallWaitFeetLoops`) → `wait_bow_start` → `wait_bow_loop`, repeated while you hold it. `wait_feet_start` cuts the idle clip at once, like `start_run`. Carry the ball past him and he turns with it at once, in the middle of a clip too, once it's more than **6** sprite px (`BallWaitTurnPast`) past his middle, so he doesn't flicker while it's right above him. Not during the end clips.
+- **You throw:** he plays `wait_feet_end` (4 frames) or `wait_bow_end` (5) at once, whichever pose he's in, then the usual fetch.
+- **He gives up** after **10 s** (`BallWaitGiveUpAfter`) of waiting: he finishes the current clip, plays the end clip, turns away from the ball (it's at your cursor) and walks off, as far as his energy level's walks go and by wandering's edge rules. No room that way, or Walks around off: he only turns away.
+- **Once per hold:** he doesn't wait again until you let go and pick it up again. A later throw is fetched as usual, also while he's getting up or walking off.
+- **Picked up:** the waiting is over.
+
 ### Not yet
 
-- He doesn't bow or bring it back (`carry_*`, `offer_*` aren't used). The ball has no sounds of its own; the clips' cues play (steps, whoosh, squeak on the catch, bounce in `ball_drop`).
+- He doesn't bring it back (`carry_*`, `offer_*` aren't used). The ball has no sounds of its own; the clips' cues play (steps, whoosh, squeak on the catch, bounce in `ball_drop`).
 
 ## How it's built
 
@@ -59,7 +69,8 @@
 - **`Fetch`** asks on setting off (commit at once only if the catch can't wait until he's running) and at each stride start (3 strides at most), committing only if waiting one more stride would no longer work (the same call from where he'll be after it, with the path shifted by 8 frames).
 - **Aimed throws:** `AimFor` works backwards for a random stride, and `Ball.ThrowTo` launches the ball to reach that point after exactly that many 1 ms steps. It accounts for the semi-implicit Euler step (`g·dt²·n(n+1)/2`); a plain `½gt²` misses by about 2 px over a second.
 - **Timing:** the run and catch clips play at 16 fps, so a chase frame is one 62.5 ms tick. Plans count frames from the one the chase starts on, which is why `start_run` cuts the idle clip at once (`ClipPlayer.Play` restarts the tick schedule then and there).
-- **Order in `PetWindow.NextFrame`:** `Feeding` → `BallPlay` → `Fetch` → `BallPutAway` → `Wandering`, so a menu throw and the run start on the same frame.
+- **Order in `PetWindow.NextFrame`:** `Feeding` → `BallPlay` → `Fetch` → `ThrowWait` → `BallPutAway` → `Wandering`, so a menu throw and the run start on the same frame. `ThrowWait` comes after `Fetch` so an older throw he still wanted is forgotten (you hold the ball) before he starts waiting.
+- **`ThrowWait`** has its own state, `WaitingForThrow` (events `ThrowWaitStarted`, `ThrowWaitDone`), until the end clip's last frame starts. `Fetch` sets off only from idle, so it predicts the ball's path when `start_run` starts, not at the throw. `Ball.Grabs` tells one hold from the next; `Wandering.WalkAwayFrom` does the walk.
 - **Putting it away:** `BallPutAway.Step` runs on the 62.5 ms tick (the ball window's refresh loop stops while it rests) and calls `Ball.PutAway`; its `Gone` event hides the ball window.
 - **Noticing throws:** `Ball.Throws` counts throws and flings (not his drop). `Ball.Launched` fires on every launch, the let-go included; the ball window starts its refresh loop from it.
 - **In his mouth** the ball doesn't move by itself: `Fetch` sets it on his mouth every frame (`Ball.CarryAt`; the `Carried` event moves the ball window), and the ball window always stays above his (the window order in `tech-decisions.md`), so his head never covers it.

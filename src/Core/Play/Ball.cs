@@ -9,6 +9,7 @@ public class Ball(TimeProvider time, RondaSettings settings)
     private readonly Fling _fling = new(time, settings);
     private readonly BallFlight _flight = new(settings);
     private long _lastStep;
+    private long _grabbedAt;
     private TimeSpan _notSimulated;
     private Coordinates _grabOffset = new(0, 0);
 
@@ -27,6 +28,10 @@ public class Ball(TimeProvider time, RondaSettings settings)
     public bool IsWithRonda { get; private set; }
 
     public int Throws { get; private set; }
+
+    public int Grabs { get; private set; }
+
+    public TimeSpan HeldFor => IsHeld ? time.GetElapsedTime(_grabbedAt) : TimeSpan.Zero;
 
     public Coordinates Position => new((int)Math.Round(_flight.X), (int)Math.Round(_flight.Y));
 
@@ -87,6 +92,8 @@ public class Ball(TimeProvider time, RondaSettings settings)
         }
 
         IsHeld = true;
+        Grabs++;
+        _grabbedAt = time.GetTimestamp();
         IsWithRonda = false;
         _flight.Stop();
         _grabOffset = cursor - Position;

@@ -46,6 +46,7 @@ public class FetchScene
         Planner = new CatchPlanner(Clips, Settings);
         Play = new BallPlay(Ball, Turning, Pet, Player, Planner, Settings, new Random(1));
         Fetch = new Fetch(Pet, Player, Clips, Turning, Ball, Planner, Wandering, Menu, Settings);
+        ThrowWait = new ThrowWait(Pet, Player, Clips, Turning, Ball, Wandering, Menu, Time, Settings);
         PutAway = new BallPutAway(Ball, Pet, Time, Settings);
         Position = new Coordinates(dogX, StandingTop);
         Player.FrameStarted += (clip, frame) =>
@@ -84,6 +85,8 @@ public class FetchScene
     public BallPlay Play { get; }
 
     public Fetch Fetch { get; }
+
+    public ThrowWait ThrowWait { get; }
 
     public BallPutAway PutAway { get; }
 
@@ -142,6 +145,7 @@ public class FetchScene
         SpaceWithoutTaskbar area = AreaUnderHim;
         Play.Step(Position, area, Window);
         Position = Fetch.Step(Position, area, WorkAreas, Window);
+        ThrowWait.Step(Position, area, WorkAreas, Window);
         PutAway.Step();
         Position = Wandering.Step(Position, area, [.. WorkAreas], Window);
         Track.Add((Player.CurrentClip, Player.CurrentFrame, Position.X));

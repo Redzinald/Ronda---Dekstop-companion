@@ -21,6 +21,17 @@ public class WalkPlanner(ClipCatalog clips, Random random)
         (Facing Facing, int Cycles, SpaceWithoutTaskbar? Beyond) way = bothWaysAreLongEnough
             ? (random.Next(2) == 0 ? right : left)
             : (reachRight > reachLeft ? right : left);
+        return PlanAlong(way, habit);
+    }
+
+    public WalkPlan? PlanToward(Facing facing, WanderHabit habit, Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyList<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
+    {
+        (Facing Facing, int Cycles, SpaceWithoutTaskbar? Beyond) way = WayTo(facing, position, workArea, workAreas, window);
+        return way.Beyond is null && way.Cycles < 1 ? null : PlanAlong(way, habit);
+    }
+
+    private WalkPlan PlanAlong((Facing Facing, int Cycles, SpaceWithoutTaskbar? Beyond) way, WanderHabit habit)
+    {
         int cycles = random.Next(habit.CyclesMin, habit.CyclesMax + 1);
         if (way.Beyond is null || cycles < way.Cycles)
         {
