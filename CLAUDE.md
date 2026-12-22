@@ -9,13 +9,23 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
 - Optional: barks when the user has been gaming too long (the user sets the limit).
 - AI modes: **No AI** (every core feature works offline) and **Connect your AI** (OpenRouter sign-in or the user's own key; adds chat and personality). No app-owned API key ever ships.
 
-## Docs: read the relevant one before implementing
+## Docs: read only the ones the task needs
 
-- `docs/status.md`: what's built so far and where it lives.
-- `docs/state-machine.md`: every state, transition, priority and timing. Implement exactly; don't invent transitions or timings.
-- `docs/sprite-spec.md`: sprite format, poses, clips and their rules.
-- `docs/tech-decisions.md`: stack, versions, implementation notes, open questions.
-- `docs/menu/MENU_SPEC.md`: the menu, built step by step; approved pictures in `docs/menu/preview/`.
+- `docs/status.md`: what's built so far.
+- `docs/state-machine.md`: states, transitions, priorities, general timings. Implement exactly; don't invent transitions or timings.
+- `docs/features/`, one file per feature (how he behaves, how it's built). Read it before changing the feature and update it after; a new feature gets its own file and a line here.
+  - `drag-and-drop.md`: grab, hold, fall, land (`Core/DragAndDrop`, `Core/Ground`)
+  - `wandering.md`: walks, jumping to the next monitor (`Core/Wander`)
+  - `feeding.md`: the meal, 6 h hunger (`Core/Feeding`)
+  - `ball-and-fetch.md`: ball physics, throws, catches, jumping after it (`Core/Play`)
+  - `menu.md`: the menu window, looking at you, living scene, Options (`Core/Menu`)
+  - `hiding.md`: hidden under a fullscreen app (`Core/Hiding`)
+  - `sound.md`: cues, cooldowns, quiet times (`Core/Sound`)
+- `docs/sprite-spec.md`: sprite format, art rules, every clip.
+- `docs/tech-decisions.md`: stack, versions, what all features share (windows, click-through, tick, DI, settings), open questions.
+- `docs/menu/MENU_SPEC.md`: the menu's design, step by step; approved pictures in `docs/menu/preview/`.
+
+Write docs as short bullets with each number's `RondaSettings` name; keep a one-line "why" for choices that aren't obvious, no history.
 
 The claude.ai Project "Ronda: AI Desktop Dog" uses these docs too: change them here. The live previews ("Ronda Idle Player") and the state map ("Ronda state map") are claude.ai artifacts, not repo files.
 
@@ -27,7 +37,7 @@ Follow the `ronda-code-rules` skill. In short:
 - `src/Platform.Windows`: only answers questions, implementing `Core/Interfaces`.
 - `src/App`: connects and draws (DI in `Program.cs`, 62.5 ms tick); no logic in views or view models. Namespace `App`, builds `Ronda.exe`.
 - No `Ronda.` prefix on projects, folders or namespaces.
-- Inject `TimeProvider` and randomness; every timing in `RondaSettings`, defaults from `docs/state-machine.md`.
+- Inject `TimeProvider` and randomness; every timing in `RondaSettings`, defaults from the docs.
 - Tests in `tests/Tests`, same folders as Core.
 
 ## Commands

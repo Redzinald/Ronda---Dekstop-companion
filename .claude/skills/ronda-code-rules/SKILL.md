@@ -7,7 +7,7 @@ description: Use when writing, placing or reviewing code in the Ronda desktop pe
 
 Ronda is a desktop companion dog (Australian Cattle Dog) built with C# / .NET 11 and Avalonia 12. There is no server: everything runs on the user's PC in one process. Follow these rules for every file you add, move or review.
 
-Exact behaviour (states, transitions, timings, sprites) is defined in `docs/state-machine.md`, `docs/sprite-spec.md` and `docs/tech-decisions.md`. Read the relevant doc before implementing a feature; don't invent timings or transitions.
+Exact behaviour is defined in the docs: states, transitions and general timings in `docs/state-machine.md`, each feature in `docs/features/<feature>.md` (the list is in `CLAUDE.md`), sprites in `docs/sprite-spec.md`, shared tech in `docs/tech-decisions.md`. Read the feature's doc before changing it; don't invent timings or transitions.
 
 ## Naming: no `Ronda.` prefix
 
@@ -59,7 +59,7 @@ Ronda/
 │     └─ Program.cs               # composition root: all DI registrations
 ├─ tests/Tests/                   # namespace Tests – same folders as Core
 ├─ ClaudeDrawItems/               # Python: makes the sprites and sounds, not part of the app
-└─ docs/                          # state-machine.md, sprite-spec.md, tech-decisions.md
+└─ docs/                          # status.md, state-machine.md, features/<feature>.md, sprite-spec.md, tech-decisions.md, menu/
 ```
 
 ## Where logic goes
@@ -77,7 +77,7 @@ Ronda/
 2. **One type per file.** File name = type name. Namespace = project + folder path, file-scoped (`namespace Core.Pet;`, `namespace App.ViewModels;`).
 3. **Group Core by feature, not by kind.** Everything for reminders lives in `Core/Reminders/`; no global `Models/` or `Services/` folders in Core.
 4. **No `DateTime.Now`, `Task.Delay` timing or `new Random()` in Core.** Inject `TimeProvider` and a random source. Tests use `FakeTimeProvider` (Microsoft.Extensions.TimeProvider.Testing) to skip ahead.
-5. **No magic numbers.** Every timing and threshold from `docs/state-machine.md` (bored 3 min, sleep 5 more min, energy start 100, tired below 20, happy 1.5 s, bark ~3 s and every 5 min, nap 10 min…) lives in `RondaSettings` with those values as defaults.
+5. **No magic numbers.** Every timing and threshold from the docs (`docs/state-machine.md`, `docs/features/`) (bored 3 min, sleep 5 more min, energy start 100, tired below 20, happy 1.5 s, bark ~3 s and every 5 min, nap 10 min…) lives in `RondaSettings` with those values as defaults.
 6. **Views hold no logic.** XAML + view-only code-behind (e.g. `BeginMoveDrag`, pointer events). View models expose what the view shows and forward user actions. Decisions stay in Core.
 7. **Animation is split.** Choosing the clip and frame (switch only at the end of a loop cycle or a clip's last frame, fidget weights, blink timing, walk chain start_walk → walk_loop → stop_walk) is Core logic and is tested. Loading PNG strips + JSON and drawing them (nearest-neighbour, 2x) is App.
 8. **P/Invoke only in Platform.Windows**, collected in `NativeMethods`. Use `OperatingSystem.IsWindows()` guards when registering Windows services in `Program.cs`.
@@ -87,7 +87,7 @@ Ronda/
 
 ## Adding a feature – checklist
 
-1. Read the relevant doc in `docs/` for exact behaviour.
+1. Read the feature's doc in `docs/features/` (and `docs/state-machine.md` for its states) for exact behaviour.
 2. Put the logic in `src/Core/<Feature>/`. Anything OS-specific becomes an interface in `Core/Interfaces/`.
 3. Add timings/thresholds to `RondaSettings` with defaults.
 4. Write tests in `tests/Tests/<Feature>/` using `FakeTimeProvider`.
@@ -95,6 +95,7 @@ Ronda/
 6. Register services in `Program.cs`.
 7. Expose state through a view model; bind it in the view.
 8. `dotnet build` and `dotnet test` must pass with zero warnings.
+9. Update the feature's doc (a new feature gets `docs/features/<feature>.md` and a line in `CLAUDE.md`'s docs list) and `docs/status.md`.
 
 ## Don'ts
 

@@ -1,6 +1,6 @@
 # What's built
 
-What the app does now and where it lives. Behaviour details: `docs/state-machine.md`. Implementation notes: `docs/tech-decisions.md`.
+What the app does now and where it lives. Details for each feature: `docs/features/`.
 
 ## Animation and sound
 

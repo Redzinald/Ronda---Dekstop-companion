@@ -284,14 +284,14 @@ One thing at a time. A new press replaces the one that is running. The button is
 
 | button | what he does | energy |
 |---|---|---|
-| **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, see Feeding in `docs/state-machine.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) | +10 while eating |
+| **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, `docs/features/feeding.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) | +10 while eating |
 | **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle (built so far, 2026-12-22: the throw, high, head height or low; he runs after it, catches it, holds it and drops it where he caught it; no bow, no bringing it back, no energy cost) | -15 |
 | **Pet** | `happy_loop` 2.6 s with hearts → idle | 0 |
 | **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz until his energy is 100 (at least 5 s) → `lie_loop` 0.7 s → idle | +8 a minute |
 
 - **Too tired:** below 20 energy, Play ball shows `tired_loop` for 2 s with the sweat drop and a bubble "Too tired...", then he does Rest.
 - **Waking him:** any button, a click or a drag wakes him up.
-- **The ball:** use `ball_red.png` at 2x. It starts at his front paws, flies about 340 px to the side with more room, 110 px high, in 0.4 s. He turns, runs there, takes it, turns and runs back. Never leave the screen. The ball needs its own small click-through window, or a bigger pet window. Built so far (2026-12-22): the button closes the menu and throws the ball from his paws with gravity and bounces, in its own click-through window; he doesn't bow, chase or carry it yet (numbers in `docs/state-machine.md`, Ball).
+- **The ball:** use `ball_red.png` at 2x. It starts at his front paws, flies about 340 px to the side with more room, 110 px high, in 0.4 s. He turns, runs there, takes it, turns and runs back. Never leave the screen. The ball needs its own small click-through window, or a bigger pet window. Built so far (2026-12-22): the button closes the menu and throws the ball from his paws with gravity and bounces, in its own click-through window; he doesn't bow, chase or carry it yet (numbers in `docs/features/ball-and-fetch.md`).
 - **Hearts:** three `heart.png` at 2x, at (22, 46), (58, 30) and (94, 44) in his 192 × 192 box, 0.4 s apart. Each rises 42 px and fades in 1.2 s, again and again.
 - **zzz:** `zzz.png` at 2x at (66, 92), rises and fades in 2 s. **Sweat drop:** `sweat.png` at 2x at (72, 6).
 - Switch clips when a loop cycle ends, like the rest of the app. Dragging him stops everything at once.
