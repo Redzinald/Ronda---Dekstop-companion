@@ -1,0 +1,52 @@
+# What's built
+
+What the app does now and where it lives. Behaviour details: `docs/state-machine.md`. Implementation notes: `docs/tech-decisions.md`.
+
+## Animation and sound
+
+- Idle with blinks and fidgets.
+- Grab and drop: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`.
+- Sounds on clip frames (assets v0.8, imported 2026-12-06). Volume and mute in the menu; mute also in the tray.
+- The other states (sleep, bored, tired, gaming bark…) still need clips.
+
+## Wandering
+
+- `start_walk`, `walk_loop`, `stop_walk`. How far and how often: the energy level in Settings (tray menu).
+- At a screen edge with another monitor right beyond, he jumps across (`jump_forward`, 2026-12-22, `Core/Ground/MonitorBeyond`, `Core/Wander/JumpAcross`). Otherwise he stops short and turns back.
+
+## Menu (`docs/menu/MENU_SPEC.md`)
+
+- A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Clothes (empty page, 2026-12-22), Options. Options pages: Sound, Behaviour, Skin.
+- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows 70 until energy exists. Debug builds: T switches day and night.
+- Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Gaming bark: "Coming later".
+- While it's open he looks at you: `look_turn` → `look_loop` / `look_blink` → `look_back` (`Core/Menu/LookAtYou`).
+- Pictures in `src/App/Assets/Menu/`, Figtree font in `src/App/Assets/Fonts/`.
+
+## Feed (2026-12-19, `Core/Feeding/`)
+
+- The menu closes and a bowl drops in front of him. He eats 40 bites (30 s), licks the bowl, and pushes it to the nearer screen edge and off. He can't be grabbed or clicked while pushing.
+- Clips: `bowl_lands`, `eat_start`, `eat_loop`, `lick_bowl`, `push_loop`, `push_end`. The bowl is `props/bowl_food_back.png` + `bowl_food_front.png`, drawn behind and in front of him. The pet window has an 80 DIP transparent margin on each side for it.
+- One meal every 6 h (`Hunger`, saved in `%APPDATA%\Ronda\pet.json`): the Feed tile is greyed out with a "Feed in 5 h 42 min" countdown.
+
+## Play ball and fetch (2026-12-22, `Core/Play/`)
+
+- The ball is thrown from his front paws toward the side with more room: gravity, bounces, rolls to a stop (its own click-through `BallWindow`).
+- You can grab it, carry it (also to another monitor) and fling it. The top of the screen is a ceiling; at a side edge with a monitor beyond, it goes on to that monitor.
+- Menu throws are high, head height or low at random. High and head height are aimed for a random stride, so they land a bit nearer or farther each time.
+- He fetches every throw, the menu's and yours (`Fetch`, `CatchPlanner`):
+  - a ball right next to him: he pounces (`start_run` straight into the catch);
+  - otherwise he runs at his own pace and adjusts his stride only in the last strides;
+  - `catch_high`, `catch_mid` or `catch_low` by the ball's height; he holds it (`ball_hold_loop`) and drops it in front of him (`ball_drop`);
+  - take it from his mouth and he lets go (`ball_give`).
+- A ball on another monitor: he runs to the edge and jumps across, then fetches it there (`EdgeRunPlanner`).
+- Not yet: bowing, bringing it back, ball sounds (the clips' squeak and step cues play).
+
+## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
+
+- Hidden while a fullscreen app (game, fullscreen video) is the top window on his monitor (`FullscreenFinder`). Checked every second; his menu closes at once.
+- A game behind Chrome or VS Code doesn't count.
+- On another monitor he stays (quiet with Quiet in fullscreen games). Neither he nor the ball goes onto that monitor by itself.
+
+## Not used yet
+
+- From the menu package: new strips, props and `docs/menu/new_clips.json`. It isn't merged into `ronda_anim.json`, and its `eat_loop` is outdated (the feeding package replaced that clip).
