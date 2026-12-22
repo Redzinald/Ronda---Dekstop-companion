@@ -37,7 +37,7 @@ When something below needs the user's answer, stop before staging or committing 
    The first line says what was done: one line, plain English, imperative, like the history (`git log -5 --format=%s`). Several things: name the main ones in that line. No other body text.
 5. **Push:** `git push origin main`. Rejected because the remote is ahead: `git pull --rebase origin main`, then push again. Rebase conflicts: `git rebase --abort` and stop with a QUESTION.
 6. **Wait for the build.** The push starts the `build` workflow (Release build and tests on Windows, about 1.5 min).
-   - `gh auth status` fails or `gh` is missing: skip this step and say so.
+   - `gh` not found: it's installed at `/c/Program Files/GitHub CLI/gh.exe` but missing from PATH when the editor was opened before it was installed. Use that full path (quoted). Neither works, or `gh auth status` fails: skip this step and say so.
    - Find the run: `gh run list --commit <full hash> --limit 1 --json databaseId,status,conclusion`. It can take a few seconds to appear: retry with `sleep 5`, up to a minute.
    - Wait in the foreground (you already run in the background): `gh run watch <id> --exit-status`, with the Bash timeout at 600000.
    - Failed: `gh run view <id> --log-failed | grep -iE "error|failed|warn" | head -40`, then read more of the log only if that doesn't show the cause.
