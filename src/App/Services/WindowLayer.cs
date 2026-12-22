@@ -1,0 +1,8 @@
+namespace App.Services;
+
+public enum WindowLayer
+{
+    Pet,
+    Ball,
+    Menu,
+}

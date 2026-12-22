@@ -65,9 +65,14 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
     public void Drop(Coordinates windowPosition)
     {
+        pet.Handle(PetEvent.Dropped);
+        if (!IsFalling)
+        {
+            return;
+        }
+
         fall.Start(windowPosition);
         player.Play(ClipNames.FallStart, ClipNames.FallLoop);
-        pet.Handle(PetEvent.Dropped);
     }
 
     public Coordinates FallStep(SpaceWithoutTaskbar workArea, DogWindowDimensions window)

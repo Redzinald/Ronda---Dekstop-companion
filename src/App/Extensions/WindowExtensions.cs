@@ -19,10 +19,4 @@ public static class WindowExtensions
             }
         }));
     }
-
-    public static void BringToFrontWithoutFocus(this Window window)
-    {
-        window.Topmost = false;
-        window.Topmost = true;
-    }
 }

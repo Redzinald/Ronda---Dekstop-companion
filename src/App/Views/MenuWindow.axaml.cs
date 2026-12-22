@@ -39,7 +39,7 @@ public partial class MenuWindow : Window
             }
         };
         clickThroughWatcher.Watch(this, viewModel.CatchesMouse);
-        alwaysOnTopWatcher.Watch(this);
+        alwaysOnTopWatcher.Watch(this, WindowLayer.Menu);
     }
 
     public void RenderOnceOffScreen()

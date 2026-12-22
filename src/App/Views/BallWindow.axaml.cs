@@ -18,7 +18,6 @@ public partial class BallWindow : Window
     private readonly FullscreenHiding _hiding;
     private readonly RefreshLoop _refreshLoop;
     private readonly IMouseCursor _cursor;
-    private bool _inHisMouth;
 
     public BallWindow(Ball ball, FullscreenHiding hiding, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, IMouseCursor cursor)
     {
@@ -32,7 +31,7 @@ public partial class BallWindow : Window
         _ball.Carried += ShowInHisMouth;
         _hiding.Changed += ShowWhileOut;
         clickThroughWatcher.Watch(this, _ball.CatchesMouse);
-        alwaysOnTopWatcher.Watch(this);
+        alwaysOnTopWatcher.Watch(this, WindowLayer.Ball);
     }
 
     public void RenderOnceOffScreen()
@@ -42,7 +41,6 @@ public partial class BallWindow : Window
 
     private void Fly()
     {
-        _inHisMouth = false;
         Position = _ball.Position.ToPixelPoint();
         ShowWhileOut();
         StartMoving();
@@ -52,11 +50,6 @@ public partial class BallWindow : Window
     {
         Position = _ball.Position.ToPixelPoint();
         ShowWhileOut();
-        if (!_inHisMouth && IsVisible)
-        {
-            _inHisMouth = true;
-            this.BringToFrontWithoutFocus();
-        }
     }
 
     private void StartMoving()

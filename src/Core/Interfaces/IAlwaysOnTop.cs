@@ -2,5 +2,5 @@ namespace Core.Interfaces;
 
 public interface IAlwaysOnTop
 {
-    void KeepOnTop(nint window);
+    void KeepOnTop(IReadOnlyList<nint> bottomToTop);
 }

@@ -6,9 +6,9 @@ namespace App.Views;
 
 public partial class PetWindow
 {
-    protected override void OnOpened(EventArgs e)
+    private void DropOnFirstOpen(object? sender, EventArgs e)
     {
-        base.OnOpened(e);
+        Opened -= DropOnFirstOpen;
         _grabAndDrop.Drop(DogPosition);
         StartMoving();
     }

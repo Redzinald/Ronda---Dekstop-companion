@@ -116,6 +116,18 @@ public class GrabAndDropTests
     }
 
     [Fact]
+    public void ADropWhileHeIsBusyChangesNothing()
+    {
+        _pet.Handle(PetEvent.WanderDue);
+
+        _grabAndDrop.Drop(WindowPosition);
+
+        Assert.Equal(PetState.Walk, _pet.State);
+        Assert.False(_grabAndDrop.IsFalling);
+        Assert.Equal(ClipNames.IdleLoop, _player.CurrentClip);
+    }
+
+    [Fact]
     public void ReportsAQuickPressAndReleaseAsAClick()
     {
         int clicks = 0;

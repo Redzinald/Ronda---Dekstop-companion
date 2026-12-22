@@ -55,9 +55,10 @@ public partial class PetWindow : Window
         BowlFront.Source = _sprites.PropFrameOf(BowlFrontFile, 0, SpriteFacts.BowlWidth);
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
+        Opened += DropOnFirstOpen;
         clickThroughWatcher.Watch(this, mouse =>
             _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
-        alwaysOnTopWatcher.Watch(this);
+        alwaysOnTopWatcher.Watch(this, WindowLayer.Pet);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         frameTicker.Start(NextFrame);
     }

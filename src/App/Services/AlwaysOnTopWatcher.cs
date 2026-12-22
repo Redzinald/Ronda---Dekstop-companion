@@ -6,9 +6,20 @@ using Core.Settings;
 
 namespace App.Services;
 
-public class AlwaysOnTopWatcher(IAlwaysOnTop alwaysOnTop, RondaSettings settings)
+public class AlwaysOnTopWatcher
 {
-    public void Watch(Window window)
+    private readonly IAlwaysOnTop _alwaysOnTop;
+    private readonly SortedDictionary<WindowLayer, nint> _bottomToTop = new();
+
+    public AlwaysOnTopWatcher(IAlwaysOnTop alwaysOnTop, RondaSettings settings)
+    {
+        _alwaysOnTop = alwaysOnTop;
+        DispatcherTimer timer = new() { Interval = settings.AlwaysOnTopCheckInterval };
+        timer.Tick += (_, _) => KeepInOrder();
+        timer.Start();
+    }
+
+    public void Watch(Window window, WindowLayer layer)
     {
         nint? handle = window.TryGetPlatformHandle()?.Handle;
         if (handle is null)
@@ -16,8 +27,12 @@ public class AlwaysOnTopWatcher(IAlwaysOnTop alwaysOnTop, RondaSettings settings
             return;
         }
 
-        DispatcherTimer timer = new() { Interval = settings.AlwaysOnTopCheckInterval };
-        timer.Tick += (_, _) => alwaysOnTop.KeepOnTop(handle.Value);
-        timer.Start();
+        _bottomToTop[layer] = handle.Value;
+        window.Opened += (_, _) => KeepInOrder();
+    }
+
+    private void KeepInOrder()
+    {
+        _alwaysOnTop.KeepOnTop([.. _bottomToTop.Values]);
     }
 }
