@@ -51,6 +51,14 @@ dotnet run --project src/App
 - Warnings are errors (`Directory.Build.props`). CI (`.github/workflows/build.yml`) builds and tests in Release.
 - While the user's Ronda is running, `src/App/bin` is locked: build the App with `-p:OutDir=<a temp folder>` instead, and don't stop their Ronda.
 
+## Subagents
+
+Use these for the jobs below instead of doing them inline: they start with a small context on a cheaper model, and their images and logs stay out of this conversation.
+
+- `git-shipper` (Haiku): "handle git". Commit, push to `main`, wait for the build. Started by the `handle-git` skill.
+- `ronda-visual-check` (Sonnet): any look at Ronda on screen (where he or the ball ends up, an animation, the menu). Give it the question and what right looks like; it answers in text. If it runs a test build, tell the user a second Ronda will appear before starting it.
+- `sprite-analyst` (Sonnet): pixel questions about strips, anchors, `ronda_anim.json` and the menu previews. It measures; changes to the art stay here.
+
 ## Assets
 
 - `src/App/Assets/Sprites/`: `ronda_anim.json` (each clip's frames, loop, moves, anchors) + `strips/`, `emotes/`, `props/`.

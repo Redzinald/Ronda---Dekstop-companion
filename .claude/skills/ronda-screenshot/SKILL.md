@@ -7,6 +7,8 @@ description: Use in the Ronda repo when you need to see Ronda on screen, to chec
 
 `shot.ps1` (next to this file) captures the screen around Ronda's windows (pet, ball, menu) and saves PNGs to open with the Read tool. It captures only that area, not the whole desktop.
 
+To check a change, start the `ronda-visual-check` agent instead of reading shots here: it captures, measures and answers in text, so the images never enter the main conversation. Use this skill directly only when the user wants to see the shots themselves, or the agent isn't available.
+
 ## Look at the running Ronda
 
 ```powershell
