@@ -37,7 +37,7 @@ public partial class PetWindow : Window
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, BallPlay ballPlay, Fetch fetch, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, FullscreenWatcher fullscreenWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, BallPlay ballPlay, Fetch fetch, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -57,6 +57,7 @@ public partial class PetWindow : Window
         _player.ClipReplaced += ShowFrame;
         clickThroughWatcher.Watch(this, mouse =>
             _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
+        alwaysOnTopWatcher.Watch(this);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         frameTicker.Start(NextFrame);
     }

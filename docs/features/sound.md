@@ -18,14 +18,14 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - To change when their clips are wired in: bark to **0.9 s** (the 3 s bark plays `bark_loop` 3 times; at 1.5 s every other pass would be silent), happy_bark to **0.45 s** (happy barks come half a second apart).
 - **Volume** **50%** by default (`UserSettings.Volume`, 0–100, played as 0.0–1.0); at 0 or muted nothing plays. Volume and Mute are in the menu's Options; Mute also in the tray.
 - **Quiet times** (both on by default, in the menu's Options):
-  - Quiet in fullscreen games: while a fullscreen app is on top of any monitor (`hiding.md`).
+  - Quiet in fullscreen games: while a fullscreen game or video (a fullscreen app playing sound) is on top of any monitor (`hiding.md`).
   - Quiet during calls: while any app uses the microphone, so a voice recorder or open game voice chat counts too.
   - The menu's test bark ignores quiet times but not Mute; the gaming bark will ignore them too.
 - **Not built yet:** quiet hours, snoring (off by default).
 
 ## How it's built
 
-- **NAudio 3.3** (`NAudio.Core` + `NAudio.WinMM`, MIT licence) in Platform.Windows behind `ISoundOutput`.
+- **NAudio 3.3** (`NAudio.Core` + `NAudio.WinMM`, MIT licence) in Platform.Windows behind `ISoundOutput`; `NAudio.Wasapi` only reads which apps play sound (`hiding.md`).
   - Each sound gets its own `WaveOut`, disposed when the sound ends, so no audio stream stays open between sounds (an open stream costs CPU all day and can keep Windows from sleeping).
   - The device is opened on a background thread: it takes 8–21 ms and froze his movement.
   - Pitch is a speed change (like the web player's `playbackRate`): the samples are labelled with a slightly different sample rate and resampled back (`WdlResamplingSampleProvider`). Volume is applied to the samples. No audio device: the sound is skipped (`MmException`).
@@ -33,6 +33,6 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
 - The cue map comes from `sounds.json`; cooldowns, the whine delay and the pitch range from `RondaSettings`; the volume is the user's.
 - `ClipPlayer.ClipReplaced` restarts the frame schedule when a clip cuts in, so sounds timed to a clip's frames (the landing thump) stay in step.
 - **`QuietTimes`** asks Windows only when a sound is about to play and keeps the answer for `QuietRecheckAfter` (2 s, `RecentAnswer`).
-  - Fullscreen: `IForegroundApp.FullscreenMonitors` (`hiding.md`).
+  - Fullscreen: `FullscreenFinder.Find` (`hiding.md`).
   - Calls: `WindowsMicrophone` reads Windows' microphone indicator from the registry (`HKCU\...\CapabilityAccessManager\ConsentStore\microphone`, packaged apps and `NonPackaged`; in use = `LastUsedTimeStart` set and `LastUsedTimeStop` 0).
   - Measured: about 0.1 ms and 0.9 ms.

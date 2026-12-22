@@ -17,7 +17,7 @@ public partial class MenuWindow : Window
     private bool _isAnimating;
     private TimeSpan? _lastFrame;
 
-    public MenuWindow(PetMenu menu, MenuViewModel viewModel, PetWindow pet, ClickThroughWatcher clickThroughWatcher)
+    public MenuWindow(PetMenu menu, MenuViewModel viewModel, PetWindow pet, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher)
     {
         InitializeComponent();
         DataContext = viewModel;
@@ -39,6 +39,7 @@ public partial class MenuWindow : Window
             }
         };
         clickThroughWatcher.Watch(this, viewModel.CatchesMouse);
+        alwaysOnTopWatcher.Watch(this);
     }
 
     public void RenderOnceOffScreen()

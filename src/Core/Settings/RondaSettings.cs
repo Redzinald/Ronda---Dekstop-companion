@@ -11,6 +11,8 @@ public record RondaSettings
 
     public TimeSpan CursorCheckInterval { get; init; } = TimeSpan.FromMilliseconds(30);
 
+    public TimeSpan AlwaysOnTopCheckInterval { get; init; } = TimeSpan.FromSeconds(1);
+
     public int PixelDiffOnDragTurn { get; init; } = 4;
 
     public int DragStartDistance { get; init; } = 2;
@@ -143,6 +145,8 @@ public record RondaSettings
     public TimeSpan QuietRecheckAfter { get; init; } = TimeSpan.FromSeconds(2);
 
     public TimeSpan FullscreenCheckInterval { get; init; } = TimeSpan.FromSeconds(1);
+
+    public TimeSpan FullscreenSilenceGrace { get; init; } = TimeSpan.FromSeconds(5);
 
     public TimeSpan WhineAfterHeld { get; init; } = TimeSpan.FromSeconds(6);
 

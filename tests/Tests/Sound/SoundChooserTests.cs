@@ -1,9 +1,11 @@
 using Core.Animation;
+using Core.Hiding;
 using Core.Settings;
 using Core.Sound;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Hiding;
 using Tests.Settings;
 
 namespace Tests.Sound;
@@ -34,7 +36,7 @@ public class SoundChooserTests
     public SoundChooserTests()
     {
         RondaSettings settings = new();
-        _chooser = new SoundChooser(Sounds, settings, _user, new QuietTimes(_user, _foreground, new FakeMicrophone(), settings, _time), _time, new Random(1));
+        _chooser = new SoundChooser(Sounds, settings, _user, new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), new FakeMicrophone(), settings, _time), _time, new Random(1));
     }
 
     [Fact]
@@ -146,7 +148,7 @@ public class SoundChooserTests
     [Fact]
     public void KeepsQuietWhileAFullscreenAppIsInFrontButStillPlaysTheTestBark()
     {
-        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
+        _foreground.PlayFullscreen(FakeForegroundApp.MainMonitor);
 
         Assert.Null(_chooser.ForFrame(ClipNames.PickUp, 0));
         Assert.NotNull(_chooser.TestBark());
@@ -156,7 +158,7 @@ public class SoundChooserTests
     public void PlaysASoundWithItsOwnLoudnessQuieter()
     {
         RondaSettings settings = new() { SoundLoudness = new Dictionary<string, double> { ["land"] = 0.6 } };
-        SoundChooser chooser = new(Sounds, settings, _user, new QuietTimes(_user, _foreground, new FakeMicrophone(), settings, _time), _time, new Random(1));
+        SoundChooser chooser = new(Sounds, settings, _user, new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), new FakeMicrophone(), settings, _time), _time, new Random(1));
 
         Assert.Equal(0.3, chooser.ForFrame(ClipNames.Land, 0)!.Volume, 6);
         Assert.Equal(0.5, chooser.ForFrame(ClipNames.PickUp, 0)!.Volume, 6);

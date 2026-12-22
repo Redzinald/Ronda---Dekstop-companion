@@ -43,8 +43,8 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 
-- Hidden while a fullscreen app (game, fullscreen video) is the top window on his monitor (`FullscreenFinder`). Checked every second; his menu closes at once.
-- A game behind Chrome or VS Code doesn't count.
+- Hidden while a fullscreen game or video is the top window on his monitor: fullscreen and playing sound (`FullscreenFinder`). Checked every second; his menu closes at once.
+- A browser or other app in F11 with nothing playing doesn't count, nor does a game behind Chrome or VS Code. A paused video brings him back after 5 s.
 - On another monitor he stays (quiet with Quiet in fullscreen games). Neither he nor the ball goes onto that monitor by itself.
 
 ## Not used yet

@@ -1,11 +1,10 @@
 using Core.Ground;
-using Core.Interfaces;
 using Core.Menu;
 using Core.Pet;
 
 namespace Core.Hiding;
 
-public class FullscreenHiding(IForegroundApp foreground, PetStateMachine pet, PetMenu menu)
+public class FullscreenHiding(FullscreenFinder finder, PetStateMachine pet, PetMenu menu)
 {
     private IReadOnlyList<MonitorBounds> _fullscreen = [];
 
@@ -15,7 +14,7 @@ public class FullscreenHiding(IForegroundApp foreground, PetStateMachine pet, Pe
 
     public void Check(Coordinates ronda)
     {
-        IReadOnlyList<MonitorBounds> fullscreen = foreground.FullscreenMonitors;
+        IReadOnlyList<MonitorBounds> fullscreen = finder.Find();
         bool hide = pet.State != PetState.Dragged && fullscreen.Any(monitor => monitor.Contains(ronda));
         if (hide == IsHidden && fullscreen.Count == _fullscreen.Count && fullscreen.All(_fullscreen.Contains))
         {

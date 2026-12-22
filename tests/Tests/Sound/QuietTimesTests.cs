@@ -1,8 +1,10 @@
+using Core.Hiding;
 using Core.Settings;
 using Core.Sound;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Hiding;
 using Tests.Settings;
 
 namespace Tests.Sound;
@@ -17,7 +19,8 @@ public class QuietTimesTests
 
     public QuietTimesTests()
     {
-        _quiet = new QuietTimes(_user, _foreground, _microphone, new RondaSettings(), _time);
+        RondaSettings settings = new();
+        _quiet = new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), _microphone, settings, _time);
     }
 
     [Fact]
@@ -29,7 +32,7 @@ public class QuietTimesTests
     [Fact]
     public void IsQuietWhileAFullscreenAppIsInFront()
     {
-        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
+        _foreground.PlayFullscreen(FakeForegroundApp.MainMonitor);
 
         Assert.True(_quiet.IsQuiet);
     }
@@ -46,7 +49,7 @@ public class QuietTimesTests
     public void IgnoresFullscreenAppsWhenThatSettingIsOff()
     {
         _user.Change(_user.Value with { QuietInFullscreen = false });
-        _foreground.FullscreenMonitors = [FakeForegroundApp.MainMonitor];
+        _foreground.PlayFullscreen(FakeForegroundApp.MainMonitor);
 
         Assert.False(_quiet.IsQuiet);
         Assert.Equal(0, _foreground.Asked);

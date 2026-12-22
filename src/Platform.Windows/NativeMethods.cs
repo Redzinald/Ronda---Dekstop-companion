@@ -15,6 +15,11 @@ internal static class NativeMethods
     internal const uint Infinite = 0xFFFFFFFF;
     internal const uint SpiGetClientAreaAnimation = 0x1042;
     internal const int DwmwaCloaked = 14;
+    internal const uint ProcessQueryLimitedInformation = 0x1000;
+    internal const nint HwndTopmost = -1;
+    internal const uint SwpNoSize = 0x1;
+    internal const uint SwpNoMove = 0x2;
+    internal const uint SwpNoActivate = 0x10;
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmFlush();
@@ -57,6 +62,10 @@ internal static class NativeMethods
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetWindowPos(nint window, nint insertAfter, int x, int y, int width, int height, uint flags);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool EnumWindows(EnumWindowsCallback callback, nint parameter);
 
     [DllImport("user32.dll")]
@@ -79,4 +88,18 @@ internal static class NativeMethods
 
     [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)]
     internal static extern int GetClassName(nint window, char[] name, int length);
+
+    [DllImport("user32.dll", EntryPoint = "FindWindowExW", CharSet = CharSet.Unicode)]
+    internal static extern nint FindWindowEx(nint parent, nint childAfter, string className, string? windowName);
+
+    [DllImport("kernel32.dll")]
+    internal static extern nint OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inheritHandle, uint processId);
+
+    [DllImport("kernel32.dll", EntryPoint = "QueryFullProcessImageNameW", CharSet = CharSet.Unicode)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool QueryFullProcessImageName(nint process, uint flags, char[] path, ref int length);
+
+    [DllImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool CloseHandle(nint handle);
 }

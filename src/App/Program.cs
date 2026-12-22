@@ -78,6 +78,8 @@ sealed class Program
         services.AddSingleton<Fetch>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
+        services.AddSingleton<AlwaysOnTopWatcher>();
+        services.AddSingleton<FullscreenFinder>();
         services.AddSingleton<FullscreenHiding>();
         services.AddSingleton<FullscreenWatcher>();
         services.AddSingleton<SoundLoader>();
@@ -102,6 +104,7 @@ sealed class Program
             services.AddSingleton<IPreciseTimer, WindowsPreciseTimer>();
             services.AddSingleton<IMouseCursor, WindowsMouseCursor>();
             services.AddSingleton<IClickThrough, WindowsClickThrough>();
+            services.AddSingleton<IAlwaysOnTop, WindowsAlwaysOnTop>();
             services.AddSingleton<ISoundOutput, WindowsSoundOutput>();
             services.AddSingleton<ISystemAnimations, WindowsSystemAnimations>();
             services.AddSingleton<IAutostart, RegistryAutostart>();

@@ -20,7 +20,7 @@ public partial class BallWindow : Window
     private readonly IMouseCursor _cursor;
     private bool _inHisMouth;
 
-    public BallWindow(Ball ball, FullscreenHiding hiding, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, IMouseCursor cursor)
+    public BallWindow(Ball ball, FullscreenHiding hiding, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -32,6 +32,7 @@ public partial class BallWindow : Window
         _ball.Carried += ShowInHisMouth;
         _hiding.Changed += ShowWhileOut;
         clickThroughWatcher.Watch(this, _ball.CatchesMouse);
+        alwaysOnTopWatcher.Watch(this);
     }
 
     public void RenderOnceOffScreen()
