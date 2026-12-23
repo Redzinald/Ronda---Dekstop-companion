@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 
+using Core.Clothes;
 using Core.Feeding;
 using Core.Pet;
 using Core.Settings;
@@ -49,6 +50,17 @@ public class HungerTests
 
         Assert.Equal(_time.GetUtcNow() - TimeSpan.FromHours(2), _store.Saved.LastMealAt);
         Assert.Equal(TimeSpan.FromHours(4), afterRestart.FullFor);
+    }
+
+    [Fact]
+    public void KeepsHisClothesWhenHeEats()
+    {
+        Hunger hunger = NewHunger();
+        _store.Save(new PetMemory { Wears = [new ClothesItem(ClothesPiece.Collar)] });
+
+        hunger.Ate();
+
+        Assert.Equal([new ClothesItem(ClothesPiece.Collar)], _store.Saved.Wears);
     }
 
     [Fact]

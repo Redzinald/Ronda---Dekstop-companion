@@ -1,0 +1,325 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels.Clothes"
+             xmlns:clothes="using:Core.Clothes"
+             xmlns:controls="using:App.Controls"
+             x:Class="App.Views.MenuPages.ClothesPage"
+             x:DataType="vm:ClothesViewModel">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="LeftTag" x:DataType="vm:PartTagViewModel">
+            <Panel>
+                <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" />
+                <Image Source="{DynamicResource MenuPartTagOn}" IsVisible="{Binding IsSelected}" />
+                <TextBlock Classes="part"
+                           Classes.selected="{Binding IsSelected}"
+                           Margin="10,4,0,0"
+                           Text="{Binding Name}" />
+                <TextBlock Classes="wears"
+                           Classes.selected="{Binding IsSelected}"
+                           Margin="10,21,0,0"
+                           Text="{Binding Wears}" />
+            </Panel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="RightTag" x:DataType="vm:PartTagViewModel">
+            <Panel>
+                <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" RenderTransform="scaleX(-1)" />
+                <Image Source="{DynamicResource MenuPartTagOn}" IsVisible="{Binding IsSelected}" RenderTransform="scaleX(-1)" />
+                <TextBlock Classes="part"
+                           Classes.selected="{Binding IsSelected}"
+                           Margin="22,4,0,0"
+                           Text="{Binding Name}" />
+                <TextBlock Classes="wears"
+                           Classes.selected="{Binding IsSelected}"
+                           Margin="22,21,0,0"
+                           Text="{Binding Wears}" />
+            </Panel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.part">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuTagInk}" />
+        </Style>
+        <Style Selector="TextBlock.wears">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuTagSmall}" />
+        </Style>
+        <Style Selector="TextBlock.selected">
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
+        <Style Selector="Path.string">
+            <Setter Property="Fill" Value="{DynamicResource MenuString}" />
+        </Style>
+        <Style Selector="Path.string.selected">
+            <Setter Property="Fill" Value="{DynamicResource MenuAcc}" />
+        </Style>
+        <Style Selector="Path.ring">
+            <Setter Property="Data" Value="M2 0h4v2h2v4h-2v2h-4v-2h-2v-4h2z" />
+            <Setter Property="Fill" Value="{DynamicResource MenuRingEdge}" />
+        </Style>
+        <Style Selector="Rectangle.ring">
+            <Setter Property="Width" Value="4" />
+            <Setter Property="Height" Value="4" />
+            <Setter Property="Fill" Value="{DynamicResource MenuRingFill}" />
+        </Style>
+        <Style Selector="Border.strip">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
+        </Style>
+        <Style Selector="Border.strip.selected">
+            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Canvas Width="428"
+            Height="634">
+        <controls:DressedDogView Canvas.Left="116"
+                                 Canvas.Top="260"
+                                 Width="192"
+                                 Height="192"
+                                 IsHitTestVisible="False"
+                                 Look="{Binding Dog}" />
+
+        <Canvas Width="428"
+                Height="634"
+                IsHitTestVisible="False"
+                RenderOptions.EdgeMode="Aliased">
+            <Path Classes="string"
+                  Classes.selected="{Binding Head.IsSelected}"
+                  Data="M106 318h2v2h-2zM108 320h2v2h-2zM110 322h4v2h-4zM114 324h4v2h-4zM118 326h16v2h-16zM134 324h4v2h-4z" />
+            <Path Classes="ring" Canvas.Left="136" Canvas.Top="318" />
+            <Rectangle Classes="ring" Canvas.Left="138" Canvas.Top="320" />
+            <Path Classes="string"
+                  Classes.selected="{Binding Face.IsSelected}"
+                  Data="M106 368h14v2h-14zM120 366h4v2h-4zM124 364h2v2h-2zM126 362h4v2h-4zM130 360h2v2h-2zM132 358h2v2h-2zM134 356h4v2h-4z" />
+            <Path Classes="ring" Canvas.Left="134" Canvas.Top="348" />
+            <Rectangle Classes="ring" Canvas.Left="136" Canvas.Top="350" />
+            <Path Classes="string"
+                  Classes.selected="{Binding Neck.IsSelected}"
+                  Data="M106 418h4v2h-4zM110 416h6v2h-6zM116 414h4v2h-4zM120 412h4v2h-4zM124 410h4v2h-4zM128 408h2v2h-2zM130 406h2v2h-2zM132 404h4v2h-4zM136 402h2v2h-2zM138 400h2v2h-2zM140 398h2v2h-2zM142 396h2v2h-2zM144 394h2v2h-2zM146 392h2v2h-2zM148 390h2v2h-2zM150 388h2v2h-2zM152 386h2v2h-2zM154 384h2v2h-2zM156 382h2v2h-2zM158 380h2v2h-2zM160 378h2v2h-2z" />
+            <Path Classes="ring" Canvas.Left="158" Canvas.Top="370" />
+            <Rectangle Classes="ring" Canvas.Left="160" Canvas.Top="372" />
+            <Path Classes="string"
+                  Classes.selected="{Binding Body.IsSelected}"
+                  Data="M320 318h2v2h-2zM318 320h2v2h-2zM314 322h4v2h-4zM310 324h4v2h-4zM308 326h2v2h-2zM304 328h4v2h-4zM300 330h4v2h-4zM296 332h4v2h-4zM292 334h4v2h-4zM286 336h6v2h-6zM282 338h4v2h-4zM276 340h6v2h-6zM270 342h6v2h-6zM262 344h8v2h-8zM250 346h12v2h-12zM244 348h6v2h-6z" />
+            <Path Classes="ring" Canvas.Left="236" Canvas.Top="344" />
+            <Rectangle Classes="ring" Canvas.Left="238" Canvas.Top="346" />
+            <Path Classes="string"
+                  Classes.selected="{Binding Paws.IsSelected}"
+                  Data="M320 418h2v2h-2zM318 420h2v2h-2zM316 422h2v2h-2zM314 424h2v2h-2zM312 426h2v2h-2zM310 428h2v2h-2zM306 430h4v2h-4zM302 432h4v2h-4zM300 434h2v2h-2zM294 436h6v2h-6zM284 438h10v2h-10zM278 440h6v2h-6zM274 438h4v2h-4z" />
+            <Path Classes="ring" Canvas.Left="266" Canvas.Top="434" />
+            <Rectangle Classes="ring" Canvas.Left="268" Canvas.Top="436" />
+        </Canvas>
+
+        <Button Classes="picture"
+                Command="{Binding ShowPartCommand}"
+                CommandParameter="{x:Static clothes:ClothesPart.Head}"
+                AutomationProperties.Name="{Binding Head.ScreenReaderName}"
+                Canvas.Left="20"
+                Canvas.Top="298"
+                Width="96"
+                Height="42"
+                Content="{Binding Head}"
+                ContentTemplate="{StaticResource LeftTag}" />
+        <Button Classes="picture"
+                Command="{Binding ShowPartCommand}"
+                CommandParameter="{x:Static clothes:ClothesPart.Face}"
+                AutomationProperties.Name="{Binding Face.ScreenReaderName}"
+                Canvas.Left="20"
+                Canvas.Top="348"
+                Width="96"
+                Height="42"
+                Content="{Binding Face}"
+                ContentTemplate="{StaticResource LeftTag}" />
+        <Button Classes="picture"
+                Command="{Binding ShowPartCommand}"
+                CommandParameter="{x:Static clothes:ClothesPart.Neck}"
+                AutomationProperties.Name="{Binding Neck.ScreenReaderName}"
+                Canvas.Left="20"
+                Canvas.Top="398"
+                Width="96"
+                Height="42"
+                Content="{Binding Neck}"
+                ContentTemplate="{StaticResource LeftTag}" />
+        <Button Classes="picture"
+                Command="{Binding ShowPartCommand}"
+                CommandParameter="{x:Static clothes:ClothesPart.Body}"
+                AutomationProperties.Name="{Binding Body.ScreenReaderName}"
+                Canvas.Left="312"
+                Canvas.Top="298"
+                Width="96"
+                Height="42"
+                Content="{Binding Body}"
+                ContentTemplate="{StaticResource RightTag}" />
+        <Button Classes="picture"
+                Command="{Binding ShowPartCommand}"
+                CommandParameter="{x:Static clothes:ClothesPart.Paws}"
+                AutomationProperties.Name="{Binding Paws.ScreenReaderName}"
+                Canvas.Left="312"
+                Canvas.Top="398"
+                Width="96"
+                Height="42"
+                Content="{Binding Paws}"
+                ContentTemplate="{StaticResource RightTag}" />
+
+        <Image Canvas.Left="20"
+               Canvas.Top="446"
+               Width="388"
+               Height="12"
+               IsHitTestVisible="False"
+               Source="{DynamicResource MenuBeam}" />
+
+        <Panel Canvas.Left="20"
+               Canvas.Top="452"
+               Width="{Binding RowViewWidth}"
+               Height="114"
+               ClipToBounds="{Binding IsPaged}">
+            <Canvas>
+                <ItemsControl Canvas.Left="{Binding RowLeft}"
+                              ClipToBounds="False"
+                              Transitions="{Binding SlideTransition}"
+                              ItemsSource="{Binding Places}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Panel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.DataTemplates>
+                        <DataTemplate DataType="vm:PieceViewModel">
+                            <Canvas>
+                                <Button Theme="{StaticResource MenuTile}"
+                                        Classes.selected="{Binding IsWorn}"
+                                        Command="{Binding PutOnOrTakeOffCommand}"
+                                        IsTabStop="{Binding IsInView}"
+                                        AutomationProperties.Name="{Binding ScreenReaderName}"
+                                        Canvas.Left="{Binding Left}"
+                                        Canvas.Top="10"
+                                        Width="{Binding Width}"
+                                        Height="102">
+                                    <Panel>
+                                        <Image Source="{Binding Picture}"
+                                               Width="112"
+                                               Height="102"
+                                               Margin="-20,0"
+                                               HorizontalAlignment="Center" />
+                                        <Border Classes="strip" IsVisible="{Binding HasColours}" />
+                                    </Panel>
+                                </Button>
+                                <ItemsControl Canvas.Left="{Binding Left}"
+                                              ClipToBounds="False"
+                                              Canvas.Top="85"
+                                              Width="{Binding Width}"
+                                              ItemsSource="{Binding Dots}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ColourDotViewModel">
+                                            <Button Theme="{StaticResource MenuDot}"
+                                                    Classes.selected="{Binding IsChosen}"
+                                                    Background="{Binding Brush}"
+                                                    Command="{Binding PickCommand}"
+                                                    IsTabStop="{Binding IsInView}"
+                                                    AutomationProperties.Name="{Binding ScreenReaderName}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Canvas>
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:CostumeViewModel">
+                            <Canvas>
+                                <Button Theme="{StaticResource MenuTile}"
+                                        Classes.selected="{Binding IsWorn}"
+                                        Command="{Binding PutOnCommand}"
+                                        IsTabStop="{Binding IsInView}"
+                                        AutomationProperties.Name="{Binding ScreenReaderName}"
+                                        Canvas.Left="{Binding Left}"
+                                        Canvas.Top="10"
+                                        Width="{Binding Width}"
+                                        Height="102">
+                                    <Panel>
+                                        <Image Source="{Binding Picture}"
+                                               Width="112"
+                                               Height="102" />
+                                        <Border Classes="strip"
+                                                Classes.selected="{Binding IsWorn}">
+                                            <TextBlock Classes.selected="{Binding IsWorn}"
+                                                       Text="{Binding Name}"
+                                                       FontSize="13"
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                    </Panel>
+                                </Button>
+                            </Canvas>
+                        </DataTemplate>
+                    </ItemsControl.DataTemplates>
+                </ItemsControl>
+            </Canvas>
+        </Panel>
+
+        <!-- TODO shop: a "Look in the shop" button takes this text's place once the Shop page exists. -->
+        <TextBlock Canvas.Left="20"
+                   Canvas.Top="506"
+                   Width="388"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource MenuDim}"
+                   TextAlignment="Center"
+                   Text="{Binding EmptyText}"
+                   IsVisible="{Binding IsEmpty}" />
+
+        <Button Classes="small framed"
+                Canvas.Left="370"
+                Canvas.Top="472"
+                Width="38"
+                Height="38"
+                Command="{Binding ShowEarlierCommand}"
+                IsVisible="{Binding IsPaged}"
+                AutomationProperties.Name="Show earlier">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
+            </Canvas>
+        </Button>
+        <Button Classes="small framed"
+                Canvas.Left="370"
+                Canvas.Top="518"
+                Width="38"
+                Height="38"
+                Command="{Binding ShowMoreCommand}"
+                IsVisible="{Binding IsPaged}"
+                AutomationProperties.Name="Show more">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
+            </Canvas>
+        </Button>
+
+        <Button Classes="choice"
+                Classes.selected="{Binding ShowsCostumes}"
+                Command="{Binding ShowCostumesCommand}"
+                Canvas.Left="20"
+                Canvas.Top="572"
+                Width="256"
+                Height="42">
+            <TextBlock Text="Full costumes" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Button>
+        <Button Classes="choice framed"
+                Command="{Binding TakeAllOffCommand}"
+                Canvas.Left="284"
+                Canvas.Top="572"
+                Width="124"
+                Height="42">
+            <TextBlock Text="Take it all off" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Button>
+    </Canvas>
+
+</UserControl>

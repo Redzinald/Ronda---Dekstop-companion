@@ -58,7 +58,7 @@ public partial class MenuWindow : Window
 
     private void MoveNextToPet()
     {
-        Screen? screen = Screens.ScreenFromWindow(_pet);
+        Screen? screen = _pet.DogScreen;
         if (screen is not null)
         {
             Position = _viewModel.Place(_pet.DogPosition, _pet.DogDimensions, screen.ToSpaceWithoutTaskbar(), _pet.RenderScaling).ToPixelPoint();

@@ -313,6 +313,18 @@ public class ClipCatalogTests
         }
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(0.13, 1)]
+    [InlineData(0.49, 3)]
+    [InlineData(0.51, 0)]
+    public void KnowsTheFrameOfALoopAtAnyMoment(double seconds, int frame)
+    {
+        ClipCatalog clips = new(new Dictionary<string, ClipInfo> { [ClipNames.IdleLoop] = new(4) });
+
+        Assert.Equal(frame, clips.FrameAt(ClipNames.IdleLoop, seconds));
+    }
+
     [Fact]
     public void HasTheBowlTopRowOfTheRealFile()
     {

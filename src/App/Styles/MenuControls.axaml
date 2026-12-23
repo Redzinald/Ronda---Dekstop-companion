@@ -10,6 +10,9 @@
     <StreamGeometry x:Key="PlayIcon">M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z</StreamGeometry>
     <StreamGeometry x:Key="LockIcon">M7.5 12V8.5a5.5 5.5 0 0 1 11 0V12M6.5 12h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM13 17v3</StreamGeometry>
 
+    <StreamGeometry x:Key="EarlierIcon">M10 3L5 8L10 13</StreamGeometry>
+    <StreamGeometry x:Key="MoreIcon">M6 3L11 8L6 13</StreamGeometry>
+
     <ControlTheme x:Key="MenuButton"
                   TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource MenuSoft}" />
@@ -33,6 +36,8 @@
                             IsVisible="False" />
                     <ContentPresenter Name="PART_ContentPresenter"
                                       Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
                                       CornerRadius="{TemplateBinding CornerRadius}"
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -106,6 +111,121 @@
         <Style Selector="^.small.text">
             <Setter Property="FontSize" Value="17" />
             <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <Style Selector="^.choice">
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+
+        <Style Selector="^.choice.selected">
+            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
+
+        <Style Selector="^.framed:disabled">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuDim}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MenuLine}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style Selector="^.small.framed:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource MenuLine}" />
+        </Style>
+
+        <Style Selector="^.picture">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^.picture:pressed">
+            <Setter Property="RenderTransform" Value="{x:Null}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuTile"
+                  TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource MenuSoft}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ClipToBounds="True">
+                        <Panel>
+                            <ContentPresenter Name="PART_ContentPresenter"
+                                              Content="{TemplateBinding Content}" />
+                            <Border Name="PART_Hover"
+                                    Background="{DynamicResource MenuInk}"
+                                    Opacity="0.05"
+                                    IsVisible="False" />
+                        </Panel>
+                    </Border>
+                    <Border BorderThickness="3"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            CornerRadius="{TemplateBinding CornerRadius}" />
+                    <Border Name="PART_FocusRing"
+                            Margin="5"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            CornerRadius="7"
+                            IsVisible="False" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#PART_Hover">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^.selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource MenuAcc}" />
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuDot"
+                  TargetType="Button">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="Transparent">
+                    <Border Name="PART_FocusRing"
+                            Margin="-5"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            CornerRadius="17"
+                            IsVisible="False" />
+                    <Ellipse Name="PART_ChosenRing"
+                             Fill="{DynamicResource MenuBg}"
+                             Stroke="{DynamicResource MenuInk}"
+                             StrokeThickness="2"
+                             IsVisible="False" />
+                    <Ellipse Width="16"
+                             Height="16"
+                             Fill="{TemplateBinding Background}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^.selected /template/ Ellipse#PART_ChosenRing">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
     </ControlTheme>
 

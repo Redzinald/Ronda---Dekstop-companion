@@ -9,7 +9,7 @@ A click on him pops his menu in and out; while it's open he looks at you. The de
 - **Walks:** while it's open he starts no walks and stops one he's on (`wandering.md`); the wait for the next walk restarts when it closes.
 - **He looks at you** while it's open: `look_turn` → `look_loop` (with `look_blink` every 3–6 s) → `look_back` when it closes. `look_turn` may start at once from `idle_loop`/`idle_blink`, `look_back` at once from `look_loop`/`look_blink` (both start on the matching pose). Not while he eats or pushes the bowl; if the menu is still open when the meal ends, he turns to you then.
 - **Night look** from **20:00 to 7:00** local time (`NightStarts`, `NightEnds`), checked every minute.
-- **Tabs:** Interactives, Clothes (an empty page so far), Options. It always opens on Interactives; Options shows the page it was last on (Sound, Behaviour, Skin).
+- **Tabs:** Interactives, Clothes (`clothes.md`), Options. It always opens on Interactives; Options shows the page it was last on (Sound, Behaviour, Skin).
 - **Interactives:** Feed (`feeding.md`), Play ball (`ball-and-fetch.md`), Pet (`petting.md`: strokes, head pats or a belly rub at random) and Rest (`rest.md`).
 - **Options**, every setting saved at once: Volume with a test bark (whole percents, arrow keys move 5; the play button is off while muted or at 0%), Mute (the same setting as the tray's), Quiet in fullscreen games, Quiet during calls (`sound.md`), Walks around (`wandering.md`), Start with Windows. Gaming bark says "Coming later", its controls disabled.
 - **The living scene** on top: sun, clouds, stars, falling stars, fireflies, swaying grass and butterflies. The energy sign shows 70 until energy exists (tooltip and screen-reader name "Energy 70%").
@@ -28,4 +28,5 @@ A click on him pops his menu in and out; while it's open he looks at you. The de
   - `SceneViewModel` asks for a new list about 30 times a second (`DispatcherTimer`, `RedrawInterval`), only while the menu is open, so a closed menu costs nothing.
   - `SceneView` draws the list in its own `Render` with `DrawImage(picture, sourceRect, destRect)` from strips loaded once (`ScenePictures`), at 2x, nearest neighbour, whole pixels (rounding half to even: the falling star's −7.5 becomes −8, like the motion picture), clipped to the card's top corners.
   - With Windows animations off (`ISystemAnimations`, `SPI_GETCLIENTAREAANIMATION` in `WindowsSystemAnimations`) it draws `t = 0` once and starts no timer.
+- **Font:** the window gets Figtree through `DynamicResource`; `StaticResource` there is looked up before the window's own resources exist, and silently leaves the default font.
 - **Assets:** pictures in `src/App/Assets/Menu/`, the Figtree font in `src/App/Assets/Fonts/`.

@@ -53,6 +53,12 @@ Every transition between these, with triggers and timings, is in `docs/state-mac
 - `stop_walk` (8 frames): the back pair steps up under the body, the tail lowers to hanging, the mouth closes; moves 1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0 px and ends on the idle rest frame.
 - Live preview: the artifact "Ronda Idle Player" (idle, fidgets, walking and wandering, with turn-around at the edges).
 
+## Clothes
+
+- Pictures drawn over him, for every frame of every clip: `Sprites/clothes/<item>.png` + `Sprites/wear.json`. Format, scripts and rebuilding: `ClaudeDrawItems/clothes/README.md`.
+- After adding or changing a clip, rebuild the clothes, or he shows undressed in it.
+- They may stick out of his 96 px frame by up to 16 px. How the app draws them: `docs/features/clothes.md`.
+
 ## Sounds
 
 Which sound plays on which frame, the rules and the cooldowns: `docs/features/sound.md`. The cues live in `sounds.json`.

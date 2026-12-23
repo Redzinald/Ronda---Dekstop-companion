@@ -17,7 +17,7 @@
         WindowStartupLocation="Manual"
         ShowActivated="False"
         RequestedThemeVariant="{Binding Theme}"
-        FontFamily="{StaticResource Figtree}"
+        FontFamily="{DynamicResource Figtree}"
         Foreground="{DynamicResource MenuInk}">
 
     <Window.Resources>
@@ -222,6 +222,7 @@
             </Button>
 
             <pages:InteractivesPage IsVisible="{Binding ShowsInteractives}" />
+            <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
 
             <Canvas Width="428"
                     Height="634"

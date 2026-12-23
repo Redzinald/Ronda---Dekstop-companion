@@ -26,7 +26,7 @@ public class Hunger(IPetMemoryStore store, TimeProvider time, RondaSettings sett
 
     public void Ate()
     {
-        _memory = _memory with { LastMealAt = time.GetUtcNow() };
+        _memory = store.Load() with { LastMealAt = time.GetUtcNow() };
         store.Save(_memory);
     }
 }

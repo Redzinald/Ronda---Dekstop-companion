@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.Clothes;
 using Core.Energy;
 using Core.Menu.Scene;
 using Core.Petting;
@@ -39,6 +40,10 @@ public record RondaSettings
     public TimeSpan DayNightCheckInterval { get; init; } = TimeSpan.FromMinutes(1);
 
     public SceneSettings Scene { get; init; } = new();
+
+    public TimeSpan ClothesSlide { get; init; } = TimeSpan.FromSeconds(0.25);
+
+    public IReadOnlySet<ClothesPiece> StartingClothes { get; init; } = new HashSet<ClothesPiece> { ClothesPiece.Collar, ClothesPiece.TrailBoots, ClothesPiece.Beanie };
 
     public int EnergyHighAbove { get; init; } = 50;
 

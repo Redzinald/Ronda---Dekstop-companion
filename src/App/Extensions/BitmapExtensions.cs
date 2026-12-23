@@ -8,11 +8,44 @@ namespace App.Extensions;
 public static class BitmapExtensions
 {
     private const int BytesPerPixel = 4;
+    private const int AlphaByte = 3;
 
     public static WriteableBitmap ToGreyscale(this Bitmap picture)
     {
-        WriteableBitmap grey = new(picture.PixelSize, picture.Dpi, PixelFormat.Bgra8888, AlphaFormat.Unpremul);
-        using ILockedFramebuffer buffer = grey.Lock();
+        return picture.WithEachPixel(pixel =>
+        {
+            byte light = (byte)Math.Round((0.114 * pixel[0]) + (0.587 * pixel[1]) + (0.299 * pixel[2]));
+            pixel[0] = light;
+            pixel[1] = light;
+            pixel[2] = light;
+        });
+    }
+
+    public static WriteableBitmap WithColours(this Bitmap picture, IReadOnlyDictionary<int, int> swap)
+    {
+        return picture.WithEachPixel(pixel =>
+        {
+            if (swap.TryGetValue((pixel[2] << 16) | (pixel[1] << 8) | pixel[0], out int colour))
+            {
+                pixel[0] = (byte)colour;
+                pixel[1] = (byte)(colour >> 8);
+                pixel[2] = (byte)(colour >> 16);
+            }
+        });
+    }
+
+    public static bool[] ToSolidPixels(this Bitmap picture)
+    {
+        bool[] solid = new bool[picture.PixelSize.Width * picture.PixelSize.Height];
+        int at = 0;
+        using WriteableBitmap copy = picture.WithEachPixel(pixel => solid[at++] = pixel[AlphaByte] > 0);
+        return solid;
+    }
+
+    private static WriteableBitmap WithEachPixel(this Bitmap picture, PixelChange change)
+    {
+        WriteableBitmap changed = new(picture.PixelSize, picture.Dpi, PixelFormat.Bgra8888, AlphaFormat.Unpremul);
+        using ILockedFramebuffer buffer = changed.Lock();
         picture.CopyPixels(buffer);
 
         byte[] pixels = new byte[buffer.RowBytes * buffer.Size.Height];
@@ -21,15 +54,13 @@ public static class BitmapExtensions
         {
             for (int x = 0; x < buffer.Size.Width; x++)
             {
-                int blue = (y * buffer.RowBytes) + (x * BytesPerPixel);
-                byte light = (byte)Math.Round((0.114 * pixels[blue]) + (0.587 * pixels[blue + 1]) + (0.299 * pixels[blue + 2]));
-                pixels[blue] = light;
-                pixels[blue + 1] = light;
-                pixels[blue + 2] = light;
+                change(pixels.AsSpan((y * buffer.RowBytes) + (x * BytesPerPixel), BytesPerPixel));
             }
         }
 
         Marshal.Copy(pixels, 0, buffer.Address, pixels.Length);
-        return grey;
+        return changed;
     }
+
+    private delegate void PixelChange(Span<byte> pixel);
 }

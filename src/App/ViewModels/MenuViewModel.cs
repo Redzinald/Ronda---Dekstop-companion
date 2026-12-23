@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using App.Extensions;
 using App.Services;
+using App.ViewModels.Clothes;
 
 using Core.Feeding;
 using Core.Ground;
@@ -39,7 +40,7 @@ public partial class MenuViewModel : ObservableObject
     private bool _canFeed = true;
     private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, ClothesViewModel clothes, RondaSettings settings)
     {
         _feeding = feeding;
         _hunger = hunger;
@@ -48,6 +49,7 @@ public partial class MenuViewModel : ObservableObject
         _resting = resting;
         Icons = icons;
         Options = options;
+        Clothes = clothes;
         _menu = menu;
         _navigation = navigation;
         _navigation.Changed += ShowPage;
@@ -78,6 +80,8 @@ public partial class MenuViewModel : ObservableObject
     public MenuIcons Icons { get; }
 
     public OptionsViewModel Options { get; }
+
+    public ClothesViewModel Clothes { get; }
 
     public ThemeVariant Theme
     {

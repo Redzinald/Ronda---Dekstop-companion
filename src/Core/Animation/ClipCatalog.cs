@@ -62,6 +62,12 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return TimeSpan.FromSeconds(1 / clips[clip].Fps);
     }
 
+    public int FrameAt(string clip, double seconds)
+    {
+        ClipInfo info = clips[clip];
+        return (int)(seconds * info.Fps) % info.Frames;
+    }
+
     public static ClipCatalog Parse(string json)
     {
         AnimationFile file = JsonSerializer.Deserialize<AnimationFile>(json, JsonOptions)!;

@@ -4,9 +4,11 @@ using Microsoft.Extensions.DependencyInjection;
 
 using App.Services;
 using App.ViewModels;
+using App.ViewModels.Clothes;
 using App.Views;
 
 using Core.Animation;
+using Core.Clothes;
 using Core.DragAndDrop;
 using Core.Feeding;
 using Core.Ground;
@@ -67,12 +69,17 @@ sealed class Program
         services.AddSingleton<SceneViewModel>();
         services.AddTransient<RefreshLoop>();
         services.AddSingleton<SpriteLoader>();
+        services.AddSingleton<ClothesLoader>();
+        services.AddSingleton<DogDresser>();
         services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")));
         services.AddSingleton<ClipPlayer>();
         services.AddSingleton<TickSchedule>();
         services.AddSingleton<WalkPlanner>();
         services.AddSingleton<Wandering>();
         services.AddSingleton<Hunger>();
+        services.AddSingleton(_ => ClothesOverlays.Parse(AssetFiles.ReadText("Sprites/wear.json")));
+        services.AddSingleton<Wardrobe>();
+        services.AddSingleton<ClothesBrowser>();
         services.AddSingleton<Feeding>();
         services.AddSingleton<Stroking>();
         services.AddSingleton<CursorPetting>();
@@ -97,6 +104,8 @@ sealed class Program
         services.AddSingleton<SoundPlayer>();
         services.AddSingleton<FrameSounds>();
         services.AddSingleton<OptionsViewModel>();
+        services.AddSingleton<ClothesPictures>();
+        services.AddSingleton<ClothesViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
         services.AddSingleton<MenuIcons>();

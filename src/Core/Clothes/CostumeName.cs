@@ -1,0 +1,11 @@
+namespace Core.Clothes;
+
+public enum CostumeName
+{
+    WinterWalk,
+    RainyDay,
+    NewYear,
+    Cyber,
+    Biker,
+    SnackTime,
+}

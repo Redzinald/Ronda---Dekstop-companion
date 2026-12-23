@@ -6,6 +6,7 @@ using App.Extensions;
 using App.Services;
 
 using Core.Animation;
+using Core.Clothes;
 using Core.DragAndDrop;
 using Core.Feeding;
 using Core.Ground;
@@ -22,6 +23,7 @@ namespace App.Views;
 public partial class PetWindow : Window
 {
     private const double DogLeft = 80;
+    private const double DogTop = 32;
     private const double SpriteScale = 2;
     private const string BowlBackFile = "bowl_food_back.png";
     private const string BowlFrontFile = "bowl_food_front.png";
@@ -39,11 +41,14 @@ public partial class PetWindow : Window
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
+    private readonly DogDresser _dresser;
+    private readonly Wardrobe _wardrobe;
     private readonly FullscreenHiding _hiding;
     private readonly IMouseCursor _cursor;
     private double _shift;
+    private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -60,21 +65,25 @@ public partial class PetWindow : Window
         _player = player;
         _refreshLoop = refreshLoop;
         _sprites = sprites;
+        _dresser = dresser;
+        _wardrobe = wardrobe;
         _hiding = hiding;
         _cursor = cursor;
         BowlFront.Source = _sprites.PropFrameOf(BowlFrontFile, 0, SpriteFacts.BowlWidth);
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
+        _wardrobe.Changed += ShowDog;
         Opened += DropOnFirstOpen;
         clickThroughWatcher.Watch(this, mouse =>
-            _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed));
+            _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
+            || Dog.Look?.Outfit.CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, clothes.ShapeOf) == true);
         alwaysOnTopWatcher.Watch(this, WindowLayer.Pet);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         pettingWatcher.Watch(() => DogPosition, () => DogDimensions);
         frameTicker.Start(NextFrame);
     }
 
-    public Coordinates DogPosition => new(Position.X + DogMargin + DogDimensions.ToScreen(_shift), Position.Y);
+    public Coordinates DogPosition => new(Position.X + DogMargin + DogDimensions.ToScreen(_shift), Position.Y + HeadRoom);
 
     public DogWindowDimensions DogDimensions
     {
@@ -85,18 +94,29 @@ public partial class PetWindow : Window
         }
     }
 
+    public Screen? DogScreen
+    {
+        get
+        {
+            int width = PixelSize.FromSize(ClientSize, RenderScaling).Width;
+            return Screens.ScreenFromBounds(new PixelRect(Position.X, DogPosition.Y, width, DogDimensions.Height)) ?? Screens.ScreenFromWindow(this);
+        }
+    }
+
+    private int HeadRoom => (int)Math.Round(DogTop * RenderScaling);
+
     private int DogMargin => (int)Math.Round(DogLeft * RenderScaling);
 
     private void MoveDogTo(Coordinates dog)
     {
         _shift = _feeding.Shift;
-        Position = new PixelPoint(dog.X - DogMargin - DogDimensions.ToScreen(_shift), dog.Y);
+        Position = new PixelPoint(dog.X - DogMargin - DogDimensions.ToScreen(_shift), dog.Y - HeadRoom);
         Canvas.SetLeft(Dog, DogLeft + (SpriteScale * _shift));
     }
 
     private void NextFrame()
     {
-        Screen? screen = Screens.ScreenFromWindow(this);
+        Screen? screen = DogScreen;
         if (screen is not null)
         {
             SpaceWithoutTaskbar workArea = screen.ToSpaceWithoutTaskbar();
@@ -124,17 +144,20 @@ public partial class PetWindow : Window
         if (_grabAndDrop.IsPressed)
         {
             Coordinates? cursor = _cursor.GetPosition();
-            Screen? screen = cursor is null ? null : Screens.ScreenFromPoint(cursor.ToPixelPoint()) ?? Screens.ScreenFromWindow(this);
+            Screen? screen = cursor is null ? null : Screens.ScreenFromPoint(cursor.ToPixelPoint()) ?? DogScreen;
             if (cursor is not null && screen is not null)
             {
                 MoveDogTo(_grabAndDrop.Hold(cursor, DogPosition, screen.ToSpaceWithoutTaskbar(), DogDimensions));
-                Dog.ShowFacing(_turning.Facing);
+                if (_turning.Facing != _shownFacing)
+                {
+                    ShowDog();
+                }
             }
 
             return true;
         }
 
-        Screen? fallScreen = Screens.ScreenFromWindow(this);
+        Screen? fallScreen = DogScreen;
         if (!_grabAndDrop.IsFalling || fallScreen is null)
         {
             return false;
@@ -146,9 +169,15 @@ public partial class PetWindow : Window
 
     private void ShowFrame()
     {
-        Dog.Source = _sprites.FrameOf(_player.CurrentClip, _player.CurrentFrame);
-        Dog.ShowFacing(_turning.Facing);
+        ShowDog();
         ShowBowl(_feeding.Bowl);
+    }
+
+    private void ShowDog()
+    {
+        _shownFacing = _turning.Facing;
+        Dog.Look = _dresser.LookOf(_player.CurrentClip, _player.CurrentFrame, _shownFacing, _wardrobe.Worn);
+        Dog.ShowFacing(_shownFacing);
     }
 
     private void ShowBowl(BowlLook? bowl)
@@ -161,7 +190,7 @@ public partial class PetWindow : Window
         }
 
         double left = DogLeft + (SpriteScale * (_shift + bowl.LeftInFrame(_turning.Facing)));
-        double top = SpriteScale * bowl.Y;
+        double top = DogTop + (SpriteScale * bowl.Y);
         BowlBack.Source = _sprites.PropFrameOf(BowlBackFile, bowl.FoodState, SpriteFacts.BowlWidth);
         foreach (Image layer in new[] { BowlBack, BowlFront })
         {

@@ -1,0 +1,24 @@
+"""Every clip in the app's ronda_anim.json as name -> function returning its frames, drawn by the repo's own
+generators (ClaudeDrawItems). Import dress.py first when the clips should be dressed.
+The petting and sleeping clips are added by build.py (pet.py, pet2.py, sleep.py)."""
+import os, sys
+GEN = os.environ.get('RONDA_GEN', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if GEN not in sys.path: sys.path.insert(0, GEN)
+
+
+def clip_groups():
+    import anim, walk, fall, grab, look, feed
+    import bark as BK, happy as HP, packet as PK, jump as JP
+    import ballchase as B, offer as O, ballwait as W
+    G = {}
+    for mod in (anim, walk, fall, grab, look, BK, HP, PK, JP):
+        for n in mod.SEQ:
+            G[n] = (lambda m=mod, n=n: m.render(n))
+    for n in feed.SEQ:
+        G[n] = (lambda n=n: feed.render(n))                    # the dog only: the app draws the bowl
+    for mod, cl in ((B, B.clips()), (O, O.clips())):
+        for n, c in cl.items():
+            G[n] = (lambda m=mod, c=c: [m.render_one(k, f, with_ball=False) for k, f in c['seq']])
+    for n, c in W.clips().items():
+        G[n] = (lambda c=c: [W.render_one(k, f) for k, f in c['seq']])
+    return G

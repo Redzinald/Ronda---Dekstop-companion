@@ -19,6 +19,7 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `feeding.md`: the meal, 6 h hunger (`Core/Feeding`)
   - `ball-and-fetch.md`: ball physics, throws, catches, jumping after it (`Core/Play`)
   - `menu.md`: the menu window, looking at you, living scene, Options (`Core/Menu`)
+  - `clothes.md`: what he owns and wears, how he's drawn dressed, the Clothes page (`Core/Clothes`)
   - `petting.md`: the Pet button's random kinds (strokes, pats, belly rub) and rubbing his head with the cursor (`Core/Petting`)
   - `rest.md`: the Rest button's nap, lying down and sleeping when nobody uses the PC (`Core/Rest`)
   - `hiding.md`: hidden under a fullscreen app (`Core/Hiding`)
@@ -26,7 +27,7 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
 - `docs/sprite-spec.md`: sprite format, art rules, every clip.
 - `docs/tech-decisions.md`: stack, versions, what all features share (windows, click-through, tick, DI, settings), open questions.
 - `docs/menu/MENU_SPEC.md`: the menu's design, step by step; approved pictures in `docs/menu/preview/`.
-- `docs/menu/PAGES_SPEC.md`: the design of three more menu pages (Stats, Shop, Clothes), not built yet; pictures in the same `preview/`.
+- `docs/menu/PAGES_SPEC.md`: the design of three more menu pages (Stats, Shop, Clothes), only Clothes built; pictures in the same `preview/`.
 
 Write docs as short bullets with each number's `RondaSettings` name; keep a one-line "why" for choices that aren't obvious, no history.
 
@@ -65,6 +66,6 @@ Use these for the jobs below instead of doing them inline: they start with a sma
 
 ## Assets
 
-- `src/App/Assets/Sprites/`: `ronda_anim.json` (each clip's frames, loop, moves, anchors) + `strips/`, `emotes/`, `props/`.
+- `src/App/Assets/Sprites/`: `ronda_anim.json` (each clip's frames, loop, moves, anchors) + `strips/`, `emotes/`, `props/`; `wear.json` + `clothes/` (his clothes on every frame; rebuild them after changing a clip: `ClaudeDrawItems/clothes/README.md`).
 - `src/App/Assets/Sounds/`: WAVs + `sounds.json` (which sound on which frame, cooldowns, rules).
 - Drop a new export in unchanged. `ClaudeDrawItems/` holds the Python generator (`export_v08.py`, `sfx2.py`) and `previews/` GIFs.

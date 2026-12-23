@@ -35,6 +35,7 @@ Ronda/
 │  │  ├─ Wander/                  # where and when to walk
 │  │  ├─ Hiding/                  # FullscreenHiding: hidden while a fullscreen app is in front; FullscreenFinder: which monitors have one on top
 │  │  ├─ Feeding/                 # Feeding: the meal (eat in place, push the bowl off the nearer edge), BowlLook, Hunger (one meal every 6 h)
+│  │  ├─ Clothes/                 # Wardrobe (what he owns and wears), ClothesCatalog (pieces, costumes), ClothesOverlays + Outfit (what's drawn on him on a frame), ClothesBrowser + ClothesRow (the Clothes page's row)
 │  │  ├─ Petting/                 # Stroking (the Pet button: a random kind, start → loops → end), CursorPetting + CursorRub (rubbing his head with the cursor), PetKind, PetClips
 │  │  ├─ Rest/                    # Resting (the Rest button's nap; lies down and sleeps by himself without input)
 │  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung, predicted), Fling, BallPlay (throws it from his paws), CatchPlanner + Fetch (runs after it and catches it), ThrowWait (waits for your throw while you hold the ball), EdgeRunPlanner (runs to the edge to jump to its monitor), BallPutAway (gone after 15 s left alone)
@@ -53,8 +54,8 @@ Ronda/
 │     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Figtree font
 │     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
 │     ├─ Views/                   # PetWindow, MenuWindow, BallWindow, SettingsWindow (.axaml + .cs)
-│     │  └─ MenuPages/            # the menu's pages: Interactives, Sound, Behaviour, Skin
-│     ├─ Controls/                # SceneView: draws the menu's living background in its own Render
+│     │  └─ MenuPages/            # the menu's pages: Interactives, Clothes, Sound, Behaviour, Skin
+│     ├─ Controls/                # SceneView: the menu's living background; DressedDogView: him in his clothes (each its own Render)
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # JsonSettingsStore, AssetFiles, SpriteLoader, SoundLoader
 │     ├─ App.axaml(.cs)           # tray icon, startup

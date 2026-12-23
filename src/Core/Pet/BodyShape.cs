@@ -9,19 +9,7 @@ public class BodyShape(int size, bool[] solid)
             return true;
         }
 
-        (int x, int y) = cursor - windowPosition;
-        if (x < 0 || y < 0 || x >= window.Width || y >= window.Height)
-        {
-            return false;
-        }
-
-        int row = y * size / window.Height;
-        int column = x * size / window.Width;
-        if (facing == Facing.Right)
-        {
-            column = size - 1 - column;
-        }
-
-        return solid[(row * size) + column];
+        (int column, int row) = FramePixel.Under(cursor, windowPosition, window, facing, size);
+        return column >= 0 && row >= 0 && column < size && row < size && solid[(row * size) + column];
     }
 }
