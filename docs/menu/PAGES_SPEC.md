@@ -1,12 +1,12 @@
 # Stats, Shop and Clothes: what to build
 
-Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Clothes page (`docs/features/clothes.md`) and the Shop page (`docs/features/shop.md`), both without the puppy text; the Shop also without him fetching the parcel.
+Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Stats page with made-up numbers (`docs/features/stats.md`), the Clothes page (`docs/features/clothes.md`) and the Shop page (`docs/features/shop.md`), both without the puppy text; the Shop also without him fetching the parcel.
 
 The pictures in `docs/menu/preview/` named `*-stats-*`, `*-shop*` and `*-clothes*` are the approved design. Match them. Their names, dates and numbers are examples.
 
 ## How to work
 
-Build **one step at a time**, in the order the user picks. After each step: build, run the tests, stop and tell the user what to click. Never show made-up numbers in the app: if something below doesn't exist yet, build it first or leave that part out, and say so.
+Build **one step at a time**, in the order the user picks. After each step: build, run the tests, stop and tell the user what to click. Never show made-up numbers in the app: if something below doesn't exist yet, build it first or leave that part out, and say so. (Exception, user, 2026-12-23: Stats was built with made-up numbers first.)
 
 | step | page | needs first |
 |---|---|---|
@@ -101,7 +101,7 @@ New small icons, 20 x 18, line 2 px, round ends:
 | `ruler` (Stats) | `M6 1.5H14V16.5H6ZM10.5 5.25H14M10.5 9H14M10.5 12.75H14` |
 | `stall` (Shop) | `M2.5 7L4 1.5H16L17.5 7M2.5 7a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0M4 11V16.5H16V11` |
 
-Don't show a tab before its page works. Until Stats is built, four tabs: Interactives 24, 114 wide; Shop 142, 74; Clothes 220, 90; Options 314, 90.
+Don't show a tab before its page works.
 
 ## Stats page
 Him on a beam beside a measuring post; four signs hang from the beam.
@@ -166,16 +166,17 @@ A market stall. He tries on whatever you pick, for free.
 
 | part | position | details |
 |---|---|---|
-| Head, Neck, Body, Paws | y 292, each 97 x 42 from x 20 | like the Options page names, without the 1 px line under them. The visor and the 2027 glasses are under Head |
+| Head, Neck, Body, Paws, Costumes | y 292, 42 high, from x 20: 71, 71, 70, 71, 105 wide | like the Options page names, without the 1 px line under them. The visor and the 2027 glasses are under Head |
 | `awning` | 20, 336, 388, 26 | in front of the posts, behind him |
 | two posts | 24 and 398, 358, 6, 138 | main wood, 2 px outline left and right |
-| him | 20, 308, 192, 192 | facing right, `idle_loop`, in his own clothes plus the picked piece |
+| him | 20, 308, 192, 192 | facing right, `idle_loop`, in his own clothes plus the picked piece; on Costumes, only the picked costume |
 | `beam` | 20, 494, 388, 12 | the counter |
 | `bones_sign` | 204, 360, 84, 40 | number 17 / 700, centred in 240, 366, 40, 34. Screen reader: "You have 9 bones" |
 | name | 204, 400 | 17 / 700, 22 high |
-| colour dots | 200, 420 | like on the Clothes page |
+| colour dots | 200, 420 | like on the Clothes page. None on Costumes |
+| pieces he has | 204, 422, 20 high | Costumes only, 14 / 600 dim: "3 pieces" (none his), "You have 2 of 4 pieces" or "You have all 3 pieces" |
 | button | 204, 446, 188, 44 | below |
-| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (six pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8; arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
+| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (six pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8, Costumes 112 with 4 (six, three at a time, pictures from `costume_tiles.png`); arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
 
 **The button** is a picture (`buy_button`), with the text in its top 38 px so it sits above the thick lower edge, and in all 44 px when disabled. Hover: a little lighter. Pressed: the pressed picture, text 4 px lower.
 

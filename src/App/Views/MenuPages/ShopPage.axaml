@@ -45,7 +45,7 @@
                             Classes.selected="{Binding IsSelected}"
                             Command="{Binding ShowCommand}"
                             AutomationProperties.Name="{Binding Name}"
-                            Width="97"
+                            Width="{Binding Width}"
                             Height="42">
                         <Panel>
                             <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
@@ -102,6 +102,14 @@
                    FontSize="17"
                    FontWeight="Bold"
                    Text="{Binding PickedName}" />
+
+        <TextBlock Canvas.Left="204"
+                   Canvas.Top="422"
+                   Height="20"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource MenuDim}"
+                   Text="{Binding PiecesText}" />
 
         <ItemsControl Canvas.Left="200"
                       Canvas.Top="420"

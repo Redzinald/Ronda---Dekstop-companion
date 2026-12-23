@@ -179,7 +179,7 @@
                     AutomationProperties.Name="Interactives"
                     Canvas.Left="24"
                     Canvas.Top="240"
-                    Width="114"
+                    Width="98"
                     Height="44">
                 <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
@@ -192,13 +192,32 @@
             </Button>
 
             <Button Classes="tab"
+                    Classes.selected="{Binding ShowsStats}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Stats}"
+                    AutomationProperties.Name="Stats"
+                    Canvas.Left="126"
+                    Canvas.Top="240"
+                    Width="59"
+                    Height="44">
+                <StackPanel Spacing="3"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Canvas Width="20" Height="18">
+                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource RulerIcon}" />
+                    </Canvas>
+                    <TextBlock Text="Stats" LineHeight="16" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="tab"
                     Classes.selected="{Binding ShowsShop}"
                     Command="{Binding ShowTabCommand}"
                     CommandParameter="{x:Static menu:MenuTab.Shop}"
                     AutomationProperties.Name="Shop"
-                    Canvas.Left="142"
+                    Canvas.Left="189"
                     Canvas.Top="240"
-                    Width="74"
+                    Width="58"
                     Height="44">
                 <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
@@ -215,9 +234,9 @@
                     Command="{Binding ShowTabCommand}"
                     CommandParameter="{x:Static menu:MenuTab.Clothes}"
                     AutomationProperties.Name="Clothes"
-                    Canvas.Left="220"
+                    Canvas.Left="251"
                     Canvas.Top="240"
-                    Width="90"
+                    Width="74"
                     Height="44">
                 <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
@@ -234,9 +253,9 @@
                     Command="{Binding ShowTabCommand}"
                     CommandParameter="{x:Static menu:MenuTab.Options}"
                     AutomationProperties.Name="Options"
-                    Canvas.Left="314"
+                    Canvas.Left="329"
                     Canvas.Top="240"
-                    Width="90"
+                    Width="75"
                     Height="44">
                 <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
@@ -249,6 +268,7 @@
             </Button>
 
             <pages:InteractivesPage IsVisible="{Binding ShowsInteractives}" />
+            <pages:StatsPage DataContext="{Binding Stats}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsStats}" />
             <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShop}" />
             <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
 

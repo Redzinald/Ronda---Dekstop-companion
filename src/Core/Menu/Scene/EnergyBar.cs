@@ -19,6 +19,8 @@ public class EnergyBar(RondaSettings settings)
     private const uint LowLight = 0xFFFF9C8A;
     private const uint LowMain = 0xFFD9402F;
 
+    public static (uint Light, uint Main) BondColors => (0xFFA9D6FF, 0xFF4A93DC);
+
     public static int FilledSlots(int energy)
     {
         return Math.Clamp((energy + (100 / Slots) - 1) / (100 / Slots), 0, Slots);
@@ -26,22 +28,36 @@ public class EnergyBar(RondaSettings settings)
 
     public (uint Light, uint Main) ColorsFor(int energy)
     {
-        if (energy > settings.EnergyHighAbove)
+        return LevelOf(energy) switch
         {
-            return (HighLight, HighMain);
+            MeterLevel.High => (HighLight, HighMain),
+            MeterLevel.Low => (LowLight, LowMain),
+            _ => (MiddleLight, MiddleMain),
+        };
+    }
+
+    public MeterLevel LevelOf(int value)
+    {
+        if (value > settings.EnergyHighAbove)
+        {
+            return MeterLevel.High;
         }
 
-        return energy < settings.EnergyLowBelow ? (LowLight, LowMain) : (MiddleLight, MiddleMain);
+        return value < settings.EnergyLowBelow ? MeterLevel.Low : MeterLevel.Middle;
     }
 
     public IEnumerable<SceneBlock> Blocks(int energy)
     {
-        (uint light, uint main) = ColorsFor(energy);
-        for (int slot = 0; slot < FilledSlots(energy); slot++)
+        return Blocks(energy, ColorsFor(energy), FirstSlotX, SlotY);
+    }
+
+    public static IEnumerable<SceneBlock> Blocks(int value, (uint Light, uint Main) colors, int left, int top)
+    {
+        for (int slot = 0; slot < FilledSlots(value); slot++)
         {
-            int x = FirstSlotX + (SlotStep * slot);
-            yield return new SceneBlock(light, x, SlotY, SlotWidth, LightTop);
-            yield return new SceneBlock(main, x, SlotY + LightTop, SlotWidth, SlotHeight - LightTop);
+            int x = left + (SlotStep * slot);
+            yield return new SceneBlock(colors.Light, x, top, SlotWidth, LightTop);
+            yield return new SceneBlock(colors.Main, x, top + LightTop, SlotWidth, SlotHeight - LightTop);
         }
     }
 }

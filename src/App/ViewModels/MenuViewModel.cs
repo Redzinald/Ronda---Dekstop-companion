@@ -10,6 +10,7 @@ using App.Extensions;
 using App.Services;
 using App.ViewModels.Clothes;
 using App.ViewModels.Shop;
+using App.ViewModels.Stats;
 
 using Core.Feeding;
 using Core.Ground;
@@ -41,7 +42,7 @@ public partial class MenuViewModel : ObservableObject
     private bool _canFeed = true;
     private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
     {
         _feeding = feeding;
         _hunger = hunger;
@@ -50,6 +51,7 @@ public partial class MenuViewModel : ObservableObject
         _resting = resting;
         Icons = icons;
         Options = options;
+        Stats = stats;
         Shop = shop;
         Clothes = clothes;
         _menu = menu;
@@ -82,6 +84,8 @@ public partial class MenuViewModel : ObservableObject
     public MenuIcons Icons { get; }
 
     public OptionsViewModel Options { get; }
+
+    public StatsViewModel Stats { get; }
 
     public ShopViewModel Shop { get; }
 
@@ -130,6 +134,8 @@ public partial class MenuViewModel : ObservableObject
     public bool IsRightOfPet => _spot?.Side == MenuSide.RightOfPet;
 
     public bool ShowsInteractives => _navigation.Tab == MenuTab.Interactives;
+
+    public bool ShowsStats => _navigation.Tab == MenuTab.Stats;
 
     public bool ShowsShop => _navigation.Tab == MenuTab.Shop;
 
@@ -224,6 +230,7 @@ public partial class MenuViewModel : ObservableObject
     private void ShowPage()
     {
         OnPropertyChanged(nameof(ShowsInteractives));
+        OnPropertyChanged(nameof(ShowsStats));
         OnPropertyChanged(nameof(ShowsShop));
         OnPropertyChanged(nameof(ShowsClothes));
         OnPropertyChanged(nameof(ShowsOptions));

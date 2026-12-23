@@ -42,4 +42,14 @@ public class EnergyBarTests
         Assert.Equal(new SceneBlock(0xFF6FB83F, 54, 166, 6, 10), blocks[1]);
         Assert.Equal(new SceneBlock(0xFFB6E67A, 54 + (8 * 6), 162, 6, 4), blocks[12]);
     }
+
+    [Fact]
+    public void DrawsAnotherMeterWhereItIsAskedTo()
+    {
+        SceneBlock[] blocks = [.. EnergyBar.Blocks(28, EnergyBar.BondColors, 318, 590)];
+
+        Assert.Equal(6, blocks.Length);
+        Assert.Equal(new SceneBlock(0xFFA9D6FF, 318, 590, 6, 4), blocks[0]);
+        Assert.Equal(new SceneBlock(0xFF4A93DC, 318 + (8 * 2), 594, 6, 10), blocks[5]);
+    }
 }

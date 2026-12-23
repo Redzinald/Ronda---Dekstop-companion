@@ -60,6 +60,10 @@ public record RondaSettings
 
     public int EnergyLowBelow { get; init; } = 20;
 
+    public int PuppyHeightCm { get; init; } = 29;
+
+    public int GrownHeightCm { get; init; } = 48;
+
     public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(62.5);
 
     public TimeSpan BlinkEveryMin { get; init; } = TimeSpan.FromSeconds(3);

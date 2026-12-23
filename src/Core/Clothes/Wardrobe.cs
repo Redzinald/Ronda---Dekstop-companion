@@ -36,11 +36,27 @@ public class Wardrobe
         return _settings.StartingClothes.Contains(piece) || _bought.Contains(piece);
     }
 
-    public void Receive(ClothesPiece piece)
+    public bool Owns(Costume costume)
     {
-        if (!Owns(piece))
+        return costume.Pieces.All(Owns);
+    }
+
+    public IReadOnlyList<ClothesPiece> MissingFrom(IEnumerable<ClothesPiece> pieces)
+    {
+        return pieces.Where(piece => !Owns(piece)).ToList();
+    }
+
+    public int CountOwned(Costume costume)
+    {
+        return costume.Pieces.Count(Owns);
+    }
+
+    public void Receive(params IReadOnlyList<ClothesPiece> pieces)
+    {
+        IReadOnlyList<ClothesPiece> missing = MissingFrom(pieces);
+        if (missing.Count > 0)
         {
-            _bought.Add(piece);
+            _bought.UnionWith(missing);
             _store.Save(_store.Load() with { Bought = [.. _bought] });
             Changed?.Invoke();
         }
@@ -53,7 +69,7 @@ public class Wardrobe
 
     public IReadOnlyList<Costume> OwnedCostumes()
     {
-        return ClothesCatalog.Costumes.Where(IsOwned).ToList();
+        return ClothesCatalog.Costumes.Where(Owns).ToList();
     }
 
     public ClothesItem? WornOn(ClothesPart part)
@@ -107,7 +123,7 @@ public class Wardrobe
 
     public void PutOn(Costume costume)
     {
-        if (IsOwned(costume) && !Wears(costume))
+        if (Owns(costume) && !Wears(costume))
         {
             RememberColours(costume.Items);
             Wear(costume.Items);
@@ -120,11 +136,6 @@ public class Wardrobe
         {
             Wear([]);
         }
-    }
-
-    private bool IsOwned(Costume costume)
-    {
-        return costume.Items.All(item => Owns(item.Piece));
     }
 
     private void Wear(IEnumerable<ClothesItem> items)

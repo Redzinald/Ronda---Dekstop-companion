@@ -123,7 +123,7 @@ public class ShopStallTests
         _stall.Show(ClothesPart.Face);
 
         Assert.Equal(ClothesPart.Head, _stall.Shelf);
-        Assert.Equal(ClothesPiece.Visor, _stall.Picked.Piece);
+        Assert.Equal(ClothesPiece.Visor, _stall.Picked?.Piece);
         Assert.True(_stall.Pager.IsInView(4));
     }
 
@@ -134,7 +134,7 @@ public class ShopStallTests
 
         _stall.Show(ClothesPart.Head);
 
-        Assert.Equal(ClothesPiece.Cone, _stall.Picked.Piece);
+        Assert.Equal(ClothesPiece.Cone, _stall.Picked?.Piece);
     }
 
     [Fact]
@@ -142,6 +142,6 @@ public class ShopStallTests
     {
         _stall.Pick(ClothesPiece.HotDog);
 
-        Assert.Equal(ClothesPiece.Beanie, _stall.Picked.Piece);
+        Assert.Equal(ClothesPiece.Beanie, _stall.Picked?.Piece);
     }
 }

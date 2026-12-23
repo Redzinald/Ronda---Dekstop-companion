@@ -6,6 +6,7 @@ using App.Services;
 using App.ViewModels;
 using App.ViewModels.Clothes;
 using App.ViewModels.Shop;
+using App.ViewModels.Stats;
 using App.Views;
 
 using Core.Animation;
@@ -24,6 +25,7 @@ using Core.Rest;
 using Core.Settings;
 using Core.Shop;
 using Core.Sound;
+using Core.Stats;
 using Core.Wander;
 
 using Platform.Windows;
@@ -73,7 +75,7 @@ sealed class Program
         services.AddSingleton<SpriteLoader>();
         services.AddSingleton<ClothesLoader>();
         services.AddSingleton<DogDresser>();
-        services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")));
+        services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")).With(PuppyClips.All));
         services.AddSingleton<ClipPlayer>();
         services.AddSingleton<TickSchedule>();
         services.AddSingleton<WalkPlanner>();
@@ -85,6 +87,8 @@ sealed class Program
         services.AddSingleton<ClothesBrowser>();
         services.AddSingleton<Bones>();
         services.AddSingleton<ShopStall>();
+        services.AddSingleton<EnergyBar>();
+        services.AddSingleton<MockStats>();
         services.AddSingleton<Feeding>();
         services.AddSingleton<Stroking>();
         services.AddSingleton<CursorPetting>();
@@ -113,6 +117,7 @@ sealed class Program
         services.AddSingleton<MenuDogFactory>();
         services.AddSingleton<ClothesViewModel>();
         services.AddSingleton<ShopViewModel>();
+        services.AddSingleton<StatsViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
         services.AddSingleton<MenuIcons>();

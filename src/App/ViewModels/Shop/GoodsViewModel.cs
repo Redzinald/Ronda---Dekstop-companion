@@ -3,30 +3,26 @@ using Avalonia.Media;
 using CommunityToolkit.Mvvm.Input;
 
 using App.Extensions;
-using App.Services;
 using App.ViewModels.Clothes;
 
 using Core.Clothes;
-using Core.Shop;
 
 namespace App.ViewModels.Shop;
 
-public partial class GoodsViewModel(ClothesInfo info, ShopStall stall, Wardrobe wardrobe, ClothesPictures pictures, int index)
-    : PlaceViewModel(stall.Pager, index)
+public abstract partial class GoodsViewModel(RowPager pager, int index) : PlaceViewModel(pager, index)
 {
-    public int Price { get; } = stall.PriceOf(info);
+    public abstract IImage Picture { get; }
 
-    public IImage Picture => pictures.Of(new ClothesItem(info.Piece, wardrobe.ColourOf(info.Piece)));
+    public abstract int Price { get; }
 
-    public bool IsYours => wardrobe.Owns(info.Piece);
+    public abstract bool IsYours { get; }
 
-    public bool IsPicked => stall.Picked == info;
+    public abstract bool IsPicked { get; }
 
-    public string ScreenReaderName => $"{info.Piece.ToFullText()}, {(IsYours ? "yours" : Price.ToBonesText())}{(IsPicked ? ", picked" : string.Empty)}";
+    public string ScreenReaderName => $"{Name}, {(IsYours ? "yours" : Price.ToBonesText())}{(IsPicked ? ", picked" : string.Empty)}";
+
+    protected abstract string Name { get; }
 
     [RelayCommand]
-    private void Pick()
-    {
-        stall.Pick(info.Piece);
-    }
+    protected abstract void Pick();
 }

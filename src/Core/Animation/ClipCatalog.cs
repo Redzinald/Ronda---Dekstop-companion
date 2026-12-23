@@ -68,6 +68,11 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return (int)(seconds * info.Fps) % info.Frames;
     }
 
+    public ClipCatalog With(IReadOnlyDictionary<string, ClipInfo> more)
+    {
+        return new ClipCatalog(clips.Concat(more).ToDictionary());
+    }
+
     public static ClipCatalog Parse(string json)
     {
         AnimationFile file = JsonSerializer.Deserialize<AnimationFile>(json, JsonOptions)!;

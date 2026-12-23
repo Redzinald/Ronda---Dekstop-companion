@@ -7,6 +7,8 @@ public class FakePetMemoryStore(PetMemory? saved = null) : IPetMemoryStore
 {
     public PetMemory Saved { get; private set; } = saved ?? new PetMemory();
 
+    public int Saves { get; private set; }
+
     public PetMemory Load()
     {
         return Saved;
@@ -15,5 +17,6 @@ public class FakePetMemoryStore(PetMemory? saved = null) : IPetMemoryStore
     public void Save(PetMemory memory)
     {
         Saved = memory;
+        Saves++;
     }
 }

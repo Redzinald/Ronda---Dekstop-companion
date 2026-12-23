@@ -32,7 +32,11 @@ public partial class ShopViewModel : ObservableObject
         _settings = settings;
         Dog = dogs.DogOn(MenuTab.Shop, Facing.Right, () => stall.TriesOn);
         Row = new RowViewModel(stall.Pager);
-        Shelves = [.. ShopShelves.All.Select(shelf => new ShelfTabViewModel(shelf, stall))];
+        Shelves =
+        [
+            .. ShopShelves.All.Select(shelf => new ShelfTabViewModel(shelf, stall)),
+            new ShelfTabViewModel(null, stall),
+        ];
 
         stall.ShelfChanged += ShowShelf;
         stall.PickedChanged += ShowPicked;
@@ -65,7 +69,9 @@ public partial class ShopViewModel : ObservableObject
 
     public string BonesText => $"You have {_bones.Count.ToBonesText()}";
 
-    public string PickedName => _stall.Picked.Piece.ToFullText();
+    public string? PickedName => _stall.PickedCostume?.Name.ToText() ?? _stall.Picked?.Piece.ToFullText();
+
+    public string? PiecesText => _stall.PickedCostume is { } costume ? costume.ToOwnedText(_wardrobe.CountOwned(costume)) : null;
 
     public bool CanBuy => _stall.Offer == Offer.Buy;
 
@@ -73,14 +79,14 @@ public partial class ShopViewModel : ObservableObject
 
     public string ButtonText => _stall.Offer switch
     {
-        Offer.Buy => $"Buy for {_stall.PriceOf(_stall.Picked)}",
-        Offer.CantAfford => $"Can’t afford {_stall.PriceOf(_stall.Picked)}",
-        _ => _wardrobe.Wears(_stall.Picked.Piece) ? "Take it off" : "Put it on",
+        Offer.Buy => $"Buy for {_stall.Price}",
+        Offer.CantAfford => $"Can’t afford {_stall.Price}",
+        _ => _stall.WearsPicked ? "Take it off" : "Put it on",
     };
 
     public string ButtonTip => _stall.Offer switch
     {
-        Offer.Buy => $"Buy for {_stall.PriceOf(_stall.Picked).ToBonesText()}",
+        Offer.Buy => $"Buy for {_stall.Price.ToBonesText()}",
         Offer.CantAfford => $"{_stall.MissingBones} more {(_stall.MissingBones == 1 ? "bone" : "bones")} to go",
         _ => ButtonText,
     };
@@ -101,13 +107,17 @@ public partial class ShopViewModel : ObservableObject
 
     private void ShowShelf()
     {
-        Goods = [.. _stall.Pieces.Select((info, index) => new GoodsViewModel(info, _stall, _wardrobe, _pictures, index))];
+        Goods =
+        [
+            .. _stall.Pieces.Select((info, index) => new PieceGoodsViewModel(info, _stall, _wardrobe, _pictures, index)),
+            .. _stall.Costumes.Select((costume, index) => new CostumeGoodsViewModel(costume, _stall, _wardrobe, _pictures, index)),
+        ];
         ShowPicked();
     }
 
     private void ShowPicked()
     {
-        Dots = ColourDotViewModel.For(_stall.Picked, _wardrobe);
+        Dots = _stall.Picked is { } info ? ColourDotViewModel.For(info, _wardrobe) : [];
         Dog.Refresh();
         Refresh();
     }
@@ -117,6 +127,7 @@ public partial class ShopViewModel : ObservableObject
         OnPropertyChanged(nameof(BonesCount));
         OnPropertyChanged(nameof(BonesText));
         OnPropertyChanged(nameof(PickedName));
+        OnPropertyChanged(nameof(PiecesText));
         OnPropertyChanged(nameof(CanBuy));
         OnPropertyChanged(nameof(IsYours));
         OnPropertyChanged(nameof(ButtonText));

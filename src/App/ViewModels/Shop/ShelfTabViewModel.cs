@@ -8,9 +8,16 @@ using Core.Shop;
 
 namespace App.ViewModels.Shop;
 
-public partial class ShelfTabViewModel(ClothesPart shelf, ShopStall stall) : ObservableObject
+public partial class ShelfTabViewModel(ClothesPart? shelf, ShopStall stall) : ObservableObject
 {
-    public string Name { get; } = shelf.ToText();
+    public string Name { get; } = shelf?.ToText() ?? "Costumes";
+
+    public double Width { get; } = shelf switch
+    {
+        null => 105,
+        ClothesPart.Body => 70,
+        _ => 71,
+    };
 
     public bool IsSelected => stall.Shelf == shelf;
 
@@ -22,6 +29,13 @@ public partial class ShelfTabViewModel(ClothesPart shelf, ShopStall stall) : Obs
     [RelayCommand]
     private void Show()
     {
-        stall.Show(shelf);
+        if (shelf is { } part)
+        {
+            stall.Show(part);
+        }
+        else
+        {
+            stall.ShowCostumes();
+        }
     }
 }

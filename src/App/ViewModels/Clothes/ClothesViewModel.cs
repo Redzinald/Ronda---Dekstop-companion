@@ -86,6 +86,10 @@ public partial class ClothesViewModel : ObservableObject
         {
             _stall.Show(part);
         }
+        else
+        {
+            _stall.ShowCostumes();
+        }
 
         _navigation.Show(MenuTab.Shop);
     }

@@ -83,4 +83,6 @@ public static class ClipNames
     public const string SleepDreamZzz = "sleep_dream_zzz";
     public const string WakeUp = "wake_up";
     public const string GetUp = "get_up";
+    public const string PuppyIdleLoop = "puppy_idle_loop";
+    public const string PuppyTiredLoop = "puppy_tired_loop";
 }

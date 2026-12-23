@@ -68,4 +68,15 @@ public static class ClothesTextExtensions
         CostumeName.SnackTime => "Snack time",
         _ => throw new ArgumentOutOfRangeException(nameof(costume), costume, null),
     };
+
+    public static string ToOwnedText(this Costume costume, int owned)
+    {
+        int pieces = costume.Items.Count;
+        if (owned == 0)
+        {
+            return $"{pieces} pieces";
+        }
+
+        return owned == pieces ? $"You have all {pieces} pieces" : $"You have {owned} of {pieces} pieces";
+    }
 }

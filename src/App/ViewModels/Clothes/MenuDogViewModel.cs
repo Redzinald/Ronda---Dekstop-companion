@@ -19,6 +19,7 @@ public class MenuDogViewModel : ObservableObject
     private readonly MenuTab _tab;
     private readonly Facing _facing;
     private readonly Func<IReadOnlyList<ClothesItem>> _wears;
+    private readonly Func<string> _clip;
     private readonly SceneClock _clock;
     private readonly ClipCatalog _clips;
     private readonly DogDresser _dresser;
@@ -27,11 +28,12 @@ public class MenuDogViewModel : ObservableObject
     private DogLook _look;
     private int _frame;
 
-    public MenuDogViewModel(MenuTab tab, Facing facing, Func<IReadOnlyList<ClothesItem>> wears, SceneClock clock, ClipCatalog clips, DogDresser dresser, MenuNavigation navigation, RondaSettings settings)
+    public MenuDogViewModel(MenuTab tab, Facing facing, Func<IReadOnlyList<ClothesItem>> wears, Func<string> clip, SceneClock clock, ClipCatalog clips, DogDresser dresser, MenuNavigation navigation, RondaSettings settings)
     {
         _tab = tab;
         _facing = facing;
         _wears = wears;
+        _clip = clip;
         _clock = clock;
         _clips = clips;
         _dresser = dresser;
@@ -63,7 +65,7 @@ public class MenuDogViewModel : ObservableObject
 
     private void ShowNextFrame()
     {
-        if (_clips.FrameAt(ClipNames.IdleLoop, _clock.Seconds) != _frame)
+        if (_clips.FrameAt(_clip(), _clock.Seconds) != _frame)
         {
             Refresh();
         }
@@ -71,7 +73,8 @@ public class MenuDogViewModel : ObservableObject
 
     private DogLook LookNow()
     {
-        _frame = _clips.FrameAt(ClipNames.IdleLoop, _clock.Seconds);
-        return _dresser.LookOf(ClipNames.IdleLoop, _frame, _facing, _wears());
+        string clip = _clip();
+        _frame = _clips.FrameAt(clip, _clock.Seconds);
+        return _dresser.LookOf(clip, _frame, _facing, _wears());
     }
 }

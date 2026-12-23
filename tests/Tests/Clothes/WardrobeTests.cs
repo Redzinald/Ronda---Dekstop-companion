@@ -88,6 +88,25 @@ public class WardrobeTests
     }
 
     [Fact]
+    public void GetsSeveralPiecesInOneGo()
+    {
+        Wardrobe wardrobe = NewWardrobe(new RondaSettings());
+        int changes = 0;
+        wardrobe.Changed += () => changes++;
+
+        wardrobe.Receive(ClothesPiece.Beanie, ClothesPiece.Scarf, ClothesPiece.PufferVest);
+
+        Assert.Equal(1, changes);
+        Assert.Equal(1, _store.Saves);
+        Assert.Equal([ClothesPiece.Scarf, ClothesPiece.PufferVest], _store.Saved.Bought.Order());
+
+        wardrobe.Receive(ClothesPiece.Beanie, ClothesPiece.Scarf);
+
+        Assert.Equal(1, changes);
+        Assert.Equal(1, _store.Saves);
+    }
+
+    [Fact]
     public void KeepsTheColourPickedBeforeHeOwnedThePiece()
     {
         Wardrobe wardrobe = NewWardrobe(new RondaSettings());
