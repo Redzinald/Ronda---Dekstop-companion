@@ -56,10 +56,11 @@ dotnet run --project src/App
 
 ## Subagents
 
-Use these for the jobs below instead of doing them inline: they start with a small context on a cheaper model, and their images and logs stay out of this conversation.
+Use these for the jobs below instead of doing them inline: they start with a small context, and their images and logs stay out of this conversation. All but `bug-fixer` run on a cheaper model.
 
 - `git-shipper` (Haiku): "handle git". Commit, push to `main`, wait for the build. Started by the `handle-git` skill.
 - `ronda-visual-check` (Sonnet): any look at Ronda on screen (where he or the ball ends up, an animation, the menu). Give it the question and what right looks like; it answers in text. If it runs a test build, tell the user a second Ronda will appear before starting it.
+- `bug-fixer` (Opus 5.6, extra high effort): something behaves wrong and the cause isn't obvious. Give it the symptom, how to reproduce it and what should happen; it finds the cause, adds a failing test, fixes it and reports, without committing. An obvious one-line fix stays here.
 - `sprite-analyst` (Sonnet): pixel questions about strips, anchors, `ronda_anim.json` and the menu previews. It measures; changes to the art stay here.
 
 ## Assets
