@@ -59,15 +59,20 @@ dotnet run --project src/App
 
 ## Subagents
 
-Use these for the jobs below instead of doing them inline: they start with a small context, and their images and logs stay out of this conversation. All but `bug-fixer` run on a cheaper model.
+Use these for the jobs below instead of doing them inline: they start with a small context, and their images and logs stay out of this conversation. All but `bug-fixer` and `code-cleaner` run on a cheaper model.
 
 - `git-shipper` (Haiku): "handle git". Commit, push to `main`, wait for the build. Started by the `handle-git` skill.
 - `ronda-visual-check` (Sonnet): any look at Ronda on screen (where he or the ball ends up, an animation, the menu). Give it the question and what right looks like; it answers in text. If it runs a test build, tell the user a second Ronda will appear before starting it.
 - `bug-fixer` (Opus 5.6, extra high effort): something behaves wrong and the cause isn't obvious. Give it the symptom, how to reproduce it and what should happen; it finds the cause, adds a failing test, fixes it and reports, without committing. An obvious one-line fix stays here.
+- `code-cleaner` (Opus 5.6, high effort): clean up, deduplicate, remove unused code, or look for improvements, without changing behaviour. Give it the scope (a feature, files, recent changes, everything) and "suggest only" if it shouldn't edit; it fixes the safe things and returns the rest as numbered suggestions, without committing. Show the user those suggestions and start it again with the ones they pick.
 - `sprite-analyst` (Sonnet): pixel questions about strips, anchors, `ronda_anim.json` and the menu previews. It measures; changes to the art stay here.
+
+## New art waits for "put it in the repo"
+
+Making or changing an animation, sprite, prop, clothes or sound: draw it outside the repo, show a preview, then stop. Nothing for it goes in the repo (no files, docs or code) until the user says to put it in; liking it isn't enough. Then put in only the finished files and write one short prompt for Claude in VS Code to build the rest. Steps and prompt format: the `ronda-art-handoff` skill.
 
 ## Assets
 
 - `src/App/Assets/Sprites/`: `ronda_anim.json` (each clip's frames, loop, moves, anchors) + `strips/`, `emotes/`, `props/`; `wear.json` + `clothes/` (his clothes on every frame; rebuild them after changing a clip: `ClaudeDrawItems/clothes/README.md`).
 - `src/App/Assets/Sounds/`: WAVs + `sounds.json` (which sound on which frame, cooldowns, rules).
-- Drop a new export in unchanged. `ClaudeDrawItems/` holds the Python generator (`export_v08.py`, `sfx2.py`) and `previews/` GIFs.
+- Once the user says to put it in, drop a new export in unchanged. `ClaudeDrawItems/` holds the Python generator (`export_v08.py`, `sfx2.py`) and `previews/` GIFs.
