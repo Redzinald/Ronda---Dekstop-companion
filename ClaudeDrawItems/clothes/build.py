@@ -22,7 +22,8 @@ def run(name, item):
     try: return np.stack(G[name]())
     finally: DR.ITEM = None
 
-CALM = {'idle_loop', 'idle_blink', 'look_loop', 'look_blink', 'rest_loop', 'sleep_loop', 'doze_off', 'ball_hold_loop', 'offer_wait_loop', 'offer_up_wait_loop'}
+CALM = {'idle_loop', 'idle_blink', 'look_loop', 'look_blink', 'rest_loop', 'sleep_loop', 'doze_off', 'ball_hold_loop', 'offer_wait_loop', 'offer_up_wait_loop',
+        'bone_hold_loop', 'bone_chew_loop'}
 def swing(name, log, n):
     """the tag: a damped pendulum hung on the collar, driven by how the collar moves"""
     cl = J['clips'][name]; fps = cl.get('fps', FPS); mv = cl.get('movePxPerFrame') or [0] * n

@@ -526,6 +526,116 @@
         "frame": 5,
         "sound": "yawn"
       }
+    ],
+    "bone_idea": [
+      {
+        "frame": 0,
+        "sound": "ear_flick"
+      },
+      {
+        "frame": 4,
+        "sound": "sniff"
+      }
+    ],
+    "bone_trot_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "bone_trot_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "bone_trot_stop": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "bone_toss": [
+      {
+        "frame": 7,
+        "sound": "growl",
+        "chance": 0.4
+      },
+      {
+        "frame": 22,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 31,
+        "sound": "step"
+      },
+      {
+        "frame": 42,
+        "sound": "land"
+      }
+    ],
+    "bone_chew_loop": [
+      {
+        "frame": 1,
+        "sound": "crunch"
+      },
+      {
+        "frame": 5,
+        "sound": "crunch"
+      },
+      {
+        "frame": 13,
+        "sound": "crunch"
+      },
+      {
+        "frame": 17,
+        "sound": "crunch"
+      },
+      {
+        "frame": 29,
+        "sound": "crunch"
+      }
+    ],
+    "bone_play_loop": [
+      {
+        "frame": 3,
+        "sound": "crunch"
+      },
+      {
+        "frame": 9,
+        "sound": "crunch"
+      },
+      {
+        "frame": 27,
+        "sound": "step"
+      },
+      {
+        "frame": 35,
+        "sound": "step"
+      },
+      {
+        "frame": 48,
+        "sound": "growl",
+        "chance": 0.4
+      },
+      {
+        "frame": 63,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 73,
+        "sound": "step"
+      }
+    ],
+    "bone_taken": [
+      {
+        "frame": 2,
+        "sound": "ear_flick"
+      }
     ]
   },
   "stateEvents": {
