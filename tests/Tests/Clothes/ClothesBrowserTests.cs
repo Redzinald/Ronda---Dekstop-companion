@@ -8,13 +8,12 @@ namespace Tests.Clothes;
 
 public class ClothesBrowserTests
 {
-    private readonly FakeSystemAnimations _animations = new();
     private readonly ClothesBrowser _browser;
 
     public ClothesBrowserTests()
     {
         RondaSettings settings = new() { StartingClothes = Enum.GetValues<ClothesPiece>().ToHashSet() };
-        _browser = new ClothesBrowser(new Wardrobe(new FakePetMemoryStore(), settings), _animations, settings);
+        _browser = new ClothesBrowser(new Wardrobe(new FakePetMemoryStore(), settings), new RowPager(new FakeSystemAnimations(), settings));
     }
 
     [Fact]
@@ -40,42 +39,30 @@ public class ClothesBrowserTests
     }
 
     [Fact]
-    public void PagesToTheEndAndBack()
-    {
-        _browser.Show(ClothesPart.Body);
-        Assert.False(_browser.CanShowEarlier);
-
-        _browser.ShowMore();
-        Assert.Equal(348, _browser.Shift);
-        Assert.True(_browser.CanShowMore);
-
-        _browser.ShowMore();
-        Assert.Equal(_browser.Row.MaxShift, _browser.Shift);
-        Assert.False(_browser.CanShowMore);
-
-        _browser.ShowEarlier();
-        _browser.ShowEarlier();
-        Assert.Equal(0, _browser.Shift);
-    }
-
-    [Fact]
     public void AnotherPartStartsAtTheFirstPiece()
     {
         _browser.Show(ClothesPart.Body);
-        _browser.ShowMore();
+        _browser.Pager.ShowMore();
 
         _browser.ShowCostumes();
 
-        Assert.Equal(0, _browser.Shift);
+        Assert.Equal(0, _browser.Pager.Shift);
     }
 
     [Fact]
-    public void DoesNotSlideWithWindowsAnimationsOff()
+    public void ShowsAPieceHeGetsWhileItsPartIsOpen()
     {
-        Assert.Equal(TimeSpan.FromSeconds(0.25), _browser.SlideTime);
+        RondaSettings settings = new();
+        Wardrobe wardrobe = new(new FakePetMemoryStore(), settings);
+        ClothesBrowser browser = new(wardrobe, new RowPager(new FakeSystemAnimations(), settings));
+        int changes = 0;
+        browser.RowChanged += () => changes++;
 
-        _animations.AreOn = false;
+        wardrobe.Receive(ClothesPiece.PartyHat);
+        wardrobe.Receive(ClothesPiece.HotDog);
 
-        Assert.Equal(TimeSpan.Zero, _browser.SlideTime);
+        Assert.Equal(1, changes);
+        Assert.Equal(2, browser.Pager.Row.Count);
+        Assert.Equal([ClothesPiece.Beanie, ClothesPiece.PartyHat], browser.Pieces.Select(info => info.Piece));
     }
 }

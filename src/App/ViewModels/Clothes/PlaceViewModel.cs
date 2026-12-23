@@ -4,13 +4,13 @@ using Core.Clothes;
 
 namespace App.ViewModels.Clothes;
 
-public abstract class PlaceViewModel(ClothesBrowser browser, int index) : ObservableObject
+public abstract class PlaceViewModel(RowPager pager, int index) : ObservableObject
 {
-    public double Left { get; } = browser.Row.LeftOf(index);
+    public double Left { get; } = pager.Row.LeftOf(index);
 
-    public double Width { get; } = browser.Row.PlaceWidth;
+    public double Width { get; } = pager.Row.PlaceWidth;
 
-    public bool IsInView => browser.Row.IsInView(index, browser.Shift);
+    public bool IsInView => pager.IsInView(index);
 
     public virtual void Refresh()
     {

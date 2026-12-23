@@ -7,6 +7,11 @@
              x:DataType="vm:ClothesViewModel">
 
     <UserControl.Resources>
+        <CroppedBitmap x:Key="TrunkShut" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="0,0,28,22" />
+        <CroppedBitmap x:Key="TrunkOpen" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="28,0,28,22" />
+        <CroppedBitmap x:Key="BasketEmpty" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="56,0,28,22" />
+        <CroppedBitmap x:Key="BasketFull" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="84,0,28,22" />
+
         <DataTemplate x:Key="LeftTag" x:DataType="vm:PartTagViewModel">
             <Panel>
                 <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" />
@@ -67,13 +72,28 @@
             <Setter Property="Height" Value="4" />
             <Setter Property="Fill" Value="{DynamicResource MenuRingFill}" />
         </Style>
-        <Style Selector="Border.strip">
-            <Setter Property="Height" Value="28" />
-            <Setter Property="VerticalAlignment" Value="Bottom" />
-            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
+        <Style Selector="Image.wardrobe">
+            <Setter Property="Width" Value="56" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Margin" Value="8,-6,0,-6" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Top" />
         </Style>
-        <Style Selector="Border.strip.selected">
-            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
+        <Style Selector="Image.wardrobe.after">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Button.trunk:pointerover Image.after, Button.trunk.selected Image.after, Button.basket:disabled Image.after">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="Button.trunk:pointerover Image.before, Button.trunk.selected Image.before, Button.basket:disabled Image.before">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Button.basket:disabled Image.wardrobe">
+            <Setter Property="Margin" Value="8,-4,0,-4" />
+        </Style>
+        <Style Selector="TextBlock.wardrobe">
+            <Setter Property="Margin" Value="70,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
     </UserControl.Styles>
 
@@ -84,7 +104,7 @@
                                  Width="192"
                                  Height="192"
                                  IsHitTestVisible="False"
-                                 Look="{Binding Dog}" />
+                                 Look="{Binding Dog.Look}" />
 
         <Canvas Width="428"
                 Height="634"
@@ -177,13 +197,13 @@
 
         <Panel Canvas.Left="20"
                Canvas.Top="452"
-               Width="{Binding RowViewWidth}"
+               Width="{Binding Row.ViewWidth}"
                Height="114"
-               ClipToBounds="{Binding IsPaged}">
+               ClipToBounds="{Binding Row.IsPaged}">
             <Canvas>
-                <ItemsControl Canvas.Left="{Binding RowLeft}"
+                <ItemsControl Canvas.Left="{Binding Row.Left}"
                               ClipToBounds="False"
-                              Transitions="{Binding SlideTransition}"
+                              Transitions="{Binding Row.Slide}"
                               ItemsSource="{Binding Places}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -227,7 +247,7 @@
                                                     Classes.selected="{Binding IsChosen}"
                                                     Background="{Binding Brush}"
                                                     Command="{Binding PickCommand}"
-                                                    IsTabStop="{Binding IsInView}"
+                                                    IsTabStop="{Binding $parent[ItemsControl].((vm:PieceViewModel)DataContext).IsInView}"
                                                     AutomationProperties.Name="{Binding ScreenReaderName}" />
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
@@ -251,8 +271,7 @@
                                                Height="102" />
                                         <Border Classes="strip"
                                                 Classes.selected="{Binding IsWorn}">
-                                            <TextBlock Classes.selected="{Binding IsWorn}"
-                                                       Text="{Binding Name}"
+                                            <TextBlock Text="{Binding Name}"
                                                        FontSize="13"
                                                        FontWeight="Bold"
                                                        HorizontalAlignment="Center"
@@ -267,24 +286,22 @@
             </Canvas>
         </Panel>
 
-        <!-- TODO shop: a "Look in the shop" button takes this text's place once the Shop page exists. -->
-        <TextBlock Canvas.Left="20"
-                   Canvas.Top="506"
-                   Width="388"
-                   FontSize="14"
-                   FontWeight="SemiBold"
-                   Foreground="{DynamicResource MenuDim}"
-                   TextAlignment="Center"
-                   Text="{Binding EmptyText}"
-                   IsVisible="{Binding IsEmpty}" />
+        <Button Theme="{StaticResource MenuPlateButton}"
+                Command="{Binding LookInTheShopCommand}"
+                IsVisible="{Binding IsEmpty}"
+                AutomationProperties.Name="Look in the shop"
+                Canvas.Left="120"
+                Canvas.Top="490">
+            <TextBlock Text="Look in the shop" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Button>
 
         <Button Classes="small framed"
                 Canvas.Left="370"
                 Canvas.Top="472"
                 Width="38"
                 Height="38"
-                Command="{Binding ShowEarlierCommand}"
-                IsVisible="{Binding IsPaged}"
+                Command="{Binding Row.ShowEarlierCommand}"
+                IsVisible="{Binding Row.IsPaged}"
                 AutomationProperties.Name="Show earlier">
             <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
@@ -295,30 +312,38 @@
                 Canvas.Top="518"
                 Width="38"
                 Height="38"
-                Command="{Binding ShowMoreCommand}"
-                IsVisible="{Binding IsPaged}"
+                Command="{Binding Row.ShowMoreCommand}"
+                IsVisible="{Binding Row.IsPaged}"
                 AutomationProperties.Name="Show more">
             <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
             </Canvas>
         </Button>
 
-        <Button Classes="choice"
+        <Button Theme="{StaticResource MenuPlateButton}"
+                Classes="trunk"
                 Classes.selected="{Binding ShowsCostumes}"
                 Command="{Binding ShowCostumesCommand}"
+                AutomationProperties.Name="Full costumes"
                 Canvas.Left="20"
-                Canvas.Top="572"
-                Width="256"
-                Height="42">
-            <TextBlock Text="Full costumes" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                Canvas.Top="570">
+            <Panel>
+                <Image Classes="wardrobe before" Source="{StaticResource TrunkShut}" />
+                <Image Classes="wardrobe after" Source="{StaticResource TrunkOpen}" />
+                <TextBlock Classes="wardrobe" Text="Full costumes" />
+            </Panel>
         </Button>
-        <Button Classes="choice framed"
+        <Button Theme="{StaticResource MenuPlateButton}"
+                Classes="basket"
                 Command="{Binding TakeAllOffCommand}"
-                Canvas.Left="284"
-                Canvas.Top="572"
-                Width="124"
-                Height="42">
-            <TextBlock Text="Take it all off" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                AutomationProperties.Name="Take it all off"
+                Canvas.Left="220"
+                Canvas.Top="570">
+            <Panel>
+                <Image Classes="wardrobe before" Source="{StaticResource BasketEmpty}" />
+                <Image Classes="wardrobe after" Source="{StaticResource BasketFull}" />
+                <TextBlock Classes="wardrobe" Text="Take it all off" />
+            </Panel>
         </Button>
     </Canvas>
 

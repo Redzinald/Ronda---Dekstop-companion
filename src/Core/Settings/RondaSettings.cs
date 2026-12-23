@@ -45,6 +45,17 @@ public record RondaSettings
 
     public IReadOnlySet<ClothesPiece> StartingClothes { get; init; } = new HashSet<ClothesPiece> { ClothesPiece.Collar, ClothesPiece.TrailBoots, ClothesPiece.Beanie };
 
+    public IReadOnlyDictionary<ClothesPart, int> ClothesPrices { get; init; } = new Dictionary<ClothesPart, int>
+    {
+        [ClothesPart.Head] = 4,
+        [ClothesPart.Face] = 3,
+        [ClothesPart.Neck] = 3,
+        [ClothesPart.Body] = 7,
+        [ClothesPart.Paws] = 3,
+    };
+
+    public int DebugBones { get; init; } = 10;
+
     public int EnergyHighAbove { get; init; } = 50;
 
     public int EnergyLowBelow { get; init; } = 20;

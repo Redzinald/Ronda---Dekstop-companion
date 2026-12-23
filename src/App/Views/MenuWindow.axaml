@@ -93,6 +93,17 @@
         <Style Selector="Button.page.selected Border.underline">
             <Setter Property="IsVisible" Value="True" />
         </Style>
+        <Style Selector="Border.strip">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
+        </Style>
+        <Style Selector="Border.strip.selected">
+            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
+        </Style>
+        <Style Selector="Border.strip.selected TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
         <Style Selector="Canvas.tail.mirrored">
             <Setter Property="RenderTransform" Value="scaleX(-1)" />
         </Style>
@@ -168,16 +179,34 @@
                     AutomationProperties.Name="Interactives"
                     Canvas.Left="24"
                     Canvas.Top="240"
-                    Width="124"
+                    Width="114"
                     Height="44">
-                <StackPanel Orientation="Horizontal"
-                            Spacing="8"
+                <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
                     <Canvas Width="20" Height="18">
                         <Path Classes="icon" Data="{StaticResource PawIcon}" />
                     </Canvas>
-                    <TextBlock Text="Interactives" VerticalAlignment="Center" />
+                    <TextBlock Text="Interactives" LineHeight="16" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="tab"
+                    Classes.selected="{Binding ShowsShop}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Shop}"
+                    AutomationProperties.Name="Shop"
+                    Canvas.Left="142"
+                    Canvas.Top="240"
+                    Width="74"
+                    Height="44">
+                <StackPanel Spacing="3"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Canvas Width="20" Height="18">
+                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource StallIcon}" />
+                    </Canvas>
+                    <TextBlock Text="Shop" LineHeight="16" HorizontalAlignment="Center" />
                 </StackPanel>
             </Button>
 
@@ -186,18 +215,17 @@
                     Command="{Binding ShowTabCommand}"
                     CommandParameter="{x:Static menu:MenuTab.Clothes}"
                     AutomationProperties.Name="Clothes"
-                    Canvas.Left="152"
+                    Canvas.Left="220"
                     Canvas.Top="240"
-                    Width="124"
+                    Width="90"
                     Height="44">
-                <StackPanel Orientation="Horizontal"
-                            Spacing="8"
+                <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
                     <Canvas Width="20" Height="18">
                         <Path Classes="line" StrokeThickness="2" Data="{StaticResource ShirtIcon}" />
                     </Canvas>
-                    <TextBlock Text="Clothes" VerticalAlignment="Center" />
+                    <TextBlock Text="Clothes" LineHeight="16" HorizontalAlignment="Center" />
                 </StackPanel>
             </Button>
 
@@ -206,22 +234,22 @@
                     Command="{Binding ShowTabCommand}"
                     CommandParameter="{x:Static menu:MenuTab.Options}"
                     AutomationProperties.Name="Options"
-                    Canvas.Left="280"
+                    Canvas.Left="314"
                     Canvas.Top="240"
-                    Width="124"
+                    Width="90"
                     Height="44">
-                <StackPanel Orientation="Horizontal"
-                            Spacing="8"
+                <StackPanel Spacing="3"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
                     <Canvas Width="20" Height="18">
                         <Path Classes="line" StrokeThickness="2" Data="{StaticResource SlidersIcon}" />
                     </Canvas>
-                    <TextBlock Text="Options" VerticalAlignment="Center" />
+                    <TextBlock Text="Options" LineHeight="16" HorizontalAlignment="Center" />
                 </StackPanel>
             </Button>
 
             <pages:InteractivesPage IsVisible="{Binding ShowsInteractives}" />
+            <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShop}" />
             <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
 
             <Canvas Width="428"

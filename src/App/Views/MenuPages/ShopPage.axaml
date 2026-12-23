@@ -1,0 +1,230 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels.Shop"
+             xmlns:clothes="using:App.ViewModels.Clothes"
+             xmlns:controls="using:App.Controls"
+             x:Class="App.Views.MenuPages.ShopPage"
+             x:DataType="vm:ShopViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.post">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="Height" Value="138" />
+            <Setter Property="BorderThickness" Value="2,0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MenuWoodEdge}" />
+            <Setter Property="Background" Value="{DynamicResource MenuWood}" />
+        </Style>
+        <Style Selector="Image.bone">
+            <Setter Property="Source" Value="/Assets/Menu/bone.png" />
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="14" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.buy">
+            <Setter Property="FontSize" Value="17" />
+        </Style>
+        <Style Selector="Button.buy:disabled">
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+    </UserControl.Styles>
+
+    <Canvas Width="428"
+            Height="634">
+        <ItemsControl Canvas.Left="20"
+                      Canvas.Top="292"
+                      ClipToBounds="False"
+                      ItemsSource="{Binding Shelves}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ShelfTabViewModel">
+                    <Button Classes="page"
+                            Classes.selected="{Binding IsSelected}"
+                            Command="{Binding ShowCommand}"
+                            AutomationProperties.Name="{Binding Name}"
+                            Width="97"
+                            Height="42">
+                        <Panel>
+                            <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
+                            <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                        </Panel>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border Classes="post" Canvas.Left="24" Canvas.Top="358" />
+        <Border Classes="post" Canvas.Left="398" Canvas.Top="358" />
+        <Image Canvas.Left="20"
+               Canvas.Top="336"
+               Width="388"
+               Height="26"
+               IsHitTestVisible="False"
+               Source="{DynamicResource MenuAwning}" />
+        <Image Canvas.Left="20"
+               Canvas.Top="494"
+               Width="388"
+               Height="12"
+               IsHitTestVisible="False"
+               Source="{DynamicResource MenuBeam}" />
+        <controls:DressedDogView Canvas.Left="20"
+                                 Canvas.Top="308"
+                                 Width="192"
+                                 Height="192"
+                                 IsHitTestVisible="False"
+                                 RenderTransform="scaleX(-1)"
+                                 Look="{Binding Dog.Look}" />
+
+        <Panel Canvas.Left="204"
+               Canvas.Top="360"
+               Width="84"
+               Height="40"
+               Background="Transparent"
+               ToolTip.Tip="{Binding BonesText}"
+               AutomationProperties.Name="{Binding BonesText}">
+            <Image Source="{DynamicResource MenuBonesSign}" />
+            <TextBlock Margin="36,6,8,0"
+                       Height="34"
+                       Padding="0,6,0,0"
+                       FontSize="17"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource MenuBonesInk}"
+                       TextAlignment="Center"
+                       Text="{Binding BonesCount}" />
+        </Panel>
+
+        <TextBlock Canvas.Left="204"
+                   Canvas.Top="400"
+                   Height="22"
+                   FontSize="17"
+                   FontWeight="Bold"
+                   Text="{Binding PickedName}" />
+
+        <ItemsControl Canvas.Left="200"
+                      Canvas.Top="420"
+                      ClipToBounds="False"
+                      ItemsSource="{Binding Dots}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="clothes:ColourDotViewModel">
+                    <Button Theme="{StaticResource MenuDot}"
+                            Classes.selected="{Binding IsChosen}"
+                            Background="{Binding Brush}"
+                            Command="{Binding PickCommand}"
+                            AutomationProperties.Name="{Binding ScreenReaderName}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Theme="{StaticResource MenuPlateButton}"
+                Classes="buy"
+                Classes.selected="{Binding CanBuy}"
+                Command="{Binding BuyOrWearCommand}"
+                ToolTip.Tip="{Binding ButtonTip}"
+                ToolTip.ShowOnDisabled="True"
+                AutomationProperties.Name="{Binding ButtonTip}"
+                Canvas.Left="204"
+                Canvas.Top="446">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{Binding ButtonText}" VerticalAlignment="Center" />
+                <Image Classes="bone" IsVisible="{Binding !IsYours}" />
+            </StackPanel>
+        </Button>
+
+        <Panel Canvas.Left="20"
+               Canvas.Top="500"
+               Width="{Binding Row.ViewWidth}"
+               Height="114"
+               ClipToBounds="{Binding Row.IsPaged}">
+            <Canvas>
+                <ItemsControl Canvas.Left="{Binding Row.Left}"
+                              ClipToBounds="False"
+                              Transitions="{Binding Row.Slide}"
+                              ItemsSource="{Binding Goods}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Panel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GoodsViewModel">
+                            <Canvas>
+                                <Button Theme="{StaticResource MenuTile}"
+                                        Classes.selected="{Binding IsPicked}"
+                                        Command="{Binding PickCommand}"
+                                        IsTabStop="{Binding IsInView}"
+                                        AutomationProperties.Name="{Binding ScreenReaderName}"
+                                        Canvas.Left="{Binding Left}"
+                                        Canvas.Top="10"
+                                        Width="{Binding Width}"
+                                        Height="102">
+                                    <Panel>
+                                        <Image Source="{Binding Picture}"
+                                               Width="112"
+                                               Height="102"
+                                               Margin="-20,0"
+                                               HorizontalAlignment="Center" />
+                                        <Border Classes="strip"
+                                                Classes.selected="{Binding IsPicked}">
+                                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock Text="Yours"
+                                                           FontSize="13"
+                                                           FontWeight="Bold"
+                                                           IsVisible="{Binding IsYours}" />
+                                                <StackPanel Orientation="Horizontal"
+                                                            Spacing="5"
+                                                            IsVisible="{Binding !IsYours}">
+                                                    <TextBlock Text="{Binding Price}"
+                                                               FontSize="15"
+                                                               FontWeight="Bold"
+                                                               VerticalAlignment="Center" />
+                                                    <Image Classes="bone" />
+                                                </StackPanel>
+                                            </Panel>
+                                        </Border>
+                                    </Panel>
+                                </Button>
+                            </Canvas>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Canvas>
+        </Panel>
+
+        <Button Classes="small framed"
+                Canvas.Left="370"
+                Canvas.Top="520"
+                Width="38"
+                Height="38"
+                Command="{Binding Row.ShowEarlierCommand}"
+                IsVisible="{Binding Row.IsPaged}"
+                AutomationProperties.Name="Show earlier">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
+            </Canvas>
+        </Button>
+        <Button Classes="small framed"
+                Canvas.Left="370"
+                Canvas.Top="566"
+                Width="38"
+                Height="38"
+                Command="{Binding Row.ShowMoreCommand}"
+                IsVisible="{Binding Row.IsPaged}"
+                AutomationProperties.Name="Show more">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
+            </Canvas>
+        </Button>
+    </Canvas>
+
+</UserControl>

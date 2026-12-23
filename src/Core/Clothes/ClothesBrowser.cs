@@ -1,39 +1,24 @@
-using Core.Interfaces;
-using Core.Settings;
-
 namespace Core.Clothes;
 
 public class ClothesBrowser
 {
     private readonly Wardrobe _wardrobe;
-    private readonly ISystemAnimations _animations;
-    private readonly RondaSettings _settings;
 
-    public ClothesBrowser(Wardrobe wardrobe, ISystemAnimations animations, RondaSettings settings)
+    public ClothesBrowser(Wardrobe wardrobe, RowPager pager)
     {
         _wardrobe = wardrobe;
-        _animations = animations;
-        _settings = settings;
-        Row = NewRow();
+        Pager = pager;
+        Pager.Show(NewRow());
+        wardrobe.Changed += AddNewClothes;
     }
 
     public event Action? RowChanged;
 
-    public event Action? Shifted;
+    public RowPager Pager { get; }
 
     public ClothesPart? Part { get; private set; } = ClothesPart.Head;
 
     public bool ShowsCostumes => Part is null;
-
-    public ClothesRow Row { get; private set; }
-
-    public int Shift { get; private set; }
-
-    public bool CanShowEarlier => Shift > 0;
-
-    public bool CanShowMore => Shift < Row.MaxShift;
-
-    public TimeSpan SlideTime => _animations.AreOn ? _settings.ClothesSlide : TimeSpan.Zero;
 
     public IReadOnlyList<ClothesInfo> Pieces => Part is { } part ? _wardrobe.OwnedFor(part) : [];
 
@@ -49,35 +34,27 @@ public class ClothesBrowser
         Open(null);
     }
 
-    public void ShowEarlier()
-    {
-        MoveTo(Shift - ClothesRow.PageStep);
-    }
-
-    public void ShowMore()
-    {
-        MoveTo(Shift + ClothesRow.PageStep);
-    }
-
     private void Open(ClothesPart? part)
     {
         if (part != Part)
         {
             Part = part;
-            Row = NewRow();
-            Shift = 0;
-            RowChanged?.Invoke();
+            ShowNewRow();
         }
     }
 
-    private void MoveTo(int shift)
+    private void AddNewClothes()
     {
-        int allowed = Math.Clamp(shift, 0, Row.MaxShift);
-        if (allowed != Shift)
+        if (NewRow() != Pager.Row)
         {
-            Shift = allowed;
-            Shifted?.Invoke();
+            ShowNewRow();
         }
+    }
+
+    private void ShowNewRow()
+    {
+        Pager.Show(NewRow());
+        RowChanged?.Invoke();
     }
 
     private ClothesRow NewRow()

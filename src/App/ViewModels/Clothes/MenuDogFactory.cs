@@ -1,0 +1,18 @@
+using App.Services;
+
+using Core.Animation;
+using Core.Clothes;
+using Core.Menu;
+using Core.Menu.Scene;
+using Core.Pet;
+using Core.Settings;
+
+namespace App.ViewModels.Clothes;
+
+public class MenuDogFactory(SceneClock clock, ClipCatalog clips, DogDresser dresser, MenuNavigation navigation, RondaSettings settings)
+{
+    public MenuDogViewModel DogOn(MenuTab tab, Facing facing, Func<IReadOnlyList<ClothesItem>> wears)
+    {
+        return new MenuDogViewModel(tab, facing, wears, clock, clips, dresser, navigation, settings);
+    }
+}

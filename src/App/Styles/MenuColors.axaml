@@ -20,9 +20,19 @@
             <SolidColorBrush x:Key="MenuString" Color="#3A2113" />
             <SolidColorBrush x:Key="MenuRingEdge" Color="#3A2113" />
             <SolidColorBrush x:Key="MenuRingFill" Color="#FFFAF0" />
+            <SolidColorBrush x:Key="MenuWoodEdge" Color="#3A2113" />
+            <SolidColorBrush x:Key="MenuWood" Color="#D09556" />
+            <SolidColorBrush x:Key="MenuBonesInk" Color="#3A2113" />
+            <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_day.png" SourceRect="0,0,194,13" />
+            <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_sign_day.png" SourceRect="0,0,42,20" />
             <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_day.png" SourceRect="0,0,194,6" />
             <CroppedBitmap x:Key="MenuPartTag" Source="avares://Ronda/Assets/Menu/part_tag_day.png" SourceRect="0,0,48,21" />
             <CroppedBitmap x:Key="MenuPartTagOn" Source="avares://Ronda/Assets/Menu/part_tag_day_on.png" SourceRect="0,0,48,21" />
+            <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/buy_button_day_5f.png" SourceRect="0,0,94,22" />
+            <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/buy_button_day_5f.png" SourceRect="0,22,94,22" />
+            <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/buy_button_day_5f.png" SourceRect="0,44,94,22" />
+            <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/buy_button_day_5f.png" SourceRect="0,66,94,22" />
+            <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/buy_button_day_5f.png" SourceRect="0,88,94,22" />
             <BoxShadows x:Key="MenuShadow">0 16 36 0 #591E3219</BoxShadows>
         </ResourceDictionary>
 
@@ -44,9 +54,19 @@
             <SolidColorBrush x:Key="MenuString" Color="#CDBB9B" />
             <SolidColorBrush x:Key="MenuRingEdge" Color="#15101C" />
             <SolidColorBrush x:Key="MenuRingFill" Color="#FFE9BD" />
+            <SolidColorBrush x:Key="MenuWoodEdge" Color="#15101C" />
+            <SolidColorBrush x:Key="MenuWood" Color="#825B45" />
+            <SolidColorBrush x:Key="MenuBonesInk" Color="#F6E6C8" />
+            <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_night.png" SourceRect="0,0,194,13" />
+            <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_sign_night.png" SourceRect="0,0,42,20" />
             <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_night.png" SourceRect="0,0,194,6" />
             <CroppedBitmap x:Key="MenuPartTag" Source="avares://Ronda/Assets/Menu/part_tag_night.png" SourceRect="0,0,48,21" />
             <CroppedBitmap x:Key="MenuPartTagOn" Source="avares://Ronda/Assets/Menu/part_tag_night_on.png" SourceRect="0,0,48,21" />
+            <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/buy_button_night_5f.png" SourceRect="0,0,94,22" />
+            <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/buy_button_night_5f.png" SourceRect="0,22,94,22" />
+            <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/buy_button_night_5f.png" SourceRect="0,44,94,22" />
+            <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/buy_button_night_5f.png" SourceRect="0,66,94,22" />
+            <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/buy_button_night_5f.png" SourceRect="0,88,94,22" />
             <BoxShadows x:Key="MenuShadow">0 16 36 0 #99040814</BoxShadows>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>

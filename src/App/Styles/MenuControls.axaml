@@ -5,6 +5,7 @@
 
     <StreamGeometry x:Key="CloseIcon">M3 3L13 13M13 3L3 13</StreamGeometry>
     <StreamGeometry x:Key="PawIcon">M4.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM10.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM.79 8.79a1.9 2.5 -18 1 0 3.61 -1.17a1.9 2.5 -18 1 0 -3.61 1.17zM15.59 7.61a1.9 2.5 18 1 0 3.61 1.17a1.9 2.5 18 1 0 -3.61 -1.17zM10 8.4c-2.6 0-5.4 3.2-5.4 5.9 0 1.7 1.1 2.8 2.6 2.8 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.5 0 2.6-1.1 2.6-2.8 0-2.7-2.8-5.9-5.4-5.9z</StreamGeometry>
+    <StreamGeometry x:Key="StallIcon">M2.5 7L4 1.5H16L17.5 7M2.5 7a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0M4 11V16.5H16V11</StreamGeometry>
     <StreamGeometry x:Key="ShirtIcon">M7 1.5Q10 4.5 13 1.5L18.5 4.5L16.5 8.5L14.5 7.5V16.5H5.5V7.5L3.5 8.5L1.5 4.5Z</StreamGeometry>
     <StreamGeometry x:Key="SlidersIcon">M1.5 5h3M10 5h8.5M1.5 13h8.5M15.5 13h3M4.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0zM10.4 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0z</StreamGeometry>
     <StreamGeometry x:Key="PlayIcon">M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z</StreamGeometry>
@@ -66,6 +67,7 @@
         </Style>
 
         <Style Selector="^.tab">
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="CornerRadius" Value="12" />
         </Style>
@@ -113,15 +115,6 @@
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
 
-        <Style Selector="^.choice">
-            <Setter Property="CornerRadius" Value="12" />
-        </Style>
-
-        <Style Selector="^.choice.selected">
-            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
-        </Style>
-
         <Style Selector="^.framed:disabled">
             <Setter Property="Opacity" Value="1" />
             <Setter Property="Background" Value="Transparent" />
@@ -140,6 +133,79 @@
 
         <Style Selector="^.picture:pressed">
             <Setter Property="RenderTransform" Value="{x:Null}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuPlateButton"
+                  TargetType="Button">
+        <Setter Property="Width" Value="188" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Foreground" Value="{DynamicResource MenuInk}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="0,0,0,6" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Image Name="PART_Plate"
+                           Source="{DynamicResource MenuPlate}"
+                           Stretch="Fill" />
+                    <Border Name="PART_Hover"
+                            Margin="2"
+                            Background="White"
+                            Opacity="0.12"
+                            IsVisible="False" />
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      Padding="{TemplateBinding Padding}" />
+                    <Border Name="PART_FocusRing"
+                            Margin="-4"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            CornerRadius="8"
+                            IsVisible="False" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#PART_Hover">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Padding" Value="0,4,0,2" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Image#PART_Plate">
+            <Setter Property="Source" Value="{DynamicResource MenuPlatePressed}" />
+        </Style>
+
+        <Style Selector="^.selected">
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
+
+        <Style Selector="^.selected /template/ Image#PART_Plate">
+            <Setter Property="Source" Value="{DynamicResource MenuPlateAcc}" />
+        </Style>
+
+        <Style Selector="^.selected:pressed /template/ Image#PART_Plate">
+            <Setter Property="Source" Value="{DynamicResource MenuPlateAccPressed}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource MenuDim}" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Image#PART_Plate">
+            <Setter Property="Source" Value="{DynamicResource MenuPlateFlat}" />
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
     </ControlTheme>
 

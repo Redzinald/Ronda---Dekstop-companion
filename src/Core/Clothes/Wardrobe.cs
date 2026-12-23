@@ -1,4 +1,5 @@
 using Core.Interfaces;
+using Core.Pet;
 using Core.Settings;
 
 namespace Core.Clothes;
@@ -8,13 +9,16 @@ public class Wardrobe
     private readonly IPetMemoryStore _store;
     private readonly RondaSettings _settings;
     private readonly Dictionary<ClothesPiece, ClothesColour> _colours = [];
+    private readonly HashSet<ClothesPiece> _bought;
     private List<ClothesItem> _worn;
 
     public Wardrobe(IPetMemoryStore store, RondaSettings settings)
     {
         _store = store;
         _settings = settings;
-        _worn = store.Load().Wears
+        PetMemory memory = store.Load();
+        _bought = memory.Bought.ToHashSet();
+        _worn = memory.Wears
             .Where(item => Owns(item.Piece) && ClothesCatalog.Of(item.Piece).Colours.Contains(item.Colour))
             .DistinctBy(item => PartOf(item.Piece))
             .ToList();
@@ -29,7 +33,17 @@ public class Wardrobe
 
     public bool Owns(ClothesPiece piece)
     {
-        return _settings.StartingClothes.Contains(piece);
+        return _settings.StartingClothes.Contains(piece) || _bought.Contains(piece);
+    }
+
+    public void Receive(ClothesPiece piece)
+    {
+        if (!Owns(piece))
+        {
+            _bought.Add(piece);
+            _store.Save(_store.Load() with { Bought = [.. _bought] });
+            Changed?.Invoke();
+        }
     }
 
     public IReadOnlyList<ClothesInfo> OwnedFor(ClothesPart part)
@@ -75,7 +89,7 @@ public class Wardrobe
 
     public void PickColour(ClothesPiece piece, ClothesColour colour)
     {
-        if (!Owns(piece) || !ClothesCatalog.Of(piece).Colours.Contains(colour) || ColourOf(piece) == colour)
+        if (!ClothesCatalog.Of(piece).Colours.Contains(colour) || ColourOf(piece) == colour)
         {
             return;
         }

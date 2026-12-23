@@ -1,6 +1,6 @@
 # Stats, Shop and Clothes: what to build
 
-Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Clothes page with him dressed, without the shop button and the puppy text (`docs/features/clothes.md`).
+Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Clothes page (`docs/features/clothes.md`) and the Shop page (`docs/features/shop.md`), both without the puppy text; the Shop also without him fetching the parcel.
 
 The pictures in `docs/menu/preview/` named `*-stats-*`, `*-shop*` and `*-clothes*` are the approved design. Match them. Their names, dates and numbers are examples.
 
@@ -23,15 +23,16 @@ Build **one step at a time**, in the order the user picks. After each step: buil
 - He starts with the collar, the trail boots and the beanie.
 - Shop: its own tab. No text about how bones are earned. The button says "Buy for 7" and a bone, or "Can't afford 4" and a bone.
 
+- Prices (2026-12-23): neck, face and paws 3, head 4, body 7, all colours included.
+- The shop sells all 20 pieces, the 2027 glasses too (2026-12-23): 92 bones, of which he starts with 10 bones' worth.
+
 ## Not confirmed: ask before building
 
 - 1 bone per finished focus session; nothing for feeding, playing or petting (so nobody grinds).
-- Prices: neck, face and paws 3, head 4, body 7, all colours included. 19 pieces = 89 bones.
 - Mood: Pet +20, Play ball +15; how fast it drops.
 - Bond: only goes up, +1 for Feed, Play ball or Pet.
 - Grown on day 27, or sooner with focus and care.
 - What's in the six costumes.
-- The 2027 glasses aren't sold (idea: a New Year's present).
 - If he's grabbed, or the app closes, while he fetches a piece, it's still yours.
 
 ## Pictures
@@ -49,7 +50,8 @@ All in `src/App/Assets/Menu/` unless noted. Pixel art, shown at 2x. `_day` / `_n
 | `costume_tiles.png` | 6 pictures of 56 x 51, side by side | him in each full costume, not faded, in the order below. One file for day and night |
 | `awning` | 194 x 13 | Shop |
 | `bones_sign` | 42 x 20 | Shop: how many bones you have |
-| `buy_button_*_5f` | 94 x 22 each, 5 under each other | Shop: 0 buy, 1 buy pressed, 2 yours, 3 yours pressed, 4 disabled |
+| `buy_button_*_5f` | 94 x 22 each, 5 under each other | the raised button: 0 green (gold at night), 1 the same pressed, 2 pale, 3 pale pressed, 4 flat, for disabled |
+| `wardrobe_icons.png` | 4 pictures of 28 x 22, side by side | Clothes: trunk shut, trunk open, basket empty, basket full. One file for day and night |
 | `bone.png` | 11 x 7 | Shop: the bone on the button |
 | `Sprites/props/parcel.png` | 12 x 12 | the parcel in his mouth |
 | `Sprites/strips/puppy_idle_loop.png`, `puppy_tired_loop.png` | 24 frames of 96 x 96, 8 fps | the puppy, facing left. Not in `ronda_anim.json` |
@@ -99,7 +101,7 @@ New small icons, 20 x 18, line 2 px, round ends:
 | `ruler` (Stats) | `M6 1.5H14V16.5H6ZM10.5 5.25H14M10.5 9H14M10.5 12.75H14` |
 | `stall` (Shop) | `M2.5 7L4 1.5H16L17.5 7M2.5 7a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0M4 11V16.5H16V11` |
 
-Don't show a tab before its page works.
+Don't show a tab before its page works. Until Stats is built, four tabs: Interactives 24, 114 wide; Shop 142, 74; Clothes 220, 90; Options 314, 90.
 
 ## Stats page
 Him on a beam beside a measuring post; four signs hang from the beam.
@@ -134,15 +136,15 @@ Meters: ten slots like the energy bar in the scene (reuse `Scene/EnergyBar`), fi
 | `beam` | 20, 446, 388, 12 | |
 | tags | 96 x 42: Head 20, 298 · Face 20, 348 · Neck 20, 398 · Body 312, 298 · Paws 312, 398 | name 15 / 700, 5 px from the top; under it, 21 px from the top, what he wears there or "Nothing", 12 / 600. Text starts 10 px from the left, 22 px on the mirrored right-hand tags. Chosen: the `_on` picture |
 | clothes row | 20, 462, 388 x 102 | the chosen part's pieces as tiles, under the beam |
-| Full costumes | 20, 572, 256, 42 | radius 12, soft, 15 / 600; acc while the costumes show |
-| Take it all off | 284, 572, 124, 42 | same; disabled (2 px line frame, dim text) when he wears nothing |
+| Full costumes | 20, 570, 188, 44 | the pale `buy_button`, green while the costumes show. A dress-up trunk (56 x 44 at 8, -6 in the button), shut; it opens on hover and while the costumes show. Text at x 70, 15 / 700, centred in the top 38 px |
+| Take it all off | 220, 570, 188, 44 | the same, with an empty laundry basket. When he wears nothing it's disabled: the flat picture, dim text centred in all 44 px, and the basket is full of his clothes (at 8, -4) |
 
 - **Tiles:** 102 high, radius 12, soft, hover a little darker (lighter at night). The picture (112 x 102 at 2x) is centred and fills the tile, cut off by its round corners. Widths: Head 90 with 9 px gaps, Neck 72 with 7, Body and costumes 112 with 4, the rest 112 with 8. Centred if they fit in 388; else the row is 344 wide with two arrow buttons (370, 472 and 370, 518, 38 x 38, "Show earlier" and "Show more") that move it 348 px in 0.25 s.
 - **Worn piece:** a 3 px acc frame inside the tile, drawn over the picture.
 - **Colours:** a piece with more than one has a 28 px soft2 strip along the bottom of its tile, over the picture, with the dots in it: 16 px circles in 24 px buttons, 3 px above the bottom so the frame doesn't cut them. The chosen one has a 2 px bg ring and a 2 px ink ring. One colour: no strip.
 - **Costumes:** the same tiles, with the name in the strip (13 / 700, ink). Chosen: the frame, the strip in acc and the name in `on`, like the Skin page.
 - **Clicking:** a piece puts it on, again takes it off. A costume replaces everything he wears. The Ronda on the desktop changes at the same time.
-- **Only what he owns shows.** Nothing for a part: a "Look in the shop" button instead (134, 494, 160 x 42), as in `day-clothes-nothing-owned.png`. A costume shows once he owns all its pieces.
+- **Only what he owns shows.** Nothing for a part: a "Look in the shop" button instead (120, 490, the pale `buy_button`, text centred), as in `day-clothes-nothing-owned.png`. A costume shows once he owns all its pieces.
 - **Puppy:** the clothes are drawn for the grown dog only. Text instead of the page: "His clothes are still too big" / "They fit when he's grown, in 19 days".
 - **Drawing order:** him, paws, body, neck, face, head. Facing right, the 2027 glasses need their own mirrored pictures or the digits are backwards.
 
@@ -164,7 +166,7 @@ A market stall. He tries on whatever you pick, for free.
 
 | part | position | details |
 |---|---|---|
-| Head, Neck, Body, Paws | y 292, each 97 x 42 from x 20 | like the Options page names, without the 1 px line under them. The visor is under Head |
+| Head, Neck, Body, Paws | y 292, each 97 x 42 from x 20 | like the Options page names, without the 1 px line under them. The visor and the 2027 glasses are under Head |
 | `awning` | 20, 336, 388, 26 | in front of the posts, behind him |
 | two posts | 24 and 398, 358, 6, 138 | main wood, 2 px outline left and right |
 | him | 20, 308, 192, 192 | facing right, `idle_loop`, in his own clothes plus the picked piece |
@@ -173,7 +175,7 @@ A market stall. He tries on whatever you pick, for free.
 | name | 204, 400 | 17 / 700, 22 high |
 | colour dots | 200, 420 | like on the Clothes page |
 | button | 204, 446, 188, 44 | below |
-| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head and Neck 72 wide with 7 px gaps, Body 112 with 4, Paws 112 with 8; arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
+| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (six pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8; arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
 
 **The button** is a picture (`buy_button`), with the text in its top 38 px so it sits above the thick lower edge, and in all 44 px when disabled. Hover: a little lighter. Pressed: the pressed picture, text 4 px lower.
 

@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using App.Services;
 using App.ViewModels;
 using App.ViewModels.Clothes;
+using App.ViewModels.Shop;
 using App.Views;
 
 using Core.Animation;
@@ -21,6 +22,7 @@ using Core.Petting;
 using Core.Play;
 using Core.Rest;
 using Core.Settings;
+using Core.Shop;
 using Core.Sound;
 using Core.Wander;
 
@@ -79,7 +81,10 @@ sealed class Program
         services.AddSingleton<Hunger>();
         services.AddSingleton(_ => ClothesOverlays.Parse(AssetFiles.ReadText("Sprites/wear.json")));
         services.AddSingleton<Wardrobe>();
+        services.AddTransient<RowPager>();
         services.AddSingleton<ClothesBrowser>();
+        services.AddSingleton<Bones>();
+        services.AddSingleton<ShopStall>();
         services.AddSingleton<Feeding>();
         services.AddSingleton<Stroking>();
         services.AddSingleton<CursorPetting>();
@@ -105,7 +110,9 @@ sealed class Program
         services.AddSingleton<FrameSounds>();
         services.AddSingleton<OptionsViewModel>();
         services.AddSingleton<ClothesPictures>();
+        services.AddSingleton<MenuDogFactory>();
         services.AddSingleton<ClothesViewModel>();
+        services.AddSingleton<ShopViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
         services.AddSingleton<MenuIcons>();

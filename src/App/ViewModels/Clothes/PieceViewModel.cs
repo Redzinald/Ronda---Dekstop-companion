@@ -15,15 +15,13 @@ public partial class PieceViewModel : PlaceViewModel
     private readonly Wardrobe _wardrobe;
     private readonly ClothesPictures _pictures;
 
-    public PieceViewModel(ClothesInfo info, Wardrobe wardrobe, ClothesPictures pictures, ClothesBrowser browser, int index)
-        : base(browser, index)
+    public PieceViewModel(ClothesInfo info, Wardrobe wardrobe, ClothesPictures pictures, RowPager pager, int index)
+        : base(pager, index)
     {
         _piece = info.Piece;
         _wardrobe = wardrobe;
         _pictures = pictures;
-        Dots = info.Colours.Count > 1
-            ? [.. info.Colours.Select(colour => new ColourDotViewModel(info.Piece, colour, wardrobe, browser, index))]
-            : [];
+        Dots = ColourDotViewModel.For(info, wardrobe);
     }
 
     public IReadOnlyList<ColourDotViewModel> Dots { get; }

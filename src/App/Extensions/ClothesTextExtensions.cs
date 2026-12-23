@@ -39,6 +39,18 @@ public static class ClothesTextExtensions
         _ => throw new ArgumentOutOfRangeException(nameof(piece), piece, null),
     };
 
+    public static string ToFullText(this ClothesPiece piece) => piece switch
+    {
+        ClothesPiece.Beanie => "Knit beanie",
+        ClothesPiece.PropellerHat => "Propeller hat",
+        ClothesPiece.NewYearGlasses => "2027 glasses",
+        ClothesPiece.Scarf => "Knit scarf",
+        ClothesPiece.TuxedoBowTie => "Tuxedo bow tie",
+        ClothesPiece.BomberJacket => "Bomber jacket",
+        ClothesPiece.HiVisVest => "Hi-vis vest",
+        _ => piece.ToText(),
+    };
+
     public static string ToText(this ClothesColour colour) => colour switch
     {
         ClothesColour.NeonYellow => "Neon yellow",

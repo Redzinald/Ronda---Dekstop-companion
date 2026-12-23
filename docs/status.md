@@ -16,7 +16,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Menu (`docs/menu/MENU_SPEC.md`)
 
-- A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Clothes, Options. Options pages: Sound, Behaviour, Skin.
+- A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Shop, Clothes, Options. Options pages: Sound, Behaviour, Skin.
 - Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows 70 until energy exists. Debug builds: T switches day and night.
 - Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Gaming bark: "Coming later".
 - While it's open he looks at you: `look_turn` → `look_loop` / `look_blink` → `look_back` (`Core/Menu/LookAtYou`).
@@ -24,9 +24,14 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Clothes (2026-12-23, `Core/Clothes/`)
 
-- Pick pieces per part, colours and full costumes; saved in `pet.json`. He owns the collar, the trail boots and the beanie until the Shop exists.
+- Pick pieces per part, colours and full costumes; saved in `pet.json`. He starts with the collar, the trail boots and the beanie; the rest is bought in the Shop.
 - He wears them in every clip, on the desktop and on the page (`Outfit`, `DressedDogView`, `Sprites/wear.json`). Clicks on his clothes count as on him.
-- Not yet: the "Look in the shop" button. `wear.json` also has a Santa hat, coat and boots that aren't in the catalog.
+- `wear.json` also has a Santa hat, coat and boots that aren't in the catalog.
+
+## Shop (2026-12-23, `Core/Shop/`)
+
+- All 20 pieces on four shelves; he tries the picked one on. Prices, buying with bones, "Put it on" / "Take it off". Bones and bought pieces are saved in `pet.json`.
+- Not yet: earning bones (needs the focus timer; debug builds: B adds 10) and running off to fetch the parcel.
 
 ## Feed (2026-12-19, `Core/Feeding/`)
 
@@ -71,4 +76,4 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 ## Not used yet
 
 - From the menu package: new strips, props and `docs/menu/new_clips.json`. It isn't merged into `ronda_anim.json`, and its `eat_loop` is outdated (the feeding package replaced that clip).
-- From the pages package (2026-12-23, `docs/menu/PAGES_SPEC.md`): the pictures for the Stats and Shop pages in `src/App/Assets/Menu/`, `props/parcel.png`, and the puppy strips `puppy_idle_loop.png` and `puppy_tired_loop.png` (not in `ronda_anim.json`).
+- From the pages package (2026-12-23, `docs/menu/PAGES_SPEC.md`): the pictures for the Stats page in `src/App/Assets/Menu/`, `props/parcel.png`, and the puppy strips `puppy_idle_loop.png` and `puppy_tired_loop.png` (not in `ronda_anim.json`).

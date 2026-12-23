@@ -9,8 +9,8 @@ using Core.Clothes;
 
 namespace App.ViewModels.Clothes;
 
-public partial class CostumeViewModel(Costume costume, Wardrobe wardrobe, ClothesPictures pictures, ClothesBrowser browser, int index)
-    : PlaceViewModel(browser, index)
+public partial class CostumeViewModel(Costume costume, Wardrobe wardrobe, ClothesPictures pictures, RowPager pager, int index)
+    : PlaceViewModel(pager, index)
 {
     public IImage Picture { get; } = pictures.Of(costume.Name);
 

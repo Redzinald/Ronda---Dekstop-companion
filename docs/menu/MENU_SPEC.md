@@ -82,7 +82,7 @@ All positions are `x, y, width, height` in px from the card's top left corner. T
 | Ronda sign | 12, 0, 208, 84 | `sign_day` / `sign_night` |
 | energy sign | 20, 152, 124, 34 | `energy_day` / `energy_night`, behind the grass |
 | close button | 378, 12, 38, 38 | soft, radius 11, icon `close` |
-| tab bar | 20, 236, 388, 52 | soft, radius 16 |
+| tab bar | 20, 236, 388, 52 | soft, radius 16. The tabs below are the old layout: icon above the word and four tabs since 2026-12-23, see `PAGES_SPEC.md`, step 1 |
 | tab Interactives | 24, 240, 124, 44 | radius 12, icon `paw`, 8 px gap, text 15 / 600 |
 | tab Clothes | 152, 240, 124, 44 | same, icon `shirt` (2026-12-22: the tabs were 188 wide at 24 and 216 before Clothes came in) |
 | tab Options | 280, 240, 124, 44 | same, icon `sliders` |

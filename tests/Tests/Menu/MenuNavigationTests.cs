@@ -34,6 +34,7 @@ public class MenuNavigationTests
     }
 
     [Theory]
+    [InlineData(MenuTab.Shop)]
     [InlineData(MenuTab.Clothes)]
     [InlineData(MenuTab.Options)]
     public void SwitchesBetweenTheTabs(MenuTab tab)

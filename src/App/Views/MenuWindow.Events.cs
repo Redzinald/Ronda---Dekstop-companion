@@ -18,6 +18,11 @@ public partial class MenuWindow
             _viewModel.SwitchDayAndNightCommand.Execute(null);
             e.Handled = true;
         }
+        else if (e.Key == Key.B)
+        {
+            _viewModel.Shop.AddDebugBonesCommand.Execute(null);
+            e.Handled = true;
+        }
 #endif
 
         base.OnKeyDown(e);

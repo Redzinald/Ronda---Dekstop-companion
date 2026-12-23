@@ -76,6 +76,32 @@ public class WardrobeTests
     }
 
     [Fact]
+    public void KeepsWhatWasBoughtAfterARestart()
+    {
+        NewWardrobe(new RondaSettings()).Receive(ClothesPiece.Scarf);
+
+        Wardrobe afterRestart = NewWardrobe(new RondaSettings());
+        afterRestart.PutOnOrTakeOff(ClothesPiece.Scarf);
+
+        Assert.True(afterRestart.Wears(ClothesPiece.Scarf));
+        Assert.True(NewWardrobe(new RondaSettings()).Wears(ClothesPiece.Scarf));
+    }
+
+    [Fact]
+    public void KeepsTheColourPickedBeforeHeOwnedThePiece()
+    {
+        Wardrobe wardrobe = NewWardrobe(new RondaSettings());
+
+        wardrobe.PickColour(ClothesPiece.Scarf, ClothesColour.Charcoal);
+        Assert.True(wardrobe.WearsNothing);
+
+        wardrobe.Receive(ClothesPiece.Scarf);
+        wardrobe.PutOnOrTakeOff(ClothesPiece.Scarf);
+
+        Assert.Equal(new ClothesItem(ClothesPiece.Scarf, ClothesColour.Charcoal), wardrobe.WornOn(ClothesPart.Neck));
+    }
+
+    [Fact]
     public void ACostumeReplacesEverythingHeWears()
     {
         Wardrobe wardrobe = NewWardrobe();
