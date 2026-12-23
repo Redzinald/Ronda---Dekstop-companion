@@ -40,7 +40,7 @@ Before step 1, read the existing pet window, animation player and state code, an
 - **Click on Ronda** (an opaque pixel): open the menu. Click him again: close it. The X button and Esc close it too.
 - **Click or drag?** Right now a press grabs him at once. Change that: on press, wait. If the mouse moves more than 4 px, or the press lasts longer than 250 ms, grab him as before. If it is released before that, it is a click.
 - Starting a drag closes the menu.
-- While the menu is open he stands still and looks at you: `look_loop`, with `look_blink` instead of one cycle every 3 to 6 s. When it closes he goes back to idle. If he is asleep, the menu opens but he keeps sleeping.
+- While the menu is open he stands still and looks at you: `look_loop`, with `look_blink` instead of one cycle every 3 to 6 s. When it closes he goes back to idle. If he is asleep, the click wakes him: the menu opens and he looks at you once he's up (built 2026-12-23).
 - Opening animation: 0.32 s, scale 0.2 → 1 with a small overshoot (cubic-bezier 0.2, 1.5, 0.4, 1), fade in, growing from the tail.
 - The menu is its own window: no title bar, transparent, always on top, not in the taskbar, not resizable. Clicks on the transparent parts go through to the apps below.
 
@@ -287,7 +287,7 @@ One thing at a time. A new press replaces the one that is running. The button is
 | **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, `docs/features/feeding.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) | +10 while eating |
 | **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle (built so far, 2026-12-22: the throw, high, head height or low; he runs after it, catches it, holds it and drops it where he caught it; no bow, no bringing it back, no energy cost) | -15 |
 | **Pet** | `happy_loop` 2.6 s with hearts → idle (built instead, 2026-12-22: the menu closes and a drawn hand pets him with hearts, a random kind each time: strokes, head pats or a belly rub, start → loop × 3 → end, 5.75–7.1 s → idle; `docs/features/petting.md`) | 0 |
-| **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz until his energy is 100 (at least 5 s) → `lie_loop` 0.7 s → idle | +8 a minute |
+| **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz until his energy is 100 (at least 5 s) → `lie_loop` 0.7 s → idle (built instead, 2026-12-23: `lie_down` → `rest_loop`, 1 min lying in all → `doze_off` → asleep 10 min → `wake_up`; no energy yet; `docs/features/rest.md`) | +8 a minute |
 
 - **Too tired:** below 20 energy, Play ball shows `tired_loop` for 2 s with the sweat drop and a bubble "Too tired...", then he does Rest.
 - **Waking him:** any button, a click or a drag wakes him up.

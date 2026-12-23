@@ -14,6 +14,7 @@ using Core.Interfaces;
 using Core.Pet;
 using Core.Petting;
 using Core.Play;
+using Core.Rest;
 using Core.Wander;
 
 namespace App.Views;
@@ -29,6 +30,7 @@ public partial class PetWindow : Window
     private readonly Wandering _wandering;
     private readonly Feeding _feeding;
     private readonly Stroking _stroking;
+    private readonly Resting _resting;
     private readonly BallPlay _ballPlay;
     private readonly Fetch _fetch;
     private readonly ThrowWait _throwWait;
@@ -41,7 +43,7 @@ public partial class PetWindow : Window
     private readonly IMouseCursor _cursor;
     private double _shift;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -49,6 +51,7 @@ public partial class PetWindow : Window
         _wandering = wandering;
         _feeding = feeding;
         _stroking = stroking;
+        _resting = resting;
         _ballPlay = ballPlay;
         _fetch = fetch;
         _throwWait = throwWait;
@@ -100,6 +103,7 @@ public partial class PetWindow : Window
             List<SpaceWithoutTaskbar> workAreas = _hiding.WithoutFullscreen(Screens.All.Select(each => each.ToSpaceWithoutTaskbar()));
             Coordinates dog = _feeding.Step(DogPosition, workArea, DogDimensions);
             _stroking.Step();
+            _resting.Step();
             _ballPlay.Step(dog, workArea, DogDimensions);
             dog = _fetch.Step(dog, workArea, workAreas, DogDimensions);
             _throwWait.Step(dog, workArea, workAreas, DogDimensions);

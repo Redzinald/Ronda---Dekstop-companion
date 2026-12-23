@@ -1,6 +1,6 @@
 # Ronda state machine (v1, 2026-11-30)
 
-Visual map: the whiteboard artifact "Ronda state map". This doc is the exact table to implement: states, transitions, priorities and the general timings. Each feature's own rules and timings are in `docs/features/` (wandering, drag and drop, feeding, ball and fetch, menu, hiding, sound).
+Visual map: the whiteboard artifact "Ronda state map". This doc is the exact table to implement: states, transitions, priorities and the general timings. Each feature's own rules and timings are in `docs/features/` (wandering, drag and drop, feeding, ball and fetch, menu, petting, rest, hiding, sound).
 
 ## States
 | posture | state | sprite / clip | emote |
@@ -20,13 +20,13 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | sitting | think | sit, head up | think (...) |
 | sitting | look_camera | sit, face to the viewer (tongue variant too) | none |
 | sitting | tired | sit, yawning | sweat |
-| lying | bored | lying, chin on paws | sigh |
-| lying | sleep | lying, head tucked | zzz |
+| lying | bored (`Resting`; built 2026-12-23, `features/rest.md`) | lie_down → rest_loop: lying awake, head up | none |
+| lying | sleep (`Sleeping`; built 2026-12-23, `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
 ## Default timings (tweak in settings)
-- Bored after **3 min** without input; sleep after **5 more min**.
+- Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: **10 min**.
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
 - Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
@@ -56,10 +56,11 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle (menu closed) | you hold the ball (longer than a click, once per hold) | waiting for your throw | wait_feet_start (cuts idle_loop / idle_blink at once) |
 | waiting for your throw | you throw | idle, then fetching | wait_feet_end / wait_bow_end at once, then start_run |
 | waiting for your throw | no throw for 10 s | walk, away from the cursor | the current clip finishes → wait_bow_end (or wait_feet_end) → start_walk |
-| idle | no input for 3 min | bored | lie_down |
-| bored | any input | idle | get_up |
-| bored | 5 more min without input | sleep | doze_off |
-| sleep | any input, or nap time over | idle | wake_up (stretch) → get_up |
+| idle (menu closed) | no input for 3 min | bored | lie_down |
+| idle | "Rest" in the menu | bored, then sleep after lying 1 min | lie_down → rest_loop → doze_off |
+| bored | any input (after "Rest": only a click) | idle | get_up |
+| bored | lying for 1 min | sleep | doze_off |
+| sleep | any input (after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |
@@ -98,8 +99,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | stop_walk (8 frames, 16 fps) | walk → idle | done (v0.5) |
 | jump_forward (14 frames, 16 fps) | idle → idle on the next monitor (wandering, and fetching a ball on that monitor) | done (2026-12-22) |
 | sit_down / stand_up | standing ⇄ sitting | to do |
-| lie_down / get_up | standing ⇄ lying (lie_down sniffs, turns round twice, then folds down) | drawn 2026-12-23, not wired |
-| doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | drawn 2026-12-23, not wired |
+| lie_down / get_up | standing ⇄ lying (lie_down sniffs, turns round twice, then folds down) | done (2026-12-23) |
+| doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | done (2026-12-23) |
 | crash | tired (sit) → sleep (lie) | to do |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |

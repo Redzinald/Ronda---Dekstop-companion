@@ -45,7 +45,8 @@ The stack and what every feature shares. Each feature's own implementation notes
   - If the user turns Ronda off in Task Manager's startup apps, Windows keeps that separately and the switch doesn't know.
   - macOS later: a LaunchAgent.
 - **User data:** what the user chooses is in `Core/Settings/UserSettings` (energy level, volume, mute, quiet times, walks around, start with Windows), saved to `%APPDATA%\Ronda\settings.json` by `App/Services/JsonSettingsStore` (`ISettingsStore`). What Ronda remembers between runs is in `Core/Pet/PetMemory` (so far his last meal; energy later), saved to `%APPDATA%\Ronda\pet.json` by `JsonPetMemoryStore` (`IPetMemoryStore`). Both use `App/Services/JsonFile`; a missing or unreadable file means the defaults. `RondaSettings` stays the fixed table of timings. To-dos: suggested `%APPDATA%\Ronda\*.json` (not decided).
-- **Idle time and game detection (not built):** OS calls (on Windows, `GetLastInputInfo` and the foreground window's process).
+- **Idle time (built 2026-12-23):** `IIdleMonitor`, on Windows `GetLastInputInfo` (`features/rest.md`).
+- **Game detection for the gaming bark (not built):** the foreground window's process.
 - **AI code (not built):** one interface for every provider (e.g. `IChatClient` from Microsoft.Extensions.AI). "No AI" means no client is registered.
 - **"Connect your AI" options to choose from:** Sign in with OpenRouter (OAuth PKCE; the app gets an API key tied to the user's own account, with access to many models), or paste an API key (OpenAI, Anthropic, Gemini). Keys go in the OS credential store, never a config file.
 

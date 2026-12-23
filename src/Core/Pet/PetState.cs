@@ -11,4 +11,6 @@ public enum PetState
     Fetching,
     BeingPetted,
     WaitingForThrow,
+    Resting,
+    Sleeping,
 }

@@ -7,7 +7,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Idle with blinks and fidgets.
 - Grab and drop: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`.
 - Sounds on clip frames (assets v0.8, imported 2026-12-06). Volume and mute in the menu; mute also in the tray.
-- The other states (sleep, bored, tired, gaming bark…) still need clips.
+- The other states (tired, gaming bark…) still need clips.
 
 ## Wandering
 
@@ -49,6 +49,13 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Rubbing the cursor back and forth over his head pets him too (`pet_cursor_` clips, no hand drawn); he goes on while you rub (`CursorPetting`, `CursorRub`, `App/Services/PettingWatcher`).
 - Hearts, hm and sigh cues; a grab stops any kind; if he's busy, a menu Pet waits until he's idle.
 
+## Rest and sleep (2026-12-23, `Core/Rest/`)
+
+- "Rest" in the menu: he sniffs, turns round twice, lies down, dozes off after 1 min and naps for 10 min.
+- By himself: lies down after 3 min without mouse or keyboard input, asleep 1 min later, up again at any input (`IIdleMonitor`, `GetLastInputInfo`).
+- Asleep he dreams now and then; Z's on (`SleepWithZzz`). A click or a grab wakes him.
+- Not yet: energy, the tired crash.
+
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 
 - Hidden while a fullscreen game or video is the top window on his monitor: fullscreen and playing sound (`FullscreenFinder`). Checked every second; his menu closes at once.
@@ -58,3 +65,4 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 ## Not used yet
 
 - From the menu package: new strips, props and `docs/menu/new_clips.json`. It isn't merged into `ronda_anim.json`, and its `eat_loop` is outdated (the feeding package replaced that clip).
+- From the pages package (2026-12-23, `docs/menu/PAGES_SPEC.md`): the pictures for the Stats, Shop and Clothes pages in `src/App/Assets/Menu/`, `props/parcel.png`, and the puppy strips `puppy_idle_loop.png` and `puppy_tired_loop.png` (not in `ronda_anim.json`).

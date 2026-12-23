@@ -15,6 +15,7 @@ using Core.Menu;
 using Core.Pet;
 using Core.Petting;
 using Core.Play;
+using Core.Rest;
 using Core.Settings;
 
 namespace App.ViewModels;
@@ -30,6 +31,7 @@ public partial class MenuViewModel : ObservableObject
     private readonly Hunger _hunger;
     private readonly BallPlay _ballPlay;
     private readonly Stroking _stroking;
+    private readonly Resting _resting;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
@@ -37,12 +39,13 @@ public partial class MenuViewModel : ObservableObject
     private bool _canFeed = true;
     private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, RondaSettings settings)
     {
         _feeding = feeding;
         _hunger = hunger;
         _ballPlay = ballPlay;
         _stroking = stroking;
+        _resting = resting;
         Icons = icons;
         Options = options;
         _menu = menu;
@@ -180,6 +183,13 @@ public partial class MenuViewModel : ObservableObject
     private void Pet()
     {
         _stroking.Request();
+        _menu.Close();
+    }
+
+    [RelayCommand]
+    private void Rest()
+    {
+        _resting.Request();
         _menu.Close();
     }
 

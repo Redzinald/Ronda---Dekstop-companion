@@ -205,4 +205,25 @@ public class PetStateMachineTests
 
         Assert.Equal(PetState.Walk, _pet.State);
     }
+
+    [Fact]
+    public void RestsThenSleepsThenStandsIdle()
+    {
+        Handle(PetEvent.RestStarted);
+        Assert.Equal(PetState.Resting, _pet.State);
+
+        Handle(PetEvent.FellAsleep);
+        Assert.Equal(PetState.Sleeping, _pet.State);
+
+        Handle(PetEvent.RestDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void GetsUpWithoutHavingSlept()
+    {
+        Handle(PetEvent.RestStarted, PetEvent.RestDone);
+
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
 }

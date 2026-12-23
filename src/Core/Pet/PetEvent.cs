@@ -16,4 +16,7 @@ public enum PetEvent
     PettingDone,
     ThrowWaitStarted,
     ThrowWaitDone,
+    RestStarted,
+    FellAsleep,
+    RestDone,
 }

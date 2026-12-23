@@ -26,6 +26,9 @@ public class PetStateMachine
             (PetState.BeingPetted, PetEvent.PettingDone) => PetState.Idle,
             (PetState.Idle, PetEvent.ThrowWaitStarted) => PetState.WaitingForThrow,
             (PetState.WaitingForThrow, PetEvent.ThrowWaitDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.RestStarted) => PetState.Resting,
+            (PetState.Resting, PetEvent.FellAsleep) => PetState.Sleeping,
+            (PetState.Resting or PetState.Sleeping, PetEvent.RestDone) => PetState.Idle,
             _ => State,
         };
 

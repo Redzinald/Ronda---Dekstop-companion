@@ -164,6 +164,16 @@ public record RondaSettings
 
     public TimeSpan RubKeepsPettingFor { get; init; } = TimeSpan.FromSeconds(0.8);
 
+    public TimeSpan BoredAfter { get; init; } = TimeSpan.FromMinutes(3);
+
+    public TimeSpan AsleepAfterLyingFor { get; init; } = TimeSpan.FromMinutes(1);
+
+    public TimeSpan NapFor { get; init; } = TimeSpan.FromMinutes(10);
+
+    public bool SleepWithZzz { get; init; } = true;
+
+    public double DreamChance { get; init; } = 0.15;
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);

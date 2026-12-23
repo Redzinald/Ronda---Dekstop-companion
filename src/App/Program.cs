@@ -17,6 +17,7 @@ using Core.Menu.Scene;
 using Core.Pet;
 using Core.Petting;
 using Core.Play;
+using Core.Rest;
 using Core.Settings;
 using Core.Sound;
 using Core.Wander;
@@ -76,6 +77,7 @@ sealed class Program
         services.AddSingleton<Stroking>();
         services.AddSingleton<CursorPetting>();
         services.AddSingleton<PettingWatcher>();
+        services.AddSingleton<Resting>();
         services.AddSingleton<Ball>();
         services.AddSingleton<BallPlay>();
         services.AddSingleton<CatchPlanner>();
@@ -109,6 +111,7 @@ sealed class Program
             services.AddSingleton<IScreenRefresh, DwmScreenRefresh>();
             services.AddSingleton<IPreciseTimer, WindowsPreciseTimer>();
             services.AddSingleton<IMouseCursor, WindowsMouseCursor>();
+            services.AddSingleton<IIdleMonitor, WindowsIdleMonitor>();
             services.AddSingleton<IClickThrough, WindowsClickThrough>();
             services.AddSingleton<IAlwaysOnTop, WindowsAlwaysOnTop>();
             services.AddSingleton<ISoundOutput, WindowsSoundOutput>();
