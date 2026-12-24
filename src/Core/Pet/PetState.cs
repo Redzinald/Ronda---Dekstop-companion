@@ -15,4 +15,5 @@ public enum PetState
     Sleeping,
     FetchingBone,
     WithBone,
+    DoingTrick,
 }

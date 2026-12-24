@@ -46,6 +46,7 @@ public static class StatsTextExtensions
         (Care.Meal, { } at) => $"Fed at {at.ToClockText()}",
         (Care.Catch, { } at) => $"Played at {at.ToClockText()}",
         (Care.Bone, { } at) => $"Bone taken at {at.ToClockText()}",
+        (Care.Trick, { } at) => $"Did a trick at {at.ToClockText()}",
         _ => "Happy to be here",
     };
 

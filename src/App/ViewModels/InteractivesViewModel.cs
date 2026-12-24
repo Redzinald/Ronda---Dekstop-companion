@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using App.Extensions;
 using App.Services;
+using App.ViewModels.Tricks;
 
 using Core.Feeding;
 using Core.Menu;
@@ -18,6 +19,7 @@ public partial class InteractivesViewModel : ObservableObject
     private const string FeedLabel = "Feed";
 
     private readonly PetMenu _menu;
+    private readonly MenuNavigation _navigation;
     private readonly MenuTiles _tiles;
     private readonly Feeding _feeding;
     private readonly BallPlay _ballPlay;
@@ -28,22 +30,31 @@ public partial class InteractivesViewModel : ObservableObject
     private bool _isUp = true;
     private string _feedText = FeedLabel;
 
-    public InteractivesViewModel(PetMenu menu, MenuTiles tiles, Feeding feeding, BallPlay ballPlay, Stroking stroking, Resting resting, Meters meters, MenuIcons icons)
+    public InteractivesViewModel(PetMenu menu, MenuNavigation navigation, MenuTiles tiles, Feeding feeding, BallPlay ballPlay, Stroking stroking, Resting resting, Meters meters, MenuIcons icons, TricksViewModel tricks)
     {
         _menu = menu;
+        _navigation = navigation;
         _tiles = tiles;
         _feeding = feeding;
         _ballPlay = ballPlay;
         _stroking = stroking;
         _resting = resting;
         Icons = icons;
+        Tricks = tricks;
 
+        navigation.Changed += ShowPageThatIsOpen;
         meters.Changed += CheckTiles;
         menu.Opened += CheckTiles;
         CheckTiles();
     }
 
     public MenuIcons Icons { get; }
+
+    public TricksViewModel Tricks { get; }
+
+    public bool ShowsCare => _navigation.InteractivesPage == InteractivesPage.Care;
+
+    public bool ShowsTricks => _navigation.InteractivesPage == InteractivesPage.Tricks;
 
     public bool CanFeed
     {
@@ -91,6 +102,12 @@ public partial class InteractivesViewModel : ObservableObject
         private set => SetProperty(ref _feedText, value);
     }
 
+    [RelayCommand]
+    private void ShowPage(InteractivesPage page)
+    {
+        _navigation.Show(page);
+    }
+
     [RelayCommand(CanExecute = nameof(CanFeed))]
     private void Feed()
     {
@@ -117,6 +134,12 @@ public partial class InteractivesViewModel : ObservableObject
     {
         _resting.Request();
         _menu.Close();
+    }
+
+    private void ShowPageThatIsOpen()
+    {
+        OnPropertyChanged(nameof(ShowsCare));
+        OnPropertyChanged(nameof(ShowsTricks));
     }
 
     private void CheckTiles()

@@ -12,6 +12,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - feeding: bowl (`bowl_lands`, 3), crunch (`eat_loop`, 2, every bite);
   - fetch: steps on `start_run`, `run_loop` and `stop_run`, whoosh and steps in `catch_high`, squeak on each catch frame and on `ball_give` 1, bounce (`ball_drop`, 4);
   - petting: hm (`pet_start` 4, `pat_start` 4, `pet_cursor_start` 2, `belly_start` 18, half the time), sigh (`pet_end`, `pat_end`, `pet_cursor_end`, 6), land (`belly_start` 10, the roll), ear_flap (`belly_end` 14, the shake);
+  - tricks: hm (`trick_paw` 5, half the time), land and ear_flap (`trick_roll` 9 and 24);
   - resting: sniff (`lie_down`, 1, 60%), steps while he turns (`lie_down`), sigh (`lie_down` 68, half the time; `doze_off` 10), yawn (`wake_up`, 5); asleep he's silent;
   - fetching a bone: ear_flick and sniff (`bone_idea`, 0 and 4), steps (`bone_trot_loop`, `bone_trot_stop`), growl (`bone_toss` 7, `bone_play_loop` 48, 40%), whoosh, steps and land while he tosses it, crunch (`bone_chew_loop`, `bone_play_loop`), ear_flick (`bone_taken`, 2). Silent after `BoredAfter` (3 min) without input: he plays until you take it, so he would crunch at an empty chair. The same for `carry_` and `offer_` clips, when he brings a present.
 - **Crunch** plays on every bite (at 70% of bites, gaps of 2 s and more sounded like he'd stopped) at **0.35** loudness (`SoundLoudness`, on top of the user's volume), because it peaked much louder than the steps.

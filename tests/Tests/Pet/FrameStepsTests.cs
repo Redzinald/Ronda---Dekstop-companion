@@ -1,5 +1,6 @@
 using Core.Ground;
 using Core.Pet;
+using Core.Tricks;
 
 using Tests.BoneFetch;
 using Tests.Play;
@@ -14,10 +15,11 @@ public class FrameStepsTests
     [Theory]
     [InlineData(0, PetState.Feeding)]
     [InlineData(1, PetState.BeingPetted)]
-    [InlineData(2, PetState.Resting)]
-    [InlineData(3, PetState.Fetching)]
-    [InlineData(4, PetState.WaitingForThrow)]
-    [InlineData(5, PetState.FetchingBone)]
+    [InlineData(2, PetState.DoingTrick)]
+    [InlineData(3, PetState.Resting)]
+    [InlineData(4, PetState.Fetching)]
+    [InlineData(5, PetState.WaitingForThrow)]
+    [InlineData(6, PetState.FetchingBone)]
     public void DoesWhatComesFirstWhenEverythingIsDueAtOnce(int skipped, PetState expected)
     {
         BoneScene scene = new(walksAround: true);
@@ -25,6 +27,7 @@ public class FrameStepsTests
         [
             scene.Feeding.Serve,
             scene.Stroking.Request,
+            () => TeachHimToSpin(scene),
             scene.Resting.Request,
             scene.BallPlay.Request,
             () => HoldTheBall(scene),
@@ -165,6 +168,12 @@ public class FrameStepsTests
         scene.NextFrame();
 
         Assert.Equal(expected, scene.Pet.State);
+    }
+
+    private static void TeachHimToSpin(BoneScene scene)
+    {
+        scene.Bones.Add(scene.Teaching.PriceOf(Trick.Spin));
+        Assert.True(scene.Teaching.TryTeach(Trick.Spin));
     }
 
     private static void HoldTheBall(BoneScene scene)

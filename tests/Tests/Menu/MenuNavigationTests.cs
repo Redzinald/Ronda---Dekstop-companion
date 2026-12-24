@@ -84,6 +84,22 @@ public class MenuNavigationTests
     }
 
     [Fact]
+    public void KeepsTheTricksPageWhileTheMenuIsOpenAndOpensOnCare()
+    {
+        _menu.Open();
+        Assert.Equal(InteractivesPage.Care, _navigation.InteractivesPage);
+        _navigation.Show(InteractivesPage.Tricks);
+        _navigation.Show(MenuTab.Shop);
+        _navigation.Show(MenuTab.Interactives);
+        Assert.Equal(InteractivesPage.Tricks, _navigation.InteractivesPage);
+
+        _menu.Close();
+        _menu.Open();
+
+        Assert.Equal(InteractivesPage.Care, _navigation.InteractivesPage);
+    }
+
+    [Fact]
     public void KeepsTheLastOptionsPageForWhenOptionsIsPickedAgain()
     {
         _menu.Open();

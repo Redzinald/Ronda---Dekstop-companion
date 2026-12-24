@@ -39,6 +39,7 @@ Ronda/
 │  │  ├─ Shop/                    # ShopStall (shelf, picked piece, buying), ShopShelves, Bones (what he can spend), Offer
 │  │  ├─ Stats/                   # Meters (energy, mood, bond), CareEffects (what changes them), CurrentStats + DogStats (what the Stats page shows), DebugStats, StatsPose, MeasuringPost
 │  │  ├─ Petting/                 # Stroking (the Pet button: a random kind, start → loops → end), CursorPetting + CursorRub (rubbing his head with the cursor), PetKind, PetClips
+│  │  ├─ Tricks/                  # KnownTricks (what he has learned), Teaching (for bones), Performing (does one when asked), TrickBoard (the Tricks page's buttons)
 │  │  ├─ Rest/                    # Resting (the Rest button's nap; lies down and sleeps by himself without input; tired breaks and the crash), Tiredness (starts them from his energy)
 │  │  ├─ Attention/               # ComingToYou (low mood: follows the cursor, looks at you), WalkToSpot (the trot cycles to a spot)
 │  │  ├─ BoneFetch/               # BoneTrip (runs off, comes back with a bone or a present, plays with it until you take it), BoneSpot
@@ -64,7 +65,7 @@ Ronda/
 │     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Figtree font
 │     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
 │     ├─ Views/                   # PetWindow, MenuWindow, BallWindow, SettingsWindow (.axaml + .cs)
-│     │  └─ MenuPages/            # the menu's pages: Interactives, Stats, Shop, Clothes, Sound, Behaviour, Skin; RowArrows: the ‹ › beside a row of tiles
+│     │  └─ MenuPages/            # the menu's pages: Interactives, Tricks, Stats, Shop, Clothes, Sound, Behaviour, Skin; RowArrows: the ‹ › beside a row of tiles
 │     ├─ Controls/                # SceneView: the menu's living background; DressedDogView: him in his clothes (each its own Render)
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # AssetFiles, SpriteLoader, SoundLoader

@@ -92,14 +92,16 @@ A selected tab is acc with on-coloured text and icon. Not selected: no fill, sof
 
 ### Interactives
 
+These four are its Care page; the Tricks page beside it: `docs/features/tricks.md`.
+
 | button | position | icon |
 |---|---|---|
-| Feed | 20, 302, 188, 150 | `icon_feed` |
-| Play ball | 220, 302, 188, 150 | `icon_play` |
-| Pet | 20, 464, 188, 150 | `icon_pet` |
-| Rest | 220, 464, 188, 150 | `icon_rest` |
+| Feed | 20, 346, 188, 128 | `icon_feed` |
+| Play ball | 220, 346, 188, 128 | `icon_play` |
+| Pet | 20, 486, 188, 128 | `icon_pet` |
+| Rest | 220, 486, 188, 128 | `icon_rest` |
 
-Inside every button: the icon (176 × 100) is centred, 10 px from the top. The label is 15 / 600, centred, in a 16 px high line, 18 px from the bottom. All four labels must be at the same height. Radius 16, soft. Hover: soft2. Pressed: moves 2 px down. While he does it: acc with on-coloured text.
+Inside every button: the icon (176 × 100) is centred, at the top. The label is 15 / 600, centred, 11 px from the bottom. All four labels must be at the same height. Radius 16, soft. Hover: soft2. Pressed: moves 2 px down. While he does it: acc with on-coloured text.
 
 ### Options
 Three page names at y 292, each 129.3 × 42: **Sound, Behaviour, Skin** (15 / 600, selected 15 / 700 with a 3 px acc line under it). Under all of them a 1 px line.

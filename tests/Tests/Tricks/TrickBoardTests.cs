@@ -1,0 +1,108 @@
+using Core.Animation;
+using Core.Pet;
+using Core.Tricks;
+
+namespace Tests.Tricks;
+
+public class TrickBoardTests
+{
+    [Theory]
+    [InlineData(3, TrickOffer.Teach, 0)]
+    [InlineData(2, TrickOffer.CantAfford, 1)]
+    public void OffersATrickHeCanPayFor(int bones, TrickOffer offer, int missing)
+    {
+        TrickScene scene = new(bones);
+
+        Assert.Equal(offer, scene.Board.OfferOf(Trick.Spin));
+        Assert.Equal(missing, scene.Board.MissingBonesFor(Trick.Spin));
+        Assert.Equal(offer == TrickOffer.Teach, scene.Board.CanPress(Trick.Spin));
+    }
+
+    [Fact]
+    public void LearnsThenGetsPraisedThenKnowsIt()
+    {
+        TrickScene scene = new(bones: 3);
+
+        scene.Board.Press(Trick.Spin);
+        Assert.Equal(TrickOffer.Learning, scene.Board.OfferOf(Trick.Spin));
+        Assert.False(scene.Board.CanPress(Trick.Spin));
+
+        scene.RunUntil(() => scene.Finished == 1);
+        Assert.Equal(TrickOffer.Praise, scene.Board.OfferOf(Trick.Spin));
+        Assert.False(scene.Board.CanPress(Trick.Spin));
+
+        int ticks = (int)(scene.Settings.TrickPraiseFor / scene.Settings.TickInterval);
+        scene.Run(ticks - 1);
+        Assert.Equal(TrickOffer.Praise, scene.Board.OfferOf(Trick.Spin));
+
+        scene.Run(4);
+        Assert.Equal(TrickOffer.Known, scene.Board.OfferOf(Trick.Spin));
+        Assert.True(scene.Board.CanPress(Trick.Spin));
+    }
+
+    [Fact]
+    public void AGrabEndsTheLearning()
+    {
+        TrickScene scene = new(bones: 3);
+        scene.Board.Press(Trick.Spin);
+
+        scene.Pet.Handle(PetEvent.DragStarted);
+
+        Assert.Equal(TrickOffer.Praise, scene.Board.OfferOf(Trick.Spin));
+    }
+
+    [Fact]
+    public void DoesAKnownTrickWithoutPraiseOrPay()
+    {
+        TrickScene scene = new(bones: 3, knows: Trick.GivePaw);
+
+        scene.Board.Press(Trick.GivePaw);
+        scene.RunUntil(() => scene.Finished == 1);
+
+        Assert.Equal([ClipNames.TrickPaw], scene.Tricks);
+        Assert.Equal(TrickOffer.Known, scene.Board.OfferOf(Trick.GivePaw));
+        Assert.Equal(3, scene.Bones.Count);
+    }
+
+    [Fact]
+    public void TeachesNothingNewWhileATrickIsGoingOn()
+    {
+        TrickScene scene = new(bones: 10, knows: Trick.GivePaw);
+
+        scene.Board.Press(Trick.GivePaw);
+        Assert.False(scene.Board.CanPress(Trick.Spin));
+
+        scene.RunUntil(() => scene.Finished == 1);
+        Assert.True(scene.Board.CanPress(Trick.Spin));
+    }
+
+    [Theory]
+    [InlineData(20, true)]
+    [InlineData(19, false)]
+    [InlineData(0, false)]
+    public void EveryButtonIsOffWhenHeIsTired(double energy, bool on)
+    {
+        TrickScene scene = new(bones: 10, knows: Trick.GivePaw);
+        scene.Meters.SetForDebugging(energy, mood: 100);
+
+        Assert.Equal(!on, scene.Board.IsTooTired);
+        Assert.Equal(on, scene.Board.CanPress(Trick.GivePaw));
+        Assert.Equal(on, scene.Board.CanPress(Trick.Spin));
+
+        scene.Board.Press(Trick.Spin);
+        Assert.Equal(on, scene.Known.Knows(Trick.Spin));
+    }
+
+    [Fact]
+    public void TellsWhenAButtonChanges()
+    {
+        TrickScene scene = new(bones: 3);
+        List<TrickOffer> shown = [];
+        scene.Board.Changed += () => shown.Add(scene.Board.OfferOf(Trick.Spin));
+
+        scene.Board.Press(Trick.Spin);
+        scene.RunUntil(() => scene.Board.OfferOf(Trick.Spin) == TrickOffer.Known);
+
+        Assert.Equal([TrickOffer.Learning, TrickOffer.Praise, TrickOffer.Known], shown.SkipWhile(offer => offer != TrickOffer.Learning).Distinct());
+    }
+}

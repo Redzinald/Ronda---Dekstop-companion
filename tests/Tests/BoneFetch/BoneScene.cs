@@ -17,6 +17,7 @@ using Core.Rest;
 using Core.Settings;
 using Core.Shop;
 using Core.Stats;
+using Core.Tricks;
 
 using Microsoft.Extensions.Time.Testing;
 
@@ -62,12 +63,19 @@ public class BoneScene
         Trip = new BoneTrip(Pet, Player, FetchScene.Clips, Turning, _scene.BoneSpot, GrabAndDrop, Menu, Hiding, _scene.Fetch, collecting, Presents, opening, _scene.Meters, Time, Settings, new Random(seed));
         Tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
+        KnownTricks known = new(Store);
+        Performing = new Performing(Pet, Player, FetchScene.Clips, known);
+        Teaching = new Teaching(known, Performing, Bones, Time, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround }));
         ComingToYou coming = new(Pet, Player, new WalkToSpot(FetchScene.Clips, Turning), _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, user, Settings);
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, Tiredness, coming, Hiding);
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, Teaching, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
+
+    public Performing Performing { get; }
+
+    public Teaching Teaching { get; }
 
     public FakeForegroundApp Foreground { get; } = new();
 

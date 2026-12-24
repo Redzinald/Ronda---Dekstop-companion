@@ -6,4 +6,5 @@ public enum Care
     Meal,
     Catch,
     Bone,
+    Trick,
 }

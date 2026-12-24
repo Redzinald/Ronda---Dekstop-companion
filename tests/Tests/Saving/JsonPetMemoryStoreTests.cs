@@ -4,6 +4,7 @@ using Core.Saving;
 using Core.Settings;
 using Core.Shop;
 using Core.Stats;
+using Core.Tricks;
 
 namespace Tests.Saving;
 
@@ -47,6 +48,9 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
               "bought": [
                 "Scarf"
               ],
+              "tricks": [
+                "RollOver"
+              ],
               "bones": 7,
               "nextPresentAt": null,
               "meters": {
@@ -71,6 +75,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
 
         Assert.Equal([new ClothesItem(ClothesPiece.Beanie, ClothesColour.Mustard)], memory.Wears);
         Assert.Equal([ClothesPiece.Scarf], memory.Bought);
+        Assert.Equal([Trick.RollOver], memory.Tricks);
         Assert.Equal(Care.Meal, memory.Meters?.LastCare);
         Assert.Equal(Saved.ReplaceLineEndings(), _folder.Read(PetFile).ReplaceLineEndings());
     }

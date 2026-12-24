@@ -98,6 +98,8 @@ public static class ClipNames
     public const string BoneGetUp = "bone_get_up";
     public const string BoneTaken = "bone_taken";
     public const string BoneTakenLying = "bone_taken_lying";
+    public const string TrickPaw = "trick_paw";
+    public const string TrickRoll = "trick_roll";
     public const string PuppyIdleLoop = "puppy_idle_loop";
     public const string PuppyTiredLoop = "puppy_tired_loop";
 }

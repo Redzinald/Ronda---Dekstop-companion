@@ -23,6 +23,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | lying | sleep (`Sleeping`; built 2026-12-23, `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
 | standing | fetching a bone (`FetchingBone`; `features/bone-fetch.md`) | bone_idea → start_run → run_loop off the screen, gone 1.5–3 s | none |
 | standing / lying | with the bone (`WithBone`; `features/bone-fetch.md`) | bone_trot_loop × 4–8 → bone_trot_stop → bone_hold_loop, then bone_toss, or bone_lie_down → bone_chew_loop / bone_play_loop × 3–6 → bone_get_up, over and over; the bone is in the strips. With a present (`features/presents.md`): carry_loop × 4–8 → carry_stop → ball_hold_loop, then offer_start → offer_loop × 2–5 → offer_wait_loop, over and over; the parcel is drawn over him | none |
+| standing (roll over: on his back) | doing a trick (`DoingTrick`; `features/tricks.md`) | trick_paw, happy_spin or trick_roll, once, where he stands | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
@@ -89,6 +90,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle (menu closed) | the cursor rubs his head | being petted | pet_cursor_start |
 | being petted | a loop ends, more loops due ("Pet" again, or still rubbed for the cursor kind) | being petted | the same kind's loop |
 | being petted | the end clip's last frame starts | idle | pet_end / pat_end / belly_end / pet_cursor_end (each ends on the idle rest frame) |
+| idle | asked for a trick he knows, or just taught one | doing a trick | trick_paw, happy_spin or trick_roll; look_back first if he's looking at you |
+| doing a trick | the clip's last frame starts | idle | the same clip (ends on the idle rest frame) |
 | happy | 1.5 s | idle | bow_up |
 | idle | "Feed" in the menu | eating, where he stands | bowl_lands |
 | eating | bowl licked | pushing the bowl (ignores touch) | push_loop |
@@ -113,6 +116,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | done (2026-12-23) |
 | bone_idea (24), bone_trot_loop (6, loop), bone_trot_stop (6), bone_toss (62), bone_lie_down (30), bone_play_loop (84, loop), bone_get_up (9), bone_taken (28), bone_taken_lying (34), all 16 fps; bone_hold_loop (12, loop), bone_chew_loop (32, loop), 8 fps | idle → fetching a bone → with the bone → idle | done (2026-12-24) |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
+| trick_paw (40), happy_spin (33), trick_roll (28), all 16 fps | idle → doing a trick → idle | done (2026-12-24) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
 | bowl_lands, eat_start / lick_bowl, push_loop, push_end | idle → eating → idle (`features/feeding.md`) | done (2026-12-19) |
 | pick_up / regrab / fall_start / land | any → dragged → falling → idle | done (v0.7) |

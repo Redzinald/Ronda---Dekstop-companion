@@ -24,6 +24,7 @@ All go from 0 to 100.
 | hidden by a fullscreen app | none | |
 | a ball he catches | -5 | `EnergyFromCare` |
 | a finished meal | +10 | `EnergyFromCare` |
+| a finished trick | -50 (for now) | `EnergyFromCare` |
 | a bone trip, as he sets out | -0.5 | `EnergyPerBoneTrip` |
 
 - Lying awake counts as awake.
@@ -35,7 +36,7 @@ All go from 0 to 100.
 ### Mood
 
 - Drops 100 in **8 h** (`MoodEmptyAfter`), always: also asleep, hidden or with the app closed.
-- `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**.
+- `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**, a finished trick **+20**.
 
 - **Below 20** (`MoodLowBelow`) he comes to you and fetches no bones: `coming-to-you.md`.
 
@@ -45,14 +46,14 @@ All go from 0 to 100.
 
 ### Bond
 
-- **+0.5** for each petting, meal, catch and bone taken (`BondPerCare`), at most **7.5** a day (`BondMostPerDay`).
+- **+0.5** for each petting, meal, catch, bone taken and trick (`BondPerCare`), at most **7.5** a day (`BondMostPerDay`).
 - A calendar day with none of these: the first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. A day counts as missed once it's over.
 - **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. From 50 he brings presents: `presents.md`.
 
 ### What counts as finished
 
 - **Petting:** its end clip has played. **Meal:** the last bite, where the 6 h start too. A grab before that: it doesn't count.
-- **Catch:** the ball is in his mouth. **Bone:** your click takes it.
+- **Catch:** the ball is in his mouth. **Bone:** your click takes it. **Trick:** its clip has played (`tricks.md`).
 
 ## The page
 
@@ -63,7 +64,7 @@ All go from 0 to 100.
 |---|---|---|---|
 | Food | "Hungry at 18:40" | same | same; "Hungry since 12:10" once it's empty, "Hungry" if he has never eaten |
 | Energy | "Ready to play" | "Getting tired" | "Needs a nap"; "Asleep until 14:32" while he sleeps off a crash (rounded up to the minute) |
-| Mood | what last cheered him up: "Petted at 14:20", "Played at", "Fed at" or "Bone taken at"; "Happy to be here" before the first one | "Wants attention" | "Misses you" |
+| Mood | what last cheered him up: "Petted at 14:20", "Played at", "Fed at", "Bone taken at" or "Did a trick at"; "Happy to be here" before the first one | "Wants attention" | "Misses you" |
 | Bond | "Day 8 together", counted from the day he came | same | same |
 
 - The energy sign in the scene shows the same energy.
@@ -75,7 +76,7 @@ All go from 0 to 100.
 - More than **1 min** since the last step (`MetersAwayAfter`) counts as the app being closed. Why: the PC was asleep.
 - Saved in `pet.json` (`PetMemory.Meters`, a `MeterMemory`) every **1 min** (`MetersSaveEvery`), after each care and when the app closes. `MeterTicker` also tries failed saves again (`docs/tech-decisions.md`, Saving safely).
 - Bond is saved as it was at the last care, with that day; the missed days are taken off when it's read. Why: nothing has to run at midnight.
-- `CareEffects` listens to `Stroking.Finished`, `Feeding.Finished`, `Fetch.Caught`, `BoneTrip.Taken` and `BoneTrip.SetOut`.
+- `CareEffects` listens to `Stroking.Finished`, `Feeding.Finished`, `Fetch.Caught`, `BoneTrip.Taken`, `BoneTrip.SetOut` and `Performing.Finished`.
 - `CurrentStats` puts together `DogStats`, everything the page shows. The page reads only this.
 - A PC clock set back changes nothing.
 - `StatsPose` picks his clip, `MeasuringPost` places the arm and the dates.

@@ -22,4 +22,6 @@ public enum PetEvent
     BoneTripStarted,
     BoneFound,
     BoneDone,
+    TrickStarted,
+    TrickDone,
 }

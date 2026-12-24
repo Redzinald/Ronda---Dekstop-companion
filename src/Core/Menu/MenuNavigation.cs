@@ -4,10 +4,16 @@ public class MenuNavigation
 {
     public MenuNavigation(PetMenu menu)
     {
-        menu.Opened += () => Show(MenuTab.Interactives);
+        menu.Opened += () =>
+        {
+            Show(MenuTab.Interactives);
+            Show(InteractivesPage.Care);
+        };
     }
 
     public MenuTab Tab { get; private set; } = MenuTab.Interactives;
+
+    public InteractivesPage InteractivesPage { get; private set; } = InteractivesPage.Care;
 
     public OptionsPage OptionsPage { get; private set; } = OptionsPage.Sound;
 
@@ -18,6 +24,15 @@ public class MenuNavigation
         if (tab != Tab)
         {
             Tab = tab;
+            Changed?.Invoke();
+        }
+    }
+
+    public void Show(InteractivesPage page)
+    {
+        if (page != InteractivesPage)
+        {
+            InteractivesPage = page;
             Changed?.Invoke();
         }
     }

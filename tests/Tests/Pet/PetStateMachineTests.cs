@@ -236,6 +236,19 @@ public class PetStateMachineTests
     }
 
     [Fact]
+    public void DoesATrickFromIdleAndStandsIdleWhenItIsDone()
+    {
+        Handle(PetEvent.TrickStarted);
+        Assert.Equal(PetState.DoingTrick, _pet.State);
+
+        Handle(PetEvent.WanderDue, PetEvent.FoodServed, PetEvent.PettingStarted, PetEvent.RestStarted, PetEvent.ChaseStarted);
+        Assert.Equal(PetState.DoingTrick, _pet.State);
+
+        Handle(PetEvent.TrickDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
     public void GetsUpWithoutHavingSlept()
     {
         Handle(PetEvent.RestStarted, PetEvent.RestDone);

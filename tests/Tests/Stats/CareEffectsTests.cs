@@ -11,6 +11,7 @@ using Core.Presents;
 using Core.Settings;
 using Core.Shop;
 using Core.Stats;
+using Core.Tricks;
 
 using Tests.Hiding;
 using Tests.Menu.Scene;
@@ -27,6 +28,7 @@ public class CareEffectsTests
     private readonly Stroking _stroking;
     private readonly Core.Feeding.Feeding _feeding;
     private readonly BoneTrip _boneTrip;
+    private readonly Performing _performing;
     private readonly Meters _meters;
     private Coordinates _position = new(500, FetchScene.StandingTop);
 
@@ -45,7 +47,10 @@ public class CareEffectsTests
         _feeding = new Core.Feeding.Feeding(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, hunger, settings);
         _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, presents, opening, _scene.Meters, _scene.Time, settings, new Random(1));
         _meters = new Meters(store, hunger, _scene.Pet, _idle, hiding, _scene.Time, settings);
-        _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip);
+        KnownTricks known = new(store);
+        known.Learn(Trick.GivePaw);
+        _performing = new Performing(_scene.Pet, _scene.Player, FetchScene.Clips, known);
+        _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip, _performing);
         _scene.Time.Advance(settings.PcInUseWithin);
         _meters.SetForDebugging(energy: 50, mood: 20);
     }
@@ -73,6 +78,34 @@ public class CareEffectsTests
         Run(200);
 
         Assert.Null(_meters.LastCare);
+    }
+
+    [Fact]
+    public void ATrickCheersHimUpAndTakesHalfHisEnergyOnceItIsFinished()
+    {
+        _meters.SetForDebugging(energy: 80, mood: 40);
+        _performing.Request(Trick.GivePaw);
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.TrickPaw);
+        Assert.Null(_meters.LastCare);
+
+        RunUntil(() => _scene.Pet.State == PetState.Idle);
+
+        Assert.Equal(Care.Trick, _meters.LastCare);
+        Assert.Equal(30, _meters.Energy, 6);
+        Assert.InRange(_meters.Mood, 59, 60);
+    }
+
+    [Fact]
+    public void ATrickCutShortByAGrabDoesNotCount()
+    {
+        _performing.Request(Trick.GivePaw);
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.TrickPaw);
+
+        _scene.Pet.Handle(PetEvent.DragStarted);
+        Run(200);
+
+        Assert.Null(_meters.LastCare);
+        Assert.Equal(50, _meters.Energy, 6);
     }
 
     [Fact]
@@ -138,6 +171,7 @@ public class CareEffectsTests
             {
                 _position = _feeding.Step(_position, FetchScene.WorkArea, FetchScene.Window);
                 _stroking.Step();
+                _performing.Step();
                 _position = _boneTrip.Step(_position, FetchScene.WorkArea, [FetchScene.WorkArea], FetchScene.Window);
             }
         }

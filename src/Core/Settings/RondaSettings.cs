@@ -4,6 +4,7 @@ using Core.Energy;
 using Core.Menu.Scene;
 using Core.Petting;
 using Core.Stats;
+using Core.Tricks;
 using Core.Wander;
 
 namespace Core.Settings;
@@ -91,6 +92,7 @@ public record RondaSettings
     {
         [Care.Catch] = -5,
         [Care.Meal] = 10,
+        [Care.Trick] = -50,
     };
 
     public IReadOnlyDictionary<Care, double> FoodUsedByCare { get; init; } = new Dictionary<Care, double>
@@ -108,6 +110,7 @@ public record RondaSettings
         [Care.Meal] = 30,
         [Care.Catch] = 10,
         [Care.Bone] = 3,
+        [Care.Trick] = 20,
     };
 
     public double DropsFasterWhenHungry { get; init; } = 1.5;
@@ -257,6 +260,15 @@ public record RondaSettings
     public TimeSpan RubWithin { get; init; } = TimeSpan.FromSeconds(1.2);
 
     public TimeSpan RubKeepsPettingFor { get; init; } = TimeSpan.FromSeconds(0.8);
+
+    public IReadOnlyDictionary<Trick, int> TrickPrices { get; init; } = new Dictionary<Trick, int>
+    {
+        [Trick.GivePaw] = 2,
+        [Trick.Spin] = 3,
+        [Trick.RollOver] = 5,
+    };
+
+    public TimeSpan TrickPraiseFor { get; init; } = TimeSpan.FromSeconds(1.6);
 
     public TimeSpan BoredAfter { get; init; } = TimeSpan.FromMinutes(3);
 

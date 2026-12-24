@@ -69,6 +69,11 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Rubbing the cursor back and forth over his head pets him too (`pet_cursor_` clips, no hand drawn); he goes on while you rub (`CursorPetting`, `CursorRub`, `App/Services/PettingWatcher`).
 - Hearts, hm and sigh cues; a grab stops any kind; if he's busy, a menu Pet waits until he's idle.
 
+## Tricks (2026-12-24, `Core/Tricks/`)
+
+- Give paw, Spin and Roll over: taught for bones, saved in `pet.json`, done once he's idle; a finished one changes his meters.
+- The Tricks page, beside Care on the Interactives tab: teach him a trick, then ask for it (`TrickBoard`, `TricksPage`).
+
 ## Rest and sleep (2026-12-23, `Core/Rest/`)
 
 - "Rest" in the menu: he sniffs, turns round twice, lies down, dozes off after 1 min and naps for 10 min.

@@ -108,16 +108,15 @@
         </Style>
         <Style Selector="Button.tile">
             <Setter Property="Width" Value="188" />
-            <Setter Property="Height" Value="150" />
+            <Setter Property="Height" Value="128" />
         </Style>
         <Style Selector="Button.tile > Panel > Image">
             <Setter Property="Width" Value="176" />
             <Setter Property="Height" Value="100" />
-            <Setter Property="Margin" Value="0,10,0,0" />
             <Setter Property="VerticalAlignment" Value="Top" />
         </Style>
         <Style Selector="Button.tile > Panel > TextBlock">
-            <Setter Property="Margin" Value="0,0,0,17" />
+            <Setter Property="Margin" Value="0,0,0,11" />
             <Setter Property="VerticalAlignment" Value="Bottom" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>

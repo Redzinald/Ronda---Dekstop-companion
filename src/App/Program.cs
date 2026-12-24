@@ -7,6 +7,7 @@ using App.ViewModels;
 using App.ViewModels.Clothes;
 using App.ViewModels.Shop;
 using App.ViewModels.Stats;
+using App.ViewModels.Tricks;
 using App.Views;
 
 using Core.Animation;
@@ -33,6 +34,7 @@ using Core.Shop;
 using Core.Sound;
 using Core.Startup;
 using Core.Stats;
+using Core.Tricks;
 using Core.Wander;
 
 using Platform.Windows;
@@ -116,6 +118,10 @@ sealed class Program
         services.AddSingleton<Stroking>();
         services.AddSingleton<CursorPetting>();
         services.AddSingleton<PettingWatcher>();
+        services.AddSingleton<KnownTricks>();
+        services.AddSingleton<Performing>();
+        services.AddSingleton<Teaching>();
+        services.AddSingleton<TrickBoard>();
         services.AddSingleton<Resting>();
         services.AddSingleton<Tiredness>();
         services.AddSingleton<WalkToSpot>();
@@ -156,6 +162,8 @@ sealed class Program
         services.AddSingleton<BoneWindow>();
         services.AddSingleton<ClothesCollectWindow>();
         services.AddSingleton<MenuIcons>();
+        services.AddSingleton<TrickPhotos>();
+        services.AddSingleton<TricksViewModel>();
         services.AddSingleton<InteractivesViewModel>();
         services.AddSingleton<MenuViewModel>();
         services.AddSingleton<MenuWindow>();

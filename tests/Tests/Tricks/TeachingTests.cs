@@ -1,0 +1,81 @@
+using Core.Animation;
+using Core.Pet;
+using Core.Tricks;
+
+namespace Tests.Tricks;
+
+public class TeachingTests
+{
+    [Theory]
+    [InlineData(Trick.GivePaw, 2)]
+    [InlineData(Trick.Spin, 3)]
+    [InlineData(Trick.RollOver, 5)]
+    public void SpendsTheBonesAndSavesTheTrickAtOnce(Trick trick, int price)
+    {
+        TrickScene scene = new(bones: 10);
+
+        Assert.True(scene.Teaching.TryTeach(trick));
+
+        Assert.Equal(10 - price, scene.Store.Saved.Bones);
+        Assert.Equal([trick], scene.Store.Saved.Tricks);
+        Assert.True(new KnownTricks(scene.Store).Knows(trick));
+    }
+
+    [Fact]
+    public void ExactlyEnoughBonesTeachItAndOneTooFewDoNot()
+    {
+        TrickScene enough = new(bones: 5);
+        TrickScene oneTooFew = new(bones: 4);
+
+        Assert.True(enough.Teaching.TryTeach(Trick.RollOver));
+        Assert.False(oneTooFew.Teaching.TryTeach(Trick.RollOver));
+
+        Assert.Equal(0, enough.Bones.Count);
+        Assert.Equal(4, oneTooFew.Bones.Count);
+        Assert.False(oneTooFew.Known.Knows(Trick.RollOver));
+    }
+
+    [Fact]
+    public void DoesTheNewTrickAtOnce()
+    {
+        TrickScene scene = new(bones: 10);
+
+        _ = scene.Teaching.TryTeach(Trick.RollOver);
+        scene.RunUntil(() => scene.Finished == 1);
+
+        Assert.Equal([ClipNames.TrickRoll], scene.Tricks);
+    }
+
+    [Fact]
+    public void KeepsTheTrickWhenAGrabCutsItShort()
+    {
+        TrickScene scene = new(bones: 10);
+        _ = scene.Teaching.TryTeach(Trick.Spin);
+
+        scene.Pet.Handle(PetEvent.DragStarted);
+
+        Assert.True(scene.Known.Knows(Trick.Spin));
+    }
+
+    [Fact]
+    public void TakesNoBonesForATrickHeKnows()
+    {
+        TrickScene scene = new(bones: 10, knows: Trick.Spin);
+
+        Assert.False(scene.Teaching.TryTeach(Trick.Spin));
+
+        Assert.Equal(10, scene.Bones.Count);
+    }
+
+    [Fact]
+    public void TakesNoBonesWhileAnotherTrickIsGoingOn()
+    {
+        TrickScene scene = new(bones: 10, knows: Trick.Spin);
+        scene.Performing.Request(Trick.Spin);
+
+        Assert.False(scene.Teaching.TryTeach(Trick.GivePaw));
+
+        Assert.Equal(10, scene.Bones.Count);
+        Assert.False(scene.Known.Knows(Trick.GivePaw));
+    }
+}

@@ -636,6 +636,23 @@
         "frame": 2,
         "sound": "ear_flick"
       }
+    ],
+    "trick_paw": [
+      {
+        "frame": 5,
+        "sound": "hm",
+        "chance": 0.5
+      }
+    ],
+    "trick_roll": [
+      {
+        "frame": 9,
+        "sound": "land"
+      },
+      {
+        "frame": 24,
+        "sound": "ear_flap"
+      }
     ]
   },
   "stateEvents": {
