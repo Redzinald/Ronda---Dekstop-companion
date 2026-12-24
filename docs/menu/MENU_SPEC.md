@@ -272,7 +272,7 @@ The falling star positions are before rounding to whole pixels.
 | Gaming bark | on, 2 h | barks when you have been gaming longer than this, 1 to 8 h |
 | Start with Windows | on | Run key in the registry for the current user |
 
-- Save every change at once to `%APPDATA%\Ronda\settings.json`. A missing or broken file means defaults, never a crash.
+- Save every change at once to `%APPDATA%\Ronda\settings.json`. A missing or broken file means the save before it, or the defaults, never a crash.
 - If the app already has settings, use that code instead of making a second one.
 - The play button plays one random bark at the current volume. If the app can't play sounds yet, disable that button and say so. Ask the user before adding an audio library.
 - If a setting needs something the app can't do yet (finding calls or games), save it and list it as "not connected yet". Don't fake it.

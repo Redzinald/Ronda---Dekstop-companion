@@ -19,4 +19,8 @@ public class FakePetMemoryStore(PetMemory? saved = null) : IPetMemoryStore
         Saved = memory;
         Saves++;
     }
+
+    public void SaveUnsaved()
+    {
+    }
 }

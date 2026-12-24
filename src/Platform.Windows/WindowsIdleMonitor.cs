@@ -16,7 +16,7 @@ public class WindowsIdleMonitor : IIdleMonitor
                 return TimeSpan.Zero;
             }
 
-            uint idle = unchecked((uint)Environment.TickCount - info.TickCount);
+            uint idle = unchecked(NativeMethods.GetTickCount() - info.TickCount);
             return TimeSpan.FromMilliseconds(idle);
         }
     }

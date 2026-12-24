@@ -67,7 +67,7 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 - `Meters` holds energy, mood and bond. `MeterTicker` calls `Meters.Step` every **1 s** (`MetersCheckInterval`); each step counts the time since the one before.
 - More than **1 min** since the last step (`MetersAwayAfter`) counts as the app being closed. Why: the PC was asleep.
-- Saved in `pet.json` (`PetMemory.Meters`, a `MeterMemory`) every **1 min** (`MetersSaveEvery`), after each care and when the app closes.
+- Saved in `pet.json` (`PetMemory.Meters`, a `MeterMemory`) every **1 min** (`MetersSaveEvery`), after each care and when the app closes. `MeterTicker` also tries failed saves again (`docs/tech-decisions.md`, Saving safely).
 - Bond is saved as it was at the last care, with that day; the missed days are taken off when it's read. Why: nothing has to run at midnight.
 - `CareEffects` listens to `Stroking.Finished`, `Feeding.Finished`, `Fetch.Caught`, `BoneTrip.Taken` and `BoneTrip.SetOut`.
 - `CurrentStats` puts together `DogStats`, everything the page shows. The page reads only this.

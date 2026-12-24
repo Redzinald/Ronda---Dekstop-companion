@@ -89,6 +89,11 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - A browser or other app in F11 with nothing playing doesn't count, nor does a game behind Chrome or VS Code. A paused video brings him back after 5 s.
 - On another monitor he stays (quiet with Quiet in fullscreen games). Neither he nor the ball goes onto that monitor by itself.
 
+## Saving and starting (`Core/Saving/`, `Core/Startup/`)
+
+- `settings.json` and `pet.json` survive a crash, a locked file and a full disk; an unreadable one is kept aside and he goes on from the save before it (2026-12-24, `SavedFile`).
+- Only one Ronda runs at a time; a second start exits by itself (2026-12-24, `RunningCopy`).
+
 ## Not used yet
 
 - `bone_trot_start`: he comes in already trotting.

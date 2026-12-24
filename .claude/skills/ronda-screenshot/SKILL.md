@@ -25,11 +25,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/ronda-screens
 The user's own Ronda usually runs from `src/App/bin` (locked, and the old build), so a change needs its own copy:
 
 1. Build Debug to a temp folder: `dotnet build src/App -p:OutDir=<scratchpad>/appbuild/`. Always Debug: a Release build writes itself into Windows startup (the Run key) on every start.
-2. Tell the user a second Ronda is about to appear, then start it and keep its id: `$p = Start-Process <scratchpad>/appbuild/Ronda.exe -PassThru; $p.Id`. He appears on the main monitor, mid-screen.
+2. Tell the user a second Ronda is about to appear, then start it with `--second-copy` and keep its id: `$p = Start-Process <scratchpad>/appbuild/Ronda.exe -ArgumentList '--second-copy' -PassThru; $p.Id`. Without that switch it exits at once, because only one Ronda may run. He appears on the main monitor, mid-screen.
 3. Shoot with `-ProcessId <id>`.
 4. Stop only that one: `Stop-Process -Id <id>`. Never stop the user's Ronda.
 
-The test build shares `%APPDATA%\Ronda` (`settings.json`, `pet.json`) with the user's Ronda: feeding him starts the 6 h wait for the real one too, and a changed setting changes theirs. Don't do either without telling the user.
+With `--second-copy` the test build starts from the user's `%APPDATA%\Ronda` (`settings.json`, `pet.json`) but never writes it: feeding, buying and changed settings are gone when it closes. The exception is the "Start with Windows" switch, which writes the real Run key: don't flip it. Never start a test build without the switch, even when the user's Ronda is closed: it would save over their files.
 
 ## Limits
 

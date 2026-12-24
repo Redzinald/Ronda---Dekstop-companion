@@ -42,6 +42,9 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetLastInputInfo(ref NativeLastInputInfo info);
 
+    [DllImport("kernel32.dll")]
+    internal static extern uint GetTickCount();
+
     [DllImport("kernel32.dll", EntryPoint = "CreateWaitableTimerExW")]
     internal static extern nint CreateWaitableTimerEx(nint attributes, nint name, uint flags, uint access);
 

@@ -7,4 +7,6 @@ public interface IPetMemoryStore
     PetMemory Load();
 
     void Save(PetMemory memory);
+
+    void SaveUnsaved();
 }

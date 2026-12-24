@@ -119,6 +119,8 @@ public record RondaSettings
 
     public TimeSpan MetersAwayAfter { get; init; } = TimeSpan.FromMinutes(1);
 
+    public TimeSpan SaveFileWaitAtStart { get; init; } = TimeSpan.FromSeconds(5);
+
     public int DaysToGrow { get; init; }
 
     public int MoodLowBelow { get; init; } = 20;

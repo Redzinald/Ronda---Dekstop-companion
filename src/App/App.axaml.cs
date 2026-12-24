@@ -10,6 +10,7 @@ using App.ViewModels;
 using App.Views;
 
 using Core.BoneFetch;
+using Core.Interfaces;
 using Core.Menu;
 using Core.Settings;
 using Core.Stats;
@@ -38,7 +39,11 @@ public partial class App(IServiceProvider services) : Application
             _ = services.GetRequiredService<LookAtYou>();
             _ = services.GetRequiredService<CareEffects>();
             services.GetRequiredService<MeterTicker>().Start();
-            desktop.Exit += (_, _) => services.GetRequiredService<Meters>().Save();
+            desktop.Exit += (_, _) =>
+            {
+                services.GetRequiredService<Meters>().Save();
+                services.GetRequiredService<ISettingsStore>().SaveUnsaved();
+            };
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
             services.GetRequiredService<BallWindow>().RenderOnceOffScreen();

@@ -19,4 +19,8 @@ public class FakeSettingsStore(UserSettings? saved = null) : ISettingsStore
         Saved = settings;
         Saves++;
     }
+
+    public void SaveUnsaved()
+    {
+    }
 }

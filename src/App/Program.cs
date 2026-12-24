@@ -27,9 +27,11 @@ using Core.Petting;
 using Core.Play;
 using Core.Presents;
 using Core.Rest;
+using Core.Saving;
 using Core.Settings;
 using Core.Shop;
 using Core.Sound;
+using Core.Startup;
 using Core.Stats;
 using Core.Wander;
 
@@ -40,11 +42,19 @@ namespace App;
 sealed class Program
 {
     [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    public static void Main(string[] args)
+    {
+        using RunningCopy copy = new("Ronda is running", args);
+        if (copy.MayStart)
+        {
+            _ = Build(copy.MaySave).StartWithClassicDesktopLifetime(args);
+        }
+    }
 
-    public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure(() => new App(CreateServices()))
+    public static AppBuilder BuildAvaloniaApp() => Build(maySave: false);
+
+    private static AppBuilder Build(bool maySave)
+        => AppBuilder.Configure(() => new App(CreateServices(maySave)))
             .UsePlatformDetect()
 #if DEBUG
             .WithDeveloperTools()
@@ -52,13 +62,15 @@ sealed class Program
             .WithInterFont()
             .LogToTrace();
 
-    private static ServiceProvider CreateServices()
+    private static ServiceProvider CreateServices(bool maySave)
     {
+        string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         ServiceCollection services = new();
 
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(Random.Shared);
         services.AddSingleton<RondaSettings>();
+        services.AddSingleton(new SaveFolder(Path.Combine(appData, "Ronda"), IsReadOnly: !maySave));
         services.AddSingleton<ISettingsStore, JsonSettingsStore>();
         services.AddSingleton<IPetMemoryStore, JsonPetMemoryStore>();
         services.AddSingleton<CurrentUserSettings>();

@@ -56,4 +56,4 @@ The menu's Rest button, lying down and falling asleep by himself when nobody use
 - `Tiredness` starts the crash. Its `Step` runs after `BoneTrip` and before `Wandering`. Why: landing with a bone he is idle for one frame, and the bone goes first.
 - The frame ticker starts with the first drop, not before. Why: a crash saved from last time would make him lie down in mid-air.
 - "Any input" is `IIdleMonitor.IdleFor` dropping below `BoredAfter`: it only grows without input, so nothing has to be remembered.
-- `WindowsIdleMonitor` reads `GetLastInputInfo`. A game controller doesn't count as input there.
+- `WindowsIdleMonitor` reads `GetLastInputInfo` and compares it with Windows' own `GetTickCount`. Why not `Environment.TickCount`: since .NET 11 it leaves out the time the PC slept. A game controller doesn't count as input there.
