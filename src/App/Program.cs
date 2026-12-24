@@ -10,6 +10,7 @@ using App.ViewModels.Stats;
 using App.Views;
 
 using Core.Animation;
+using Core.Attention;
 using Core.BoneCollect;
 using Core.BoneFetch;
 using Core.Clothes;
@@ -102,6 +103,8 @@ sealed class Program
         services.AddSingleton<PettingWatcher>();
         services.AddSingleton<Resting>();
         services.AddSingleton<Tiredness>();
+        services.AddSingleton<WalkToSpot>();
+        services.AddSingleton<ComingToYou>();
         services.AddSingleton<Ball>();
         services.AddSingleton<BallPlay>();
         services.AddSingleton<CatchPlanner>();

@@ -48,6 +48,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | from | event | to | clip |
 |---|---|---|---|
 | idle | wander timer, or a target (bowl, ball) | walk | start_walk |
+| idle (menu closed), mood below 20 | the cursor is not above him (`features/coming-to-you.md`) | walk, until he is under the cursor | start_walk |
+| idle, came to you | under the cursor, or at the edge nearest to it | idle, looking at you until the cursor moves away or his mood is 20 | look_turn → look_loop → look_back |
 | walk | arrived / stopped | idle | stop_walk |
 | walk | reached an edge with a monitor beyond | idle, on the next monitor | stop_walk → jump_forward |
 | walk | reached the ball | ball_carry | stop_walk → pick_up_ball |

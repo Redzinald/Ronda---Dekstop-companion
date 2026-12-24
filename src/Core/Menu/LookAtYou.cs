@@ -29,7 +29,7 @@ public class LookAtYou
         };
     }
 
-    private void TurnToYou()
+    public void TurnToYou()
     {
         if (_pet.State != PetState.Idle || _looking)
         {
@@ -47,7 +47,7 @@ public class LookAtYou
         }
     }
 
-    private void TurnBack()
+    public void TurnBack()
     {
         if (!_looking)
         {

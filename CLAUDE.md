@@ -23,6 +23,7 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `shop.md`: the Shop page, bones, prices, buying (`Core/Shop`)
   - `stats.md`: energy, mood and bond, and the Stats page (`Core/Stats`)
   - `petting.md`: the Pet button's random kinds (strokes, pats, belly rub) and rubbing his head with the cursor (`Core/Petting`)
+  - `coming-to-you.md`: low mood: he follows your cursor and looks at you (`Core/Attention`)
   - `rest.md`: the Rest button's nap, lying down and sleeping when nobody uses the PC (`Core/Rest`)
   - `bone-fetch.md`: he fetches a bone and plays with it until you take it (`Core/BoneFetch`)
   - `bone-collect.md`: taking the bone, its flight and "Bone collected!" (`Core/BoneCollect`)

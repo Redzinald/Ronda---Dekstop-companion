@@ -31,6 +31,8 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 - Drops 100 in **8 h** (`MoodEmptyAfter`), always: also asleep, hidden or with the app closed.
 - `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**.
 
+- **Below 20** (`MoodLowBelow`) he comes to you and fetches no bones: `coming-to-you.md`.
+
 ### Hungry
 
 - Energy and mood go down **1.5x** as fast (`DropsFasterWhenHungry`) from 6 h after his last meal. If he gets hungry while the app is closed, only the time after that counts as hungry. Energy he gains is the same.
@@ -75,6 +77,6 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 ## Not yet
 
-- What low mood and a high bond do: coming to you, more bones and presents.
+- What a high bond does: more bones and presents.
 - The debug key's bond 60 should also make a present due.
 - Growing up.

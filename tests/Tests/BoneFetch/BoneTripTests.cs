@@ -465,4 +465,18 @@ public class BoneTripTests
 
         Assert.Equal([ClipNames.BoneTaken, ClipNames.LieDown, ClipNames.DozeOff], scene.Started.TakeLast(3));
     }
+
+    [Fact]
+    public void StaysHomeWhileHisMoodIsLow()
+    {
+        BoneScene scene = new();
+        scene.Meters.SetForDebugging(energy: 100, mood: 19);
+        scene.Run(scene.Settings.BoneEveryMin + TimeSpan.FromMinutes(1));
+        Assert.DoesNotContain(ClipNames.BoneIdea, scene.Started);
+
+        scene.Meters.SetForDebugging(energy: 100, mood: 20);
+        scene.Run(TimeSpan.FromSeconds(5));
+
+        Assert.Contains(ClipNames.BoneIdea, scene.Started);
+    }
 }

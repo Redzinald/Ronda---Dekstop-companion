@@ -38,7 +38,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - The page: him on the measuring post, the day he came, and the Food, Energy, Mood and Bond meters. He is always grown for now; the puppy is kept but hidden.
 - Real energy, mood and bond (2026-12-24, `Meters`), saved in `pet.json`; they also change while the app is closed. Debug builds: S sets the next state.
-- What low energy does: Rest and sleep, below. Not yet: what low mood and a high bond do (coming to you, presents), and growing up.
+- What low energy does: Rest and sleep, below. Below 20 mood he fetches no bones, and follows your cursor all the time, looking at you when he is under it (2026-12-24, `Core/Attention/`). Not yet: what a high bond does (presents), and growing up.
 
 ## Feed (2026-12-19, `Core/Feeding/`)
 

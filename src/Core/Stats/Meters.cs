@@ -47,6 +47,8 @@ public class Meters
 
     public double Mood => _memory.Mood;
 
+    public bool IsSad => Mood < _settings.MoodLowBelow;
+
     public double Bond => Limit(_memory.BondWhenLastCaredFor - BondLost());
 
     public DateOnly CameOn => _memory.CameOn;

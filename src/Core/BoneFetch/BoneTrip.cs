@@ -86,14 +86,16 @@ public class BoneTrip
     private bool IsFree => !_menu.IsOpen
         && !_hiding.IsHidden
         && !_fetch.WantsBall
-        && !_meters.IsTired
+        && IsUpForATrip
         && _player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink;
+
+    private bool IsUpForATrip => !_meters.IsTired && !_meters.IsSad;
 
     private bool IsTrotting => _player.CurrentClip is ClipNames.BoneTrotLoop or ClipNames.BoneTrotStop;
 
     public void SendNow()
     {
-        if (_tripIsOn || _hasBone || _meters.IsTired)
+        if (_tripIsOn || _hasBone || !IsUpForATrip)
         {
             return;
         }

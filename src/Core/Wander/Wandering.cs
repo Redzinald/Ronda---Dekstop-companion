@@ -103,6 +103,19 @@ public class Wandering
         }
     }
 
+    public void WalkAlong(WalkPlan plan, Coordinates position, SpaceWithoutTaskbar workArea)
+    {
+        if (_pet.State == PetState.Idle)
+        {
+            SetOff(plan, position, workArea);
+        }
+    }
+
+    public void RestartWait()
+    {
+        _waitingSince = _time.GetTimestamp();
+    }
+
     private void SetOff(WalkPlan? plan, Coordinates position, SpaceWithoutTaskbar workArea)
     {
         if (plan is null)
@@ -191,7 +204,7 @@ public class Wandering
 
     private void WaitForNextWalk()
     {
-        _waitingSince = _time.GetTimestamp();
+        RestartWait();
         _waitShare = _random.NextDouble();
     }
 }

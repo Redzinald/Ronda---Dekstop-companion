@@ -6,6 +6,7 @@ using App.Extensions;
 using App.Services;
 
 using Core.Animation;
+using Core.Attention;
 using Core.BoneFetch;
 using Core.Clothes;
 using Core.DragAndDrop;
@@ -40,6 +41,7 @@ public partial class PetWindow : Window
     private readonly BallPutAway _ballPutAway;
     private readonly BoneTrip _boneTrip;
     private readonly Tiredness _tiredness;
+    private readonly ComingToYou _comingToYou;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
@@ -52,7 +54,7 @@ public partial class PetWindow : Window
     private double _shift;
     private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, BoneTrip boneTrip, Tiredness tiredness, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, BoneTrip boneTrip, Tiredness tiredness, ComingToYou comingToYou, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -67,6 +69,7 @@ public partial class PetWindow : Window
         _ballPutAway = ballPutAway;
         _boneTrip = boneTrip;
         _tiredness = tiredness;
+        _comingToYou = comingToYou;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
@@ -137,7 +140,9 @@ public partial class PetWindow : Window
             _ballPutAway.Step();
             dog = _boneTrip.Step(dog, workArea, everyWorkArea, DogDimensions);
             _tiredness.Step();
-            MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
+            dog = _wandering.Step(dog, workArea, workAreas, DogDimensions);
+            _comingToYou.Step(dog, workArea, DogDimensions);
+            MoveDogTo(dog);
         }
 
         ShowFrame();

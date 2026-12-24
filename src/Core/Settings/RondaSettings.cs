@@ -121,6 +121,12 @@ public record RondaSettings
 
     public int DaysToGrow { get; init; }
 
+    public int MoodLowBelow { get; init; } = 20;
+
+    public double UnderCursorWithin { get; init; } = 20;
+
+    public double FollowsCursorPast { get; init; } = 48;
+
     public int PuppyHeightCm { get; init; } = 29;
 
     public int GrownHeightCm { get; init; } = 48;
