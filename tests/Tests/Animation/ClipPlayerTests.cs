@@ -1,6 +1,8 @@
 using Core.Animation;
 using Core.Settings;
 
+using Tests.Settings;
+
 namespace Tests.Animation;
 
 public class ClipPlayerTests
@@ -23,14 +25,8 @@ public class ClipPlayerTests
         [ClipNames.LookBlink] = new(4),
     });
 
-    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
-
-    private static readonly RondaSettings Calm = new()
+    private static readonly RondaSettings Calm = CalmSettings.NoBlinksOrFidgets with
     {
-        BlinkEveryMin = Never,
-        BlinkEveryMax = Never,
-        FidgetEveryMin = Never,
-        FidgetEveryMax = Never,
         DraggedBlinkEverySwingsMin = 1000,
         DraggedBlinkEverySwingsMax = 1000,
     };

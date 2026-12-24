@@ -9,7 +9,12 @@ public class BoneCollecting(Bones bones, BoneShow show, RondaSettings settings)
 {
     public void Collect(Coordinates bone, SpaceWithoutTaskbar workArea, double scale)
     {
-        bones.Add(settings.BonesPerTake);
+        Collect(bone, workArea, scale, settings.BonesPerTake);
+    }
+
+    public void Collect(Coordinates bone, SpaceWithoutTaskbar workArea, double scale, int count)
+    {
+        bones.Add(count);
         show.Start(bone, workArea, scale);
     }
 }

@@ -181,7 +181,7 @@ The `*-shop*` previews still show the old bones sign in the stall. The count now
 | colour dots | 200, 398 | like on the Clothes page. None on Costumes |
 | pieces he has | 204, 400, 20 high | Costumes only, 14 / 600 dim: "3 pieces" (none his), "You have 2 of 4 pieces" or "You have all 3 pieces" |
 | button | 204, 434, 188, 44 | below |
-| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (ten pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8, Costumes 112 with 4 (nine, three at a time, pictures from `costume_tiles.png`); arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
+| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (ten pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8, Costumes 112 with 4 (nine, three at a time, pictures from `costume_tiles.png`); arrows at 370, 520 and 370, 566. Only what he doesn't own shows (2026-12-24); nothing left: "You have everything here", 15 / 600 dim, centred at 20, 550, 388 wide, 22 high. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart). Picked: 3 px acc frame, strip in acc, text in `on` |
 
 **The button** is a picture (`buy_button`), with the text in its top 38 px so it sits above the thick lower edge, and in all 44 px when disabled. Hover: a little lighter. Pressed: the pressed picture, text 4 px lower.
 
@@ -189,7 +189,7 @@ The `*-shop*` previews still show the old bones sign in the stall. The count now
 |---|---|---|
 | enough bones | buy | "Buy for", the price, the bone: 17 / 700, `on` |
 | not enough | disabled | "Can't afford", the price, the bone: 15 / 700, dim |
-| yours | yours | "Put it on" or "Take it off": 17 / 700, ink |
+| just bought | yours | "Put it on" or "Take it off": 17 / 700, ink |
 | he's fetching it | disabled | "He's getting it...", then "Here it is!": 15 / 700, dim |
 
 - Text, number and bone (22 x 14) read as one line: same font and size, **5 px** between them. Wider gaps looked wrong.

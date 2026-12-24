@@ -46,7 +46,7 @@ public class ShopStallCostumesTests
         Assert.False(_stall.ShowsCostumes);
         Assert.Empty(_stall.Costumes);
         Assert.Null(_stall.PickedCostume);
-        Assert.Equal(ClothesPiece.TrailBoots, _stall.Picked?.Piece);
+        Assert.Equal(ClothesPiece.RainBoots, _stall.Picked?.Piece);
     }
 
     [Fact]
@@ -80,7 +80,6 @@ public class ShopStallCostumesTests
     [InlineData(new ClothesPiece[0], 0, 10)]
     [InlineData(new[] { ClothesPiece.TuxedoBowTie }, 1, 7)]
     [InlineData(new[] { ClothesPiece.TuxedoBowTie, ClothesPiece.PartyHat }, 2, 3)]
-    [InlineData(new[] { ClothesPiece.TuxedoBowTie, ClothesPiece.PartyHat, ClothesPiece.NewYearGlasses }, 3, 0)]
     public void ThePriceGoesDownWithEachPieceHeOwns(ClothesPiece[] owned, int count, int price)
     {
         _wardrobe.Receive(owned);
@@ -89,7 +88,7 @@ public class ShopStallCostumesTests
         Assert.Equal(count, _wardrobe.CountOwned(NewYear));
         Assert.Equal(price, _stall.PriceOf(NewYear));
         Assert.Equal(price, _stall.Price);
-        Assert.Equal(price == 0 ? Offer.Yours : Offer.CantAfford, _stall.Offer);
+        Assert.Equal(Offer.CantAfford, _stall.Offer);
     }
 
     [Fact]
@@ -158,6 +157,30 @@ public class ShopStallCostumesTests
         Assert.False(_stall.WearsPicked);
         Assert.True(_wardrobe.WearsNothing);
         Assert.Equal(10, _bones.Count);
+    }
+
+    [Fact]
+    public void ABoughtCostumeLeavesTheShelfButStaysPicked()
+    {
+        _bones.Add(10);
+
+        _stall.BuyOrWear();
+
+        Assert.DoesNotContain(WinterWalk, _stall.Costumes);
+        Assert.Equal(ClothesRow.ForCostumes(8), _stall.Pager.Row);
+        Assert.Equal(WinterWalk, _stall.PickedCostume);
+    }
+
+    [Fact]
+    public void ACostumeHeHasEveryPieceOfIsNotForSale()
+    {
+        _stall.Show(ClothesPart.Head);
+        _wardrobe.Receive([.. WinterWalk.Pieces]);
+
+        _stall.ShowCostumes();
+
+        Assert.DoesNotContain(WinterWalk, _stall.Costumes);
+        Assert.Equal(_stall.Costumes[0], _stall.PickedCostume);
     }
 
     [Fact]

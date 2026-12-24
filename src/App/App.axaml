@@ -24,6 +24,9 @@
                         <NativeMenuItem Header="Fetch a bone (debug)"
                                         IsVisible="{x:Static vm:TrayViewModel.IsDebugBuild}"
                                         Click="OnFetchBoneClicked" />
+                        <NativeMenuItem Header="Bring a present (debug)"
+                                        IsVisible="{x:Static vm:TrayViewModel.IsDebugBuild}"
+                                        Click="OnBringPresentClicked" />
                         <NativeMenuItem Header="Menu look (debug)"
                                         IsVisible="{x:Static vm:TrayViewModel.IsDebugBuild}">
                             <NativeMenuItem.Menu>

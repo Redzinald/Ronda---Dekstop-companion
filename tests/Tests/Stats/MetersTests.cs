@@ -1,5 +1,4 @@
 using Core.Clothes;
-using Core.Feeding;
 using Core.Pet;
 using Core.Stats;
 

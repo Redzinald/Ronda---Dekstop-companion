@@ -16,11 +16,14 @@ public class ShopStall
         _settings = settings;
         Pager = pager;
         Open(ClothesPart.Head);
+        wardrobe.Changed += TakeOwnedOffTheShelf;
     }
 
     public event Action? ShelfChanged;
 
     public event Action? PickedChanged;
+
+    public event Action<IReadOnlyList<ClothesItem>>? Bought;
 
     public RowPager Pager { get; }
 
@@ -28,9 +31,13 @@ public class ShopStall
 
     public bool ShowsCostumes => Shelf is null;
 
-    public IReadOnlyList<ClothesInfo> Pieces => Shelf is { } shelf ? ShopShelves.PiecesOn(shelf) : [];
+    public IReadOnlyList<ClothesInfo> Pieces => Shelf is { } shelf ? ShopShelves.PiecesOn(shelf).Where(info => !_wardrobe.Owns(info.Piece)).ToList() : [];
 
-    public IReadOnlyList<Costume> Costumes => ShowsCostumes ? ClothesCatalog.Costumes : [];
+    public IReadOnlyList<Costume> Costumes => ShowsCostumes ? ClothesCatalog.Costumes.Where(costume => !_wardrobe.Owns(costume)).ToList() : [];
+
+    public bool IsSoldOut => Pager.Row.Count == 0;
+
+    public bool HasPicked => Picked is not null || PickedCostume is not null;
 
     public ClothesInfo? Picked { get; private set; }
 
@@ -42,7 +49,7 @@ public class ShopStall
     {
         get
         {
-            if (MissingPieces.Count == 0)
+            if (MissingItems.Count == 0)
             {
                 return Offer.Yours;
             }
@@ -51,7 +58,7 @@ public class ShopStall
         }
     }
 
-    public int Price => PriceOf(MissingPieces);
+    public int Price => PriceOf(MissingItems.Select(item => item.Piece));
 
     public int MissingBones => Math.Max(0, Price - _bones.Count);
 
@@ -61,7 +68,7 @@ public class ShopStall
         {
             if (Picked is not { } info)
             {
-                return PickedCostume?.Items ?? [];
+                return PickedCostume?.Items ?? _wardrobe.Worn;
             }
 
             return
@@ -72,7 +79,9 @@ public class ShopStall
         }
     }
 
-    private IReadOnlyList<ClothesPiece> MissingPieces => _wardrobe.MissingFrom(PickedCostume?.Pieces ?? (Picked is { } info ? [info.Piece] : []));
+    private IReadOnlyList<ClothesItem> PickedItems => PickedCostume?.Items ?? (Picked is { } info ? [new ClothesItem(info.Piece, _wardrobe.ColourOf(info.Piece))] : []);
+
+    private List<ClothesItem> MissingItems => PickedItems.Where(item => !_wardrobe.Owns(item.Piece)).ToList();
 
     public int PriceOf(ClothesInfo info)
     {
@@ -122,13 +131,22 @@ public class ShopStall
 
     public void BuyOrWear()
     {
+        if (!HasPicked)
+        {
+            return;
+        }
+
         if (Offer == Offer.Yours)
         {
             PutOnOrTakeOff();
+            return;
         }
-        else if (_bones.TrySpend(Price))
+
+        List<ClothesItem> bought = MissingItems;
+        if (_bones.TrySpend(Price))
         {
-            _wardrobe.Receive(MissingPieces);
+            _wardrobe.Receive([.. bought.Select(item => item.Piece)]);
+            Bought?.Invoke(bought);
         }
     }
 
@@ -156,16 +174,33 @@ public class ShopStall
     private void Open(ClothesPart part)
     {
         Shelf = ShopShelves.Of(part);
-        Picked = Pieces.First(info => info.Part == part);
+        List<ClothesInfo> pieces = [.. Pieces];
+        int first = Math.Max(0, pieces.FindIndex(info => info.Part == part));
+        Picked = pieces.ElementAtOrDefault(first);
         PickedCostume = null;
-        Pager.Show(ClothesRow.ForShop(ShopShelves.Of(part), Pieces.Count), withInView: Pieces.ToList().IndexOf(Picked));
+        Pager.Show(NewRow(), withInView: first);
     }
 
     private void OpenCostumes()
     {
         Shelf = null;
         Picked = null;
-        PickedCostume = Costumes[0];
-        Pager.Show(ClothesRow.ForCostumes(Costumes.Count));
+        PickedCostume = Costumes is [var first, ..] ? first : null;
+        Pager.Show(NewRow());
+    }
+
+    private void TakeOwnedOffTheShelf()
+    {
+        ClothesRow row = NewRow();
+        if (row != Pager.Row)
+        {
+            Pager.KeepPlaceIn(row);
+            ShelfChanged?.Invoke();
+        }
+    }
+
+    private ClothesRow NewRow()
+    {
+        return Shelf is { } shelf ? ClothesRow.ForShop(shelf, Pieces.Count) : ClothesRow.ForCostumes(Costumes.Count);
     }
 }

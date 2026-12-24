@@ -26,6 +26,13 @@ public class RowPager(ISystemAnimations animations, RondaSettings settings)
         Replaced?.Invoke();
     }
 
+    public void KeepPlaceIn(ClothesRow row)
+    {
+        Row = row;
+        Shift = Math.Min(Shift, row.MaxShift);
+        Replaced?.Invoke();
+    }
+
     public bool IsInView(int index)
     {
         return Row.IsInView(index, Shift);

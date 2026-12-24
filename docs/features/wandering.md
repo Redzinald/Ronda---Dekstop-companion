@@ -39,7 +39,7 @@ He walks around his monitor by himself, and at an edge with another monitor righ
 
 - `WalkPlanner` picks the direction and the trot cycles that fit. On a side with a monitor beyond it measures from his leading front paw (`JumpTakeOff.RoomToEdge`) and returns the clips (`WalkPlan.Clips`, ending in `jump_forward`) and the landing area (`WalkPlan.JumpsOnto`).
 - `Wandering` waits, queues the clips in `ClipPlayer` (`PlayNext`) and returns the window position after every frame (62.5 ms while walking). `PetWindow` sets the position and the picture in the same tick (measured with screen captures: no jitter).
-- `PetWindow` passes every screen's work area (`Screens.All`, minus fullscreen ones) to `Wandering.Step`. `MonitorBeyond.Edge` (in `Core/Ground` because the ball uses it too) finds the work area beyond an edge.
+- `PetWindow` hands every screen's work area (`Screens.All`) to `Core/Pet/FrameSteps`, which passes them, minus fullscreen ones, to `Wandering.Step`. `MonitorBeyond.Edge` (in `Core/Ground` because the ball uses it too) finds the work area beyond an edge.
 - `JumpAcross` (shared with fetching) works out the leap when `jump_forward` frame 0 starts: the gap left to the edge is added to the leap (`Stride.Step` scales the clip's moves), and the floor change is spread over frames 4–7 (`SpriteFacts.JumpFloorChange*`).
 - `Wandering.StandStill` stops a walk at the next clean step (used by the menu, Walks around and fetching).
 - Not handled: monitors with different display scaling (the window changes size when Windows moves it to the other monitor's DPI).

@@ -1,3 +1,4 @@
+using Core.Chance;
 using Core.Settings;
 
 namespace Core.Animation;
@@ -30,6 +31,10 @@ public class ClipPlayer
     public int CurrentFrame { get; private set; }
 
     public bool IsSleepy { get; set; }
+
+    public bool IsIdling => CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink;
+
+    public IReadOnlyList<string> LookBackFirst => CurrentClip is ClipNames.LookTurn or ClipNames.LookLoop or ClipNames.LookBlink ? [ClipNames.LookBack] : [];
 
     public event Action<string, int>? FrameStarted;
 
@@ -200,17 +205,6 @@ public class ClipPlayer
         }
 
         List<KeyValuePair<string, int>> fidgets = [.. _settings.FidgetWeights.Where(each => !IsSleepy || each.Key != ClipNames.Yawn)];
-        int roll = _random.Next(fidgets.Sum(each => each.Value));
-        foreach ((string clip, int weight) in fidgets)
-        {
-            if (roll < weight)
-            {
-                return clip;
-            }
-
-            roll -= weight;
-        }
-
-        return ClipNames.IdleLoop;
+        return _random.PickWeighted(fidgets, ClipNames.IdleLoop);
     }
 }

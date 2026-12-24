@@ -41,7 +41,7 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 - **+0.5** for each petting, meal, catch and bone taken (`BondPerCare`), at most **7.5** a day (`BondMostPerDay`).
 - A calendar day with none of these: the first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. A day counts as missed once it's over.
-- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`.
+- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. From 50 he brings presents: `presents.md`.
 
 ### What counts as finished
 
@@ -61,7 +61,7 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 | Bond | "Day 8 together", counted from the day he came | same | same |
 
 - The energy sign in the scene shows the same energy.
-- **Debug builds:** S in the open menu sets the next real state, saved like any other: all good → energy 19 → energy 0 → mood 10 → hungry → bond 60. The rest is all good each time; bond stays as it was until the last one.
+- **Debug builds:** S in the open menu sets the next real state, saved like any other: all good → energy 19 → energy 0 → mood 10 → hungry → bond 60. The rest is all good each time; bond stays as it was until the last one, which also makes a present due (`presents.md`).
 
 ## How it's built
 
@@ -78,5 +78,4 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 ## Not yet
 
-- Presents at a high bond (put off: `bone-fetch.md`, Later).
 - Growing up.

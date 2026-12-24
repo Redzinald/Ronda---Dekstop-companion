@@ -28,8 +28,7 @@ public class Hunger(IPetMemoryStore store, TimeProvider time, RondaSettings sett
 
     public void SetLastMeal(DateTimeOffset at)
     {
-        _memory = store.Load() with { LastMealAt = at };
-        store.Save(_memory);
+        _memory = store.Change(memory => memory with { LastMealAt = at });
     }
 
     public TimeSpan HungryBetween(DateTimeOffset from, DateTimeOffset to)

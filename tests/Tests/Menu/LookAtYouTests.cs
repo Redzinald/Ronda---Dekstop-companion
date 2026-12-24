@@ -8,15 +8,17 @@ using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
+using static Tests.Ground.FullHdMonitor;
+using static Tests.Pet.DogAtTwoTimes;
+
+using Tests.Settings;
+
 namespace Tests.Menu;
 
 public class LookAtYouTests
 {
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
-    private static readonly DogWindowDimensions Window = new(192, 192);
     private static readonly Coordinates WindowPosition = new(400, 400);
     private static readonly SpritePoint Scruff = new(47, 28);
-    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
 
     private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
     {
@@ -35,12 +37,8 @@ public class LookAtYouTests
         [ClipNames.PushEnd] = new(3),
     });
 
-    private static readonly RondaSettings Calm = new()
+    private static readonly RondaSettings Calm = CalmSettings.NoBlinksOrFidgets with
     {
-        BlinkEveryMin = Never,
-        BlinkEveryMax = Never,
-        FidgetEveryMin = Never,
-        FidgetEveryMax = Never,
         DraggedBlinkEverySwingsMin = 1000,
         DraggedBlinkEverySwingsMax = 1000,
     };

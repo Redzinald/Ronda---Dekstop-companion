@@ -1,6 +1,6 @@
 # Fetching a bone
 
-Now and then he has an idea, runs off the screen, comes back with a bone and plays with it until you take it. Code: `Core/BoneFetch/` (`BoneTrip`, `BoneSpot`). What happens once you take it: `bone-collect.md`. Clips: `docs/sprite-spec.md`, Fetching a bone.
+Now and then he has an idea, runs off the screen, comes back with a bone and plays with it until you take it. Code: `Core/BoneFetch/` (`BoneTrip`, `BoneSpot`). What happens once you take it: `bone-collect.md`. Clips: `docs/sprite-spec.md`, Fetching a bone. With a strong bond he sometimes brings a present instead: `presents.md`.
 
 ## How he behaves
 
@@ -22,16 +22,6 @@ Now and then he has an idea, runs off the screen, comes back with a bone and pla
 - **Feed, Play ball, Pet and Rest** wait until the bone is taken. He doesn't lie down to sleep meanwhile either.
 - **Grabbed with the bone** (from the trot in onwards): he has it again after landing, in `bone_hold_loop`. **Grabbed before that:** the trip is off and he waits the same time again.
 
-## Later: a present
-
-Put off by the user on 2026-12-24. Don't build it until they ask. Their plan:
-
-- From bond 50, every 5 to 9 days (random, the next date saved) a bone trip brings a present instead of a bone: he comes back with `run_loop` and `props/parcel.png` in his mouth (positions in `docs/menu/PAGES_SPEC.md`, Buying) and waits in `idle_loop`.
-- A click on the parcel gives a random clothes piece you don't own, for free, and the menu opens on the Clothes page with that piece picked. If you own them all: 5 bones.
-- Menu buttons and grabbing work like when he has a bone.
-- Leave room for an animation when the present is clicked; there is none yet. The debug key's bond 60 should then also make a present due.
-- An idea, not decided: `carry_*` and `offer_*` instead of `run_loop` and `idle_loop`. They have a mouth point on every frame.
-
 ## How it's built
 
 - **States:** `FetchingBone` (idea, running off, gone) → `WithBone` (trots in, plays, `bone_taken`) → idle. After a grab with the bone: idle → `WithBone` on the first frame after landing.
@@ -40,4 +30,4 @@ Put off by the user on 2026-12-24. Don't build it until they ask. Their plan:
 - The monitor he left from is remembered for the whole trip, so he comes back to that one.
 - While he's gone `bone_hold_loop` plays off the screen. Why: `run_loop` would keep making step sounds.
 - `BoneSpot`: where the bone is on the screen (`ClipCatalog.BonePointOf`, mirrored facing right) and whether a press is on it. `GrabAndDrop` asks it on the press and raises `BoneClicked` instead of `Clicked`.
-- `PetWindow` gives `BoneTrip` every monitor, not only those without a fullscreen app.
+- `FrameSteps` gives `BoneTrip` every monitor, not only those without a fullscreen app.

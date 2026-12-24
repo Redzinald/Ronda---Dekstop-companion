@@ -5,7 +5,7 @@ namespace Tests.Ground;
 
 public class MonitorBeyondTests
 {
-    private static readonly SpaceWithoutTaskbar Main = new(0, 0, 1920, 1032);
+    private static readonly SpaceWithoutTaskbar Main = FullHdMonitor.WorkArea;
 
     [Fact]
     public void FindsTheMonitorRightBeyondEitherEdge()

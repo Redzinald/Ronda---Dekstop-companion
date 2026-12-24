@@ -37,7 +37,7 @@ public class LookAtYou
         }
 
         _looking = true;
-        if (_player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink)
+        if (_player.IsIdling)
         {
             _player.Play(ClipNames.LookTurn, ClipNames.LookLoop);
         }

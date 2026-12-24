@@ -6,14 +6,16 @@ using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
+using static Tests.Ground.FullHdMonitor;
+using static Tests.Pet.DogAtTwoTimes;
+
+using Tests.Settings;
+
 namespace Tests.Play;
 
 public class BallPlayTests
 {
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
-    private static readonly DogWindowDimensions Window = new(192, 192);
-    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
-    private static readonly ClipCatalog Clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
+    private static readonly ClipCatalog Clips = FetchScene.Clips;
     private const int StandingTop = 1032 - 186;
     private const int BallOnTheFloor = 1032 - 18;
 
@@ -33,15 +35,11 @@ public class BallPlayTests
 
     private static RondaSettings ThrowingFor(string catchClip)
     {
-        return new RondaSettings
+        return CalmSettings.NoBlinksOrFidgets with
         {
             BallThrowWeights = new Dictionary<string, int> { [catchClip] = 1 },
             AimedStrideMin = 1,
             AimedStrideMax = 1,
-            BlinkEveryMin = Never,
-            BlinkEveryMax = Never,
-            FidgetEveryMin = Never,
-            FidgetEveryMax = Never,
         };
     }
 

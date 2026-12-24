@@ -1,4 +1,3 @@
-using Core.Animation;
 using Core.Pet;
 using Core.Settings;
 
@@ -12,7 +11,7 @@ public class CursorRub(TimeProvider time, RondaSettings settings)
     {
         double x = (cursor.X - dog.X) / window.Scale;
         double y = (cursor.Y - dog.Y) / window.Scale;
-        double xFacingLeft = facing == Facing.Left ? x : SpriteFacts.FrameSize - x;
+        double xFacingLeft = facing.InFrame(x);
         if (!settings.RubArea.Contains(xFacingLeft, y))
         {
             Forget();

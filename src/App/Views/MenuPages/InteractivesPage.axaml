@@ -2,36 +2,36 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:App.ViewModels"
              x:Class="App.Views.MenuPages.InteractivesPage"
-             x:DataType="vm:MenuViewModel">
+             x:DataType="vm:InteractivesViewModel">
 
     <Canvas Width="428"
             Height="634">
-        <Button Classes="tile" Command="{Binding FeedCommand}" AutomationProperties.Name="{Binding FeedText}" Canvas.Left="20" Canvas.Top="302" Width="188" Height="150">
+        <Button Classes="tile" Command="{Binding FeedCommand}" AutomationProperties.Name="{Binding FeedText}" Canvas.Left="20" Canvas.Top="302">
             <Panel>
-                <Image Source="/Assets/Menu/icon_feed.png" IsVisible="{Binding CanFeed}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <Image Source="{Binding Icons.GreyFeed}" IsVisible="{Binding !CanFeed}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <TextBlock Text="{Binding FeedText}" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+                <Image Source="/Assets/Menu/icon_feed.png" IsVisible="{Binding CanFeed}" />
+                <Image Source="{Binding Icons.GreyFeed}" IsVisible="{Binding !CanFeed}" />
+                <TextBlock Text="{Binding FeedText}" />
             </Panel>
         </Button>
-        <Button Classes="tile" Command="{Binding PlayBallCommand}" ToolTip.Tip="{Binding PlayTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.Name="Play ball" Canvas.Left="220" Canvas.Top="302" Width="188" Height="150">
+        <Button Classes="tile" Command="{Binding PlayBallCommand}" ToolTip.Tip="{Binding PlayTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.Name="Play ball" Canvas.Left="220" Canvas.Top="302">
             <Panel>
-                <Image Source="/Assets/Menu/icon_play.png" IsVisible="{Binding CanPlay}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <Image Source="{Binding Icons.GreyPlay}" IsVisible="{Binding !CanPlay}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <TextBlock Text="Play ball" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+                <Image Source="/Assets/Menu/icon_play.png" IsVisible="{Binding CanPlay}" />
+                <Image Source="{Binding Icons.GreyPlay}" IsVisible="{Binding !CanPlay}" />
+                <TextBlock Text="Play ball" />
             </Panel>
         </Button>
-        <Button Classes="tile" Command="{Binding PetCommand}" AutomationProperties.Name="Pet" Canvas.Left="20" Canvas.Top="464" Width="188" Height="150">
+        <Button Classes="tile" Command="{Binding PetCommand}" AutomationProperties.Name="Pet" Canvas.Left="20" Canvas.Top="464">
             <Panel>
-                <Image Source="/Assets/Menu/icon_pet.png" IsVisible="{Binding IsUp}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <Image Source="{Binding Icons.GreyPet}" IsVisible="{Binding !IsUp}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <TextBlock Text="Pet" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+                <Image Source="/Assets/Menu/icon_pet.png" IsVisible="{Binding IsUp}" />
+                <Image Source="{Binding Icons.GreyPet}" IsVisible="{Binding !IsUp}" />
+                <TextBlock Text="Pet" />
             </Panel>
         </Button>
-        <Button Classes="tile" Command="{Binding RestCommand}" AutomationProperties.Name="Rest" Canvas.Left="220" Canvas.Top="464" Width="188" Height="150">
+        <Button Classes="tile" Command="{Binding RestCommand}" AutomationProperties.Name="Rest" Canvas.Left="220" Canvas.Top="464">
             <Panel>
-                <Image Source="/Assets/Menu/icon_rest.png" IsVisible="{Binding IsUp}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <Image Source="{Binding Icons.GreyRest}" IsVisible="{Binding !IsUp}" Width="176" Height="100" Margin="0,10,0,0" VerticalAlignment="Top" />
-                <TextBlock Text="Rest" Margin="0,0,0,17" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+                <Image Source="/Assets/Menu/icon_rest.png" IsVisible="{Binding IsUp}" />
+                <Image Source="{Binding Icons.GreyRest}" IsVisible="{Binding !IsUp}" />
+                <TextBlock Text="Rest" />
             </Panel>
         </Button>
     </Canvas>

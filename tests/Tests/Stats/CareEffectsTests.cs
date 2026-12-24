@@ -1,10 +1,13 @@
 using Core.Animation;
 using Core.BoneCollect;
 using Core.BoneFetch;
+using Core.Clothes;
+using Core.ClothesCollect;
 using Core.Feeding;
 using Core.Hiding;
 using Core.Pet;
 using Core.Petting;
+using Core.Presents;
 using Core.Settings;
 using Core.Shop;
 using Core.Stats;
@@ -34,10 +37,13 @@ public class CareEffectsTests
         Hunger hunger = new(store, _scene.Time, settings);
         FullscreenHiding hiding = new(new FullscreenFinder(new FakeForegroundApp(), settings, _scene.Time), _scene.Pet, _scene.Menu);
         BoneCollecting collecting = new(new Bones(store), new BoneShow(new FakeSystemAnimations(), _scene.Time, settings), settings);
+        Wardrobe wardrobe = new(store, settings);
+        PresentSchedule presents = new(_scene.Meters, store, _scene.Time, settings, new Random(1));
+        PresentOpening opening = new(presents, wardrobe, new ClothesShow(new FakeSystemAnimations(), _scene.Time, settings), collecting, settings, new Random(1));
         _idle = new FakeIdleMonitor(_scene.Time);
         _stroking = new Stroking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Fetch, _scene.Ball, _scene.Time, settings, new Random(1));
         _feeding = new Core.Feeding.Feeding(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, hunger, settings);
-        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, _scene.Meters, _scene.Time, settings, new Random(1));
+        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, presents, opening, _scene.Meters, _scene.Time, settings, new Random(1));
         _meters = new Meters(store, hunger, _scene.Pet, _idle, hiding, _scene.Time, settings);
         _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip);
         _scene.Time.Advance(settings.PcInUseWithin);

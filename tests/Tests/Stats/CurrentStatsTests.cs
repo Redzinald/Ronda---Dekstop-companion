@@ -1,4 +1,5 @@
 using Core.Pet;
+using Core.Presents;
 using Core.Stats;
 
 namespace Tests.Stats;
@@ -53,14 +54,17 @@ public class CurrentStatsTests
     public void TheDebugKeySetsRealStatesInTurn()
     {
         MeterScene scene = new(bond: 12);
-        DebugStats debug = new(scene.Meters, scene.Hunger, scene.Time, scene.Settings);
+        PresentSchedule presents = new(scene.Meters, scene.Store, scene.Time, scene.Settings, new Random(1));
+        DebugStats debug = new(scene.Meters, scene.Hunger, presents, scene.Time, scene.Settings);
 
         Assert.Equal((100, 100, 100, 12), Next());
         Assert.Equal((100, 19, 100, 12), Next());
         Assert.Equal((100, 0, 100, 12), Next());
         Assert.Equal((100, 100, 10, 12), Next());
         Assert.Equal((0, 100, 100, 12), Next());
+        Assert.False(presents.IsDue);
         Assert.Equal((100, 100, 100, 60), Next());
+        Assert.True(presents.IsDue);
         Assert.Equal((100, 100, 100, 60), Next());
 
         (int Food, int Energy, int Mood, int Bond) Next()

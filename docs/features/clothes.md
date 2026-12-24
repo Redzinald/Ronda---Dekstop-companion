@@ -34,7 +34,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 - `ClothesCatalog`: the 32 pieces with their part and colours, and the 9 costumes. New ones go at the end. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
 - The cone is on his Head and the visor on his Face: only that gives the prices the user confirmed (visor 3, cone 4).
 - `Wardrobe`: what he owns and wears. When loading, it leaves out saved clothes he doesn't own.
-- `PetMemory` is shared with `Hunger` and `Bones`, so each loads it again right before saving its own part. Otherwise a meal would undo his clothes, or the other way round.
+- `PetMemory` is shared with `Hunger`, `Bones` and `Meters`, so each changes only its own part, through `IPetMemoryStore.Change` (`Core/Pet/PetMemoryStoreExtensions`), which loads it again right before saving. Otherwise a meal would undo his clothes, or the other way round.
 - `ClothesBrowser`: which part or the costumes; it shows a newly bought piece at once. `RowPager`: how far the row has moved. `ClothesRow`: where each tile is, when there are arrows.
 - A tile is a button with the `MenuTile` theme: the picture fills it, cut off by its round corners, with the acc frame on top. The strip along its bottom (`Border.strip`) holds the colour dots or the costume's name; a piece with one colour has no strip.
 - The two buttons use the `MenuPlateButton` theme (the plates of `buy_button_*_5f.png`, `MenuPlate…` in `MenuColors.axaml`); the Shop's button uses it too. Their pictures come from `wardrobe_icons.png`: `Image.before` and `Image.after` swap by style, no view model code.

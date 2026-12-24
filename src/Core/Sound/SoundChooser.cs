@@ -6,6 +6,8 @@ namespace Core.Sound;
 
 public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, QuietTimes quiet, IIdleMonitor idle, TimeProvider time, Random random)
 {
+    private static readonly string[] WaitingForYouPrefixes = [ClipNames.BoneClipPrefix, ClipNames.CarryClipPrefix, ClipNames.OfferClipPrefix];
+
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];
     private long _heldSince;
@@ -56,7 +58,7 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
 
     private bool IsPlayingAlone(string clip)
     {
-        return clip.StartsWith(ClipNames.BoneClipPrefix, StringComparison.Ordinal) && idle.IdleFor >= settings.BoredAfter;
+        return WaitingForYouPrefixes.Any(prefix => clip.StartsWith(prefix, StringComparison.Ordinal)) && idle.IdleFor >= settings.BoredAfter;
     }
 
     private bool IsCoolingDown(string sound)

@@ -42,7 +42,7 @@ public class Ball(TimeProvider time, RondaSettings settings)
         Place(from, workArea, scale);
         double upSpeed = Math.Sqrt(2 * _flight.Gravity * settings.BallThrowHeight * scale);
         double flight = 2 * upSpeed / _flight.Gravity;
-        ThrowWith(settings.BallThrowDistance * scale / flight * (toward == Facing.Left ? -1 : 1), -upSpeed);
+        ThrowWith(settings.BallThrowDistance * scale / flight * toward.Sign(), -upSpeed);
     }
 
     public void ThrowTo(Coordinates from, BallPoint target, TimeSpan flight, SpaceWithoutTaskbar workArea, double scale)

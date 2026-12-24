@@ -3,14 +3,16 @@ using Core.Ground;
 using Core.Pet;
 using Core.Wander;
 
+using static Tests.Pet.DogAtTwoTimes;
+
+using Tests.Ground;
+
 namespace Tests.Wander;
 
 public class WalkPlannerTests
 {
     private const int StartAndStop = 12 * 2;
     private const int Cycle = 32 * 2;
-
-    private static readonly DogWindowDimensions Window = new(192, 192);
 
     private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
     {
@@ -27,7 +29,7 @@ public class WalkPlannerTests
     private const int LeadingPawFacingLeft = 69;
     private const int LeadingPawFacingRight = 123;
 
-    private static readonly SpaceWithoutTaskbar Main = new(0, 0, 1920, 1032);
+    private static readonly SpaceWithoutTaskbar Main = FullHdMonitor.WorkArea;
     private static readonly SpaceWithoutTaskbar RightMonitor = new(1920, 0, 1920, 1032);
     private static readonly SpaceWithoutTaskbar LeftMonitor = new(-1920, 0, 1920, 1032);
 
@@ -44,7 +46,7 @@ public class WalkPlannerTests
     [Fact]
     public void WalksOneToFourCyclesEitherWayWhenThereIsRoom()
     {
-        List<WalkPlan?> plans = PlanManyTimes(900, new SpaceWithoutTaskbar(0, 0, 1920, 1032));
+        List<WalkPlan?> plans = PlanManyTimes(900, Main);
 
         int[] cycles = [1, 2, 3, 4];
         Assert.Equal(cycles, plans.Select(plan => plan!.Cycles).Distinct().Order());
@@ -59,7 +61,7 @@ public class WalkPlannerTests
     [InlineData(1920 - 100, Facing.Left)]
     public void WalksAwayFromAnEdgeWithNoRoom(int windowX, Facing facing)
     {
-        List<WalkPlan?> plans = PlanManyTimes(windowX, new SpaceWithoutTaskbar(0, 0, 1920, 1032));
+        List<WalkPlan?> plans = PlanManyTimes(windowX, Main);
 
         Assert.All(plans, plan => Assert.Equal(facing, plan!.Facing));
     }
@@ -80,7 +82,7 @@ public class WalkPlannerTests
     public void GoesTheWayWithRoomForALongWalk()
     {
         int roomForNineCycles = StartAndStop + (9 * Cycle);
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar workArea = Main;
 
         List<WalkPlan?> plans = PlanManyTimes(roomForNineCycles, workArea, habit: TenToTwentyCycles);
 

@@ -87,8 +87,53 @@
         <Style Selector="TextBlock.label:disabled">
             <Setter Property="Opacity" Value="0.5" />
         </Style>
+        <Style Selector="Button.tab">
+            <Setter Property="Height" Value="44" />
+        </Style>
+        <Style Selector="Button.tab > StackPanel">
+            <Setter Property="Spacing" Value="3" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.tab > StackPanel > Canvas">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="18" />
+        </Style>
+        <Style Selector="Button.tab > StackPanel > Canvas > Path.line">
+            <Setter Property="StrokeThickness" Value="2" />
+        </Style>
+        <Style Selector="Button.tab > StackPanel > TextBlock">
+            <Setter Property="LineHeight" Value="16" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.tile">
+            <Setter Property="Width" Value="188" />
+            <Setter Property="Height" Value="150" />
+        </Style>
+        <Style Selector="Button.tile > Panel > Image">
+            <Setter Property="Width" Value="176" />
+            <Setter Property="Height" Value="100" />
+            <Setter Property="Margin" Value="0,10,0,0" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="Button.tile > Panel > TextBlock">
+            <Setter Property="Margin" Value="0,0,0,17" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.page">
+            <Setter Property="Height" Value="42" />
+        </Style>
+        <Style Selector="Button.page > Panel > TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
         <Style Selector="Button.page Border.underline">
             <Setter Property="IsVisible" Value="False" />
+            <Setter Property="Height" Value="3" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
         </Style>
         <Style Selector="Button.page.selected Border.underline">
             <Setter Property="IsVisible" Value="True" />
@@ -197,15 +242,12 @@
                     AutomationProperties.Name="Interactives"
                     Canvas.Left="24"
                     Canvas.Top="240"
-                    Width="98"
-                    Height="44">
-                <StackPanel Spacing="3"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                    <Canvas Width="20" Height="18">
+                    Width="98">
+                <StackPanel>
+                    <Canvas>
                         <Path Classes="icon" Data="{StaticResource PawIcon}" />
                     </Canvas>
-                    <TextBlock Text="Interactives" LineHeight="16" HorizontalAlignment="Center" />
+                    <TextBlock Text="Interactives" />
                 </StackPanel>
             </Button>
 
@@ -216,15 +258,12 @@
                     AutomationProperties.Name="Stats"
                     Canvas.Left="126"
                     Canvas.Top="240"
-                    Width="59"
-                    Height="44">
-                <StackPanel Spacing="3"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                    <Canvas Width="20" Height="18">
-                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource RulerIcon}" />
+                    Width="59">
+                <StackPanel>
+                    <Canvas>
+                        <Path Classes="line" Data="{StaticResource RulerIcon}" />
                     </Canvas>
-                    <TextBlock Text="Stats" LineHeight="16" HorizontalAlignment="Center" />
+                    <TextBlock Text="Stats" />
                 </StackPanel>
             </Button>
 
@@ -235,15 +274,12 @@
                     AutomationProperties.Name="Shop"
                     Canvas.Left="189"
                     Canvas.Top="240"
-                    Width="58"
-                    Height="44">
-                <StackPanel Spacing="3"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                    <Canvas Width="20" Height="18">
-                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource StallIcon}" />
+                    Width="58">
+                <StackPanel>
+                    <Canvas>
+                        <Path Classes="line" Data="{StaticResource StallIcon}" />
                     </Canvas>
-                    <TextBlock Text="Shop" LineHeight="16" HorizontalAlignment="Center" />
+                    <TextBlock Text="Shop" />
                 </StackPanel>
             </Button>
 
@@ -254,15 +290,12 @@
                     AutomationProperties.Name="Clothes"
                     Canvas.Left="251"
                     Canvas.Top="240"
-                    Width="74"
-                    Height="44">
-                <StackPanel Spacing="3"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                    <Canvas Width="20" Height="18">
-                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource ShirtIcon}" />
+                    Width="74">
+                <StackPanel>
+                    <Canvas>
+                        <Path Classes="line" Data="{StaticResource ShirtIcon}" />
                     </Canvas>
-                    <TextBlock Text="Clothes" LineHeight="16" HorizontalAlignment="Center" />
+                    <TextBlock Text="Clothes" />
                 </StackPanel>
             </Button>
 
@@ -273,19 +306,16 @@
                     AutomationProperties.Name="Options"
                     Canvas.Left="329"
                     Canvas.Top="240"
-                    Width="75"
-                    Height="44">
-                <StackPanel Spacing="3"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                    <Canvas Width="20" Height="18">
-                        <Path Classes="line" StrokeThickness="2" Data="{StaticResource SlidersIcon}" />
+                    Width="75">
+                <StackPanel>
+                    <Canvas>
+                        <Path Classes="line" Data="{StaticResource SlidersIcon}" />
                     </Canvas>
-                    <TextBlock Text="Options" LineHeight="16" HorizontalAlignment="Center" />
+                    <TextBlock Text="Options" />
                 </StackPanel>
             </Button>
 
-            <pages:InteractivesPage IsVisible="{Binding ShowsInteractives}" />
+            <pages:InteractivesPage DataContext="{Binding Interactives}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsInteractives}" />
             <pages:StatsPage DataContext="{Binding Stats}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsStats}" />
             <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShop}" />
             <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
@@ -299,11 +329,10 @@
                         CommandParameter="{x:Static menu:OptionsPage.Sound}"
                         Canvas.Left="20"
                         Canvas.Top="292"
-                        Width="129"
-                        Height="42">
+                        Width="129">
                     <Panel>
-                        <TextBlock Text="Sound" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
-                        <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                        <TextBlock Text="Sound" />
+                        <Border Classes="underline" />
                     </Panel>
                 </Button>
                 <Button Classes="page"
@@ -312,11 +341,10 @@
                         CommandParameter="{x:Static menu:OptionsPage.Behaviour}"
                         Canvas.Left="149"
                         Canvas.Top="292"
-                        Width="130"
-                        Height="42">
+                        Width="130">
                     <Panel>
-                        <TextBlock Text="Behaviour" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
-                        <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                        <TextBlock Text="Behaviour" />
+                        <Border Classes="underline" />
                     </Panel>
                 </Button>
                 <Button Classes="page"
@@ -325,11 +353,10 @@
                         CommandParameter="{x:Static menu:OptionsPage.Skin}"
                         Canvas.Left="279"
                         Canvas.Top="292"
-                        Width="129"
-                        Height="42">
+                        Width="129">
                     <Panel>
-                        <TextBlock Text="Skin" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
-                        <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                        <TextBlock Text="Skin" />
+                        <Border Classes="underline" />
                     </Panel>
                 </Button>
                 <Border Canvas.Left="20"

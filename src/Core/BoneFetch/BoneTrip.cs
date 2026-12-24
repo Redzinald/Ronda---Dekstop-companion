@@ -1,11 +1,13 @@
 using Core.Animation;
 using Core.BoneCollect;
+using Core.Chance;
 using Core.DragAndDrop;
 using Core.Ground;
 using Core.Hiding;
 using Core.Menu;
 using Core.Pet;
 using Core.Play;
+using Core.Presents;
 using Core.Settings;
 using Core.Stats;
 
@@ -22,6 +24,8 @@ public class BoneTrip
     private readonly FullscreenHiding _hiding;
     private readonly Fetch _fetch;
     private readonly BoneCollecting _collecting;
+    private readonly PresentSchedule _presents;
+    private readonly PresentOpening _opening;
     private readonly Meters _meters;
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
@@ -31,6 +35,7 @@ public class BoneTrip
     private long _waitingSince;
     private int _taken;
     private bool _isSent;
+    private bool _isSentForPresent;
     private bool _tripIsOn;
     private long? _goneSince;
     private TimeSpan _goneFor;
@@ -40,7 +45,7 @@ public class BoneTrip
     private SpaceWithoutTaskbar _home = new(0, 0, 0, 0);
     private DogWindowDimensions _window = new(0, 0);
 
-    public BoneTrip(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, BoneSpot spot, GrabAndDrop grabAndDrop, PetMenu menu, FullscreenHiding hiding, Fetch fetch, BoneCollecting collecting, Meters meters, TimeProvider time, RondaSettings settings, Random random)
+    public BoneTrip(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, BoneSpot spot, GrabAndDrop grabAndDrop, PetMenu menu, FullscreenHiding hiding, Fetch fetch, BoneCollecting collecting, PresentSchedule presents, PresentOpening opening, Meters meters, TimeProvider time, RondaSettings settings, Random random)
     {
         _pet = pet;
         _player = player;
@@ -51,6 +56,8 @@ public class BoneTrip
         _hiding = hiding;
         _fetch = fetch;
         _collecting = collecting;
+        _presents = presents;
+        _opening = opening;
         _meters = meters;
         _time = time;
         _settings = settings;
@@ -88,13 +95,15 @@ public class BoneTrip
         && !_hiding.IsHidden
         && !_fetch.WantsBall
         && IsUpForATrip
-        && _player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink;
+        && _player.IsIdling;
 
     private bool IsUpForATrip => !_meters.IsTired && !_meters.IsSad;
 
-    private bool IsTrotting => _player.CurrentClip is ClipNames.BoneTrotLoop or ClipNames.BoneTrotStop;
+    private CarryClips Carrying => _spot.HoldsPresent ? CarryClips.Present : CarryClips.Bone;
 
-    public void SendNow()
+    private bool IsTrotting => _player.CurrentClip == Carrying.TrotLoop || _player.CurrentClip == Carrying.TrotStop;
+
+    public void SendNow(bool forPresent = false)
     {
         if (_tripIsOn || _hasBone || !IsUpForATrip)
         {
@@ -102,6 +111,7 @@ public class BoneTrip
         }
 
         _isSent = true;
+        _isSentForPresent = forPresent;
         _menu.Close();
     }
 
@@ -156,8 +166,8 @@ public class BoneTrip
 
     private Facing? NearestFreeEdge(IReadOnlyCollection<SpaceWithoutTaskbar> everyWorkArea)
     {
-        int leftRoom = _dog.X - _home.X;
-        int rightRoom = _home.Right - _dog.X - _window.Width;
+        int leftRoom = _home.RoomToward(Facing.Left, _dog.X, _window);
+        int rightRoom = _home.RoomToward(Facing.Right, _dog.X, _window);
         Facing[] nearestFirst = leftRoom <= rightRoom ? [Facing.Left, Facing.Right] : [Facing.Right, Facing.Left];
         foreach (Facing side in nearestFirst)
         {
@@ -189,7 +199,7 @@ public class BoneTrip
         {
             _dog = _dog with { X = outside };
             _goneSince = _time.GetTimestamp();
-            _goneFor = Between(_settings.BoneGoneMin, _settings.BoneGoneMax);
+            _goneFor = _random.Between(_settings.BoneGoneMin, _settings.BoneGoneMax);
             _player.Play(ClipNames.BoneHoldLoop, ClipNames.BoneHoldLoop);
         }
     }
@@ -197,16 +207,17 @@ public class BoneTrip
     private void ComeBack()
     {
         Facing inward = _stride.Direction == Facing.Left ? Facing.Right : Facing.Left;
-        double room = (_home.Width / _window.Scale) - _clips.DistanceOf(ClipNames.BoneTrotStop);
-        int loopsThatFit = (int)(room / _clips.DistanceOf(ClipNames.BoneTrotLoop));
+        _spot.HoldsPresent = _isSentForPresent || _presents.IsDue;
+        double room = (_home.Width / _window.Scale) - _clips.DistanceOf(Carrying.TrotStop);
+        int loopsThatFit = (int)(room / _clips.DistanceOf(Carrying.TrotLoop));
         int loops = Math.Clamp(_random.Next(_settings.BoneTrotLoopsMin, _settings.BoneTrotLoopsMax + 1), 1, Math.Max(1, loopsThatFit));
 
         _tripIsOn = false;
         _hasBone = true;
         _turning.Face(inward);
         _stride.Begin(_dog.X, inward);
-        _player.Play(ClipNames.BoneTrotLoop, ClipNames.BoneHoldLoop);
-        _player.PlayNext([.. Enumerable.Repeat(ClipNames.BoneTrotLoop, loops - 1), ClipNames.BoneTrotStop]);
+        _player.Play(Carrying.TrotLoop, Carrying.HoldLoop);
+        _player.PlayNext([.. Enumerable.Repeat(Carrying.TrotLoop, loops - 1), Carrying.TrotStop]);
         _pet.Handle(PetEvent.BoneFound);
     }
 
@@ -225,18 +236,32 @@ public class BoneTrip
         }
 
         string clip = _player.CurrentClip;
-        if (_player.CurrentFrame != _clips.FramesOf(clip) - 1)
+        if (!_clips.IsLastFrame(clip, _player.CurrentFrame))
         {
             return;
         }
 
-        if (clip == ClipNames.BoneHoldLoop)
+        if (_spot.HoldsPresent)
+        {
+            OfferPresent(clip);
+        }
+        else if (clip == ClipNames.BoneHoldLoop)
         {
             _player.ReplaceNext(PickPlay(), ClipNames.BoneHoldLoop);
         }
-        else if (clip is ClipNames.BoneTaken or ClipNames.BoneTakenLying)
+        else if (clip is ClipNames.BoneTaken or ClipNames.BoneTakenLying or ClipNames.BallGive)
         {
             _pet.Handle(PetEvent.BoneDone);
+        }
+    }
+
+    private void OfferPresent(string clip)
+    {
+        if (clip is ClipNames.BallHoldLoop or ClipNames.OfferWaitLoop)
+        {
+            int loops = _random.Next(_settings.PresentOfferLoopsMin, _settings.PresentOfferLoopsMax + 1);
+            IEnumerable<string> stamping = Enumerable.Repeat(ClipNames.OfferLoop, loops);
+            _player.ReplaceNext(clip == ClipNames.BallHoldLoop ? [ClipNames.OfferStart, .. stamping] : [.. stamping], ClipNames.OfferWaitLoop);
         }
     }
 
@@ -261,7 +286,7 @@ public class BoneTrip
 
     private void HaveItAgain()
     {
-        _player.ReplaceNext([], ClipNames.BoneHoldLoop);
+        _player.ReplaceNext([], Carrying.HoldLoop);
         _pet.Handle(PetEvent.BoneFound);
     }
 
@@ -285,13 +310,24 @@ public class BoneTrip
     private void Take()
     {
         Coordinates bone = _spot.BoneAt(_dog, _window) ?? _window.CenterOf(_dog);
+        bool isPresent = _spot.HoldsPresent;
         bool isLying = _player.CurrentClip is ClipNames.BoneLieDown or ClipNames.BoneChewLoop or ClipNames.BonePlayLoop;
         _hasBone = false;
+        _spot.HoldsPresent = false;
         _takeOnceHeStops = false;
-        _taken++;
         WaitForNextTrip();
-        _player.Play(isLying ? ClipNames.BoneTakenLying : ClipNames.BoneTaken, ClipNames.IdleLoop);
-        _collecting.Collect(bone, _home, _window.Scale);
+        if (isPresent)
+        {
+            _player.Play(ClipNames.BallGive, ClipNames.IdleLoop);
+            _opening.Open(bone, _home, _window.Scale);
+        }
+        else
+        {
+            _taken++;
+            _player.Play(isLying ? ClipNames.BoneTakenLying : ClipNames.BoneTaken, ClipNames.IdleLoop);
+            _collecting.Collect(bone, _home, _window.Scale);
+        }
+
         Taken?.Invoke();
     }
 
@@ -308,11 +344,7 @@ public class BoneTrip
     private void WaitForNextTrip()
     {
         _isSent = false;
+        _isSentForPresent = false;
         _waitingSince = _time.GetTimestamp();
-    }
-
-    private TimeSpan Between(TimeSpan min, TimeSpan max)
-    {
-        return min + ((max - min) * _random.NextDouble());
     }
 }

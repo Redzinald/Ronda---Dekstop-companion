@@ -2,11 +2,13 @@ using Core.Ground;
 using Core.Menu;
 using Core.Pet;
 
+using Tests.Ground;
+
 namespace Tests.Menu;
 
 public class MenuPlacementTests
 {
-    private static readonly SpaceWithoutTaskbar FullHd = new(0, 0, 1920, 1032);
+    private static readonly SpaceWithoutTaskbar FullHd = FullHdMonitor.WorkArea;
 
     private static DogWindowDimensions Pet(double scaling)
     {

@@ -1,9 +1,10 @@
 using Core.Feeding;
+using Core.Presents;
 using Core.Settings;
 
 namespace Core.Stats;
 
-public class DebugStats(Meters meters, Hunger hunger, TimeProvider time, RondaSettings settings)
+public class DebugStats(Meters meters, Hunger hunger, PresentSchedule presents, TimeProvider time, RondaSettings settings)
 {
     private static readonly IReadOnlyList<Sample> Samples =
     [
@@ -23,6 +24,10 @@ public class DebugStats(Meters meters, Hunger hunger, TimeProvider time, RondaSe
         _next = (_next + 1) % Samples.Count;
         hunger.SetLastMeal(time.GetUtcNow() - (sample.IsHungry ? settings.MealEvery : TimeSpan.Zero));
         meters.SetForDebugging(sample.Energy, sample.Mood, sample.Bond);
+        if (sample.Bond is not null)
+        {
+            presents.MakeDue();
+        }
     }
 
     private sealed record Sample(double Energy = Meters.Full, double Mood = Meters.Full, double? Bond = null, bool IsHungry = false);

@@ -2,13 +2,17 @@ using Microsoft.Extensions.Time.Testing;
 
 using Core.Animation;
 using Core.Feeding;
-using Core.Ground;
 using Core.Pet;
 using Core.Settings;
 
 using Tests.Pet;
+using Tests.Play;
+using Tests.Settings;
 
 using Meal = Core.Feeding.Feeding;
+
+using static Tests.Ground.FullHdMonitor;
+using static Tests.Pet.DogAtTwoTimes;
 
 namespace Tests.Feeding;
 
@@ -16,9 +20,6 @@ public class FeedingTests
 {
     private const int IdleFrames = 4;
 
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
-    private static readonly DogWindowDimensions Window = new(192, 192);
-    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
     private static readonly double?[] Bowl5 = [5, 5, 5, 5, 5, 5, 5, 5];
 
     private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
@@ -41,13 +42,7 @@ public class FeedingTests
         [ClipNames.PushEnd] = new(7, Moves: [1, 0, 0, 0, 0, 0, 0], BowlX: [-9, -16, -23, -29, -34, -38, null], BowlY: [0, 0, 0, 0, 0, 0, 0]),
     });
 
-    private static readonly RondaSettings Quiet = new()
-    {
-        BlinkEveryMin = Never,
-        BlinkEveryMax = Never,
-        FidgetEveryMin = Never,
-        FidgetEveryMax = Never,
-    };
+    private static readonly RondaSettings Quiet = CalmSettings.NoBlinksOrFidgets;
 
     private readonly PetStateMachine _pet = new();
     private readonly Turning _turning = new(Quiet);
@@ -372,7 +367,7 @@ public class FeedingTests
     [Fact]
     public void EatsAWholeMealWithTheRealClips()
     {
-        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
+        ClipCatalog clips = FetchScene.Clips;
         PetStateMachine pet = new();
         ClipPlayer player = new(clips, Quiet, new Random(1));
         Meal feeding = new(pet, player, clips, new Turning(Quiet), new Hunger(new FakePetMemoryStore(), new FakeTimeProvider(), Quiet), Quiet);

@@ -15,11 +15,9 @@ public abstract partial class GoodsViewModel(RowPager pager, int index) : PlaceV
 
     public abstract int Price { get; }
 
-    public abstract bool IsYours { get; }
-
     public abstract bool IsPicked { get; }
 
-    public string ScreenReaderName => $"{Name}, {(IsYours ? "yours" : Price.ToBonesText())}{(IsPicked ? ", picked" : string.Empty)}";
+    public string ScreenReaderName => $"{Name}, {Price.ToBonesText()}{(IsPicked ? ", picked" : string.Empty)}";
 
     protected abstract string Name { get; }
 

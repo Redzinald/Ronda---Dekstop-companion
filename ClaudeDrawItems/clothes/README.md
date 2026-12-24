@@ -40,6 +40,7 @@ python ClaudeDrawItems/clothes/atlas.py          # packs ov/ into the app's clot
   - A full run is 3552 item-clip pieces. 2016 of them took about 20 minutes on 4 cores.
 - `atlas.py` reads every clip in `ronda_anim.json`, including the `_zzz` clips: their Z's stay in front of the clothes. It checks that every packed frame reads back exactly. It takes about 25 seconds.
 - `tiles.py` makes the menu's small pictures of the `items3.py` pieces and costumes, from `wear.json` and `clothes/`, so run it after `atlas.py`. It puts them at the end of `clothes_tiles.png` and `costume_tiles.png`, in the order of `ClothesCatalog`; running it again replaces them.
+- `collect.py [items]` makes the "Clothing collected!" pictures (`Sprites/clothes_collect/`): each piece as a small 3D model (`collect3d.c`, `collect_models.py`), and the light and text. Needs gcc; all of it takes about 3 minutes. How the app shows them: `docs/features/clothes-collect.md`.
 - `allclips.py` lists how each clip is drawn (the same functions as the exporters). Add a new clip's group there, or in `build.py` for petting and sleeping.
 
 ## wear.json

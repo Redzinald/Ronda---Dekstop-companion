@@ -44,9 +44,11 @@ public static class ClipNames
     public const string CatchLow = "catch_low";
     public const string BallHoldLoop = "ball_hold_loop";
     public const string BallDrop = "ball_drop";
+    public const string CarryClipPrefix = "carry_";
     public const string CarryStart = "carry_start";
     public const string CarryLoop = "carry_loop";
     public const string CarryStop = "carry_stop";
+    public const string OfferClipPrefix = "offer_";
     public const string OfferStart = "offer_start";
     public const string OfferLoop = "offer_loop";
     public const string OfferEnd = "offer_end";

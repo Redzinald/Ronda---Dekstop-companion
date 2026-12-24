@@ -6,4 +6,5 @@ public enum WindowLayer
     Ball,
     Menu,
     Bone,
+    Clothes,
 }

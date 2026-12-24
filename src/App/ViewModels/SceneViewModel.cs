@@ -83,6 +83,10 @@ public class SceneViewModel : ObservableObject
 
     private void Redraw()
     {
-        Draws = _scene.At(_clock.Seconds, _look, _energy);
+        IReadOnlyList<SceneDraw> draws = _scene.At(_clock.Seconds, _look, _energy);
+        if (!draws.SequenceEqual(_draws))
+        {
+            Draws = draws;
+        }
     }
 }

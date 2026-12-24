@@ -1,3 +1,5 @@
+using Core.Pet;
+
 namespace Core.Ground;
 
 public record SpaceWithoutTaskbar(int X, int Y, int Width, int Height)
@@ -5,4 +7,9 @@ public record SpaceWithoutTaskbar(int X, int Y, int Width, int Height)
     public int Right => X + Width;
 
     public int Bottom => Y + Height;
+
+    public int RoomToward(Facing facing, int dogX, DogWindowDimensions window)
+    {
+        return facing == Facing.Left ? dogX - X : Right - dogX - window.Width;
+    }
 }

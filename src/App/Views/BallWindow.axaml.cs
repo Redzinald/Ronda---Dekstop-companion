@@ -81,14 +81,6 @@ public partial class BallWindow : Window
 
     private void ShowWhileOut()
     {
-        bool shown = _ball.IsOut && !_hiding.Covers(_ball.Center);
-        if (shown && !IsVisible)
-        {
-            Show();
-        }
-        else if (!shown && IsVisible)
-        {
-            Hide();
-        }
+        this.ShowWhen(_ball.IsOut && !_hiding.Covers(_ball.Center));
     }
 }

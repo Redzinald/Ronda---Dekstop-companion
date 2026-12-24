@@ -1,7 +1,6 @@
 using Core.Animation;
 using Core.Ground;
 using Core.Pet;
-using Core.Play;
 
 namespace Tests.Play;
 

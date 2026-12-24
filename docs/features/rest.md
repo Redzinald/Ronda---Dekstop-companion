@@ -50,7 +50,7 @@ The menu's Rest button, lying down and falling asleep by himself when nobody use
 
 ## How it's built
 
-- `Resting.Step` runs each frame in `PetWindow.NextFrame`, starts and wakes him; `ClipPlayer.FrameStarted` picks what follows as each clip's last frame starts, like `Stroking`.
+- `Resting.Step` runs each frame in `Core/Pet/FrameSteps`, starts and wakes him; `ClipPlayer.FrameStarted` picks what follows as each clip's last frame starts, like `Stroking`.
 - `RestKind` is why he lies down: the button's nap, until there's input, a tired break, or the crash. `Resting` runs all four.
 - `Meters.IsTired` and `Meters.IsCrashed` (saved in `pet.json`) are the only places that decide it; `Wandering`, `BallPlay`, `Fetch`, `ThrowWait` and `BoneTrip` ask them.
 - `Tiredness` starts the crash. Its `Step` runs after `BoneTrip` and before `Wandering`. Why: landing with a bone he is idle for one frame, and the bone goes first.

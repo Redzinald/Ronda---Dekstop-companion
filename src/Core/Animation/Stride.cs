@@ -30,6 +30,6 @@ public class Stride(ClipCatalog clips)
     public int XAfter(double moved, DogWindowDimensions window)
     {
         int distance = window.ToScreen(moved);
-        return Direction == Facing.Left ? _startX - distance : _startX + distance;
+        return _startX + (Direction.Sign() * distance);
     }
 }

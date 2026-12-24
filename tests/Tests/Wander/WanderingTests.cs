@@ -14,15 +14,14 @@ using Microsoft.Extensions.Time.Testing;
 using Tests.Play;
 using Tests.Settings;
 
+using static Tests.Ground.FullHdMonitor;
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.Wander;
 
 public class WanderingTests
 {
     private const int IdleFrames = 4;
-
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
-    private static readonly DogWindowDimensions Window = new(192, 192);
-    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
 
     private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
     {
@@ -43,7 +42,7 @@ public class WanderingTests
     private static readonly SpaceWithoutTaskbar NearTheRightEdge = new(1700, 0, 220, 1032);
     private static readonly SpaceWithoutTaskbar LowerMonitorOnTheRight = new(1920, 0, 1920, 1080);
 
-    private static readonly RondaSettings OneCycleEveryTenSeconds = new()
+    private static readonly RondaSettings OneCycleEveryTenSeconds = CalmSettings.NoBlinksOrFidgets with
     {
         WanderHabits = new Dictionary<EnergyLevel, WanderHabit>
         {
@@ -52,10 +51,6 @@ public class WanderingTests
             [EnergyLevel.VeryLow] = new(TimeSpan.FromSeconds(60), TimeSpan.FromSeconds(60), CyclesMin: 1, CyclesMax: 1),
             [EnergyLevel.Strong] = new(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1), CyclesMin: 10, CyclesMax: 20),
         },
-        BlinkEveryMin = Never,
-        BlinkEveryMax = Never,
-        FidgetEveryMin = Never,
-        FidgetEveryMax = Never,
     };
 
     private readonly FakeTimeProvider _time = new();

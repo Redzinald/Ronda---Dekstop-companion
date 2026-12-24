@@ -1,10 +1,11 @@
 using Core.Pet;
 
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.Pet;
 
 public class FramePixelTests
 {
-    private static readonly DogWindowDimensions Window = new(192, 192);
     private static readonly Coordinates Dog = new(400, 300);
 
     [Theory]

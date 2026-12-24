@@ -7,60 +7,36 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using App.Extensions;
-using App.Services;
 using App.ViewModels.Clothes;
 using App.ViewModels.Shop;
 using App.ViewModels.Stats;
 
 using Core.BoneCollect;
 using Core.BoneFetch;
-using Core.Feeding;
 using Core.Ground;
 using Core.Menu;
 using Core.Pet;
-using Core.Petting;
-using Core.Play;
-using Core.Rest;
 using Core.Settings;
-using Core.Stats;
 
 namespace App.ViewModels;
 
 public partial class MenuViewModel : ObservableObject
 {
-    private const string FeedLabel = "Feed";
-
     private readonly PetMenu _menu;
     private readonly MenuNavigation _navigation;
     private readonly DayNightClock _clock;
-    private readonly Feeding _feeding;
-    private readonly Hunger _hunger;
-    private readonly BallPlay _ballPlay;
-    private readonly Stroking _stroking;
-    private readonly Resting _resting;
     private readonly BoneSpot _boneSpot;
     private readonly BoneCollecting _boneCollecting;
-    private readonly Meters _meters;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
     private MenuSpot? _spot;
-    private bool _canFeed = true;
-    private bool _canPlay = true;
-    private bool _isUp = true;
-    private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, BoneSpot boneSpot, BoneCollecting boneCollecting, Meters meters, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, InteractivesViewModel interactives, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
     {
-        _feeding = feeding;
-        _hunger = hunger;
-        _ballPlay = ballPlay;
-        _stroking = stroking;
-        _resting = resting;
         _boneSpot = boneSpot;
         _boneCollecting = boneCollecting;
-        _meters = meters;
-        Icons = icons;
+        Interactives = interactives;
         Options = options;
         Stats = stats;
         Shop = shop;
@@ -78,15 +54,11 @@ public partial class MenuViewModel : ObservableObject
         DispatcherTimer timer = new() { Interval = settings.DayNightCheckInterval };
         timer.Tick += (_, _) => CheckDayOrNight();
         timer.Start();
-
-        meters.Changed += CheckTiles;
-        menu.Opened += CheckTiles;
-        CheckTiles();
     }
 
     public SceneViewModel Scene { get; }
 
-    public MenuIcons Icons { get; }
+    public InteractivesViewModel Interactives { get; }
 
     public OptionsViewModel Options { get; }
 
@@ -100,52 +72,6 @@ public partial class MenuViewModel : ObservableObject
     {
         get => _theme;
         private set => SetProperty(ref _theme, value);
-    }
-
-    public bool CanFeed
-    {
-        get => _canFeed;
-        private set
-        {
-            if (SetProperty(ref _canFeed, value))
-            {
-                FeedCommand.NotifyCanExecuteChanged();
-            }
-        }
-    }
-
-    public bool CanPlay
-    {
-        get => _canPlay;
-        private set
-        {
-            if (SetProperty(ref _canPlay, value))
-            {
-                OnPropertyChanged(nameof(PlayTip));
-                PlayBallCommand.NotifyCanExecuteChanged();
-            }
-        }
-    }
-
-    public string? PlayTip => CanPlay ? null : "Too tired to play";
-
-    public bool IsUp
-    {
-        get => _isUp;
-        private set
-        {
-            if (SetProperty(ref _isUp, value))
-            {
-                PetCommand.NotifyCanExecuteChanged();
-                RestCommand.NotifyCanExecuteChanged();
-            }
-        }
-    }
-
-    public string FeedText
-    {
-        get => _feedText;
-        private set => SetProperty(ref _feedText, value);
     }
 
     public ITransform PopTransform
@@ -222,34 +148,6 @@ public partial class MenuViewModel : ObservableObject
         _clock.SwitchLook();
     }
 
-    [RelayCommand(CanExecute = nameof(CanFeed))]
-    private void Feed()
-    {
-        _feeding.Serve();
-        _menu.Close();
-    }
-
-    [RelayCommand(CanExecute = nameof(CanPlay))]
-    private void PlayBall()
-    {
-        _ballPlay.Request();
-        _menu.Close();
-    }
-
-    [RelayCommand(CanExecute = nameof(IsUp))]
-    private void Pet()
-    {
-        _stroking.Request();
-        _menu.Close();
-    }
-
-    [RelayCommand(CanExecute = nameof(IsUp))]
-    private void Rest()
-    {
-        _resting.Request();
-        _menu.Close();
-    }
-
     [RelayCommand]
     private void Close()
     {
@@ -278,15 +176,6 @@ public partial class MenuViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsSound));
         OnPropertyChanged(nameof(ShowsBehaviour));
         OnPropertyChanged(nameof(ShowsSkin));
-    }
-
-    private void CheckTiles()
-    {
-        TimeSpan fullFor = _hunger.FullFor;
-        IsUp = !_meters.IsCrashed;
-        CanPlay = !_meters.IsTired && IsUp;
-        CanFeed = !_hunger.IsFull && IsUp;
-        FeedText = fullFor == TimeSpan.Zero ? FeedLabel : $"{FeedLabel} in {fullFor.ToWaitText()}";
     }
 
     private void CheckDayOrNight()

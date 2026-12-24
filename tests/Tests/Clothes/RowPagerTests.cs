@@ -17,6 +17,18 @@ public class RowPagerTests
     }
 
     [Fact]
+    public void KeepsItsPlaceInAShorterRowUnlessThatIsPastTheEnd()
+    {
+        _pager.ShowMore();
+
+        _pager.KeepPlaceIn(ClothesRow.For(ClothesPart.Body, 6));
+        Assert.Equal(Math.Min(348, _pager.Row.MaxShift), _pager.Shift);
+
+        _pager.KeepPlaceIn(ClothesRow.For(ClothesPart.Body, 3));
+        Assert.Equal(0, _pager.Shift);
+    }
+
+    [Fact]
     public void PagesToTheEndAndBack()
     {
         Assert.False(_pager.CanShowEarlier);

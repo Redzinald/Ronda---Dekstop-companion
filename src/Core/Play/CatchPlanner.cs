@@ -33,7 +33,7 @@ public class CatchPlanner(ClipCatalog clips, RondaSettings settings)
             return null;
         }
 
-        int sign = facing == Facing.Left ? -1 : 1;
+        int sign = facing.Sign();
         Coordinates there = dog with { X = dog.X + (sign * window.ToScreen(start + (stride * (strides + MovedBefore(clip, catchFrame))))) };
         int frame = clips.FramesOf(ClipNames.StartRun) + (loops * clips.FramesOf(ClipNames.RunLoop)) + catchFrame;
         return MouthAt(clip, catchFrame, there, facing, window) is { } target ? new CatchAim(target, FrameDuration * frame) : null;
@@ -42,25 +42,20 @@ public class CatchPlanner(ClipCatalog clips, RondaSettings settings)
     public BallPoint? MouthAt(string clip, int frame, Coordinates dog, Facing facing, DogWindowDimensions window)
     {
         return clips.BallPointOf(clip, frame) is { } point
-            ? new BallPoint(dog.X + (window.Scale * InFrame(point.X, facing)), dog.Y + (window.Scale * point.Y))
+            ? new BallPoint(dog.X + (window.Scale * facing.InFrame(point.X)), dog.Y + (window.Scale * point.Y))
             : null;
     }
 
     public bool IsAhead(BallPoint ball, Coordinates dog, Facing facing, DogWindowDimensions window)
     {
         BallPoint? mouth = MouthAt(ClipNames.CatchLow, clips.CatchFrameOf(ClipNames.CatchLow) ?? 0, dog, facing, window);
-        return mouth is not null && (ball.X - mouth.X) * (facing == Facing.Left ? -1 : 1) > 0;
+        return mouth is not null && (ball.X - mouth.X) * facing.Sign() > 0;
     }
 
     public static bool EndsInside(Coordinates dog, Facing facing, double distance, DogWindowDimensions window, SpaceWithoutTaskbar workArea)
     {
-        int end = dog.X + ((facing == Facing.Left ? -1 : 1) * window.ToScreen(distance));
+        int end = dog.X + (facing.Sign() * window.ToScreen(distance));
         return end >= workArea.X && end + window.Width <= workArea.Right;
-    }
-
-    private static double InFrame(double x, Facing facing)
-    {
-        return facing == Facing.Left ? x : SpriteFacts.FrameSize - x;
     }
 
     private static bool IsBetter(int frame, double stretch, CatchPlan? best)
@@ -122,9 +117,9 @@ public class CatchPlanner(ClipCatalog clips, RondaSettings settings)
             return null;
         }
 
-        int sign = facing == Facing.Left ? -1 : 1;
-        double ahead = (ball.X - dog.X - (scale * InFrame(mouth.X, facing))) * sign / scale;
-        double room = (facing == Facing.Left ? dog.X - workArea.X : workArea.Right - window.Width - dog.X) / scale;
+        int sign = facing.Sign();
+        double ahead = (ball.X - dog.X - (scale * facing.InFrame(mouth.X))) * sign / scale;
+        double room = workArea.RoomToward(facing, dog.X, window) / scale;
         double longest = Math.Min(chase.Longest, room / chase.ToEnd);
         if (longest < chase.Shortest)
         {

@@ -9,6 +9,8 @@ using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Ground;
+
 namespace Tests.Hiding;
 
 public class FullscreenHidingTests
@@ -140,7 +142,7 @@ public class FullscreenHidingTests
     [Fact]
     public void LeavesOutTheFullscreenMonitorsWorkArea()
     {
-        SpaceWithoutTaskbar main = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar main = FullHdMonitor.WorkArea;
         SpaceWithoutTaskbar left = new(-1920, 0, 1920, 1032);
 
         Assert.Equal([main, left], _hiding.WithoutFullscreen([main, left]));
@@ -154,7 +156,7 @@ public class FullscreenHidingTests
     [Fact]
     public void HidesOnEveryMonitorWithAFullscreenApp()
     {
-        SpaceWithoutTaskbar main = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar main = FullHdMonitor.WorkArea;
         SpaceWithoutTaskbar left = new(-1920, 0, 1920, 1032);
         _foreground.PlayFullscreen(FakeForegroundApp.MainMonitor, LeftMonitor);
 

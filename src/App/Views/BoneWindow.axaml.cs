@@ -52,16 +52,7 @@ public partial class BoneWindow : Window
             Position = look.Position.ToPixelPoint();
         }
 
-        bool shown = look is not null && !_hiding.Covers(look.BoneCenter);
-        if (shown && !IsVisible)
-        {
-            Show();
-        }
-        else if (!shown && IsVisible)
-        {
-            Hide();
-        }
-
+        this.ShowWhen(look is not null && !_hiding.Covers(look.BoneCenter));
         return look is not null;
     }
 

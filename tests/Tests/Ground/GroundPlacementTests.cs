@@ -2,17 +2,18 @@ using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.Ground;
 
 public class GroundPlacementTests
 {
-    private static readonly DogWindowDimensions Window = new(192, 192);
     private const int PawsBottom = 186;
 
     [Fact]
     public void PawsTouchTheTopOfTheTaskbar()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar workArea = FullHdMonitor.WorkArea;
 
         int top = GroundPlacement.TopTouchingGround(workArea, Window);
 
@@ -45,7 +46,7 @@ public class GroundPlacementTests
     [Fact]
     public void UsesTheRowItIsGiven()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar workArea = FullHdMonitor.WorkArea;
 
         int top = GroundPlacement.TopTouchingGround(workArea, Window, bottomRow: 95);
 
@@ -55,7 +56,7 @@ public class GroundPlacementTests
     [Fact]
     public void CanBeDraggedAnywhereAboveTheGround()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar workArea = FullHdMonitor.WorkArea;
         Coordinates inTheAir = new(500, 300);
 
         Coordinates allowed = GroundPlacement.KeepAboveGround(inTheAir, workArea, Window, SpriteFacts.StandingBottomRow);
@@ -66,7 +67,7 @@ public class GroundPlacementTests
     [Fact]
     public void CanBeDraggedOntoTheGround()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar workArea = FullHdMonitor.WorkArea;
         Coordinates onTheGround = new(500, 1032 - PawsBottom);
 
         Coordinates allowed = GroundPlacement.KeepAboveGround(onTheGround, workArea, Window, SpriteFacts.StandingBottomRow);
@@ -77,7 +78,7 @@ public class GroundPlacementTests
     [Fact]
     public void CannotBeDraggedOntoTheTaskbar()
     {
-        SpaceWithoutTaskbar workArea = new(0, 0, 1920, 1032);
+        SpaceWithoutTaskbar workArea = FullHdMonitor.WorkArea;
         Coordinates onTheTaskbar = new(500, 1032 - PawsBottom + 30);
 
         Coordinates allowed = GroundPlacement.KeepAboveGround(onTheTaskbar, workArea, Window, SpriteFacts.StandingBottomRow);

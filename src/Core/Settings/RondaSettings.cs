@@ -287,6 +287,18 @@ public record RondaSettings
 
     public int BonesPerTake { get; init; } = 1;
 
+    public double PresentFromBond { get; init; } = 50;
+
+    public TimeSpan PresentEveryMin { get; init; } = TimeSpan.FromDays(5);
+
+    public TimeSpan PresentEveryMax { get; init; } = TimeSpan.FromDays(9);
+
+    public int PresentOfferLoopsMin { get; init; } = 2;
+
+    public int PresentOfferLoopsMax { get; init; } = 5;
+
+    public int PresentBones { get; init; } = 5;
+
     public TimeSpan BoneFlight { get; init; } = TimeSpan.FromSeconds(2);
 
     public CubicBezier BoneFlightEasing { get; init; } = new(0.45, 0.05, 0.3, 1);

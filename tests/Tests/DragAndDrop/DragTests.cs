@@ -1,17 +1,17 @@
 using Core.Animation;
 using Core.DragAndDrop;
-using Core.Ground;
 using Core.Pet;
 using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
+using static Tests.Ground.FullHdMonitor;
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.DragAndDrop;
 
 public class DragTests
 {
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
-    private static readonly DogWindowDimensions Window = new(192, 192);
     private static readonly SpritePoint Scruff = new(47, 28);
     private const int HangingBottomRow = 95;
     private const int ScruffX = 47 * 2;

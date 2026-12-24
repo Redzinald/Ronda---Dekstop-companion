@@ -26,7 +26,9 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `coming-to-you.md`: low mood: he follows your cursor and looks at you (`Core/Attention`)
   - `rest.md`: the Rest button's nap, lying down and sleeping when nobody uses the PC (`Core/Rest`)
   - `bone-fetch.md`: he fetches a bone and plays with it until you take it (`Core/BoneFetch`)
+  - `presents.md`: at a strong bond he brings a parcel with clothes you don't have (`Core/Presents`)
   - `bone-collect.md`: taking the bone, its flight and "Bone collected!" (`Core/BoneCollect`)
+  - `clothes-collect.md`: bought clothes fly to the middle, "Clothing collected!" (`Core/ClothesCollect`)
   - `hiding.md`: hidden under a fullscreen app (`Core/Hiding`)
   - `sound.md`: cues, cooldowns, quiet times (`Core/Sound`)
 - `docs/sprite-spec.md`: sprite format, art rules, every clip.

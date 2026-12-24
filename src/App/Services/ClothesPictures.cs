@@ -32,8 +32,7 @@ public class ClothesPictures
     private static Dictionary<T, IImage> Cut<T>(string file, IEnumerable<T> inStripOrder)
         where T : notnull
     {
-        using Stream stream = AssetFiles.Open($"Menu/{file}.png");
-        Bitmap strip = new(stream);
+        Bitmap strip = AssetFiles.OpenBitmap($"Menu/{file}.png");
         return inStripOrder
             .Select((key, index) => (key, index))
             .ToDictionary(

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 
+using Avalonia;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 
@@ -9,6 +10,11 @@ public static class BitmapExtensions
 {
     private const int BytesPerPixel = 4;
     private const int AlphaByte = 3;
+
+    public static CroppedBitmap FrameInRows(this Bitmap picture, int frame, int columns, int width, int height)
+    {
+        return new CroppedBitmap { Source = picture, SourceRect = new PixelRect(frame % columns * width, frame / columns * height, width, height) };
+    }
 
     public static WriteableBitmap ToGreyscale(this Bitmap picture)
     {

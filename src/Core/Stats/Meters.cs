@@ -111,7 +111,7 @@ public class Meters
 
     public void Save()
     {
-        _store.Save(_store.Load() with { Meters = _memory });
+        _ = _store.Change(memory => memory with { Meters = _memory });
         _savedAt = _time.GetUtcNow();
     }
 

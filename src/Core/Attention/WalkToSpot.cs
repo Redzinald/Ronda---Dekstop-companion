@@ -17,7 +17,7 @@ public class WalkToSpot(ClipCatalog clips, Turning turning)
         Facing facing = spot < window.CenterOf(position).X ? Facing.Left : Facing.Right;
         double distance = DistanceTo(spot, facing, position, window);
         double shortest = clips.DistanceOf(ClipNames.StartWalk) + Stop;
-        double room = RoomAhead(facing, position, workArea, window);
+        double room = workArea.RoomToward(facing, position.X, window) / window.Scale;
         double shortestThatHelps = distance - shortest > Cycle / 2 ? shortest + Cycle : shortest;
         if (distance <= furtherThan || room < shortestThatHelps)
         {
@@ -32,7 +32,7 @@ public class WalkToSpot(ClipCatalog clips, Turning turning)
         int spot = Math.Clamp(x, workArea.X, workArea.Right);
         double underway = Cycle + Stop;
         double distance = DistanceTo(spot, turning.Facing, position, window);
-        double room = RoomAhead(turning.Facing, position, workArea, window);
+        double room = workArea.RoomToward(turning.Facing, position.X, window) / window.Scale;
         return [.. Cycles(distance - underway, room - underway), ClipNames.StopWalk];
     }
 
@@ -46,12 +46,6 @@ public class WalkToSpot(ClipCatalog clips, Turning turning)
     private static double DistanceTo(int spot, Facing facing, Coordinates position, DogWindowDimensions window)
     {
         int toTheRight = spot - window.CenterOf(position).X;
-        return (facing == Facing.Left ? -toTheRight : toTheRight) / window.Scale;
-    }
-
-    private static double RoomAhead(Facing facing, Coordinates position, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
-    {
-        int room = facing == Facing.Left ? position.X - workArea.X : workArea.Right - position.X - window.Width;
-        return room / window.Scale;
+        return facing.Sign() * toTheRight / window.Scale;
     }
 }

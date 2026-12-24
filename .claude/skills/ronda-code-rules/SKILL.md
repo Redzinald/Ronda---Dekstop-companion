@@ -24,7 +24,7 @@ Ronda/
 ├─ Directory.Build.props          # nullable, implicit usings, analyzers, warnings as errors
 ├─ src/
 │  ├─ Core/                       # namespace Core – all logic: no Avalonia, no Windows calls
-│  │  ├─ Pet/                     # PetState, PetEvent, PetStateMachine, Turning, BodyShape
+│  │  ├─ Pet/                     # PetState, PetEvent, PetStateMachine, FrameSteps (each feature's step, in order, every frame), Turning, FacingGeometry (left/right in his frame), PetMemory + PetMemoryStoreExtensions (change one part of what is saved), BodyShape
 │  │  ├─ DragAndDrop/             # GrabAndDrop, Drag: grab, hold by the scruff, drop
 │  │  ├─ Ground/                  # Fall, GroundPlacement: gravity and the floor (work area); MonitorBeyond: the monitor right beyond an edge
 │  │  ├─ Energy/                  # EnergyLevel: how much he walks, picked by the user (his energy meter is in Stats/)
@@ -42,9 +42,10 @@ Ronda/
 │  │  ├─ Rest/                    # Resting (the Rest button's nap; lies down and sleeps by himself without input; tired breaks and the crash), Tiredness (starts them from his energy)
 │  │  ├─ Attention/               # ComingToYou (low mood: follows the cursor, looks at you), WalkToSpot (the trot cycles to a spot)
 │  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung, predicted), Fling, BallPlay (throws it from his paws), CatchPlanner + Fetch (runs after it and catches it), ThrowWait (waits for your throw while you hold the ball), EdgeRunPlanner (runs to the edge to jump to its monitor), BallPutAway (gone after 15 s left alone)
-│  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuPlacement, DayNightClock
+│  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuTiles (which Interactives tiles are on), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures; Stride: how far a clip's moves have taken him
+│  │  ├─ Chance/                  # RandomExtensions: a weighted pick, a time between two
 │  │  ├─ Sound/                   # SoundChooser: which sound on which frame (cooldowns, versions, pitch)
 │  │  ├─ Settings/                # RondaSettings: every timing, with defaults
 │  │  └─ Interfaces/              # IIdleMonitor, IForegroundApp, IMicrophone, IAutostart, ISecretStore, ISystemAnimations
@@ -57,7 +58,7 @@ Ronda/
 │     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Figtree font
 │     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
 │     ├─ Views/                   # PetWindow, MenuWindow, BallWindow, SettingsWindow (.axaml + .cs)
-│     │  └─ MenuPages/            # the menu's pages: Interactives, Stats, Shop, Clothes, Sound, Behaviour, Skin
+│     │  └─ MenuPages/            # the menu's pages: Interactives, Stats, Shop, Clothes, Sound, Behaviour, Skin; RowArrows: the ‹ › beside a row of tiles
 │     ├─ Controls/                # SceneView: the menu's living background; DressedDogView: him in his clothes (each its own Render)
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # JsonSettingsStore, AssetFiles, SpriteLoader, SoundLoader

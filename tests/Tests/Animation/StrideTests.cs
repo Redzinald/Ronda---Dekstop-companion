@@ -1,12 +1,12 @@
 using Core.Animation;
 using Core.Pet;
 
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.Animation;
 
 public class StrideTests
 {
-    private static readonly DogWindowDimensions Window = new(192, 192);
-
     private static readonly ClipCatalog Clips = new(new Dictionary<string, ClipInfo>
     {
         [ClipNames.WalkLoop] = new(3, Moves: [1, 2, 3]),

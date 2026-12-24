@@ -56,7 +56,7 @@
 
 ### Not yet
 
-- He doesn't bring it back (`carry_*`, `offer_*` aren't used). The ball has no sounds of its own; the clips' cues play (steps, whoosh, squeak on the catch, bounce in `ball_drop`).
+- He doesn't bring it back (`carry_*` and `offer_*` are only used for presents, `presents.md`). The ball has no sounds of its own; the clips' cues play (steps, whoosh, squeak on the catch, bounce in `ball_drop`).
 
 ## How it's built
 
@@ -69,7 +69,7 @@
 - **`Fetch`** asks on setting off (commit at once only if the catch can't wait until he's running) and at each stride start (3 strides at most), committing only if waiting one more stride would no longer work (the same call from where he'll be after it, with the path shifted by 8 frames).
 - **Aimed throws:** `AimFor` works backwards for a random stride, and `Ball.ThrowTo` launches the ball to reach that point after exactly that many 1 ms steps. It accounts for the semi-implicit Euler step (`g·dt²·n(n+1)/2`); a plain `½gt²` misses by about 2 px over a second.
 - **Timing:** the run and catch clips play at 16 fps, so a chase frame is one 62.5 ms tick. Plans count frames from the one the chase starts on, which is why `start_run` cuts the idle clip at once (`ClipPlayer.Play` restarts the tick schedule then and there).
-- **Order in `PetWindow.NextFrame`:** `Feeding` → `BallPlay` → `Fetch` → `ThrowWait` → `BallPutAway` → `Wandering`, so a menu throw and the run start on the same frame. `ThrowWait` comes after `Fetch` so an older throw he still wanted is forgotten (you hold the ball) before he starts waiting.
+- **Order in `Core/Pet/FrameSteps`** (every feature that moves him, one step per frame): `Feeding` → `Stroking` → `Resting` → `BallPlay` → `Fetch` → `ThrowWait` → `BallPutAway` → `BoneTrip` → `Tiredness` → `Wandering` → `ComingToYou`. `BallPlay` comes right before `Fetch` so a menu throw and the run start on the same frame. `ThrowWait` comes after `Fetch` so an older throw he still wanted is forgotten (you hold the ball) before he starts waiting.
 - **`ThrowWait`** has its own state, `WaitingForThrow` (events `ThrowWaitStarted`, `ThrowWaitDone`), until the end clip's last frame starts. `Fetch` sets off only from idle, so it predicts the ball's path when `start_run` starts, not at the throw. `Ball.Grabs` tells one hold from the next; `Wandering.WalkAwayFrom` does the walk.
 - **Putting it away:** `BallPutAway.Step` runs on the 62.5 ms tick (the ball window's refresh loop stops while it rests) and calls `Ball.PutAway`; its `Gone` event hides the ball window.
 - **Noticing throws:** `Ball.Throws` counts throws and flings (not his drop). `Ball.Launched` fires on every launch, the let-go included; the ball window starts its refresh loop from it.

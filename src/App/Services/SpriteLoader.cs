@@ -1,9 +1,8 @@
-using System.Runtime.InteropServices;
-
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Avalonia.Platform;
+
+using App.Extensions;
 
 using Core.Pet;
 
@@ -11,9 +10,6 @@ namespace App.Services;
 
 public class SpriteLoader
 {
-    private const int BytesPerPixel = 4;
-    private const int AlphaByte = 3;
-
     private readonly Dictionary<string, Bitmap> _bitmaps = [];
     private readonly Dictionary<(string Clip, int Frame), IImage> _frames = [];
     private readonly Dictionary<string, BodyShape[]> _shapes = [];
@@ -64,8 +60,7 @@ public class SpriteLoader
     {
         if (!_bitmaps.TryGetValue(path, out Bitmap? bitmap))
         {
-            using Stream stream = AssetFiles.Open(path);
-            bitmap = new Bitmap(stream);
+            bitmap = AssetFiles.OpenBitmap(path);
             _bitmaps[path] = bitmap;
         }
 
@@ -74,24 +69,16 @@ public class SpriteLoader
 
     private static BodyShape[] ReadShapes(Bitmap strip)
     {
-        using WriteableBitmap copy = new(strip.PixelSize, strip.Dpi, PixelFormat.Bgra8888, AlphaFormat.Unpremul);
-        using ILockedFramebuffer buffer = copy.Lock();
-        strip.CopyPixels(buffer);
-
-        byte[] pixels = new byte[buffer.RowBytes * buffer.Size.Height];
-        Marshal.Copy(buffer.Address, pixels, 0, pixels.Length);
-
+        bool[] stripPixels = strip.ToSolidPixels();
+        int stripWidth = strip.PixelSize.Width;
         int frameSize = strip.PixelSize.Height;
-        BodyShape[] shapes = new BodyShape[strip.PixelSize.Width / frameSize];
+        BodyShape[] shapes = new BodyShape[stripWidth / frameSize];
         for (int frame = 0; frame < shapes.Length; frame++)
         {
             bool[] solid = new bool[frameSize * frameSize];
             for (int y = 0; y < frameSize; y++)
             {
-                for (int x = 0; x < frameSize; x++)
-                {
-                    solid[(y * frameSize) + x] = pixels[(y * buffer.RowBytes) + (((frame * frameSize) + x) * BytesPerPixel) + AlphaByte] > 0;
-                }
+                Array.Copy(stripPixels, (y * stripWidth) + (frame * frameSize), solid, y * frameSize, frameSize);
             }
 
             shapes[frame] = new BodyShape(frameSize, solid);

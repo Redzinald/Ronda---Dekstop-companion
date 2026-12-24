@@ -33,7 +33,7 @@ public class ShopStallTests
     [Fact]
     public void KeepsTheVisorAndTheGlassesUnderHeadAtTheFacePrice()
     {
-        Assert.Equal([4, 4, 4, 4, 3, 3, 4, 4, 4, 3], _stall.Pieces.Select(_stall.PriceOf));
+        Assert.Equal([4, 4, 4, 3, 3, 4, 4, 4, 3], _stall.Pieces.Select(_stall.PriceOf));
         Assert.Equal([ClothesPiece.Visor, ClothesPiece.NewYearGlasses, ClothesPiece.SixSevenGlasses], _stall.Pieces.Where(info => info.Part == ClothesPart.Face).Select(info => info.Piece));
     }
 
@@ -124,7 +124,7 @@ public class ShopStallTests
 
         Assert.Equal(ClothesPart.Head, _stall.Shelf);
         Assert.Equal(ClothesPiece.Visor, _stall.Picked?.Piece);
-        Assert.True(_stall.Pager.IsInView(4));
+        Assert.True(_stall.Pager.IsInView(3));
     }
 
     [Fact]
@@ -138,10 +138,57 @@ public class ShopStallTests
     }
 
     [Fact]
+    public void WhatHeOwnsIsNotForSale()
+    {
+        Assert.DoesNotContain(_stall.Pieces, info => info.Piece == ClothesPiece.Beanie);
+
+        _stall.Pick(ClothesPiece.Beanie);
+
+        Assert.Equal(ClothesPiece.PropellerHat, _stall.Picked?.Piece);
+    }
+
+    [Fact]
+    public void ABoughtPieceLeavesTheShelfButStaysPickedUntilAnotherShelfOpens()
+    {
+        int shelfChanges = 0;
+        _stall.ShelfChanged += () => shelfChanges++;
+        _bones.Add(4);
+
+        _stall.BuyOrWear();
+
+        Assert.Equal(1, shelfChanges);
+        Assert.DoesNotContain(_stall.Pieces, info => info.Piece == ClothesPiece.PropellerHat);
+        Assert.Equal(_stall.Pieces.Count, _stall.Pager.Row.Count);
+        Assert.Equal(ClothesPiece.PropellerHat, _stall.Picked?.Piece);
+
+        _stall.Show(ClothesPart.Neck);
+        _stall.Show(ClothesPart.Head);
+
+        Assert.Equal(_stall.Pieces[0], _stall.Picked);
+    }
+
+    [Fact]
+    public void ASoldOutShelfHasNothingToPickAndHeWearsHisOwnClothes()
+    {
+        _wardrobe.PutOnOrTakeOff(ClothesPiece.Collar);
+        _wardrobe.Receive([.. ShopShelves.PiecesOn(ClothesPart.Paws).Select(info => info.Piece)]);
+        Assert.False(_stall.IsSoldOut);
+        int saves = _store.Saves;
+
+        _stall.Show(ClothesPart.Paws);
+        _stall.BuyOrWear();
+
+        Assert.True(_stall.IsSoldOut);
+        Assert.False(_stall.HasPicked);
+        Assert.Equal(_wardrobe.Worn, _stall.TriesOn);
+        Assert.Equal(saves, _store.Saves);
+    }
+
+    [Fact]
     public void PicksOnlyWhatIsOnTheOpenShelf()
     {
         _stall.Pick(ClothesPiece.HotDog);
 
-        Assert.Equal(ClothesPiece.Beanie, _stall.Picked?.Piece);
+        Assert.Equal(ClothesPiece.PropellerHat, _stall.Picked?.Piece);
     }
 }

@@ -1,12 +1,12 @@
 using Core.Pet;
 using Core.Settings;
 
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.Pet;
 
 public class TurningTests
 {
-    private static readonly DogWindowDimensions Window = new(192, 192);
-
     private readonly Turning _turning = new(new RondaSettings());
 
     [Fact]

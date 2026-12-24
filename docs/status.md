@@ -31,14 +31,15 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Shop (2026-12-23, `Core/Shop/`)
 
-- All 32 pieces on four shelves, and a Costumes shelf with 9 costumes to buy a whole one at once; he tries the picked one on. Prices, buying with bones, "Put it on" / "Take it off". Bones and bought pieces are saved in `pet.json`.
+- All 32 pieces on four shelves, and a Costumes shelf with 9 costumes to buy a whole one at once; he tries the picked one on. Only what he doesn't own shows (2026-12-24). Prices, buying with bones, "Put it on" / "Take it off" for what you just bought. Bones and bought pieces are saved in `pet.json`.
+- Each piece you buy flies from the Buy button to the middle of the screen: "Clothing collected!" (2026-12-24, `Core/ClothesCollect/`, `ClothesCollectWindow`).
 - Bones come from the ones he fetches (below); debug builds: B adds 10. Not yet: earning them with the focus timer, and running off to fetch the parcel.
 
 ## Stats (2026-12-23, `Core/Stats/`)
 
 - The page: him on the measuring post, the day he came, and the Food, Energy, Mood and Bond meters. He is always grown for now; the puppy is kept but hidden.
 - Real energy, mood and bond (2026-12-24, `Meters`), saved in `pet.json`; they also change while the app is closed. Debug builds: S sets the next state.
-- What low energy does: Rest and sleep, below. Below 20 mood he fetches no bones, and follows your cursor all the time, looking at you when he is under it (2026-12-24, `Core/Attention/`). A strong bond brings bones sooner, up to twice as often. Not yet: presents (put off), and growing up.
+- What low energy does: Rest and sleep, below. Below 20 mood he fetches no bones, and follows your cursor all the time, looking at you when he is under it (2026-12-24, `Core/Attention/`). A strong bond brings bones sooner, up to twice as often. Not yet: growing up.
 
 ## Feed (2026-12-19, `Core/Feeding/`)
 
@@ -79,7 +80,8 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Every 5 min, 30 s longer after each bone you take (up to 30 min), he gets an idea, runs off the nearer edge with no monitor beyond, and trots back in with a bone. He tosses it, lies down to chew it and plays with it until you take it.
 - A click on the bone takes it: 1 bone, which flies to the middle of the screen, shines and says "Bone collected!" (`BoneWindow`). A click elsewhere on him still opens the menu.
 - Feed, Play ball, Pet and Rest wait until it's taken. Grabbed with the bone, he has it again after landing.
-- Debug builds: the tray's "Fetch a bone (debug)" sends him at once; C in the open menu shows the flight.
+- From bond 50, every 5 to 9 days, he brings a present instead: a click on the parcel gives a clothes piece you don't own, or 5 bones if you own them all (2026-12-24, `Core/Presents/`). Not yet: an opening animation.
+- Debug builds: the tray's "Fetch a bone (debug)" and "Bring a present (debug)" send him at once; C in the open menu shows the flight.
 
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 
@@ -91,4 +93,3 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - `bone_trot_start`: he comes in already trotting.
 - From the menu package: new strips, props and `docs/menu/new_clips.json`. It isn't merged into `ronda_anim.json`, and its `eat_loop` is outdated (the feeding package replaced that clip).
-- From the pages package (2026-12-23, `docs/menu/PAGES_SPEC.md`): `props/parcel.png`.

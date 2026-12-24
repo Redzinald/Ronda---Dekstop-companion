@@ -3,6 +3,7 @@
              xmlns:vm="using:App.ViewModels.Shop"
              xmlns:clothes="using:App.ViewModels.Clothes"
              xmlns:controls="using:App.Controls"
+             xmlns:pages="using:App.Views.MenuPages"
              x:Class="App.Views.MenuPages.ShopPage"
              x:DataType="vm:ShopViewModel">
 
@@ -45,11 +46,10 @@
                             Classes.selected="{Binding IsSelected}"
                             Command="{Binding ShowCommand}"
                             AutomationProperties.Name="{Binding Name}"
-                            Width="{Binding Width}"
-                            Height="42">
+                            Width="{Binding Width}">
                         <Panel>
-                            <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,6" />
-                            <Border Classes="underline" Height="3" VerticalAlignment="Bottom" Background="{DynamicResource MenuAcc}" />
+                            <TextBlock Text="{Binding Name}" />
+                            <Border Classes="underline" />
                         </Panel>
                     </Button>
                 </DataTemplate>
@@ -113,10 +113,12 @@
             </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <Button Theme="{StaticResource MenuPlateButton}"
+        <Button x:Name="BuyButton"
+                Theme="{StaticResource MenuPlateButton}"
                 Classes="buy"
                 Classes.selected="{Binding CanBuy}"
                 Command="{Binding BuyOrWearCommand}"
+                IsVisible="{Binding HasPicked}"
                 ToolTip.Tip="{Binding ButtonTip}"
                 ToolTip.ShowOnDisabled="True"
                 AutomationProperties.Name="{Binding ButtonTip}"
@@ -166,21 +168,16 @@
                                                HorizontalAlignment="Center" />
                                         <Border Classes="strip"
                                                 Classes.selected="{Binding IsPicked}">
-                                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <TextBlock Text="Yours"
-                                                           FontSize="13"
+                                            <StackPanel Orientation="Horizontal"
+                                                        Spacing="5"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Price}"
+                                                           FontSize="15"
                                                            FontWeight="Bold"
-                                                           IsVisible="{Binding IsYours}" />
-                                                <StackPanel Orientation="Horizontal"
-                                                            Spacing="5"
-                                                            IsVisible="{Binding !IsYours}">
-                                                    <TextBlock Text="{Binding Price}"
-                                                               FontSize="15"
-                                                               FontWeight="Bold"
-                                                               VerticalAlignment="Center" />
-                                                    <Image Classes="bone" />
-                                                </StackPanel>
-                                            </Panel>
+                                                           VerticalAlignment="Center" />
+                                                <Image Classes="bone" />
+                                            </StackPanel>
                                         </Border>
                                     </Panel>
                                 </Button>
@@ -191,30 +188,18 @@
             </Canvas>
         </Panel>
 
-        <Button Classes="small framed"
-                Canvas.Left="370"
-                Canvas.Top="520"
-                Width="38"
-                Height="38"
-                Command="{Binding Row.ShowEarlierCommand}"
-                IsVisible="{Binding Row.IsPaged}"
-                AutomationProperties.Name="Show earlier">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
-            </Canvas>
-        </Button>
-        <Button Classes="small framed"
-                Canvas.Left="370"
-                Canvas.Top="566"
-                Width="38"
-                Height="38"
-                Command="{Binding Row.ShowMoreCommand}"
-                IsVisible="{Binding Row.IsPaged}"
-                AutomationProperties.Name="Show more">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
-            </Canvas>
-        </Button>
+        <TextBlock Canvas.Left="20"
+                   Canvas.Top="550"
+                   Width="388"
+                   Height="22"
+                   FontSize="15"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource MenuDim}"
+                   TextAlignment="Center"
+                   IsVisible="{Binding IsSoldOut}"
+                   Text="You have everything here" />
+
+        <pages:RowArrows DataContext="{Binding Row}" Canvas.Left="370" Canvas.Top="520" />
     </Canvas>
 
 </UserControl>

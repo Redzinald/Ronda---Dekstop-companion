@@ -57,7 +57,7 @@ public class Wardrobe
         if (missing.Count > 0)
         {
             _bought.UnionWith(missing);
-            _store.Save(_store.Load() with { Bought = [.. _bought] });
+            _ = _store.Change(memory => memory with { Bought = [.. _bought] });
             Changed?.Invoke();
         }
     }
@@ -141,7 +141,7 @@ public class Wardrobe
     private void Wear(IEnumerable<ClothesItem> items)
     {
         _worn = items.ToList();
-        _store.Save(_store.Load() with { Wears = _worn });
+        _ = _store.Change(memory => memory with { Wears = _worn });
         Changed?.Invoke();
     }
 

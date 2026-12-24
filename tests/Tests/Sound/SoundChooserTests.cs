@@ -27,6 +27,7 @@ public class SoundChooserTests
             [ClipNames.PickUp] = [new SoundCue(0, "yip")],
             [ClipNames.Land] = [new SoundCue(0, "land")],
             [ClipNames.BoneToss] = [new SoundCue(0, "hm")],
+            [ClipNames.OfferLoop] = [new SoundCue(0, "hm")],
             ["head_tilt"] = [new SoundCue(1, "hm", Chance: 0)],
         });
 
@@ -64,17 +65,19 @@ public class SoundChooserTests
         }
     }
 
-    [Fact]
-    public void PlaysWithTheBoneInSilenceWhileNobodyUsesThePc()
+    [Theory]
+    [InlineData(ClipNames.BoneToss)]
+    [InlineData(ClipNames.OfferLoop)]
+    public void PlaysWithTheBoneAndOffersThePresentInSilenceWhileNobodyUsesThePc(string clip)
     {
-        Assert.NotNull(_chooser.ForFrame(ClipNames.BoneToss, 0));
+        Assert.NotNull(_chooser.ForFrame(clip, 0));
 
         _time.Advance(TimeSpan.FromMinutes(3));
-        Assert.Null(_chooser.ForFrame(ClipNames.BoneToss, 0));
+        Assert.Null(_chooser.ForFrame(clip, 0));
         Assert.NotNull(_chooser.ForFrame(ClipNames.Land, 0));
 
         _idle.Input();
-        Assert.NotNull(_chooser.ForFrame(ClipNames.BoneToss, 0));
+        Assert.NotNull(_chooser.ForFrame(clip, 0));
     }
 
     [Fact]

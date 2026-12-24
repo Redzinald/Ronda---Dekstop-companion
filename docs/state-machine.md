@@ -22,7 +22,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | lying | bored (`Resting`; built 2026-12-23, `features/rest.md`) | lie_down → rest_loop: lying awake, head up | none |
 | lying | sleep (`Sleeping`; built 2026-12-23, `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
 | standing | fetching a bone (`FetchingBone`; `features/bone-fetch.md`) | bone_idea → start_run → run_loop off the screen, gone 1.5–3 s | none |
-| standing / lying | with the bone (`WithBone`; `features/bone-fetch.md`) | bone_trot_loop × 4–8 → bone_trot_stop → bone_hold_loop, then bone_toss, or bone_lie_down → bone_chew_loop / bone_play_loop × 3–6 → bone_get_up, over and over; the bone is in the strips | none |
+| standing / lying | with the bone (`WithBone`; `features/bone-fetch.md`) | bone_trot_loop × 4–8 → bone_trot_stop → bone_hold_loop, then bone_toss, or bone_lie_down → bone_chew_loop / bone_play_loop × 3–6 → bone_get_up, over and over; the bone is in the strips. With a present (`features/presents.md`): carry_loop × 4–8 → carry_stop → ball_hold_loop, then offer_start → offer_loop × 2–5 → offer_wait_loop, over and over; the parcel is drawn over him | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
@@ -71,7 +71,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle (menu closed, not hidden, no ball wanted) | every 5–30 min (30 s longer after each bone taken, up to half as long with a strong bond), if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
 | fetching a bone | gone for 1.5–3 s | with the bone | bone_trot_loop |
 | with the bone | a click on the bone (while he trots in: once he has stopped) | idle | bone_taken, or bone_taken_lying while lying (each cuts in at once and ends on idle) |
-| falling, grabbed with the bone | reached the ground | idle, then with the bone | land → bone_hold_loop |
+| with the bone, a present | a click on the parcel (while he trots in: once he has stopped) | idle | ball_give |
+| falling, grabbed with the bone | reached the ground | idle, then with the bone | land → bone_hold_loop (ball_hold_loop with a present) |
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |

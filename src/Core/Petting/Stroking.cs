@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.Chance;
 using Core.Pet;
 using Core.Play;
 using Core.Settings;
@@ -94,14 +95,7 @@ public class Stroking
     private void Start(PetKind kind, int loops, TimeSpan keepFor)
     {
         PetClips clips = PetClips.Of(kind);
-        List<string> petting = [];
-        if (_player.CurrentClip is ClipNames.LookTurn or ClipNames.LookLoop or ClipNames.LookBlink)
-        {
-            petting.Add(ClipNames.LookBack);
-        }
-
-        petting.AddRange([clips.Start, clips.Loop, clips.End]);
-        _player.ReplaceNext(petting, ClipNames.IdleLoop);
+        _player.ReplaceNext([.. _player.LookBackFirst, clips.Start, clips.Loop, clips.End], ClipNames.IdleLoop);
         _kind = kind;
         _loopsLeft = loops;
         _ending = false;
@@ -112,23 +106,12 @@ public class Stroking
     private PetKind PickKind()
     {
         List<KeyValuePair<PetKind, int>> kinds = [.. _settings.PetKindWeights.Where(each => each.Value > 0 && (each.Key != PetKind.Belly || CanStayPut))];
-        int roll = _random.Next(kinds.Sum(each => each.Value));
-        foreach ((PetKind kind, int weight) in kinds)
-        {
-            if (roll < weight)
-            {
-                return kind;
-            }
-
-            roll -= weight;
-        }
-
-        return PetKind.Strokes;
+        return _random.PickWeighted(kinds, PetKind.Strokes);
     }
 
     private void NextLoopOrEnd(string clip, int frame)
     {
-        if (_kind is not { } kind || frame != _clips.FramesOf(clip) - 1)
+        if (_kind is not { } kind || !_clips.IsLastFrame(clip, frame))
         {
             return;
         }

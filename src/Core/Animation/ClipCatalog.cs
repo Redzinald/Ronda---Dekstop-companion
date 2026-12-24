@@ -11,6 +11,11 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return clips[clip].Frames;
     }
 
+    public bool IsLastFrame(string clip, int frame)
+    {
+        return frame == FramesOf(clip) - 1;
+    }
+
     public SpritePoint? AnchorOf(string clip, int frame)
     {
         return clips[clip].Anchors?[frame];

@@ -148,7 +148,7 @@ public class Wandering
         }
 
         string lastClip = _jump.Onto is null ? ClipNames.StopWalk : ClipNames.JumpForward;
-        if (clip == lastClip && frame == _clips.FramesOf(clip) - 1)
+        if (clip == lastClip && _clips.IsLastFrame(clip, frame))
         {
             _pet.Handle(PetEvent.Arrived);
         }

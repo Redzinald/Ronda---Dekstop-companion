@@ -6,6 +6,7 @@ using Core.Shop;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Ground;
 using Tests.Menu.Scene;
 using Tests.Pet;
 
@@ -15,7 +16,7 @@ public class BoneShowTests
 {
     private const double Scale = 2;
 
-    private static readonly SpaceWithoutTaskbar Main = new(0, 0, 1920, 1032);
+    private static readonly SpaceWithoutTaskbar Main = FullHdMonitor.WorkArea;
     private static readonly Coordinates Mouth = new(300, 950);
     private static readonly Coordinates Middle = new(960, 516 - 12);
     private static readonly Coordinates BoneInFrame = new(168, 128);

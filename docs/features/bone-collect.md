@@ -40,7 +40,8 @@ Two strips in `Sprites/props/`, frames of **168 x 140** side by side, shown at 2
 
 - `BoneCollecting.Collect` adds the bone (`Bones.Add`) and starts the show. Both the click and the debug key use it.
 - `BoneShow`: started with S, the usable area and the screen px per sprite px. `Now` answers which strip, which frame and where, or null when it's over. Time from `TimeProvider`.
+- `CollectFlight`: the path and timing of one flight, made new for each bone. Shared with bought clothes (`clothes-collect.md`), so changing it or its settings changes both.
 - `BoneWindow`, made like `BallWindow`: one 336 x 280 DIP image, moved by its own `RefreshLoop` once per screen refresh. Why: at 16 fps the flight would stutter. Its `ClickThroughWatcher` never catches the mouse. It's rendered once off the screen at launch, with both strips loaded.
-- `WindowLayer.Bone` is the last value, so it's above him, the ball and the menu.
+- `WindowLayer.Bone` is above him, the ball and the menu; only bought clothes are higher.
 - Frame counts, frame size, the bone's centre and the 12 DIP (6 sprite px, `BoneRestsAboveMiddle`) are in `SpriteFacts`.
 - **Debug builds:** C in the open menu takes a bone from his mouth's place, to see the show without waiting for him to bring one.

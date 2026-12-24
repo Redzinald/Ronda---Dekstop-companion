@@ -1,4 +1,5 @@
 using Core.Interfaces;
+using Core.Pet;
 
 namespace Core.Shop;
 
@@ -29,7 +30,7 @@ public class Bones(IPetMemoryStore store)
     private void ChangeTo(int count)
     {
         Count = count;
-        store.Save(store.Load() with { Bones = count });
+        _ = store.Change(memory => memory with { Bones = count });
         Changed?.Invoke();
     }
 }

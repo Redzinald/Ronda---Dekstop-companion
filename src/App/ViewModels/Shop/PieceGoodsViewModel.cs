@@ -15,8 +15,6 @@ public class PieceGoodsViewModel(ClothesInfo info, ShopStall stall, Wardrobe war
 
     public override int Price => stall.PriceOf(info);
 
-    public override bool IsYours => wardrobe.Owns(info.Piece);
-
     public override bool IsPicked => stall.Picked == info;
 
     protected override string Name => info.Piece.ToFullText();

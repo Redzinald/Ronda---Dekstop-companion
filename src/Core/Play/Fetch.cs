@@ -77,7 +77,7 @@ public class Fetch
         {
             _wandering.StandStill();
         }
-        else if (_wanted && _pet.State == PetState.Idle && !_menu.IsOpen && _player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink)
+        else if (_wanted && _pet.State == PetState.Idle && !_menu.IsOpen && _player.IsIdling)
         {
             SetOff(position, workArea, workAreas, window);
         }
@@ -169,7 +169,7 @@ public class Fetch
 
         int startFrames = _clips.FramesOf(ClipNames.StartRun);
         int started = window.ToScreen(_clips.DistanceOf(ClipNames.StartRun));
-        Coordinates running = position with { X = position.X + (toward == Facing.Left ? -started : started) };
+        Coordinates running = position with { X = position.X + (toward.Sign() * started) };
         return _planner.Plan([.. path.Skip(startFrames)], running, window, workArea, toward, plan.Loops) is not null;
     }
 
@@ -203,7 +203,7 @@ public class Fetch
             Carry(clip, frame, at, workArea, window);
         }
 
-        if (clip == _lastClip && frame == _clips.FramesOf(clip) - 1)
+        if (clip == _lastClip && _clips.IsLastFrame(clip, frame))
         {
             _wanted |= clip == ClipNames.JumpForward;
             _pet.Handle(PetEvent.FetchDone);
@@ -284,7 +284,7 @@ public class Fetch
     private Coordinates AfterStrides(Coordinates at, Facing facing, int strides, DogWindowDimensions window)
     {
         int distance = window.ToScreen(strides * _clips.DistanceOf(ClipNames.RunLoop));
-        return at with { X = at.X + (facing == Facing.Left ? -distance : distance) };
+        return at with { X = at.X + (facing.Sign() * distance) };
     }
 
     private void Commit(CatchPlan plan, string clip, int frame, Coordinates at)
@@ -371,7 +371,7 @@ public class Fetch
             _ball.CarryAt(mouth, workArea);
         }
 
-        if (clip == ClipNames.BallDrop && frame == _clips.FramesOf(clip) - 1)
+        if (clip == ClipNames.BallDrop && _clips.IsLastFrame(clip, frame))
         {
             _holding = false;
             _ball.LetGo();

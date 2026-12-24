@@ -16,8 +16,7 @@ public class MenuIcons
 
     private static WriteableBitmap Grey(string name)
     {
-        using Stream stream = AssetFiles.Open($"Menu/{name}.png");
-        using Bitmap picture = new(stream);
+        using Bitmap picture = AssetFiles.OpenBitmap($"Menu/{name}.png");
         return picture.ToGreyscale();
     }
 }

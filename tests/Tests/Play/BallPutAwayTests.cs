@@ -1,16 +1,16 @@
 using Core.Animation;
-using Core.Ground;
 using Core.Pet;
 using Core.Play;
 using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
+using static Tests.Ground.FullHdMonitor;
+
 namespace Tests.Play;
 
 public class BallPutAwayTests
 {
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
     private const double Scale = 2;
     private const int Floor = 1032 - 18;
 

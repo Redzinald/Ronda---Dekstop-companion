@@ -54,7 +54,7 @@ public class Feeding
         }
     }
 
-    public double Shift => IsEating && _stride.Moved < 0 ? (_stride.Direction == Facing.Left ? -_stride.Moved : _stride.Moved) : 0;
+    public double Shift => IsEating && _stride.Moved < 0 ? _stride.Direction.Sign() * _stride.Moved : 0;
 
     private bool IsEating => _pet.State is PetState.Feeding or PetState.Pushing;
 
@@ -78,17 +78,10 @@ public class Feeding
 
     private void Start(Coordinates position, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
-        int leftRoom = position.X - workArea.X;
-        int rightRoom = workArea.Right - position.X - window.Width;
+        int leftRoom = workArea.RoomToward(Facing.Left, position.X, window);
+        int rightRoom = workArea.RoomToward(Facing.Right, position.X, window);
 
-        List<string> meal = [];
-        if (_player.CurrentClip is ClipNames.LookTurn or ClipNames.LookLoop or ClipNames.LookBlink)
-        {
-            meal.Add(ClipNames.LookBack);
-        }
-
-        meal.AddRange([ClipNames.BowlLands, ClipNames.EatStart, .. Enumerable.Repeat(ClipNames.EatLoop, _settings.FeedBites), ClipNames.LickBowl]);
-        _player.ReplaceNext(meal, ClipNames.IdleLoop);
+        _player.ReplaceNext([.. _player.LookBackFirst, ClipNames.BowlLands, ClipNames.EatStart, .. Enumerable.Repeat(ClipNames.EatLoop, _settings.FeedBites), ClipNames.LickBowl], ClipNames.IdleLoop);
 
         _requested = false;
         _faced = false;
@@ -113,7 +106,7 @@ public class Feeding
         }
 
         _stride.Step(clip, frame);
-        bool lastFrame = frame == _clips.FramesOf(clip) - 1;
+        bool lastFrame = _clips.IsLastFrame(clip, frame);
         if (lastFrame && clip is ClipNames.LickBowl or ClipNames.PushLoop)
         {
             bool nearTheEdge = RoomAhead(_stride.MovedWhenFrameEnds, workArea, window) <= _settings.PushEndWithin;
@@ -129,9 +122,7 @@ public class Feeding
 
     private double RoomAhead(double moved, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
-        int x = _stride.XAfter(moved, window);
-        int room = _stride.Direction == Facing.Left ? x - workArea.X : workArea.Right - x - window.Width;
-        return room / window.Scale;
+        return workArea.RoomToward(_stride.Direction, _stride.XAfter(moved, window), window) / window.Scale;
     }
 
     private void CountBite(string clip, int frame)

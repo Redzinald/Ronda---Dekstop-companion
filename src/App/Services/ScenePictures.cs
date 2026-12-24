@@ -15,8 +15,7 @@ public class ScenePictures
 
     private static Bitmap Load(ScenePicture picture)
     {
-        using Stream stream = AssetFiles.Open($"Menu/{FileOf(picture)}.png");
-        return new Bitmap(stream);
+        return AssetFiles.OpenBitmap($"Menu/{FileOf(picture)}.png");
     }
 
     private static string FileOf(ScenePicture picture) => picture switch

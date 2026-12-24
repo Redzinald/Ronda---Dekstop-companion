@@ -1,0 +1,130 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+using App.Extensions;
+using App.Services;
+
+using Core.Feeding;
+using Core.Menu;
+using Core.Petting;
+using Core.Play;
+using Core.Rest;
+using Core.Stats;
+
+namespace App.ViewModels;
+
+public partial class InteractivesViewModel : ObservableObject
+{
+    private const string FeedLabel = "Feed";
+
+    private readonly PetMenu _menu;
+    private readonly MenuTiles _tiles;
+    private readonly Feeding _feeding;
+    private readonly BallPlay _ballPlay;
+    private readonly Stroking _stroking;
+    private readonly Resting _resting;
+    private bool _canFeed = true;
+    private bool _canPlay = true;
+    private bool _isUp = true;
+    private string _feedText = FeedLabel;
+
+    public InteractivesViewModel(PetMenu menu, MenuTiles tiles, Feeding feeding, BallPlay ballPlay, Stroking stroking, Resting resting, Meters meters, MenuIcons icons)
+    {
+        _menu = menu;
+        _tiles = tiles;
+        _feeding = feeding;
+        _ballPlay = ballPlay;
+        _stroking = stroking;
+        _resting = resting;
+        Icons = icons;
+
+        meters.Changed += CheckTiles;
+        menu.Opened += CheckTiles;
+        CheckTiles();
+    }
+
+    public MenuIcons Icons { get; }
+
+    public bool CanFeed
+    {
+        get => _canFeed;
+        private set
+        {
+            if (SetProperty(ref _canFeed, value))
+            {
+                FeedCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    public bool CanPlay
+    {
+        get => _canPlay;
+        private set
+        {
+            if (SetProperty(ref _canPlay, value))
+            {
+                OnPropertyChanged(nameof(PlayTip));
+                PlayBallCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    public string? PlayTip => CanPlay ? null : "Too tired to play";
+
+    public bool IsUp
+    {
+        get => _isUp;
+        private set
+        {
+            if (SetProperty(ref _isUp, value))
+            {
+                PetCommand.NotifyCanExecuteChanged();
+                RestCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    public string FeedText
+    {
+        get => _feedText;
+        private set => SetProperty(ref _feedText, value);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanFeed))]
+    private void Feed()
+    {
+        _feeding.Serve();
+        _menu.Close();
+    }
+
+    [RelayCommand(CanExecute = nameof(CanPlay))]
+    private void PlayBall()
+    {
+        _ballPlay.Request();
+        _menu.Close();
+    }
+
+    [RelayCommand(CanExecute = nameof(IsUp))]
+    private void Pet()
+    {
+        _stroking.Request();
+        _menu.Close();
+    }
+
+    [RelayCommand(CanExecute = nameof(IsUp))]
+    private void Rest()
+    {
+        _resting.Request();
+        _menu.Close();
+    }
+
+    private void CheckTiles()
+    {
+        TimeSpan fullFor = _tiles.FullFor;
+        IsUp = _tiles.IsUp;
+        CanPlay = _tiles.CanPlay;
+        CanFeed = _tiles.CanFeed;
+        FeedText = fullFor == TimeSpan.Zero ? FeedLabel : $"{FeedLabel} in {fullFor.ToWaitText()}";
+    }
+}

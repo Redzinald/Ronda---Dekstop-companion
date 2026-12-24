@@ -33,7 +33,7 @@ public class ThrowWait(PetStateMachine pet, ClipPlayer player, ClipCatalog clips
         return pet.State == PetState.Idle
             && !menu.IsOpen
             && !meters.IsTired
-            && player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink
+            && player.IsIdling
             && ball.Grabs != _waitedForGrab
             && ball.HeldFor > settings.ClickMaxDuration;
     }
@@ -54,7 +54,7 @@ public class ThrowWait(PetStateMachine pet, ClipPlayer player, ClipCatalog clips
         string clip = player.CurrentClip;
         if (clip is ClipNames.WaitFeetEnd or ClipNames.WaitBowEnd)
         {
-            if (player.CurrentFrame == clips.FramesOf(clip) - 1)
+            if (clips.IsLastFrame(clip, player.CurrentFrame))
             {
                 Finish(position, workArea, workAreas, window);
             }

@@ -5,11 +5,12 @@ using Core.Settings;
 
 using Microsoft.Extensions.Time.Testing;
 
+using static Tests.Ground.FullHdMonitor;
+
 namespace Tests.Play;
 
 public class BallTests
 {
-    private static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
     private static readonly SpaceWithoutTaskbar LeftMonitor = new(-1920, 0, 1920, 1032);
     private const double Scale = 2;
     private const int Floor = 1032 - 18;

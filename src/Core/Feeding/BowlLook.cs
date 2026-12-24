@@ -5,5 +5,5 @@ namespace Core.Feeding;
 
 public record BowlLook(double X, double Y, int FoodState)
 {
-    public double LeftInFrame(Facing facing) => facing == Facing.Left ? X : SpriteFacts.FrameSize - X - SpriteFacts.BowlWidth;
+    public double LeftInFrame(Facing facing) => facing.InFrame(X, SpriteFacts.BowlWidth);
 }

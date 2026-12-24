@@ -38,7 +38,6 @@ public class ClothesLoader(ClothesOverlays overlays)
 
     private static Bitmap Load(string file)
     {
-        using Stream stream = AssetFiles.Open($"Sprites/{file}");
-        return new Bitmap(stream);
+        return AssetFiles.OpenBitmap($"Sprites/{file}");
     }
 }

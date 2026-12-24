@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.Chance;
 using Core.Interfaces;
 using Core.Menu;
 using Core.Pet;
@@ -105,7 +106,7 @@ public class Resting
     {
         if (_pet.State == PetState.Idle)
         {
-            _breakFor = _settings.TiredLiesForMin + ((_settings.TiredLiesForMax - _settings.TiredLiesForMin) * _random.NextDouble());
+            _breakFor = _random.Between(_settings.TiredLiesForMin, _settings.TiredLiesForMax);
             LieDown(RestKind.Break);
         }
     }
@@ -136,11 +137,11 @@ public class Resting
         _breakSince = null;
         if (kind == RestKind.Crash)
         {
-            _player.ReplaceNext([.. LookBackFirst(), ClipNames.LieDown, ClipNames.DozeOff], SleepLoop);
+            _player.ReplaceNext([.. _player.LookBackFirst, ClipNames.LieDown, ClipNames.DozeOff], SleepLoop);
         }
         else
         {
-            _player.ReplaceNext([.. LookBackFirst(), ClipNames.LieDown], ClipNames.RestLoop);
+            _player.ReplaceNext([.. _player.LookBackFirst, ClipNames.LieDown], ClipNames.RestLoop);
         }
 
         _pet.Handle(PetEvent.RestStarted);
@@ -154,7 +155,7 @@ public class Resting
             return;
         }
 
-        string[] lieDownFirst = _player.CurrentClip is ClipNames.LieDown or ClipNames.RestLoop ? [] : [.. LookBackFirst(), ClipNames.LieDown];
+        string[] lieDownFirst = _player.CurrentClip is ClipNames.LieDown or ClipNames.RestLoop ? [] : [.. _player.LookBackFirst, ClipNames.LieDown];
         _player.ReplaceNext([.. lieDownFirst, ClipNames.DozeOff], SleepLoop);
     }
 
@@ -189,14 +190,9 @@ public class Resting
         }
         else
         {
-            _player.ReplaceNext(LookBackFirst(), ClipNames.IdleLoop);
+            _player.ReplaceNext(_player.LookBackFirst, ClipNames.IdleLoop);
             _pet.Handle(PetEvent.RestDone);
         }
-    }
-
-    private string[] LookBackFirst()
-    {
-        return _player.CurrentClip is ClipNames.LookTurn or ClipNames.LookLoop or ClipNames.LookBlink ? [ClipNames.LookBack] : [];
     }
 
     private void Continue(string clip, int frame)
@@ -220,7 +216,7 @@ public class Resting
             _pet.Handle(PetEvent.FellAsleep);
         }
 
-        if (frame != _clips.FramesOf(clip) - 1)
+        if (!_clips.IsLastFrame(clip, frame))
         {
             return;
         }

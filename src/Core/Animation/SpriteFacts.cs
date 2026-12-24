@@ -21,5 +21,13 @@ public static class SpriteFacts
     public const int BoneShowCenterX = 84;
     public const int BoneShowCenterY = 64;
     public const int BoneRestsAboveMiddle = 6;
+    public const int ClothesShowColumns = 8;
+    public const int ClothesShowWidth = 192;
+    public const int ClothesShowHeight = 140;
+    public const int ClothesShowCenterX = 96;
+    public const int ClothesShowCenterY = 64;
+    public const int ClothesShowPieceSize = 112;
+    public const int ParcelSize = 12;
+    public const int ParcelBelowMouth = 3;
     internal const int FrameSize = 96;
 }

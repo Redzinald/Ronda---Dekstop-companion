@@ -14,6 +14,7 @@ using Core.Wander;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Ground;
 using Tests.Hiding;
 using Tests.Pet;
 using Tests.Rest;
@@ -26,22 +27,16 @@ public class FetchScene
     public const int StandingTop = 1032 - 186;
     public const int Floor = 1032 - 18;
 
-    public static readonly SpaceWithoutTaskbar WorkArea = new(0, 0, 1920, 1032);
-    public static readonly DogWindowDimensions Window = new(192, 192);
+    public static readonly SpaceWithoutTaskbar WorkArea = FullHdMonitor.WorkArea;
+    public static readonly DogWindowDimensions Window = DogAtTwoTimes.Window;
     public static readonly ClipCatalog Clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
-
-    private static readonly TimeSpan Never = TimeSpan.FromHours(1);
 
     public FetchScene(string throwFor, int dogX = 500, bool walksAround = false, IReadOnlyList<SpaceWithoutTaskbar>? workAreas = null)
     {
         WorkAreas = workAreas ?? [WorkArea];
-        Settings = new RondaSettings
+        Settings = CalmSettings.NoBlinksOrFidgets with
         {
             BallThrowWeights = new Dictionary<string, int> { [throwFor] = 1 },
-            BlinkEveryMin = Never,
-            BlinkEveryMax = Never,
-            FidgetEveryMin = Never,
-            FidgetEveryMax = Never,
         };
         Turning = new Turning(Settings);
         Player = new ClipPlayer(Clips, Settings, new Random(1));

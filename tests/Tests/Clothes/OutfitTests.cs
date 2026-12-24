@@ -1,13 +1,14 @@
 using Core.Clothes;
 using Core.Pet;
 
+using static Tests.Pet.DogAtTwoTimes;
+
 namespace Tests.Clothes;
 
 public class OutfitTests
 {
     private const string Clip = "idle_loop";
 
-    private static readonly DogWindowDimensions Window = new(192, 192);
     private static readonly Coordinates Dog = new(400, 300);
     private static readonly ClothesItem Beanie = new(ClothesPiece.Beanie, ClothesColour.Charcoal);
     private static readonly ClothesItem Glasses = new(ClothesPiece.NewYearGlasses, ClothesColour.Gold);

@@ -13,5 +13,7 @@ public record PetMemory
 
     public int Bones { get; init; }
 
+    public DateTimeOffset? NextPresentAt { get; init; }
+
     public MeterMemory? Meters { get; init; }
 }

@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.ClothesCollectWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual">
+
+    <Canvas Width="384"
+            Height="280"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            IsHitTestVisible="False"
+            RenderOptions.BitmapInterpolationMode="None">
+        <Image x:Name="BackImage"
+               Width="384"
+               Height="280" />
+        <Image x:Name="PieceImage"
+               Canvas.Left="80"
+               Canvas.Top="16"
+               Width="224"
+               Height="224" />
+        <Image x:Name="FrontImage"
+               Width="384"
+               Height="280" />
+    </Canvas>
+
+</Window>

@@ -3,6 +3,7 @@
              xmlns:vm="using:App.ViewModels.Clothes"
              xmlns:clothes="using:Core.Clothes"
              xmlns:controls="using:App.Controls"
+             xmlns:pages="using:App.Views.MenuPages"
              x:Class="App.Views.MenuPages.ClothesPage"
              x:DataType="vm:ClothesViewModel">
 
@@ -295,30 +296,7 @@
             <TextBlock Text="Look in the shop" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Button>
 
-        <Button Classes="small framed"
-                Canvas.Left="370"
-                Canvas.Top="472"
-                Width="38"
-                Height="38"
-                Command="{Binding Row.ShowEarlierCommand}"
-                IsVisible="{Binding Row.IsPaged}"
-                AutomationProperties.Name="Show earlier">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
-            </Canvas>
-        </Button>
-        <Button Classes="small framed"
-                Canvas.Left="370"
-                Canvas.Top="518"
-                Width="38"
-                Height="38"
-                Command="{Binding Row.ShowMoreCommand}"
-                IsVisible="{Binding Row.IsPaged}"
-                AutomationProperties.Name="Show more">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
-            </Canvas>
-        </Button>
+        <pages:RowArrows DataContext="{Binding Row}" Canvas.Left="370" Canvas.Top="472" />
 
         <Button Theme="{StaticResource MenuPlateButton}"
                 Classes="trunk"

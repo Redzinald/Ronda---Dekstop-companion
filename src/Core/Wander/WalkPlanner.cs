@@ -50,8 +50,7 @@ public class WalkPlanner(ClipCatalog clips, Random random)
             return (facing, CyclesThatFit(JumpTakeOff.RoomToEdge(position.X, facing, workArea, window)), beyond);
         }
 
-        int room = facing == Facing.Left ? position.X - workArea.X : workArea.Right - (position.X + window.Width);
-        return (facing, CyclesThatFit(room / window.Scale), null);
+        return (facing, CyclesThatFit(workArea.RoomToward(facing, position.X, window) / window.Scale), null);
     }
 
     private int CyclesThatFit(double spriteRoom)

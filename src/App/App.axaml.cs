@@ -44,6 +44,7 @@ public partial class App(IServiceProvider services) : Application
             services.GetRequiredService<BallWindow>().RenderOnceOffScreen();
             services.GetRequiredService<MenuWindow>().RenderOnceOffScreen();
             services.GetRequiredService<BoneWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<ClothesCollectWindow>().RenderOnceOffScreen();
         }
 
         base.OnFrameworkInitializationCompleted();
@@ -64,6 +65,11 @@ public partial class App(IServiceProvider services) : Application
     private void OnFetchBoneClicked(object? sender, EventArgs e)
     {
         services.GetRequiredService<BoneTrip>().SendNow();
+    }
+
+    private void OnBringPresentClicked(object? sender, EventArgs e)
+    {
+        services.GetRequiredService<BoneTrip>().SendNow(forPresent: true);
     }
 
     private void OnQuitClicked(object? sender, EventArgs e)

@@ -43,6 +43,6 @@ Every kind is `<kind>_start` → `<kind>_loop` (repeated) → `<kind>_end`, 16 f
 ## How it's built
 
 - The hand and the hearts are drawn into the strips, so the app plays them like any other clip: no prop or extra window.
-- `Stroking.Step` runs each frame in `PetWindow.NextFrame` and queues `[look_back,] start, loop, end` with `ClipPlayer.ReplaceNext`, then `IdleLoop`. On each loop's last frame (`ClipPlayer.FrameStarted`) it puts `loop, end` back in the queue or leaves the end; `PettingDone` also comes from `FrameStarted`, so no frame is missed.
+- `Stroking.Step` runs each frame in `Core/Pet/FrameSteps` and queues `[look_back,] start, loop, end` with `ClipPlayer.ReplaceNext`, then `IdleLoop`. On each loop's last frame (`ClipPlayer.FrameStarted`) it puts `loop, end` back in the queue or leaves the end; `PettingDone` also comes from `FrameStarted`, so no frame is missed.
 - **The cursor:** `PettingWatcher` reads it every **30 ms** (`CursorCheckInterval`, the same as click-through) and hands it to `CursorPetting.CursorAt` with his position and size. Why a timer and not pointer events: the window lets the mouse through everywhere but his body, and the head area includes the air around his head.
 - `CursorRub` keeps the cursor's x for the last 1.2 s and adds up the travel and the turns, in sprite px (`DogWindowDimensions.Scale`), so it works at any display scale.

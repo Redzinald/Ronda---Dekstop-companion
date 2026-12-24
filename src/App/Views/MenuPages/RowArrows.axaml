@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels.Clothes"
+             x:Class="App.Views.MenuPages.RowArrows"
+             x:DataType="vm:RowViewModel">
+
+    <Canvas Width="38"
+            Height="84">
+        <Button Classes="small framed"
+                Canvas.Top="0"
+                Width="38"
+                Height="38"
+                Command="{Binding ShowEarlierCommand}"
+                IsVisible="{Binding IsPaged}"
+                AutomationProperties.Name="Show earlier">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
+            </Canvas>
+        </Button>
+        <Button Classes="small framed"
+                Canvas.Top="46"
+                Width="38"
+                Height="38"
+                Command="{Binding ShowMoreCommand}"
+                IsVisible="{Binding IsPaged}"
+                AutomationProperties.Name="Show more">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
+            </Canvas>
+        </Button>
+    </Canvas>
+
+</UserControl>
