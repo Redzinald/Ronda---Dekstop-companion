@@ -121,10 +121,10 @@ public partial class InteractivesViewModel : ObservableObject
 
     private void CheckTiles()
     {
-        TimeSpan fullFor = _tiles.FullFor;
+        TimeSpan nextMealIn = _tiles.NextMealIn;
         IsUp = _tiles.IsUp;
         CanPlay = _tiles.CanPlay;
         CanFeed = _tiles.CanFeed;
-        FeedText = fullFor == TimeSpan.Zero ? FeedLabel : $"{FeedLabel} in {fullFor.ToWaitText()}";
+        FeedText = nextMealIn == TimeSpan.Zero ? FeedLabel : $"{FeedLabel} in {nextMealIn.ToWaitText()}";
     }
 }

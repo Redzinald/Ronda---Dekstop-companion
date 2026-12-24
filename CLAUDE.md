@@ -64,13 +64,17 @@ dotnet run --project src/App
 
 ## Subagents
 
-Use these for the jobs below instead of doing them inline: they start with a small context, and their images and logs stay out of this conversation. All but `bug-fixer` and `code-cleaner` run on a cheaper model.
+Use these for the jobs below instead of doing them inline: they start with a small context, and their images and logs stay out of this conversation. All but `bug-fixer`, `code-cleaner`, `tester-gamer` and `tester-accessibility` run on a cheaper model.
 
 - `git-shipper` (Haiku): "handle git". Commit, push to `main`, wait for the build. Started by the `handle-git` skill.
 - `ronda-visual-check` (Sonnet): any look at Ronda on screen (where he or the ball ends up, an animation, the menu). Give it the question and what right looks like; it answers in text. If it runs a test build, tell the user a second Ronda will appear before starting it.
 - `bug-fixer` (Opus 5.6, extra high effort): something behaves wrong and the cause isn't obvious. Give it the symptom, how to reproduce it and what should happen; it finds the cause, adds a failing test, fixes it and reports, without committing. An obvious one-line fix stays here.
 - `code-cleaner` (Opus 5.6, high effort): clean up, deduplicate, remove unused code, or look for improvements, without changing behaviour. Give it the scope (a feature, files, recent changes, everything) and "suggest only" if it shouldn't edit; it fixes the safe things and returns the rest as numbered suggestions, without committing. Show the user those suggestions and start it again with the ones they pick.
 - `sprite-analyst` (Sonnet): pixel questions about strips, anchors, `ronda_anim.json` and the menu previews. It measures; changes to the art stay here.
+- Testers, for "playtest", "test the app" or "reviews": each plays a test copy hands-on (`ronda-playtest` skill) and writes its own review, changing nothing. Tell the user a second Ronda will appear, run them one at a time, and show each review separately.
+  - `tester-gamer` (Opus 5.6, high effort): a gaming enthusiast. What's fun, what's boring, gameplay ideas.
+  - `tester-newbie` (Sonnet 5.6, high effort): the "dumb user". Knows nothing, reads nothing, says what confused them. Don't explain the app in its prompt.
+  - `tester-accessibility` (Opus 5.6, high effort): users with disabilities. What each of them can't use and what's missing.
 
 ## New art waits for "put it in the repo"
 

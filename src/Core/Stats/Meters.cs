@@ -77,6 +77,7 @@ public class Meters
         double gainedToday = _memory.LastCaredForOn == today ? _memory.BondGainedThatDay : 0;
         double gain = Math.Clamp(_settings.BondMostPerDay - gainedToday, 0, _settings.BondPerCare);
         SetEnergy(_memory.Energy + _settings.EnergyFromCare.GetValueOrDefault(care));
+        _hunger.UseFood(_settings.FoodUsedByCare.GetValueOrDefault(care));
         _memory = _memory with
         {
             Mood = Limit(_memory.Mood + _settings.MoodFromCare.GetValueOrDefault(care)),

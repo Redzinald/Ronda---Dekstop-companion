@@ -93,6 +93,13 @@ public record RondaSettings
         [Care.Meal] = 10,
     };
 
+    public IReadOnlyDictionary<Care, double> FoodUsedByCare { get; init; } = new Dictionary<Care, double>
+    {
+        [Care.Petting] = 0.5,
+        [Care.Catch] = 1,
+        [Care.Bone] = 0.5,
+    };
+
     public TimeSpan MoodEmptyAfter { get; init; } = TimeSpan.FromHours(8);
 
     public IReadOnlyDictionary<Care, double> MoodFromCare { get; init; } = new Dictionary<Care, double>

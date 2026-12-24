@@ -37,6 +37,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
         const string Saved = """
             {
               "lastMealAt": "2026-12-24T09:30:00+00:00",
+              "hungryAt": "2026-12-24T14:30:00+00:00",
               "wears": [
                 {
                   "piece": "Beanie",

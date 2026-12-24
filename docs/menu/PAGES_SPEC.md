@@ -125,7 +125,7 @@ Meters: ten slots like the energy bar in the scene (reuse `Scene/EnergyBar`), fi
 
 | row | above 50 | 20 to 50 | low |
 |---|---|---|---|
-| Food | "Hungry at 18:40" (last meal + 6 h) | same | "Hungry since 12:10" |
+| Food | "Hungry at 18:40" (last meal + 6 h, sooner if he played) | same | "Hungry since 12:10" |
 | Energy | "Ready to play" | "Getting tired" | "Needs a nap" |
 | Mood | the last thing that cheered him up: "Petted at 14:20", "Played at", "Fed at" or "Bone taken at" | "Wants attention" | "Misses you" |
 | Bond | "Day 8 together" | same | same |

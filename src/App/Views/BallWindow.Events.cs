@@ -1,3 +1,4 @@
+using Avalonia.Controls;
 using Avalonia.Input;
 
 using Core.Pet;
@@ -25,5 +26,15 @@ public partial class BallWindow
     private void OnBallCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
         _ball.Release();
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        if (e.CloseReason == WindowCloseReason.WindowClosing && !e.IsProgrammatic)
+        {
+            e.Cancel = true;
+        }
+
+        base.OnClosing(e);
     }
 }

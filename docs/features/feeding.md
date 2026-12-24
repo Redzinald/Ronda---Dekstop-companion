@@ -12,7 +12,8 @@
 - **While eating** (state `Feeding`): grabbing him ends the meal at once and the bowl goes away; a click opens the menu.
 - **While pushing** (state `Pushing`, event `PushStarted`): presses, drags and clicks on him are ignored until the bowl is gone (`PetStateMachine.IgnoresTouch`).
 - While he eats or pushes he doesn't wander or turn to look at you. If the menu is still open when the meal ends, he turns to you again.
-- **One meal every 6 h** (`MealEvery`, `Hunger`): the 6 h start with his 40th bite, so a meal cut short by a grab doesn't count. The time is saved in `%APPDATA%\Ronda\pet.json` (`PetMemory.LastMealAt`), so a restart doesn't reset it. A PC clock set back before that time makes him hungry again.
+- **One meal every 6 h** (`MealEvery`, `Hunger`): the 6 h start with his 40th bite, so a meal cut short by a grab doesn't count. The time is saved in `%APPDATA%\Ronda\pet.json` (`PetMemory.LastMealAt`), so a restart doesn't reset it. A PC clock set back before that time makes him hungry again, and Feed is on.
+- **Playing and other care make him hungry a little sooner** (`FoodUsedByCare`, amounts in `stats.md`, saved as `PetMemory.HungryAt`), but the next meal stays 6 h after the last. So he can be hungry while Feed is still greyed out; snacks will be for that.
 - **The Feed tile** is greyed out until then (disabled, grey icon) and says "Feed in 5 h 42 min" (rounded up to the minute; "Feed in 42 min" under an hour), refreshed every **1 s** (`MetersCheckInterval`). Also greyed out while he sleeps off a crash (`rest.md`).
 - **His meters:** the last bite counts as a finished meal for energy, mood and bond (`stats.md`).
 - **Sounds:** bowl on `bowl_lands` frame 3; crunch on every bite (`eat_loop` frame 2) at **0.35** loudness (`sound.md`).

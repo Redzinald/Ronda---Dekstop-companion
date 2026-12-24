@@ -41,12 +41,18 @@ Ronda/
 │  │  ├─ Petting/                 # Stroking (the Pet button: a random kind, start → loops → end), CursorPetting + CursorRub (rubbing his head with the cursor), PetKind, PetClips
 │  │  ├─ Rest/                    # Resting (the Rest button's nap; lies down and sleeps by himself without input; tired breaks and the crash), Tiredness (starts them from his energy)
 │  │  ├─ Attention/               # ComingToYou (low mood: follows the cursor, looks at you), WalkToSpot (the trot cycles to a spot)
+│  │  ├─ BoneFetch/               # BoneTrip (runs off, comes back with a bone or a present, plays with it until you take it), BoneSpot
+│  │  ├─ BoneCollect/             # BoneCollecting (a click takes the bone), BoneShow ("Bone collected!"), CollectFlight (the flight, shared with ClothesCollect)
+│  │  ├─ Presents/                # PresentSchedule (when he brings a parcel), PresentOpening (what is in it)
+│  │  ├─ ClothesCollect/          # ClothesShow: new clothes fly to the middle, one after another
 │  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung, predicted), Fling, BallPlay (throws it from his paws), CatchPlanner + Fetch (runs after it and catches it), ThrowWait (waits for your throw while you hold the ball), EdgeRunPlanner (runs to the edge to jump to its monitor), BallPutAway (gone after 15 s left alone)
 │  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuTiles (which Interactives tiles are on), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures; Stride: how far a clip's moves have taken him
 │  │  ├─ Chance/                  # RandomExtensions: a weighted pick, a time between two
 │  │  ├─ Sound/                   # SoundChooser: which sound on which frame (cooldowns, versions, pitch)
+│  │  ├─ Saving/                  # SavedFile (settings.json and pet.json: keeps the previous save and unreadable files, retries failed saves), JsonSettingsStore, JsonPetMemoryStore, SaveFolder
+│  │  ├─ Startup/                 # RunningCopy: only one Ronda at a time; --second-copy starts a test copy that never saves
 │  │  ├─ Settings/                # RondaSettings: every timing, with defaults
 │  │  └─ Interfaces/              # IIdleMonitor, IForegroundApp, IMicrophone, IAutostart, ISecretStore, ISystemAnimations
 │  ├─ Platform.Windows/           # namespace Platform.Windows – WindowsIdleMonitor, RegistryAutostart,
@@ -61,7 +67,7 @@ Ronda/
 │     │  └─ MenuPages/            # the menu's pages: Interactives, Stats, Shop, Clothes, Sound, Behaviour, Skin; RowArrows: the ‹ › beside a row of tiles
 │     ├─ Controls/                # SceneView: the menu's living background; DressedDogView: him in his clothes (each its own Render)
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
-│     ├─ Services/                # JsonSettingsStore, AssetFiles, SpriteLoader, SoundLoader
+│     ├─ Services/                # AssetFiles, SpriteLoader, SoundLoader
 │     ├─ App.axaml(.cs)           # tray icon, startup
 │     └─ Program.cs               # composition root: all DI registrations
 ├─ tests/Tests/                   # namespace Tests – same folders as Core

@@ -1,4 +1,5 @@
 using Core.Menu;
+using Core.Stats;
 
 using Tests.Stats;
 
@@ -25,7 +26,7 @@ public class MenuTilesTests
     [InlineData(100, 6, true)]
     [InlineData(19, 6, true)]
     [InlineData(0, 6, false)]
-    public void FeedNeedsHimHungryAndAwake(double energy, double hoursSinceTheMeal, bool canFeed)
+    public void FeedNeedsSixHoursSinceTheMealAndHimAwake(double energy, double hoursSinceTheMeal, bool canFeed)
     {
         MeterScene scene = new(energy, sinceLastMeal: TimeSpan.FromHours(hoursSinceTheMeal));
 
@@ -33,11 +34,27 @@ public class MenuTilesTests
     }
 
     [Fact]
+    public void PlayingUntilHeIsHungryDoesNotBringTheNextMealForward()
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(5));
+        MenuTiles tiles = new(scene.Meters, scene.Hunger);
+
+        for (int i = 0; i < 20; i++)
+        {
+            scene.Meters.Enjoy(Care.Catch);
+        }
+
+        Assert.True(scene.Stats.IsHungry);
+        Assert.False(tiles.CanFeed);
+        Assert.Equal(TimeSpan.FromHours(1), tiles.NextMealIn);
+    }
+
+    [Fact]
     public void TellsHowLongUntilTheNextMeal()
     {
         MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(2));
 
-        Assert.Equal(TimeSpan.FromHours(4), new MenuTiles(scene.Meters, scene.Hunger).FullFor);
+        Assert.Equal(TimeSpan.FromHours(4), new MenuTiles(scene.Meters, scene.Hunger).NextMealIn);
     }
 
     [Fact]

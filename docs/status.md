@@ -46,6 +46,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - The menu closes and a bowl drops in front of him. He eats 40 bites (30 s), licks the bowl, and pushes it to the nearer screen edge and off. He can't be grabbed or clicked while pushing.
 - Clips: `bowl_lands`, `eat_start`, `eat_loop`, `lick_bowl`, `push_loop`, `push_end`. The bowl is `props/bowl_food_back.png` + `bowl_food_front.png`, drawn behind and in front of him. The pet window has an 80 DIP transparent margin on each side for it.
 - One meal every 6 h (`Hunger`, saved in `%APPDATA%\Ronda\pet.json`): the Feed tile is greyed out with a "Feed in 5 h 42 min" countdown.
+- Catches, pettings and bones use a little of his food (2026-12-24, `FoodUsedByCare`), without bringing the next meal forward. Not yet: snacks.
 
 ## Play ball and fetch (2026-12-22, `Core/Play/`)
 

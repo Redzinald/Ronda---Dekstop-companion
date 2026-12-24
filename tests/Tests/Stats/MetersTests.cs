@@ -181,6 +181,23 @@ public class MetersTests
     }
 
     [Theory]
+    [InlineData(Care.Petting, 95)]
+    [InlineData(Care.Meal, 100)]
+    [InlineData(Care.Catch, 90)]
+    [InlineData(Care.Bone, 95)]
+    public void DoingThingsWithHimUsesALittleFood(Care care, int foodAfterTen)
+    {
+        MeterScene scene = new();
+
+        for (int i = 0; i < 10; i++)
+        {
+            scene.Meters.Enjoy(care);
+        }
+
+        Assert.Equal(foodAfterTen, scene.Stats.Food);
+    }
+
+    [Theory]
     [InlineData(Care.Petting, 50, 45)]
     [InlineData(Care.Meal, 60, 50)]
     [InlineData(Care.Catch, 45, 30)]

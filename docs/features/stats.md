@@ -4,9 +4,15 @@ His four meters (Food, Energy, Mood, Bond) and the menu's Stats tab that shows t
 
 ## The meters
 
-All go from 0 to 100. Food is his hunger (`feeding.md`).
+All go from 0 to 100.
 
 - **First run:** energy 100, mood 70, bond 0 (`EnergyAtFirst`, `MoodAtFirst`, `BondAtFirst`), and he came today.
+
+### Food
+
+- 100 after a meal, empty **6 h** later (`MealEvery`).
+- `FoodUsedByCare`: a ball he catches **-1**, a finished petting **-0.5**, a bone you take **-0.5**. Each 1 makes him hungry 3.6 min sooner.
+- It doesn't bring the next meal forward: Feed stays off until 6 h after the last one (`feeding.md`).
 
 ### Energy
 
@@ -35,7 +41,7 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 ### Hungry
 
-- Energy and mood go down **1.5x** as fast (`DropsFasterWhenHungry`) from 6 h after his last meal. If he gets hungry while the app is closed, only the time after that counts as hungry. Energy he gains is the same.
+- Energy and mood go down **1.5x** as fast (`DropsFasterWhenHungry`) while his food is empty. If he gets hungry while the app is closed, only the time after that counts as hungry. Energy he gains is the same.
 
 ### Bond
 

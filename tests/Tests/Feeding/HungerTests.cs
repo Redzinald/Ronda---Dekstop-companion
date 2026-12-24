@@ -22,22 +22,22 @@ public class HungerTests
     {
         Hunger hunger = NewHunger();
 
-        Assert.False(hunger.IsFull);
-        Assert.Equal(TimeSpan.Zero, hunger.FullFor);
+        Assert.True(hunger.IsMealDue);
+        Assert.Equal(TimeSpan.Zero, hunger.NextMealIn);
     }
 
     [Fact]
-    public void StaysFullForSixHoursAfterAMeal()
+    public void TheNextMealIsSixHoursAfterTheLast()
     {
         Hunger hunger = NewHunger();
         hunger.Ate();
 
         _time.Advance(TimeSpan.FromHours(6) - TimeSpan.FromSeconds(1));
-        Assert.True(hunger.IsFull);
-        Assert.Equal(TimeSpan.FromSeconds(1), hunger.FullFor);
+        Assert.False(hunger.IsMealDue);
+        Assert.Equal(TimeSpan.FromSeconds(1), hunger.NextMealIn);
 
         _time.Advance(TimeSpan.FromSeconds(1));
-        Assert.False(hunger.IsFull);
+        Assert.True(hunger.IsMealDue);
     }
 
     [Fact]
@@ -49,7 +49,65 @@ public class HungerTests
         Hunger afterRestart = NewHunger();
 
         Assert.Equal(_time.GetUtcNow() - TimeSpan.FromHours(2), _store.Saved.LastMealAt);
-        Assert.Equal(TimeSpan.FromHours(4), afterRestart.FullFor);
+        Assert.Equal(TimeSpan.FromHours(4), afterRestart.NextMealIn);
+    }
+
+    [Fact]
+    public void UsingFoodMakesHimHungrySoonerButTheNextMealNoEarlier()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+
+        hunger.UseFood(10);
+        hunger.UseFood(15);
+
+        Assert.Equal(TimeSpan.FromHours(4.5), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(6), hunger.NextMealIn);
+
+        _time.Advance(TimeSpan.FromHours(4.5));
+        Assert.Equal(TimeSpan.Zero, hunger.HungryIn);
+        Assert.False(hunger.IsMealDue);
+    }
+
+    [Fact]
+    public void RemembersTheFoodHeUsedAfterARestart()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+        hunger.UseFood(50);
+
+        Assert.Equal(TimeSpan.FromHours(3), NewHunger().HungryIn);
+    }
+
+    [Fact]
+    public void AMealFillsHimUpAgainAfterHeUsedFood()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+        hunger.UseFood(50);
+        _time.Advance(TimeSpan.FromHours(6));
+
+        hunger.Ate();
+
+        Assert.Equal(TimeSpan.FromHours(6), hunger.HungryIn);
+    }
+
+    [Fact]
+    public void UsingFoodNeverMovesTheTimeHeGotHungryIntoThePast()
+    {
+        Hunger hunger = NewHunger();
+        hunger.UseFood(10);
+        Assert.Null(hunger.HungryAt);
+
+        hunger.Ate();
+        _time.Advance(TimeSpan.FromHours(5.9));
+        DateTimeOffset gotHungry = _time.GetUtcNow();
+        hunger.UseFood(10);
+        Assert.Equal(gotHungry, hunger.HungryAt);
+
+        _time.Advance(TimeSpan.FromHours(1));
+        hunger.UseFood(10);
+        Assert.Equal(gotHungry, hunger.HungryAt);
     }
 
     [Fact]
@@ -68,7 +126,7 @@ public class HungerTests
     {
         _store.Save(new PetMemory { LastMealAt = _time.GetUtcNow() + TimeSpan.FromDays(2) });
 
-        Assert.False(NewHunger().IsFull);
+        Assert.True(NewHunger().IsMealDue);
     }
 
     [Fact]

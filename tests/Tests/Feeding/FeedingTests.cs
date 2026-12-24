@@ -327,10 +327,10 @@ public class FeedingTests
     {
         ServeAndStart();
         Until(() => _feeding.Bites == Quiet.FeedBites - 1);
-        Assert.False(_hunger.IsFull);
+        Assert.True(_hunger.IsMealDue);
 
         Until(() => _feeding.Bites == Quiet.FeedBites);
-        Assert.Equal(Quiet.MealEvery, _hunger.FullFor);
+        Assert.Equal(Quiet.MealEvery, _hunger.NextMealIn);
     }
 
     [Fact]
@@ -346,7 +346,7 @@ public class FeedingTests
         ServeAndStart();
         Frames(20);
 
-        Assert.False(_hunger.IsFull);
+        Assert.True(_hunger.IsMealDue);
         Assert.Equal(PetState.Feeding, _pet.State);
     }
 
