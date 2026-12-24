@@ -14,9 +14,9 @@ public partial class ShelfTabViewModel(ClothesPart? shelf, ShopStall stall) : Ob
 
     public double Width { get; } = shelf switch
     {
-        null => 105,
-        ClothesPart.Body => 70,
-        _ => 71,
+        null => 95,
+        ClothesPart.Body => 61,
+        _ => 62,
     };
 
     public bool IsSelected => stall.Shelf == shelf;

@@ -91,7 +91,7 @@ public partial class ClothesViewModel : ObservableObject
             _stall.ShowCostumes();
         }
 
-        _navigation.Show(MenuTab.Shop);
+        _navigation.Show(ShopPage.Clothing);
     }
 
     [RelayCommand(CanExecute = nameof(CanTakeAllOff))]

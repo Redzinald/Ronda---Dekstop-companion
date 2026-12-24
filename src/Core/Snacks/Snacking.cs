@@ -14,6 +14,7 @@ public class Snacking
     private readonly Turning _turning;
     private readonly SnackAim _aim;
     private readonly Biscuit _biscuit;
+    private readonly SnackStock _stock;
     private readonly FullscreenHiding _hiding;
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
@@ -25,7 +26,7 @@ public class Snacking
     private Coordinates _dog = new(0, 0);
     private DogWindowDimensions _window = new(0, 0);
 
-    public Snacking(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, SnackAim aim, Biscuit biscuit, Performing performing, FullscreenHiding hiding, TimeProvider time, RondaSettings settings)
+    public Snacking(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, SnackAim aim, Biscuit biscuit, SnackStock stock, Performing performing, FullscreenHiding hiding, TimeProvider time, RondaSettings settings)
     {
         _pet = pet;
         _player = player;
@@ -33,6 +34,7 @@ public class Snacking
         _turning = turning;
         _aim = aim;
         _biscuit = biscuit;
+        _stock = stock;
         _hiding = hiding;
         _time = time;
         _settings = settings;
@@ -79,7 +81,7 @@ public class Snacking
 
     private void Ask(Trick? forTrick)
     {
-        if (_pet.State is not (PetState.Dragged or PetState.Falling or PetState.Snacking))
+        if (!_stock.IsEmpty && _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Snacking))
         {
             IsAsked = true;
             _forTrick = forTrick ?? _forTrick;
@@ -213,6 +215,7 @@ public class Snacking
         else if (_biscuit.IsOut && clip == SnackClips.Take(_strip) && frame == _clips.TakenFrameOf(clip))
         {
             _biscuit.PutAway();
+            _stock.TakeOne();
             Eaten?.Invoke(_forTrick);
         }
         else if (clip is ClipNames.SnackCrumbs or ClipNames.SnackUp && _clips.IsLastFrame(clip, frame))

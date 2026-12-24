@@ -32,13 +32,14 @@ public partial class MenuViewModel : ObservableObject
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, InteractivesViewModel interactives, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, InteractivesViewModel interactives, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
     {
         _boneSpot = boneSpot;
         _boneCollecting = boneCollecting;
         Interactives = interactives;
         Options = options;
         Stats = stats;
+        ShopFront = shopFront;
         Shop = shop;
         Clothes = clothes;
         _menu = menu;
@@ -63,6 +64,8 @@ public partial class MenuViewModel : ObservableObject
     public OptionsViewModel Options { get; }
 
     public StatsViewModel Stats { get; }
+
+    public ShopFrontViewModel ShopFront { get; }
 
     public ShopViewModel Shop { get; }
 
@@ -97,6 +100,10 @@ public partial class MenuViewModel : ObservableObject
     public bool ShowsStats => _navigation.Tab == MenuTab.Stats;
 
     public bool ShowsShop => _navigation.Tab == MenuTab.Shop;
+
+    public bool ShowsShopFront => _navigation.ShowsShopFront;
+
+    public bool ShowsShopClothing => _navigation.ShowsShopClothing;
 
     public bool ShowsClothes => _navigation.Tab == MenuTab.Clothes;
 
@@ -171,6 +178,8 @@ public partial class MenuViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsInteractives));
         OnPropertyChanged(nameof(ShowsStats));
         OnPropertyChanged(nameof(ShowsShop));
+        OnPropertyChanged(nameof(ShowsShopFront));
+        OnPropertyChanged(nameof(ShowsShopClothing));
         OnPropertyChanged(nameof(ShowsClothes));
         OnPropertyChanged(nameof(ShowsOptions));
         OnPropertyChanged(nameof(ShowsSound));

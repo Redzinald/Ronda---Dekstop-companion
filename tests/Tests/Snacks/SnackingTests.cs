@@ -319,6 +319,58 @@ public class SnackingTests
         _scene.RunUntil(ClipNames.SnackSit);
     }
 
+    [Fact]
+    public void ASnackLeavesTheStockOnceHeHasIt()
+    {
+        int before = _scene.Snacks.Count;
+        WaitForTheBiscuit(FarAhead);
+        Assert.Equal(before, _scene.Snacks.Count);
+
+        PutCursorAt(AtHisMouth);
+        _scene.RunUntil(PetState.Idle);
+
+        Assert.Equal(before - 1, _scene.Snacks.Count);
+        Assert.Equal(before - 1, _scene.Store.Saved.Snacks);
+    }
+
+    [Fact]
+    public void PuttingItBackCostsNothing()
+    {
+        int before = _scene.Snacks.Count;
+        WaitForTheBiscuit(FarAhead);
+
+        _scene.Biscuit.Press();
+        _scene.Biscuit.Release();
+        _scene.RunUntil(PetState.Idle);
+
+        Assert.Equal(before, _scene.Snacks.Count);
+        Assert.Equal(before, _scene.Store.Saved.Snacks);
+    }
+
+    [Fact]
+    public void WithNoSnacksLeftThereIsNoneToAskForAndNoTreatAfterATrick()
+    {
+        while (!_scene.Snacks.IsEmpty)
+        {
+            _scene.Snacks.TakeOne();
+        }
+
+        _scene.Snacking.Request();
+        Assert.False(_scene.Snacking.IsAsked);
+
+        List<Trick> finished = [];
+        _scene.Performing.Finished += finished.Add;
+        _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.Spin));
+        Assert.True(_scene.Teaching.TryTeach(Trick.Spin));
+        _scene.RunUntil(ClipNames.HappySpin);
+        _scene.RunUntil(PetState.Idle);
+        _scene.Run(TimeSpan.FromSeconds(5));
+
+        Assert.Equal([Trick.Spin], finished);
+        Assert.DoesNotContain(ClipNames.SnackSit, _scene.Started);
+        Assert.Empty(_eaten);
+    }
+
     private void WaitForTheBiscuit(SpritePoint? at = null)
     {
         _scene.Snacking.Request();

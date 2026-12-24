@@ -81,7 +81,7 @@ All positions are `x, y, width, height` in px from the card's top left corner. T
 | tail | 427, 532, 26, 36 | triangle pointing right, bg colour. Behind it the same shape in edge colour at 429, 529, 28, 42 |
 | Ronda sign | 12, 0, 208, 84 | `sign_day` / `sign_night` |
 | energy sign | 20, 152, 124, 34 | `energy_day` / `energy_night`, behind the grass |
-| snacks sign | 66, 78, 68, 38 | `snacks_tag_day` / `snacks_tag_night`, left of the bones sign on every tab. ∞ as a smooth path, 20 × 10 at 39, 16 in the sign, line 2.25, round, in the bones sign's ink. Tooltip and screen reader: "Unlimited snacks for now" |
+| snacks sign | 66, 78, 68, 38 | `snacks_tag_day` / `snacks_tag_night`, left of the bones sign on every tab. How many snacks you have, like the bones sign: 16 / 700, centred in 100, 82, 30, 34; 4 digits shrink to fit. Tooltip and screen reader: "You have 3 snacks" |
 | bones sign | 140, 78, 68, 38 | `bones_tag_day` / `bones_tag_night`, hangs under the Ronda sign on every tab. How many bones you have: 16 / 700, centred in 174, 82, 30, 34; 4 digits shrink to fit. Tooltip and screen reader: "You have 9 bones" |
 | close button | 378, 12, 38, 38 | soft, radius 11, icon `close` |
 | tab bar | 20, 236, 388, 52 | soft, radius 16. The tabs below are the old layout: icon above the word and four tabs since 2026-12-23, see `PAGES_SPEC.md`, step 1 |

@@ -109,6 +109,9 @@ sealed class Program
         services.AddSingleton<ClothesBrowser>();
         services.AddSingleton<Bones>();
         services.AddSingleton<ShopStall>();
+        services.AddSingleton<SnackStock>();
+        services.AddSingleton<SnackOrder>();
+        services.AddSingleton<StallPieces>();
         services.AddSingleton<EnergyBar>();
         services.AddSingleton<Meters>();
         services.AddSingleton<MenuTiles>();
@@ -163,6 +166,8 @@ sealed class Program
         services.AddSingleton<MenuDogFactory>();
         services.AddSingleton<ClothesViewModel>();
         services.AddSingleton<ShopViewModel>();
+        services.AddSingleton<StallPictures>();
+        services.AddSingleton<ShopFrontViewModel>();
         services.AddSingleton<StatsViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();

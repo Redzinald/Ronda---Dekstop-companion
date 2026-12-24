@@ -224,17 +224,18 @@
                    Width="68"
                    Height="38"
                    Background="Transparent"
-                   ToolTip.Tip="Unlimited snacks for now"
-                   AutomationProperties.Name="Unlimited snacks for now">
+                   ToolTip.Tip="{Binding Scene.SnacksText}"
+                   AutomationProperties.Name="{Binding Scene.SnacksText}">
                 <Image Source="{DynamicResource MenuSnacksSign}" />
-                <Path Margin="39,16,0,0"
-                      HorizontalAlignment="Left"
-                      VerticalAlignment="Top"
-                      Stroke="{DynamicResource MenuBonesInk}"
-                      StrokeThickness="2.25"
-                      StrokeLineCap="Round"
-                      StrokeJoin="Round"
-                      Data="M10,5 C8.4,2.7 6.9,1.5 5,1.5 a3.5,3.5 0 0 0 0,7 C6.9,8.5 8.4,7.3 10,5 C11.6,2.7 13.1,1.5 15,1.5 a3.5,3.5 0 0 1 0,7 C13.1,8.5 11.6,7.3 10,5 Z" />
+                <Viewbox Margin="34,4,4,0"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         StretchDirection="DownOnly">
+                    <TextBlock FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource MenuBonesInk}"
+                               Text="{Binding Scene.SnacksCount}" />
+                </Viewbox>
             </Panel>
 
             <Button Classes="small"
@@ -338,7 +339,8 @@
 
             <pages:InteractivesPage DataContext="{Binding Interactives}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsInteractives}" />
             <pages:StatsPage DataContext="{Binding Stats}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsStats}" />
-            <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShop}" />
+            <pages:ShopFrontPage DataContext="{Binding ShopFront}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopFront}" />
+            <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopClothing}" />
             <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
 
             <Canvas Width="428"

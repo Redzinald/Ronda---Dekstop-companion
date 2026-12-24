@@ -17,7 +17,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 ## Menu (`docs/menu/MENU_SPEC.md`)
 
 - A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Stats, Shop, Clothes, Options. Options pages: Sound, Behaviour, Skin.
-- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows his real energy. Small signs under the Ronda sign show your snacks (∞ for now) and how many bones you have, on every tab (2026-12-24). Debug builds: T switches day and night.
+- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows his real energy. Small signs under the Ronda sign show how many snacks and bones you have, on every tab (2026-12-24). Debug builds: T switches day and night.
 - Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Gaming bark: "Coming later".
 - While it's open he looks at you: `look_turn` → `look_loop` / `look_blink` → `look_back` (`Core/Menu/LookAtYou`).
 - Pictures in `src/App/Assets/Menu/`, Figtree font in `src/App/Assets/Fonts/`.
@@ -31,7 +31,8 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Shop (2026-12-23, `Core/Shop/`)
 
-- All 32 pieces on four shelves, and a Costumes shelf with 9 costumes to buy a whole one at once; he tries the picked one on. Only what he doesn't own shows (2026-12-24). Prices, buying with bones, "Put it on" / "Take it off" for what you just bought. Bones and bought pieces are saved in `pet.json`.
+- A front page with three stalls (2026-12-25, `ShopFrontPage`): snacks for bones, 3 for each (`SnackOrder`), Clothing with three random pieces on its counter (`StallPieces`), and Toys, not available yet.
+- Clothing: all 32 pieces on four shelves, and a Costumes shelf with 9 costumes to buy a whole one at once; he tries the picked one on. Only what he doesn't own shows (2026-12-24). Prices, buying with bones, "Put it on" / "Take it off" for what you just bought. Bones and bought pieces are saved in `pet.json`.
 - Each piece you buy flies from the Buy button to the middle of the screen: "Clothing collected!" (2026-12-24, `Core/ClothesCollect/`, `ClothesCollectWindow`).
 - Bones come from the ones he fetches (below); debug builds: B adds 10. Not yet: earning them with the focus timer, and running off to fetch the parcel.
 
@@ -78,7 +79,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - The Snacks tile, and every finished trick, puts a biscuit on your cursor (`SnackWindow`). He sits down, follows it with his head, turns round after it, and takes it when it comes near his mouth. A click, 30 s or a fullscreen app puts it back.
 - +10% food, and mood: +12 after a trick (which alone gives +8), +5 without one.
-- Free and unlimited for now. Not yet: a stock, a price, snacks in parcels (they wait for the new tabs).
+- A stock you buy in the Shop, saved in `pet.json` (2026-12-25, `SnackStock`). None left: the tile is grey and tricks bring no treat. Not yet: snacks in parcels.
 
 ## Rest and sleep (2026-12-23, `Core/Rest/`)
 

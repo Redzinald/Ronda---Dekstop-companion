@@ -345,6 +345,10 @@ public record RondaSettings
 
     public TimeSpan TrickPraiseFor { get; init; } = TimeSpan.FromSeconds(1.6);
 
+    public int SnacksPerBone { get; init; } = 3;
+
+    public int SnackBonesMost { get; init; } = 9;
+
     public double SnackReach { get; init; } = 13;
 
     public double SnackTurnPast { get; init; } = 60;

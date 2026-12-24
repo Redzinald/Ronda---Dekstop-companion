@@ -48,7 +48,8 @@ static float fur(V p) { return .034f * (noise(mul(p, 15)) - .5f); }
 
 enum { COLLAR, HIVIS, RAINCOAT, PUFFER, BOOTS, BOWTIE, RAINBOOTS, BOX, CONE, HOTDOG, PROPELLER, BANDANA, BOMBER, TACTICAL, SCARF, BEANIE, VISOR,
        PARTYHAT, TUXBOW, GLASSES, SANTAHAT, SANTACOAT, SANTABOOTS, FIELDJACKET, HELMET, DOGTAGS, COMBATBOOTS, SUIT, FEDORA, TIE, TWOTONE, BANANA,
-       PLUNGER, SIXSEVEN, SLIDES };
+       PLUNGER, SIXSEVEN, SLIDES,
+       TENNIS, DISC, ROPE, DUCK, BISCUIT, BUCKET };          /* the shop's goods, for shop.py */
 
 typedef struct { float d; int m; } H;
 #define ADD(D, M) do { float d_ = (D); if (d_ < h.d) { h.d = d_; h.m = (M); } } while (0)
@@ -140,6 +141,44 @@ static H map(int item, V p) {
         ADD(hoop(v3(p.x, p.y, p.z * 1.05f), v3(0, -.12f, 0), .305f, .055f, .022f, .008f), 3);
         V f = rz(sub(p, v3(.25f, -.12f, .24f)), .42f);
         ADD(ell(f, v3(0, .22f, 0), v3(.05f, .24f, .022f)) * .8f, 4);
+        break; }
+    case TENNIS: ADD(ball(p, v3(0, 0, 0), .37f), 1); break;
+    case DISC: {
+        float r = hypotf(p.x, p.z), y = p.y - .055f * cl(1 - r / .40f, 0, 1);
+        ADD(mx(ab(y - .03f) - .022f, r - .43f), 1);
+        ADD(hypotf(r - .43f, p.y - .005f) - .055f, 1);
+        break; }
+    case ROPE: {
+        V q = p; q.y += .30f * q.x * q.x - .03f;
+        float a = atan2f(q.z, q.y), tw = .020f * cosf(a * 3 + q.x * 21);
+        ADD((mx(hypotf(q.y, q.z) - .098f, ab(q.x) - .30f) - tw) * .7f, 1);
+        for (int s = -1; s <= 1; s += 2) {
+            V k = rz(sub(q, v3(s * .27f, 0, 0)), s * .35f);
+            ADD((ell(k, v3(0, 0, 0), v3(.115f, .185f, .175f)) - .012f * cosf(k.x * 46)) * .8f, 2);
+            V e = v3((q.x * s - .36f), q.y, q.z); float t = cl(e.x / .20f, 0, 1), g = atan2f(e.z, e.y);
+            ADD(mx(hypotf(e.y, e.z) - mix(.065f, .155f, t) - .024f * cosf(g * 6), ab(e.x - .09f) - .105f + .025f * cosf(g * 6)) * .7f, 3);
+        }
+        break; }
+    case DUCK: {
+        float b = ell(p, v3(.05f, -.17f, 0), v3(.36f, .235f, .26f));
+        b = smin(b, rcone(p, v3(.24f, -.13f, 0), v3(.43f, .06f, 0), .13f, .035f), .12f);
+        b = smin(b, ball(p, v3(-.17f, .17f, 0), .20f), .07f); b = mx(b, -.36f - p.y);
+        ADD(b, 1);
+        for (int s = -1; s <= 1; s += 2) {
+            V w = rz(sub(p, v3(.12f, -.12f, s * .235f)), -.25f); ADD(ell(w, v3(0, 0, 0), v3(.18f, .115f, .06f)) * .9f, 2);
+            ADD(ell(p, v3(-.262f, .225f, s * .150f), v3(.038f, .052f, .034f)) * .8f, 4);
+        }
+        ADD(ell(p, v3(-.385f, .125f, 0), v3(.115f, .036f, .105f)) * .8f, 3); ADD(ell(p, v3(-.355f, .085f, 0), v3(.09f, .03f, .085f)) * .8f, 3);
+        break; }
+    case BISCUIT: {
+        V q = v3(ab(p.x), ab(p.y), p.z); float a = hypotf(q.x - .33f, q.y - .115f) - .135f, c = mx(q.x - .34f, q.y - .115f);
+        float d2 = smin(a, c, .05f), th = .085f, w0 = d2 + .06f, w1 = ab(p.z) - th + .06f;
+        ADD(mn(mx(w0, w1), 0) + hypotf(mx(w0, 0), mx(w1, 0)) - .06f, 1);
+        break; }
+    case BUCKET: {
+        float out = cone(p, -.38f, .235f, .20f, .335f), in = cone(p, -.33f, .215f, .30f, .325f);
+        ADD(mx(out, -in) * .9f, 1);
+        ADD(tor(p, v3(0, .20f, 0), .335f, .030f), 5);
         break; }
     case PLUNGER: {
         float c = mx(ell(p, v3(0, -.32f, 0), v3(.33f, .30f, .33f)), -.40f - p.y);
@@ -382,6 +421,7 @@ static float clear_(V p) { V q = v3(p.y, p.x, p.z); float t = cl((p.x + .40f) / 
 
 /* ---- patterns: another material on the same shape ---- */
 static int camo(V p) { float a = noise(v3(p.x * 6.5f + 3, p.y * 7.5f, p.z * 6.5f)), b = noise(v3(p.x * 6 + 20, p.y * 8 + 7, p.z * 6 + 3)); return a > .60f ? 8 : b > .58f ? 9 : a < .30f ? 10 : 7; }
+static float seam(V p) { p = mul(p, 1 / len(p)); float best = 9; for (int i = 0; i < 90; i++) { float t = i * TAU / 90; V c = v3(.72f * cosf(t) + .28f * cosf(3 * t), .72f * sinf(t) - .28f * sinf(3 * t), .898f * sinf(2 * t)); best = mn(best, len(sub(p, c))); } return best; }
 static int paint(int item, int m, V p, V n) {
     dv = 0; flat_ = 0; float a = atan2f(p.x, p.z);
     switch (item) {
@@ -439,6 +479,14 @@ static int paint(int item, int m, V p, V n) {
     case BANANA: if (m == 1) { V o = sub(p, v3(-.26f, -.085f, 0)); (void)o; float g = atan2f(p.z, p.y + .13f); if (caps(p, v3(-.5f, .05f, 0), v3(-.08f, -.15f, 0), .165f) < .008f) return 6;
             float bx = p.x - .10f, by = p.y + .10f; if (p.z > 0 && hypotf(bx, by) < .085f) { flat_ = 1; float b = mn(hypotf(ab(bx) - .034f, ab(by) - .015f) - .02f, box(v3(bx, by, 0), v3(0, 0, 0), v3(.034f, .012f, 1), 0)); return b < 0 ? 8 : 7; }
             if (ON(fr(g / TAU * 5), .5f, .05f)) dv = -.25f; if (p.x > .30f) return 9; } break;
+    case TENNIS: if (seam(p) < .085f) { return 2; } dv = .16f * (noise(mul(p, 22)) - .5f); break;
+    case DISC: { float r = hypotf(p.x, p.z); if (p.y > 0 && r > .20f && r < .285f) return 2; if (p.y < -.02f) dv = -.25f; if (p.y > 0 && ON(r, .37f, .012f)) dv = -.25f; break; }
+    case ROPE: { V q = p; q.y += .30f * q.x * q.x - .03f; float a = atan2f(q.z, q.y), u; if (m == 1) u = a / TAU * 1.f + q.x * 21 / TAU / 3; else if (m == 2) { float s = q.x > 0 ? 1 : -1; V k = rz(sub(q, v3(s * .27f, 0, 0)), s * .35f); u = k.x * 3.6f + .5f; } else u = a / TAU * 2; float f = fr(u) * 3; int k = (int)f; if (fr(f) < .16f) dv = -.35f; return k == 0 ? 1 : k == 1 ? 2 : 3; }
+    case DUCK: if (m == 4 && p.y > .238f && p.x > -.262f) { flat_ = 1; return 5; } if (m == 1 && p.y < -.3f) dv = -.1f; if (m == 3 && ON(p.y, .106f, .008f)) dv = -.5f; break;
+    case BISCUIT: { if (ab(p.z) > .06f) { float u = p.x * 13 + 3, w = p.y * 13 + 5; if (noise(v3(u, w, p.z > 0 ? 4 : 9)) > .80f) return 2; } break; }
+    case BUCKET: if (m == 1) { if (dot(v3(p.x, 0, p.z), n) < 0) { dv = -.5f; return 1; }
+            V q = v3(p.x, p.y + .10f, 0); if (p.z > 0 && hypotf(q.x / .19f, q.y / .165f) < 1) { flat_ = 1; V b = v3(ab(q.x), ab(q.y), 0); return mn(hypotf(b.x - .088f, b.y - .040f) - .050f, mx(b.x - .09f, b.y - .032f)) < 0 ? 3 : 4; }
+            if (fr(a / TAU * 12 + .25f) < .5f) return 2; } break;
     default: for (int far = 0; far < 2; far++) {
         V q = boot_at(p, far), o = boot_at(p, !far); if (hypotf(q.x + .06f, q.z) > hypotf(o.x + .06f, o.z)) continue;
         if (m == 1 && dot(v3(q.x, 0, q.z), n) < 0 && q.y > -.1f && hypotf(q.x, q.z) < .16f) { dv = -.6f; return item == TWOTONE ? 2 : 1; }

@@ -52,6 +52,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
                 "RollOver"
               ],
               "bones": 7,
+              "snacks": 6,
               "boneProgress": 0.4,
               "bonesTakenOn": "2026-12-24",
               "bonesTakenThatDay": 5,

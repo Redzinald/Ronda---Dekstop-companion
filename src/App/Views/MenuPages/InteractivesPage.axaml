@@ -45,10 +45,10 @@
                     <TextBlock Text="{Binding FeedText}" />
                 </Panel>
             </Button>
-            <Button Classes="tile" Command="{Binding SnacksCommand}" AutomationProperties.Name="Snacks" Canvas.Left="220" Canvas.Top="346">
+            <Button Classes="tile" Command="{Binding SnacksCommand}" ToolTip.Tip="{Binding SnacksTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.Name="Snacks" Canvas.Left="220" Canvas.Top="346">
                 <Panel>
-                    <Image Source="/Assets/Menu/icon_snacks.png" IsVisible="{Binding IsUp}" />
-                    <Image Source="{Binding Icons.GreySnacks}" IsVisible="{Binding !IsUp}" />
+                    <Image Source="/Assets/Menu/icon_snacks.png" IsVisible="{Binding CanSnack}" />
+                    <Image Source="{Binding Icons.GreySnacks}" IsVisible="{Binding !CanSnack}" />
                     <TextBlock Text="Snacks" />
                 </Panel>
             </Button>

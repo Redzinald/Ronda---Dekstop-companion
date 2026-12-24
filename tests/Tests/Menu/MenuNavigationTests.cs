@@ -128,4 +128,37 @@ public class MenuNavigationTests
         _navigation.Show(OptionsPage.Behaviour);
         Assert.Equal(2, changes);
     }
+
+    [Fact]
+    public void TheShopTabAlwaysGoesToTheFrontPage()
+    {
+        _navigation.Show(MenuTab.Shop);
+        Assert.True(_navigation.ShowsShopFront);
+
+        _navigation.Show(ShopPage.Clothing);
+        Assert.True(_navigation.ShowsShopClothing);
+        _navigation.Show(MenuTab.Shop);
+        Assert.True(_navigation.ShowsShopFront);
+
+        _navigation.Show(ShopPage.Clothing);
+        _navigation.Show(MenuTab.Stats);
+        Assert.False(_navigation.ShowsShopClothing);
+        _navigation.Show(MenuTab.Shop);
+        Assert.True(_navigation.ShowsShopFront);
+    }
+
+    [Fact]
+    public void AShopPageOpensTheShopFromAnotherTabInOneChange()
+    {
+        _navigation.Show(MenuTab.Clothes);
+        int changes = 0;
+        _navigation.Changed += () => changes++;
+
+        _navigation.Show(ShopPage.Clothing);
+        _navigation.Show(ShopPage.Clothing);
+
+        Assert.Equal(MenuTab.Shop, _navigation.Tab);
+        Assert.True(_navigation.ShowsShopClothing);
+        Assert.Equal(1, changes);
+    }
 }

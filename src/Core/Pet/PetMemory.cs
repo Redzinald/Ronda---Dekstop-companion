@@ -18,6 +18,8 @@ public record PetMemory
 
     public int Bones { get; init; }
 
+    public int Snacks { get; init; }
+
     public double BoneProgress { get; init; }
 
     public DateOnly? BonesTakenOn { get; init; }

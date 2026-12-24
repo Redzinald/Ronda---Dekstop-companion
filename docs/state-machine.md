@@ -101,8 +101,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | being petted | a loop ends, more loops due ("Pet" again, or still rubbed for the cursor kind) | being petted | the same kind's loop |
 | being petted | the end clip's last frame starts | idle | pet_end / pat_end / belly_end / pet_cursor_end (each ends on the idle rest frame) |
 | idle | asked for a trick he knows, or just taught one | doing a trick | trick_paw, happy_spin or trick_roll; look_back first if he's looking at you |
-| doing a trick | the clip's last frame starts | idle, then having a snack | the same clip (ends on the idle rest frame) |
-| idle (no fullscreen app) | "Snacks" in the menu, or a trick finished | having a snack | snack_sit; look_back first if he's looking at you |
+| doing a trick | the clip's last frame starts | idle, then having a snack if there's one left | the same clip (ends on the idle rest frame) |
+| idle (no fullscreen app, a snack left) | "Snacks" in the menu, or a trick finished | having a snack | snack_sit; look_back first if he's looking at you |
 | having a snack, waiting | the biscuit is at his mouth | having a snack, eating | snack_take_N at once → snack_crunch → snack_crumbs |
 | having a snack, waiting | a click, 30 s, or a fullscreen app | having a snack, getting up | his head goes level → snack_up (after snack_sit or snack_turn if one plays) |
 | having a snack | the last frame of snack_crumbs or snack_up starts | idle | the same clip (ends on the idle rest frame) |

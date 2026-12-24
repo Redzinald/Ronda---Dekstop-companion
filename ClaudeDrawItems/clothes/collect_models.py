@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 KEYS = ('collar hivis raincoat puffer boots bowtie rainboots box cone hotdog propeller bandana bomber tactical scarf beanie visor '
         'partyhat tuxbow glasses santahat santacoat santaboots fieldjacket helmet dogtags combatboots suit fedora tie twotone banana '
         'plunger sixseven slides').split()
+GOODS = 'tennis disc rope duck biscuit bucket'.split()           # not clothes: what else the shop shows, for shop.py
 
 FUR = 'b0b4c4 dfe0e8 fdfaf4'
 CAMO = {7: '2a3218 3d4a24 58642f 74803f 8d9a55', 8: '4b341d 634628 634628 634628 918253', 9: '14190b 2e391b 2e391b 3d4a24 58642f', 10: '58642f 74803f 8d9a55 8d9a55 b6a56c'}
@@ -54,6 +55,14 @@ M = {
  'slides': (68, +.34, .32, 0, 1, '17131f', {1: 'a9afc0 dcdfe8 fdfdfb fdfdfb', 2: '1c50b0 1c50b0 2f7bf0 2f7bf0 7db4ff', 3: '1c50b0 2f7bf0 2f7bf0 7db4ff', 4: 'b01f33 f03a4e f03a4e', 5: '147a4c 22b573 22b573', 6: 'fdfdfb'}),
 }
 FLASH = (255, 250, 226)
+M.update({
+ 'tennis': (76, .50, .35, -.25, 0, '26300a', {1: '8fa31c b6cf2a d6ea3e d6ea3e eef98c', 2: 'c9cfc0 fbfdf2 fbfdf2'}),
+ 'disc': (78, -.2, .95, -.18, 0, '0a1c3a', {1: '1b478f 2a68c4 3f8ae6 3f8ae6 9cc9ff*', 2: 'e8b12a ffd65a ffe89a'}),
+ 'rope': (76, -.25, .12, .34, 0, '2a1a2e', {1: 'a9a3b8 dedae6 fbf9ff fbf9ff', 2: '1b478f 2a68c4 3f8ae6 3f8ae6', 3: '8e1c24 b52a32 dc4448 dc4448'}),
+ 'duck': (78, -.50, .16, 0, 0, '3b2703', {1: 'b97f0a e6ab12 ffd326 ffd326 fff08c*', 2: 'b97f0a e6ab12 f4c01c ffd326', 3: 'a84a0c e2701a f58f2c ffb765', 4: '17141a', 5: 'fdfcf7'}),
+ 'biscuit': (76, -.25, .15, .5, 0, '2f1a0a', {1: 'a4682c c98a45 dda75c dda75c efc685', 2: 'c25a18 e07a2a e07a2a'}),
+ 'bucket': (76, 0, .32, 0, 0, '3a1410', {1: 'cdb88e efe0bd fdf4dc fdf4dc', 2: '9c2a26 c33a34 d84a42 d84a42', 3: 'a8652f', 4: 'fdf4dc', 5: 'cdb88e efe0bd fdf4dc fffdf3'}),
+})
 STEPS = {1: [], 2: [.46], 3: [.34, .66], 4: [.31, .52, .84], 5: [.27, .45, .66, .88]}
 
 _lib = None
@@ -72,7 +81,7 @@ def ramp(s): return [rgb(c) for c in s.replace('*', '').split()], s.endswith('*'
 def raw(key, w, h, cx, cy, size, yaw, pitch, roll, t, aa=3, see=0):
     m = np.zeros((h, w), np.uint8); v, g, d = (np.zeros((h, w), np.float32) for _ in range(3))
     f = ctypes.c_float; P = lambda a: a.ctypes.data_as(ctypes.c_void_p)
-    lib().render(KEYS.index(key), w, h, f(cx), f(cy), f(size), f(yaw), f(pitch), f(roll), f(t), aa, see, P(m), P(v), P(g), P(d))
+    lib().render((KEYS + GOODS).index(key), w, h, f(cx), f(cy), f(size), f(yaw), f(pitch), f(roll), f(t), aa, see, P(m), P(v), P(g), P(d))
     return m, v, g, d
 
 def draw(key, w, h, cx, cy, k=1.0, dyaw=0.0, dpitch=0.0, droll=0.0, t=0.0, white=0.0, aa=3):

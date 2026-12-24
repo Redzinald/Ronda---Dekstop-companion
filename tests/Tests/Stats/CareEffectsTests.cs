@@ -40,7 +40,7 @@ public class CareEffectsTests
     public CareEffectsTests()
     {
         RondaSettings settings = _scene.Settings;
-        FakePetMemoryStore store = new();
+        FakePetMemoryStore store = new(new PetMemory { Snacks = 5 });
         Hunger hunger = new(store, _scene.Time, settings);
         FullscreenHiding hiding = new(new FullscreenFinder(new FakeForegroundApp(), settings, _scene.Time), _scene.Pet, _scene.Menu);
         BoneCollecting collecting = new(new Bones(store), new BoneShow(new FakeSystemAnimations(), _scene.Time, settings), settings);
@@ -56,7 +56,7 @@ public class CareEffectsTests
         known.Learn(Trick.GivePaw);
         _performing = new Performing(_scene.Pet, _scene.Player, FetchScene.Clips, known);
         _biscuit = new Biscuit(_cursor, _scene.Time, settings);
-        _snacking = new Snacking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, new SnackAim(FetchScene.Clips), _biscuit, _performing, hiding, _scene.Time, settings);
+        _snacking = new Snacking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, new SnackAim(FetchScene.Clips), _biscuit, new SnackStock(store), _performing, hiding, _scene.Time, settings);
         _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip, _performing, _snacking);
         _scene.Time.Advance(settings.PcInUseWithin);
         _meters.SetForDebugging(energy: 50, mood: 20);

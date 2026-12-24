@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:App.ViewModels.Shop"
+             xmlns:app="using:App.ViewModels"
+             xmlns:menu="using:Core.Menu"
              xmlns:clothes="using:App.ViewModels.Clothes"
              xmlns:controls="using:App.Controls"
              xmlns:pages="using:App.Views.MenuPages"
@@ -31,7 +33,20 @@
 
     <Canvas Width="428"
             Height="634">
-        <ItemsControl Canvas.Left="20"
+        <Button Classes="small"
+                Canvas.Left="20"
+                Canvas.Top="294"
+                Width="38"
+                Height="38"
+                Command="{Binding $parent[Window].((app:MenuViewModel)DataContext).ShowTabCommand}"
+                CommandParameter="{x:Static menu:MenuTab.Shop}"
+                ToolTip.Tip="Back to the shop"
+                AutomationProperties.Name="Back to the shop">
+            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="line" StrokeThickness="2.5" Data="M14,8 H2.5 M7,3.5 L2.5,8 L7,12.5" />
+            </Canvas>
+        </Button>
+        <ItemsControl Canvas.Left="66"
                       Canvas.Top="292"
                       ClipToBounds="False"
                       ItemsSource="{Binding Shelves}">

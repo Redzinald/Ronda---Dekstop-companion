@@ -53,7 +53,7 @@ public class BoneScene
         Position = new Coordinates(dogX, FetchScene.StandingTop);
         Hiding = new FullscreenHiding(new FullscreenFinder(Foreground, Settings, Time), Pet, Menu);
         Idle = new FakeIdleMonitor(Time);
-        Store = new FakePetMemoryStore(new PetMemory { DailyParcelTakenOn = DateOnly.FromDateTime(Time.GetLocalNow().DateTime) });
+        Store = new FakePetMemoryStore(new PetMemory { Snacks = 5, DailyParcelTakenOn = DateOnly.FromDateTime(Time.GetLocalNow().DateTime) });
         Meters.SetForDebugging(energy: 100, mood: 100);
         Bones = new Bones(Store);
         Wardrobe = new Wardrobe(Store, Settings);
@@ -77,7 +77,8 @@ public class BoneScene
         Performing = new Performing(Pet, Player, FetchScene.Clips, known);
         Teaching = new Teaching(known, Performing, Bones, Time, Settings);
         Biscuit = new Biscuit(Cursor, Time, Settings);
-        Snacking = new Snacking(Pet, Player, FetchScene.Clips, Turning, new SnackAim(FetchScene.Clips), Biscuit, Performing, Hiding, Time, Settings);
+        Snacks = new SnackStock(Store);
+        Snacking = new Snacking(Pet, Player, FetchScene.Clips, Turning, new SnackAim(FetchScene.Clips), Biscuit, Snacks, Performing, Hiding, Time, Settings);
         User = new CurrentUserSettings(new FakeSettingsStore(new UserSettings { WalksAround = walksAround }));
         WalkToSpot walks = new(FetchScene.Clips, Turning);
         BowlTrip bowlTrip = new(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
@@ -94,6 +95,8 @@ public class BoneScene
     public Teaching Teaching { get; }
 
     public Biscuit Biscuit { get; }
+
+    public SnackStock Snacks { get; }
 
     public Snacking Snacking { get; }
 

@@ -19,7 +19,7 @@ All 16 fps, played once, no movement, ending on the idle rest frame.
 - **Teaching** (`Teaching.TryTeach`): takes the bones, saves the trick at once (`PetMemory.Tricks` in `pet.json`), then he does it. A grab then doesn't undo it.
 - **No bones are taken** when he knows it already, there are too few, or he can't be asked right now. Why: he always shows what you just paid for.
 - **His meters:** each finished trick, the first one too, is `Care.Trick`: energy **-1**, **-2** and **-5** (`EnergyFromTrick`), food **-1**, mood **+8**, less when repeated (`stats.md`).
-- **Then his treat:** a biscuit on your cursor by itself, mood **+12** more when he eats it (`snacks.md`).
+- **Then his treat:** a biscuit on your cursor by itself, mood **+12** more when he eats it. With no snacks left there's no treat, and the trick still counts (`snacks.md`).
 
 ## Sounds (`sounds.json`, `sound.md`)
 

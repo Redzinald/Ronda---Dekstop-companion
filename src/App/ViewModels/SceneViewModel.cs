@@ -9,6 +9,7 @@ using Core.Menu;
 using Core.Menu.Scene;
 using Core.Settings;
 using Core.Shop;
+using Core.Snacks;
 using Core.Stats;
 
 namespace App.ViewModels;
@@ -18,15 +19,17 @@ public class SceneViewModel : ObservableObject
     private readonly LivingScene _scene;
     private readonly SceneClock _clock;
     private readonly Bones _bones;
+    private readonly SnackStock _snacks;
     private int _energy;
     private DayOrNight _look;
     private IReadOnlyList<SceneDraw> _draws = [];
 
-    public SceneViewModel(LivingScene scene, SceneClock clock, ScenePictures pictures, Bones bones, Meters meters, RondaSettings settings)
+    public SceneViewModel(LivingScene scene, SceneClock clock, ScenePictures pictures, Bones bones, SnackStock snacks, Meters meters, RondaSettings settings)
     {
         _scene = scene;
         _clock = clock;
         _bones = bones;
+        _snacks = snacks;
         _energy = (int)meters.Energy;
         Pictures = pictures;
 
@@ -59,6 +62,11 @@ public class SceneViewModel : ObservableObject
             OnPropertyChanged(nameof(BonesCount));
             OnPropertyChanged(nameof(BonesText));
         };
+        snacks.Changed += () =>
+        {
+            OnPropertyChanged(nameof(SnacksCount));
+            OnPropertyChanged(nameof(SnacksText));
+        };
     }
 
     public ScenePictures Pictures { get; }
@@ -74,6 +82,10 @@ public class SceneViewModel : ObservableObject
     public int BonesCount => _bones.Count;
 
     public string BonesText => $"You have {_bones.Count.ToBonesText()}";
+
+    public int SnacksCount => _snacks.Count;
+
+    public string SnacksText => $"You have {_snacks.Count.ToSnacksText()}";
 
     public void Show(DayOrNight look)
     {

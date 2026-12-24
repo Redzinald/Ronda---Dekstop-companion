@@ -166,13 +166,30 @@ Strings, drawn without smoothing in card coordinates, each ending in a ring on h
 
 # Step 3: Shop
 
+## Front page (2026-12-25)
+
+Three stalls. The Shop tab always opens it. No preview pictures.
+
+| part | position | details |
+|---|---|---|
+| Snacks, Clothing, Toys | 20, 302, 388 x 150; 20, 464 and 220, 464, 188 x 150 | soft, radius 16. The stall picture at 10, 8 inside, the name 15 / 600, 10 px from the bottom. Snacks isn't a button |
+| snacks picture | 42, 338, 88 x 74 | `snack_amounts.png`, one for each amount |
+| minus, plus | 136, 356 and 210, 356, 38 x 38 | small buttons in bg, "Fewer snacks" and "More snacks" |
+| how many snacks | 174, 356, 36 wide | 20 / 700, centred |
+| Buy | 256, 353, 128 x 44 | `snack_button`: "Buy for 3" or "Can't afford 3" and the bone, 16 / 700, 13 when off. Tooltips "Buy 9 snacks for 3 bones", "2 more bones to go" |
+| pieces on Clothing's stall | 34, 500; 78, 500; 124, 500, 72 x 74 each | `stall_pieces.png`: neck or paws, body, head or face. Which ones and what covers what: `docs/features/shop.md` |
+| Toys | | disabled, the picture is already grey; "Not available yet..." in dim |
+
+## Clothing
+
 A market stall. He tries on whatever you pick, for free.
 
 The `*-shop*` previews still show the old bones sign in the stall. The count now hangs under the Ronda sign (`MENU_SPEC.md`, Layout), and the name, dots, pieces and button moved up: the positions below are right, not the pictures.
 
 | part | position | details |
 |---|---|---|
-| Head, Neck, Body, Paws, Costumes | y 292, 42 high, from x 20: 71, 71, 70, 71, 105 wide | like the Options page names, without the 1 px line under them. The visor, the 2027 glasses and the 6 7 glasses are under Head |
+| back button | 20, 294, 38 x 38 | small button, `M14,8 H2.5 M7,3.5 L2.5,8 L7,12.5`, to the front page |
+| Head, Neck, Body, Paws, Costumes | y 292, 42 high, from x 66: 62, 62, 61, 62, 95 wide | like the Options page names, without the 1 px line under them. The visor, the 2027 glasses and the 6 7 glasses are under Head |
 | `awning` | 20, 336, 388, 26 | in front of the posts, behind him |
 | two posts | 24 and 398, 358, 6, 138 | main wood, 2 px outline left and right |
 | him | 20, 308, 192, 192 | facing right, `idle_loop`, in his own clothes plus the picked piece; on Costumes, only the picked costume |

@@ -63,6 +63,7 @@ The user's decisions of 2026-12-24 on food, energy, mood, bond, bones, prices, t
 
 ### Snacks (`snacks.md`)
 
+- Snacks cost bones: 3 for 1 bone, bought ahead in the Shop, 0 at first (were free and unlimited). None left: no treat after a trick.
 - A snack: +10% food, the next meal doesn't move. Mood +5, half for each one before it within 30 min.
 - A trick alone: mood +8 (was +20). With the treat that comes after it: +12 more, weakened like the trick.
 
@@ -80,12 +81,11 @@ The user's decisions of 2026-12-24 on food, energy, mood, bond, bones, prices, t
 | what | how it should work | art |
 |---|---|---|
 | **Greeting** | with the +40 mood, when you're back after 6 h or more | him greeting you |
-| **Snacks for bones** (`snacks.md`) | 1 bone each, a stock you buy ahead; no snack left, no treat. Also in the daily parcel, and 3 with the 15 bones of a bond present | a place in the Shop |
-| **Shop and Clothes as one page** | maybe; the Shop then also sells snacks and toys | the page's design |
+| **Snacks in parcels** (`snacks.md`) | in the daily parcel, and 3 with the 15 bones of a bond present | none decided |
+| **Shop and Clothes as one page** | maybe; the Shop then also sells toys | the page's design |
 | **Bond presents of their own** | clothes only presents give; the user picks them. Costume pieces have to leave the Shop as a whole costume; in none are the cone, bow tie, hi-vis vest and box | new pieces, if they aren't existing ones |
 | **New behaviour from the bond** | such as lying down near your cursor, or bringing you the ball. Which bond unlocks what isn't decided | lying down near you and bringing the ball |
 | **Opening a parcel** | between the click and what flies out | the parcel opening |
 
-- Until they cost bones, snacks are free and unlimited.
 - Until the presents' own clothes are picked, a bond present is any piece you don't own.
 - Happy fidgets use clips he had: `happy_bow`, `happy_feet`, `happy_spin`. More can be added.
