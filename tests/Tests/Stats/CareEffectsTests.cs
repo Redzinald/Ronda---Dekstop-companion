@@ -37,7 +37,7 @@ public class CareEffectsTests
         _idle = new FakeIdleMonitor(_scene.Time);
         _stroking = new Stroking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Fetch, _scene.Ball, _scene.Time, settings, new Random(1));
         _feeding = new Core.Feeding.Feeding(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, hunger, settings);
-        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, _scene.Time, settings, new Random(1));
+        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, _scene.Meters, _scene.Time, settings, new Random(1));
         _meters = new Meters(store, hunger, _scene.Pet, _idle, hiding, _scene.Time, settings);
         _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip);
         _scene.Time.Advance(settings.PcInUseWithin);

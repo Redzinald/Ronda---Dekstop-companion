@@ -48,7 +48,7 @@ public class BallPlayTests
     private BallPlay Play(string catchClip = ClipNames.CatchLow)
     {
         RondaSettings settings = ThrowingFor(catchClip);
-        return new BallPlay(_ball, _turning, _pet, _player, new CatchPlanner(Clips, settings), settings, new Random(1));
+        return new BallPlay(_ball, _turning, _pet, _player, new CatchPlanner(Clips, settings), new FetchScene(ClipNames.CatchLow).Meters, settings, new Random(1));
     }
 
     private Coordinates FlyFor(TimeSpan howLong)
@@ -168,7 +168,7 @@ public class BallPlayTests
     public void ThrowsAHighBallSomewhatNearerOrFartherEachTime()
     {
         RondaSettings settings = new() { BallThrowWeights = new Dictionary<string, int> { [ClipNames.CatchHigh] = 1 } };
-        BallPlay play = new(_ball, _turning, _pet, _player, new CatchPlanner(Clips, settings), settings, new Random(1));
+        BallPlay play = new(_ball, _turning, _pet, _player, new CatchPlanner(Clips, settings), new FetchScene(ClipNames.CatchLow).Meters, settings, new Random(1));
         HashSet<int> distances = [];
 
         for (int throwing = 0; throwing < 3; throwing++)

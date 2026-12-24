@@ -3,6 +3,7 @@ using Core.Ground;
 using Core.Menu;
 using Core.Pet;
 using Core.Settings;
+using Core.Stats;
 
 namespace Core.Wander;
 
@@ -14,6 +15,7 @@ public class Wandering
     private readonly ClipCatalog _clips;
     private readonly Turning _turning;
     private readonly PetMenu _menu;
+    private readonly Meters _meters;
     private readonly RondaSettings _settings;
     private readonly CurrentUserSettings _user;
     private readonly TimeProvider _time;
@@ -24,8 +26,9 @@ public class Wandering
     private long _waitingSince;
     private double _waitShare;
     private bool _walksAround;
+    private int _tiredWalks;
 
-    public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, PetMenu menu, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
+    public Wandering(PetStateMachine pet, WalkPlanner planner, ClipPlayer player, ClipCatalog clips, Turning turning, PetMenu menu, Meters meters, RondaSettings settings, CurrentUserSettings user, TimeProvider time, Random random)
     {
         _pet = pet;
         _planner = planner;
@@ -33,6 +36,7 @@ public class Wandering
         _clips = clips;
         _turning = turning;
         _menu = menu;
+        _meters = meters;
         _settings = settings;
         _user = user;
         _time = time;
@@ -60,12 +64,24 @@ public class Wandering
         WaitForNextWalk();
     }
 
+    public event Action? TooTiredToWalk;
+
+    private WanderHabit Habit => _settings.WanderHabits[_meters.IsTired ? _settings.TiredWalksLike : _user.Value.Energy];
+
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyList<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
     {
-        WanderHabit habit = _settings.WanderHabits[_user.Value.Energy];
+        WanderHabit habit = Habit;
         TimeSpan wait = habit.EveryMin + ((habit.EveryMax - habit.EveryMin) * _waitShare);
         if (_pet.State == PetState.Idle && !_menu.IsOpen && _walksAround && _time.GetElapsedTime(_waitingSince) >= wait)
         {
+            _tiredWalks = _meters.IsTired ? _tiredWalks + 1 : 0;
+            if (_meters.IsTired && _tiredWalks % _settings.TiredLiesDownEveryWalks == 0)
+            {
+                WaitForNextWalk();
+                TooTiredToWalk?.Invoke();
+                return position;
+            }
+
             SetOff(_planner.Plan(habit, position, workArea, workAreas, window), position, workArea);
         }
 
@@ -83,7 +99,7 @@ public class Wandering
         _turning.Face(away);
         if (_walksAround)
         {
-            SetOff(_planner.PlanToward(away, _settings.WanderHabits[_user.Value.Energy], position, workArea, workAreas, window), position, workArea);
+            SetOff(_planner.PlanToward(away, Habit, position, workArea, workAreas, window), position, workArea);
         }
     }
 

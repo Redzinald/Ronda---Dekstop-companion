@@ -3,6 +3,7 @@ using Core.Menu;
 using Core.Pet;
 using Core.Rest;
 using Core.Settings;
+using Core.Stats;
 
 using Microsoft.Extensions.Time.Testing;
 
@@ -13,13 +14,15 @@ namespace Tests.Rest;
 public class RestScene
 {
     private readonly FetchScene _scene = new(ClipNames.CatchLow);
+    private readonly Tiredness _tiredness;
 
     public RestScene(double dreamChance = 0, bool zzz = true)
     {
         Settings = _scene.Settings with { DreamChance = dreamChance, SleepWithZzz = zzz };
         Idle = new FakeIdleMonitor(Time);
         LookAtYou = new LookAtYou(Menu, Pet, Player);
-        Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Idle, Time, Settings, new Random(1));
+        Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Idle, Meters, Time, Settings, new Random(1));
+        _tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
     }
 
     public RondaSettings Settings { get; }
@@ -37,6 +40,8 @@ public class RestScene
     public LookAtYou LookAtYou { get; }
 
     public Resting Resting { get; }
+
+    public Meters Meters => _scene.Meters;
 
     public IEnumerable<string> RestClips => _scene.Started.Where(clip => clip is not (ClipNames.IdleLoop or ClipNames.IdleBlink));
 
@@ -71,9 +76,11 @@ public class RestScene
                 Idle.Input();
             }
 
+            Meters.Step();
             if (Player.Tick())
             {
                 Resting.Step();
+                _tiredness.Step();
             }
         }
 

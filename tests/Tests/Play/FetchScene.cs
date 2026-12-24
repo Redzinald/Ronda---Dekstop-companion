@@ -2,15 +2,21 @@ using Core.Animation;
 using Core.BoneFetch;
 using Core.DragAndDrop;
 using Core.Energy;
+using Core.Feeding;
 using Core.Ground;
+using Core.Hiding;
 using Core.Menu;
 using Core.Pet;
 using Core.Play;
 using Core.Settings;
+using Core.Stats;
 using Core.Wander;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Hiding;
+using Tests.Pet;
+using Tests.Rest;
 using Tests.Settings;
 
 namespace Tests.Play;
@@ -43,12 +49,15 @@ public class FetchScene
         GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, Time, Settings);
         Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
-        Wandering = new Wandering(Pet, new WalkPlanner(Clips, new Random(1)), Player, Clips, Turning, Menu, Settings, user, Time, new Random(1));
+        FakePetMemoryStore store = new();
+        FullscreenHiding hiding = new(new FullscreenFinder(new FakeForegroundApp(), Settings, Time), Pet, Menu);
+        Meters = new Meters(store, new Hunger(store, Time, Settings), Pet, new FakeIdleMonitor(Time), hiding, Time, Settings);
+        Wandering = new Wandering(Pet, new WalkPlanner(Clips, new Random(1)), Player, Clips, Turning, Menu, Meters, Settings, user, Time, new Random(1));
         Ball = new Ball(Time, Settings);
         Planner = new CatchPlanner(Clips, Settings);
-        Play = new BallPlay(Ball, Turning, Pet, Player, Planner, Settings, new Random(1));
-        Fetch = new Fetch(Pet, Player, Clips, Turning, Ball, Planner, Wandering, Menu, Settings);
-        ThrowWait = new ThrowWait(Pet, Player, Clips, Turning, Ball, Wandering, Menu, Time, Settings);
+        Play = new BallPlay(Ball, Turning, Pet, Player, Planner, Meters, Settings, new Random(1));
+        Fetch = new Fetch(Pet, Player, Clips, Turning, Ball, Planner, Wandering, Menu, Meters, Settings);
+        ThrowWait = new ThrowWait(Pet, Player, Clips, Turning, Ball, Wandering, Menu, Meters, Time, Settings);
         PutAway = new BallPutAway(Ball, Pet, Time, Settings);
         Position = new Coordinates(dogX, StandingTop);
         Player.FrameStarted += (clip, frame) =>
@@ -79,6 +88,8 @@ public class FetchScene
     public GrabAndDrop GrabAndDrop { get; }
 
     public PetMenu Menu { get; }
+
+    public Meters Meters { get; }
 
     public Wandering Wandering { get; }
 

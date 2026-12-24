@@ -39,6 +39,7 @@ public partial class PetWindow : Window
     private readonly ThrowWait _throwWait;
     private readonly BallPutAway _ballPutAway;
     private readonly BoneTrip _boneTrip;
+    private readonly Tiredness _tiredness;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
@@ -47,10 +48,11 @@ public partial class PetWindow : Window
     private readonly Wardrobe _wardrobe;
     private readonly FullscreenHiding _hiding;
     private readonly IMouseCursor _cursor;
+    private readonly FrameTicker _frameTicker;
     private double _shift;
     private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, BoneTrip boneTrip, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, Wandering wandering, Feeding feeding, Stroking stroking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, BoneTrip boneTrip, Tiredness tiredness, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, FullscreenHiding hiding, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -64,6 +66,7 @@ public partial class PetWindow : Window
         _throwWait = throwWait;
         _ballPutAway = ballPutAway;
         _boneTrip = boneTrip;
+        _tiredness = tiredness;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
@@ -72,6 +75,7 @@ public partial class PetWindow : Window
         _wardrobe = wardrobe;
         _hiding = hiding;
         _cursor = cursor;
+        _frameTicker = frameTicker;
         BowlFront.Source = _sprites.PropFrameOf(BowlFrontFile, 0, SpriteFacts.BowlWidth);
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
@@ -83,7 +87,6 @@ public partial class PetWindow : Window
         alwaysOnTopWatcher.Watch(this, WindowLayer.Pet);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         pettingWatcher.Watch(() => DogPosition, () => DogDimensions);
-        frameTicker.Start(NextFrame);
     }
 
     public Coordinates DogPosition => new(Position.X + DogMargin + DogDimensions.ToScreen(_shift), Position.Y + HeadRoom);
@@ -133,6 +136,7 @@ public partial class PetWindow : Window
             _throwWait.Step(dog, workArea, workAreas, DogDimensions);
             _ballPutAway.Step();
             dog = _boneTrip.Step(dog, workArea, everyWorkArea, DogDimensions);
+            _tiredness.Step();
             MoveDogTo(_wandering.Step(dog, workArea, workAreas, DogDimensions));
         }
 

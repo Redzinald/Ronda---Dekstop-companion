@@ -1,3 +1,4 @@
+using Core.Pet;
 using Core.Stats;
 
 namespace Tests.Stats;
@@ -67,5 +68,21 @@ public class CurrentStatsTests
             debug.SetNext();
             return (scene.Stats.Food, scene.Stats.Energy, scene.Stats.Mood, scene.Stats.Bond);
         }
+    }
+
+    [Fact]
+    public void SaysUntilWhenHeSleepsAfterACrash()
+    {
+        MeterScene scene = new(energy: 0);
+        Assert.Null(scene.Stats.AsleepUntil);
+        scene.Pet.Handle(PetEvent.RestStarted);
+        scene.Pet.Handle(PetEvent.FellAsleep);
+        Assert.Equal(new TimeOnly(9, 10), scene.Stats.AsleepUntil);
+
+        scene.Run(TimeSpan.FromMinutes(5));
+        Assert.Equal(new TimeOnly(9, 10), scene.Stats.AsleepUntil);
+
+        scene.Run(TimeSpan.FromMinutes(6));
+        Assert.Null(scene.Stats.AsleepUntil);
     }
 }

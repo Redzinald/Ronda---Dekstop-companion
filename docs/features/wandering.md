@@ -4,7 +4,7 @@ He walks around his monitor by himself, and at an edge with another monitor righ
 
 ## How he behaves
 
-- **How often and how far:** the energy level the user picks in Settings (tray menu) (`WanderHabits`, default High). One trot cycle is 1 s and 32 sprite px (64 screen px at 2x). A new level applies at once: the wait already spent counts, and a walk he's on is finished first.
+- **How often and how far:** the energy level the user picks in Settings (tray menu) (`WanderHabits`, default High). One trot cycle is 1 s and 32 sprite px (64 screen px at 2x). Below 20 energy he walks like Very low, and lies down instead of every third walk (`rest.md`). A new level applies at once: the wait already spent counts, and a walk he's on is finished first.
 
 | energy level | rests between walks | trot cycles per walk | about, at 2x |
 |---|---|---|---|

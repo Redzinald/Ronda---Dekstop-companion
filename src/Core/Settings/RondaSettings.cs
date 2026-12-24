@@ -61,6 +61,16 @@ public record RondaSettings
 
     public int EnergyLowBelow { get; init; } = 20;
 
+    public EnergyLevel TiredWalksLike { get; init; } = EnergyLevel.VeryLow;
+
+    public int TiredYawnEveryFidgets { get; init; } = 2;
+
+    public int TiredLiesDownEveryWalks { get; init; } = 3;
+
+    public TimeSpan TiredLiesForMin { get; init; } = TimeSpan.FromSeconds(30);
+
+    public TimeSpan TiredLiesForMax { get; init; } = TimeSpan.FromSeconds(60);
+
     public double EnergyAtFirst { get; init; } = 100;
 
     public double MoodAtFirst { get; init; } = 70;
@@ -146,8 +156,6 @@ public record RondaSettings
     public int FeedBites { get; init; } = 40;
 
     public TimeSpan MealEvery { get; init; } = TimeSpan.FromHours(6);
-
-    public TimeSpan HungerCheckInterval { get; init; } = TimeSpan.FromSeconds(1);
 
     public double PushEndWithin { get; init; } = 15;
 

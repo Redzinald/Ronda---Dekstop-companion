@@ -52,6 +52,5 @@ The stack and what every feature shares. Each feature's own implementation notes
 
 ## Open questions
 
-- How the energy meter (100 → tired below 20, `docs/state-machine.md`) should work together with the energy level the user picks by hand.
 - Platform at launch: Windows only, or Windows + macOS.
 - Which providers the "Connect your AI" screen offers.

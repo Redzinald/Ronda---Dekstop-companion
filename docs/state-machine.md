@@ -19,7 +19,6 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | sitting | sit_focus | sit | timer |
 | sitting | think | sit, head up | think (...) |
 | sitting | look_camera | sit, face to the viewer (tongue variant too) | none |
-| sitting | tired | sit, yawning | sweat |
 | lying | bored (`Resting`; built 2026-12-23, `features/rest.md`) | lie_down → rest_loop: lying awake, head up | none |
 | lying | sleep (`Sleeping`; built 2026-12-23, `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
 | standing | fetching a bone (`FetchingBone`; `features/bone-fetch.md`) | bone_idea → start_run → run_loop off the screen, gone 1.5–3 s | none |
@@ -30,7 +29,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 ## Default timings (tweak in settings)
 - Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: **10 min**.
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
-- Energy, mood and bond: how fast they change is in `features/stats.md`. They don't change his states yet: the `tired` state and the crash aren't built.
+- Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **100** (`features/rest.md`).
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
 - A bone after **5 min** (`BoneEveryMin`), **30 s** later after each one taken (`BoneEveryGrowsBy`), up to **30 min** (`BoneEveryMax`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
@@ -61,9 +60,12 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | waiting for your throw | no throw for 10 s | walk, away from the cursor | the current clip finishes → wait_bow_end (or wait_feet_end) → start_walk |
 | idle (menu closed) | no input for 3 min | bored | lie_down |
 | idle | "Rest" in the menu | bored, then sleep after lying 1 min | lie_down → rest_loop → doze_off |
-| bored | any input (after "Rest": only a click) | idle | get_up |
+| idle, energy below 20 | every third walk | bored, for 30–60 s | lie_down → rest_loop → get_up |
+| idle (no ball he still fetches) | energy 0 | bored, then sleep at once, until energy is 100 | lie_down → doze_off |
+| bored | energy 0 | sleep, until energy is 100 | doze_off |
+| bored | any input (after "Rest" or a tired break: only a click) | idle | get_up |
 | bored | lying for 1 min | sleep | doze_off |
-| sleep | any input (after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
+| sleep | any input (after a crash: only energy 100; after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
 | idle (menu closed, not hidden, no ball wanted) | every 5–30 min (30 s longer after each bone taken), if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
 | fetching a bone | gone for 1.5–3 s | with the bone | bone_trot_loop |
 | with the bone | a click on the bone (while he trots in: once he has stopped) | idle | bone_taken, or bone_taken_lying while lying (each cuts in at once and ends on idle) |
@@ -71,8 +73,6 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |
-| sit_focus | energy below 20 | tired | cut |
-| tired | ~10 s | sleep | crash (sit → lie, eyes close) |
 | idle | chat opened | look_camera | sit_down |
 | sit_focus | chat opened | look_camera | cut |
 | look_camera | message sent | think | cut |
@@ -109,7 +109,6 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | lie_down / get_up | standing ⇄ lying (lie_down sniffs, turns round twice, then folds down) | done (2026-12-23) |
 | doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | done (2026-12-23) |
 | bone_idea (24), bone_trot_loop (6, loop), bone_trot_stop (6), bone_toss (62), bone_lie_down (30), bone_play_loop (84, loop), bone_get_up (9), bone_taken (28), bone_taken_lying (34), all 16 fps; bone_hold_loop (12, loop), bone_chew_loop (32, loop), 8 fps | idle → fetching a bone → with the bone → idle | done (2026-12-24) |
-| crash | tired (sit) → sleep (lie) | to do |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
 | bowl_lands, eat_start / lick_bowl, push_loop, push_end | idle → eating → idle (`features/feeding.md`) | done (2026-12-19) |

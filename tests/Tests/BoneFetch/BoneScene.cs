@@ -11,6 +11,7 @@ using Core.Play;
 using Core.Rest;
 using Core.Settings;
 using Core.Shop;
+using Core.Stats;
 
 using Microsoft.Extensions.Time.Testing;
 
@@ -45,8 +46,9 @@ public class BoneScene
         Bones = new Bones(new FakePetMemoryStore());
         Show = new BoneShow(new FakeSystemAnimations(), Time, Settings);
         Feeding = new Core.Feeding.Feeding(Pet, Player, FetchScene.Clips, Turning, new Hunger(new FakePetMemoryStore(), Time, Settings), Settings);
-        Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Idle, Time, Settings, new Random(1));
-        Trip = new BoneTrip(Pet, Player, FetchScene.Clips, Turning, _scene.BoneSpot, GrabAndDrop, Menu, Hiding, _scene.Fetch, new BoneCollecting(Bones, Show, Settings), Time, Settings, new Random(seed));
+        Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Idle, _scene.Meters, Time, Settings, new Random(1));
+        Trip = new BoneTrip(Pet, Player, FetchScene.Clips, Turning, _scene.BoneSpot, GrabAndDrop, Menu, Hiding, _scene.Fetch, new BoneCollecting(Bones, Show, Settings), _scene.Meters, Time, Settings, new Random(seed));
+        Tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
     }
 
     public Coordinates Position { get; private set; }
@@ -64,6 +66,10 @@ public class BoneScene
     public Core.Feeding.Feeding Feeding { get; }
 
     public Resting Resting { get; }
+
+    public Tiredness Tiredness { get; }
+
+    public Meters Meters => _scene.Meters;
 
     public BoneTrip Trip { get; }
 
@@ -180,5 +186,6 @@ public class BoneScene
         BallPlay.Step(dog, _home, FetchScene.Window);
         dog = _scene.Fetch.Step(dog, _home, _workAreas, FetchScene.Window);
         Position = Trip.Step(dog, _home, _workAreas, FetchScene.Window);
+        Tiredness.Step();
     }
 }

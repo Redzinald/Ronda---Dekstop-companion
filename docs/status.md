@@ -7,7 +7,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Idle with blinks and fidgets.
 - Grab and drop: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`.
 - Sounds on clip frames (assets v0.8, imported 2026-12-06). Volume and mute in the menu; mute also in the tray.
-- The other states (tired, gaming bark…) still need clips.
+- The other states (gaming bark…) still need clips.
 
 ## Wandering
 
@@ -38,7 +38,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - The page: him on the measuring post, the day he came, and the Food, Energy, Mood and Bond meters. He is always grown for now; the puppy is kept but hidden.
 - Real energy, mood and bond (2026-12-24, `Meters`), saved in `pet.json`; they also change while the app is closed. Debug builds: S sets the next state.
-- Not yet: anything he does because of them (tired, the crash, coming to you, presents), and growing up.
+- What low energy does: Rest and sleep, below. Not yet: what low mood and a high bond do (coming to you, presents), and growing up.
 
 ## Feed (2026-12-19, `Core/Feeding/`)
 
@@ -72,7 +72,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - "Rest" in the menu: he sniffs, turns round twice, lies down, dozes off after 1 min and naps for 10 min.
 - By himself: lies down after 3 min without mouse or keyboard input, asleep 1 min later, up again at any input (`IIdleMonitor`, `GetLastInputInfo`).
 - Asleep he dreams now and then; Z's on (`SleepWithZzz`). A click or a grab wakes him.
-- Sleeping gives energy (`docs/features/stats.md`). Not yet: the tired crash.
+- Sleeping gives energy (`docs/features/stats.md`). Below 20 energy he is tired: no ball, no bone trips, short walks, yawns and breaks lying down. At 0 he crashes and sleeps until 100, whatever you do (2026-12-24, `Tiredness`).
 
 ## Fetching a bone (2026-12-24, `Core/BoneFetch/`, `Core/BoneCollect/`)
 

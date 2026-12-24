@@ -7,6 +7,7 @@ using Core.Menu;
 using Core.Pet;
 using Core.Play;
 using Core.Settings;
+using Core.Stats;
 
 namespace Core.BoneFetch;
 
@@ -21,6 +22,7 @@ public class BoneTrip
     private readonly FullscreenHiding _hiding;
     private readonly Fetch _fetch;
     private readonly BoneCollecting _collecting;
+    private readonly Meters _meters;
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
     private readonly Random _random;
@@ -38,7 +40,7 @@ public class BoneTrip
     private SpaceWithoutTaskbar _home = new(0, 0, 0, 0);
     private DogWindowDimensions _window = new(0, 0);
 
-    public BoneTrip(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, BoneSpot spot, GrabAndDrop grabAndDrop, PetMenu menu, FullscreenHiding hiding, Fetch fetch, BoneCollecting collecting, TimeProvider time, RondaSettings settings, Random random)
+    public BoneTrip(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, BoneSpot spot, GrabAndDrop grabAndDrop, PetMenu menu, FullscreenHiding hiding, Fetch fetch, BoneCollecting collecting, Meters meters, TimeProvider time, RondaSettings settings, Random random)
     {
         _pet = pet;
         _player = player;
@@ -49,6 +51,7 @@ public class BoneTrip
         _hiding = hiding;
         _fetch = fetch;
         _collecting = collecting;
+        _meters = meters;
         _time = time;
         _settings = settings;
         _random = random;
@@ -83,13 +86,14 @@ public class BoneTrip
     private bool IsFree => !_menu.IsOpen
         && !_hiding.IsHidden
         && !_fetch.WantsBall
+        && !_meters.IsTired
         && _player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink;
 
     private bool IsTrotting => _player.CurrentClip is ClipNames.BoneTrotLoop or ClipNames.BoneTrotStop;
 
     public void SendNow()
     {
-        if (_tripIsOn || _hasBone)
+        if (_tripIsOn || _hasBone || _meters.IsTired)
         {
             return;
         }

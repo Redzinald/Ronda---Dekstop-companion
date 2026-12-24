@@ -14,6 +14,7 @@ public class ClipPlayer
     private int _ticksUntilBlink;
     private int _ticksUntilFidget;
     private int _swingsUntilBlink;
+    private int _sleepyFidgets;
 
     public ClipPlayer(ClipCatalog clips, RondaSettings settings, Random random)
     {
@@ -27,6 +28,8 @@ public class ClipPlayer
     public string CurrentClip { get; private set; } = ClipNames.IdleLoop;
 
     public int CurrentFrame { get; private set; }
+
+    public bool IsSleepy { get; set; }
 
     public event Action<string, int>? FrameStarted;
 
@@ -190,8 +193,15 @@ public class ClipPlayer
 
     private string PickFidget()
     {
-        int roll = _random.Next(_settings.FidgetWeights.Values.Sum());
-        foreach ((string clip, int weight) in _settings.FidgetWeights)
+        _sleepyFidgets = IsSleepy ? _sleepyFidgets + 1 : 0;
+        if (IsSleepy && _sleepyFidgets % _settings.TiredYawnEveryFidgets == 0)
+        {
+            return ClipNames.Yawn;
+        }
+
+        List<KeyValuePair<string, int>> fidgets = [.. _settings.FidgetWeights.Where(each => !IsSleepy || each.Key != ClipNames.Yawn)];
+        int roll = _random.Next(fidgets.Sum(each => each.Value));
+        foreach ((string clip, int weight) in fidgets)
         {
             if (roll < weight)
             {

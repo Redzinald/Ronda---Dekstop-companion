@@ -6,10 +6,12 @@ using Core.Ground;
 using Core.Menu;
 using Core.Pet;
 using Core.Settings;
+using Core.Stats;
 using Core.Wander;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Play;
 using Tests.Settings;
 
 namespace Tests.Wander;
@@ -47,6 +49,7 @@ public class WanderingTests
         {
             [EnergyLevel.High] = new(TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(10), CyclesMin: 1, CyclesMax: 1),
             [EnergyLevel.Low] = new(TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(30), CyclesMin: 1, CyclesMax: 1),
+            [EnergyLevel.VeryLow] = new(TimeSpan.FromSeconds(60), TimeSpan.FromSeconds(60), CyclesMin: 1, CyclesMax: 1),
             [EnergyLevel.Strong] = new(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1), CyclesMin: 10, CyclesMax: 20),
         },
         BlinkEveryMin = Never,
@@ -62,6 +65,7 @@ public class WanderingTests
     private readonly ClipPlayer _player;
     private readonly GrabAndDrop _grabAndDrop;
     private readonly PetMenu _menu;
+    private readonly Meters _meters = new FetchScene(ClipNames.CatchLow).Meters;
     private readonly Wandering _wandering;
     private Coordinates _position = new(0, 846);
 
@@ -75,7 +79,7 @@ public class WanderingTests
         _player = new ClipPlayer(Clips, OneCycleEveryTenSeconds, new Random(1));
         _grabAndDrop = new GrabAndDrop(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips, new BoneSpot(_player, Clips, _turning, OneCycleEveryTenSeconds), _time, OneCycleEveryTenSeconds);
         _menu = new PetMenu(_grabAndDrop, _pet, OneCycleEveryTenSeconds);
-        _wandering = new Wandering(_pet, new WalkPlanner(Clips, new Random(1)), _player, Clips, _turning, _menu, OneCycleEveryTenSeconds, _user, _time, new Random(1));
+        _wandering = new Wandering(_pet, new WalkPlanner(Clips, new Random(1)), _player, Clips, _turning, _menu, _meters, OneCycleEveryTenSeconds, _user, _time, new Random(1));
     }
 
     private void ChooseEnergy(EnergyLevel level)
@@ -465,5 +469,40 @@ public class WanderingTests
 
         Assert.Equal(new Coordinates(1917, 894), jump[^1]);
         Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void WalksLikeVeryLowWhileTiredWhateverTheSetting()
+    {
+        ChooseEnergy(EnergyLevel.Strong);
+        _meters.SetForDebugging(energy: 19, mood: 100);
+
+        Frames(59 * 8);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(8);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
+    [Fact]
+    public void EveryThirdWalkIsTooMuchWhileTired()
+    {
+        _meters.SetForDebugging(energy: 19, mood: 100);
+        List<string> did = [];
+        _wandering.TooTiredToWalk += () => did.Add("lies down");
+        _pet.Entered += state =>
+        {
+            if (state == PetState.Walk)
+            {
+                did.Add("walks");
+            }
+        };
+
+        while (did.Count < 6)
+        {
+            Frames(1);
+        }
+
+        Assert.Equal(["walks", "walks", "lies down", "walks", "walks", "lies down"], did);
     }
 }

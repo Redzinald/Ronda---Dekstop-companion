@@ -45,6 +45,7 @@ public class StatsPoseTests
             Food = 60,
             HungryAt = new TimeOnly(18, 40),
             Energy = energy,
+            AsleepUntil = null,
             Mood = 80,
             Bond = 28,
             LastCare = null,

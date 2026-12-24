@@ -11,6 +11,7 @@ public partial class PetWindow
         Opened -= DropOnFirstOpen;
         Position = Position.WithY(Position.Y - (HeadRoom / 2));
         _grabAndDrop.Drop(DogPosition);
+        _frameTicker.Start(NextFrame);
         StartMoving();
     }
 

@@ -14,6 +14,8 @@ public record DogStats
 
     public required int Energy { get; init; }
 
+    public required TimeOnly? AsleepUntil { get; init; }
+
     public required int Mood { get; init; }
 
     public required int Bond { get; init; }

@@ -3,11 +3,12 @@ using Core.Ground;
 using Core.Menu;
 using Core.Pet;
 using Core.Settings;
+using Core.Stats;
 using Core.Wander;
 
 namespace Core.Play;
 
-public class ThrowWait(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, Ball ball, Wandering wandering, PetMenu menu, TimeProvider time, RondaSettings settings)
+public class ThrowWait(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, Ball ball, Wandering wandering, PetMenu menu, Meters meters, TimeProvider time, RondaSettings settings)
 {
     private int _waitedForGrab;
     private long _startedAt;
@@ -31,6 +32,7 @@ public class ThrowWait(PetStateMachine pet, ClipPlayer player, ClipCatalog clips
     {
         return pet.State == PetState.Idle
             && !menu.IsOpen
+            && !meters.IsTired
             && player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink
             && ball.Grabs != _waitedForGrab
             && ball.HeldFor > settings.ClickMaxDuration;

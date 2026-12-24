@@ -23,8 +23,9 @@ public static class StatsTextExtensions
         ? $"Hungry {(stats.IsHungry ? "since" : "at")} {hungryAt.ToClockText()}"
         : "Hungry";
 
-    public static string ToEnergyText(this MeterLevel energy) => energy switch
+    public static string ToEnergyText(this DogStats stats, MeterLevel energy) => energy switch
     {
+        _ when stats.AsleepUntil is { } until => $"Asleep until {until.ToClockText()}",
         MeterLevel.High => "Ready to play",
         MeterLevel.Middle => "Getting tired",
         _ => "Needs a nap",

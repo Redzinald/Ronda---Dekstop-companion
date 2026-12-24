@@ -8,6 +8,8 @@ public record MeterMemory
 
     public double Energy { get; init; }
 
+    public bool IsCrashed { get; init; }
+
     public double Mood { get; init; }
 
     public double BondWhenLastCaredFor { get; init; }

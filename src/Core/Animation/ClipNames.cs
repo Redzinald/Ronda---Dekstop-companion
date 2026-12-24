@@ -4,6 +4,7 @@ public static class ClipNames
 {
     public const string IdleLoop = "idle_loop";
     public const string IdleBlink = "idle_blink";
+    public const string Yawn = "yawn";
     public const string PickUp = "pick_up";
     public const string DraggedLoop = "dragged_loop";
     public const string DraggedBlink = "dragged_blink";

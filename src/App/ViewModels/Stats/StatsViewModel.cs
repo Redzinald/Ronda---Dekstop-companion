@@ -68,7 +68,7 @@ public partial class StatsViewModel : ObservableObject
 
     public string FoodText => _stats.ToFoodText();
 
-    public string EnergyText => _bar.LevelOf(_stats.Energy).ToEnergyText();
+    public string EnergyText => _stats.ToEnergyText(_bar.LevelOf(_stats.Energy));
 
     public string MoodText => _stats.ToMoodText(_bar.LevelOf(_stats.Mood));
 

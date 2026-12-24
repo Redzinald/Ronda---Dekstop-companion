@@ -101,6 +101,7 @@ sealed class Program
         services.AddSingleton<CursorPetting>();
         services.AddSingleton<PettingWatcher>();
         services.AddSingleton<Resting>();
+        services.AddSingleton<Tiredness>();
         services.AddSingleton<Ball>();
         services.AddSingleton<BallPlay>();
         services.AddSingleton<CatchPlanner>();

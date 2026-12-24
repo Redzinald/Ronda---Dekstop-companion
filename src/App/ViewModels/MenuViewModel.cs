@@ -22,6 +22,7 @@ using Core.Petting;
 using Core.Play;
 using Core.Rest;
 using Core.Settings;
+using Core.Stats;
 
 namespace App.ViewModels;
 
@@ -39,14 +40,17 @@ public partial class MenuViewModel : ObservableObject
     private readonly Resting _resting;
     private readonly BoneSpot _boneSpot;
     private readonly BoneCollecting _boneCollecting;
+    private readonly Meters _meters;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
     private MenuSpot? _spot;
     private bool _canFeed = true;
+    private bool _canPlay = true;
+    private bool _isUp = true;
     private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, BoneSpot boneSpot, BoneCollecting boneCollecting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, BoneSpot boneSpot, BoneCollecting boneCollecting, Meters meters, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
     {
         _feeding = feeding;
         _hunger = hunger;
@@ -55,6 +59,7 @@ public partial class MenuViewModel : ObservableObject
         _resting = resting;
         _boneSpot = boneSpot;
         _boneCollecting = boneCollecting;
+        _meters = meters;
         Icons = icons;
         Options = options;
         Stats = stats;
@@ -74,15 +79,9 @@ public partial class MenuViewModel : ObservableObject
         timer.Tick += (_, _) => CheckDayOrNight();
         timer.Start();
 
-        DispatcherTimer hungerTimer = new() { Interval = settings.HungerCheckInterval };
-        hungerTimer.Tick += (_, _) => CheckHunger();
-        menu.Opened += () =>
-        {
-            CheckHunger();
-            hungerTimer.Start();
-        };
-        menu.Closed += hungerTimer.Stop;
-        CheckHunger();
+        meters.Changed += CheckTiles;
+        menu.Opened += CheckTiles;
+        CheckTiles();
     }
 
     public SceneViewModel Scene { get; }
@@ -111,6 +110,34 @@ public partial class MenuViewModel : ObservableObject
             if (SetProperty(ref _canFeed, value))
             {
                 FeedCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    public bool CanPlay
+    {
+        get => _canPlay;
+        private set
+        {
+            if (SetProperty(ref _canPlay, value))
+            {
+                OnPropertyChanged(nameof(PlayTip));
+                PlayBallCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    public string? PlayTip => CanPlay ? null : "Too tired to play";
+
+    public bool IsUp
+    {
+        get => _isUp;
+        private set
+        {
+            if (SetProperty(ref _isUp, value))
+            {
+                PetCommand.NotifyCanExecuteChanged();
+                RestCommand.NotifyCanExecuteChanged();
             }
         }
     }
@@ -202,21 +229,21 @@ public partial class MenuViewModel : ObservableObject
         _menu.Close();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanPlay))]
     private void PlayBall()
     {
         _ballPlay.Request();
         _menu.Close();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsUp))]
     private void Pet()
     {
         _stroking.Request();
         _menu.Close();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsUp))]
     private void Rest()
     {
         _resting.Request();
@@ -253,11 +280,13 @@ public partial class MenuViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsSkin));
     }
 
-    private void CheckHunger()
+    private void CheckTiles()
     {
         TimeSpan fullFor = _hunger.FullFor;
-        CanFeed = fullFor == TimeSpan.Zero;
-        FeedText = CanFeed ? FeedLabel : $"{FeedLabel} in {fullFor.ToWaitText()}";
+        IsUp = !_meters.IsCrashed;
+        CanPlay = !_meters.IsTired && IsUp;
+        CanFeed = !_hunger.IsFull && IsUp;
+        FeedText = fullFor == TimeSpan.Zero ? FeedLabel : $"{FeedLabel} in {fullFor.ToWaitText()}";
     }
 
     private void CheckDayOrNight()

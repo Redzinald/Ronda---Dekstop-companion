@@ -2,10 +2,11 @@ using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
+using Core.Stats;
 
 namespace Core.Play;
 
-public class BallPlay(Ball ball, Turning turning, PetStateMachine pet, ClipPlayer player, CatchPlanner planner, RondaSettings settings, Random random)
+public class BallPlay(Ball ball, Turning turning, PetStateMachine pet, ClipPlayer player, CatchPlanner planner, Meters meters, RondaSettings settings, Random random)
 {
     private bool _requested;
 
@@ -16,6 +17,7 @@ public class BallPlay(Ball ball, Turning turning, PetStateMachine pet, ClipPlaye
 
     public void Step(Coordinates dog, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
+        _requested &= !meters.IsTired;
         if (!_requested || pet.State != PetState.Idle || player.CurrentClip is not (ClipNames.IdleLoop or ClipNames.IdleBlink))
         {
             return;

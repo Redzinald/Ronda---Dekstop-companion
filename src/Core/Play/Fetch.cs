@@ -3,6 +3,7 @@ using Core.Ground;
 using Core.Menu;
 using Core.Pet;
 using Core.Settings;
+using Core.Stats;
 using Core.Wander;
 
 namespace Core.Play;
@@ -17,6 +18,7 @@ public class Fetch
     private readonly CatchPlanner _planner;
     private readonly Wandering _wandering;
     private readonly PetMenu _menu;
+    private readonly Meters _meters;
     private readonly RondaSettings _settings;
     private readonly Stride _stride;
     private readonly EdgeRunPlanner _edgeRuns;
@@ -32,7 +34,7 @@ public class Fetch
     private bool _holding;
     private string _lastClip = ClipNames.StopRun;
 
-    public Fetch(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, Ball ball, CatchPlanner planner, Wandering wandering, PetMenu menu, RondaSettings settings)
+    public Fetch(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, Ball ball, CatchPlanner planner, Wandering wandering, PetMenu menu, Meters meters, RondaSettings settings)
     {
         _pet = pet;
         _player = player;
@@ -42,6 +44,7 @@ public class Fetch
         _planner = planner;
         _wandering = wandering;
         _menu = menu;
+        _meters = meters;
         _settings = settings;
         _stride = new Stride(clips);
         _edgeRuns = new EdgeRunPlanner(clips, settings);
@@ -66,7 +69,7 @@ public class Fetch
         if (_ball.Throws != _throwsSeen)
         {
             _throwsSeen = _ball.Throws;
-            _wanted = true;
+            _wanted |= !_meters.IsTired;
             _misses = 0;
         }
 

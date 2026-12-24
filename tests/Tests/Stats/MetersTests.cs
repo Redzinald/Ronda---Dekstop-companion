@@ -302,4 +302,42 @@ public class MetersTests
             scene.Meters.Enjoy(Care.Petting);
         }
     }
+
+    [Fact]
+    public void IsTiredBelowTwentyAndCrashedFromZeroUntilFull()
+    {
+        MeterScene scene = new(energy: 20);
+        Assert.False(scene.Meters.IsTired);
+
+        scene.Run(TimeSpan.FromMinutes(1));
+        Assert.True(scene.Meters.IsTired);
+        Assert.False(scene.Meters.IsCrashed);
+
+        scene.Meters.SetForDebugging(energy: 0.2, mood: 100);
+        scene.Run(TimeSpan.FromMinutes(1));
+        Assert.True(scene.Meters.IsCrashed);
+
+        scene.Meters.Enjoy(Care.Meal);
+        Assert.True(scene.Meters.IsCrashed);
+        scene.Pet.Handle(PetEvent.RestStarted);
+        scene.Pet.Handle(PetEvent.FellAsleep);
+        scene.Run(TimeSpan.FromMinutes(8.9));
+        Assert.True(scene.Meters.IsCrashed);
+
+        scene.Run(TimeSpan.FromMinutes(0.2));
+        Assert.False(scene.Meters.IsCrashed);
+    }
+
+    [Theory]
+    [InlineData(4, true, 40)]
+    [InlineData(10, false, 100)]
+    public void ClosingTheAppDoesNotCancelTheCrash(int minutes, bool stillCrashed, double energy)
+    {
+        MeterScene scene = new(energy: 0);
+
+        scene.CloseFor(TimeSpan.FromMinutes(minutes));
+
+        Assert.Equal(stillCrashed, scene.Meters.IsCrashed);
+        Assert.Equal(energy, scene.Meters.Energy, Decimals);
+    }
 }

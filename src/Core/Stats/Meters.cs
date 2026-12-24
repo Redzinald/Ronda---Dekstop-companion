@@ -37,6 +37,14 @@ public class Meters
 
     public double Energy => _memory.Energy;
 
+    public bool IsTired => Energy < _settings.EnergyLowBelow;
+
+    public bool IsCrashed => _memory.IsCrashed;
+
+    public DateTimeOffset? AsleepUntil => IsCrashed && _pet.State is PetState.Resting or PetState.Sleeping
+        ? _memory.At + TimeSpan.FromMinutes((Full - Energy) / _settings.EnergyPerMinuteAsleep)
+        : null;
+
     public double Mood => _memory.Mood;
 
     public double Bond => Limit(_memory.BondWhenLastCaredFor - BondLost());
@@ -66,9 +74,9 @@ public class Meters
         DateOnly today = Today;
         double gainedToday = _memory.LastCaredForOn == today ? _memory.BondGainedThatDay : 0;
         double gain = Math.Clamp(_settings.BondMostPerDay - gainedToday, 0, _settings.BondPerCare);
+        SetEnergy(_memory.Energy + _settings.EnergyFromCare.GetValueOrDefault(care));
         _memory = _memory with
         {
-            Energy = Limit(_memory.Energy + _settings.EnergyFromCare.GetValueOrDefault(care)),
             Mood = Limit(_memory.Mood + _settings.MoodFromCare.GetValueOrDefault(care)),
             BondWhenLastCaredFor = Limit(Bond + gain),
             LastCaredForOn = today,
@@ -82,14 +90,15 @@ public class Meters
     public void SetOutForABone()
     {
         CatchUp();
-        _memory = _memory with { Energy = Limit(_memory.Energy + _settings.EnergyPerBoneTrip) };
+        SetEnergy(_memory.Energy + _settings.EnergyPerBoneTrip);
         SaveAndTell();
     }
 
     public void SetForDebugging(double energy, double mood, double? bond = null)
     {
         CatchUp();
-        _memory = _memory with { Energy = energy, Mood = mood };
+        SetEnergy(energy);
+        _memory = _memory with { Mood = mood };
         if (bond is { } newBond)
         {
             _memory = _memory with { BondWhenLastCaredFor = newBond, LastCaredForOn = Today, BondGainedThatDay = 0 };
@@ -154,14 +163,17 @@ public class Meters
             TimeSpan passed = now - _memory.At;
             TimeSpan felt = passed + (_hunger.HungryBetween(_memory.At, now) * (_settings.DropsFasterWhenHungry - 1));
             double energy = energyPerMinute * (energyPerMinute < 0 ? felt : passed).TotalMinutes;
-            _memory = _memory with
-            {
-                Energy = Limit(_memory.Energy + energy),
-                Mood = Limit(_memory.Mood - (Full * (felt / _settings.MoodEmptyAfter))),
-            };
+            SetEnergy(_memory.Energy + energy);
+            _memory = _memory with { Mood = Limit(_memory.Mood - (Full * (felt / _settings.MoodEmptyAfter))) };
         }
 
         _memory = _memory with { At = now };
+    }
+
+    private void SetEnergy(double energy)
+    {
+        double limited = Limit(energy);
+        _memory = _memory with { Energy = limited, IsCrashed = limited <= 0 || (_memory.IsCrashed && limited < Full) };
     }
 
     private double BondLost()

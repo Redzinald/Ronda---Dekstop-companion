@@ -22,6 +22,10 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 - Lying awake counts as awake.
 
+### Tired and crashed
+
+- **Below 20** (`EnergyLowBelow`) he is tired, from **0** until **100** he has crashed. What he does then: `rest.md`.
+
 ### Mood
 
 - Drops 100 in **8 h** (`MoodEmptyAfter`), always: also asleep, hidden or with the app closed.
@@ -49,7 +53,7 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 | row | above 50 | 20 to 50 | below 20 |
 |---|---|---|---|
 | Food | "Hungry at 18:40" | same | same; "Hungry since 12:10" once it's empty, "Hungry" if he has never eaten |
-| Energy | "Ready to play" | "Getting tired" | "Needs a nap" |
+| Energy | "Ready to play" | "Getting tired" | "Needs a nap"; "Asleep until 14:32" while he sleeps off a crash (rounded up to the minute) |
 | Mood | what last cheered him up: "Petted at 14:20", "Played at", "Fed at" or "Bone taken at"; "Happy to be here" before the first one | "Wants attention" | "Misses you" |
 | Bond | "Day 8 together", counted from the day he came | same | same |
 
@@ -71,6 +75,6 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 ## Not yet
 
-- What low energy, low mood and a high bond do: being tired, the crash, coming to you, more bones and presents.
+- What low mood and a high bond do: coming to you, more bones and presents.
 - The debug key's bond 60 should also make a present due.
 - Growing up.

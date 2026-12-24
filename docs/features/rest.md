@@ -1,6 +1,6 @@
 # Resting and sleeping
 
-The menu's Rest button, and lying down and falling asleep by himself when nobody uses the PC. Code: `Core/Rest/Resting`, `Core/Interfaces/IIdleMonitor`, `Platform.Windows/WindowsIdleMonitor`. Clips: `docs/sprite-spec.md`, Resting and sleeping.
+The menu's Rest button, lying down and falling asleep by himself when nobody uses the PC, and being tired and crashing when his energy runs out. Code: `Core/Rest/Resting`, `Core/Rest/Tiredness`, `Core/Interfaces/IIdleMonitor`, `Platform.Windows/WindowsIdleMonitor`. Clips: `docs/sprite-spec.md`, Resting and sleeping.
 
 ## How he behaves
 
@@ -19,6 +19,22 @@ The menu's Rest button, and lying down and falling asleep by himself when nobody
 - **3 min** without mouse or keyboard input (`BoredAfter`): `lie_down`, then `rest_loop`. After **1 min** of lying (`AsleepAfterLyingFor`, the same for both kinds, from `lie_down`'s first frame, checked as each `rest_loop` ends): `doze_off`, asleep. Not while the menu is open.
 - **Any input** gets him up: `get_up` while awake, `wake_up` while asleep. No time limit on this sleep.
 
+### Tired: energy below 20
+
+- **He won't play:** the Play ball tile is greyed out, tooltip "Too tired to play". He ignores a ball you throw or hold. A fetch he started before he got tired he finishes, and he still chases the ball if you throw it again before he has it.
+- **No bone trips.** One that came due meanwhile starts once he's at 20 again.
+- **Walks like "Very low"** (`TiredWalksLike`), whatever the setting. Every **3rd** walk (`TiredLiesDownEveryWalks`) he lies down instead: `lie_down` → `rest_loop` for **30–60 s** (`TiredLiesForMin`, `TiredLiesForMax`) → `get_up`. A click gets him up sooner. Nobody at the PC by then: he stays down and falls asleep as below. Walks around off: no walks, so no lying down either.
+- **Yawns:** every **2nd** fidget is `yawn` (`TiredYawnEveryFidgets`), the others never are.
+
+### The crash: energy 0
+
+- He finishes what he's doing (a walk, a meal, a fetch; with a bone, once you take it), also with the menu open. Then `lie_down` → `doze_off`, with no lying awake between. Already lying awake: `doze_off` as soon as the clip ends.
+- He sleeps until his energy is **100**: 10 min at +10 a minute (longer if a fullscreen app hides him, that gives no energy).
+- **Nothing wakes him:** no input, click, cursor or button. A click still opens the menu; all four Interactives tiles are greyed out and Stats says "Asleep until 14:32".
+- **Dragged:** he hangs and falls as usual, then lies down and sleeps on.
+- **App closed:** the crash is saved. Started again before he's at 100, he lands, lies down and sleeps on.
+- At 100 with nobody at the PC he sleeps on until there's input, like after a nap.
+
 ### Waking and getting up
 
 - **A click** wakes him from either kind; the menu opens at once, and he looks at you when he's up. A menu button pressed meanwhile starts then too.
@@ -32,12 +48,12 @@ The menu's Rest button, and lying down and falling asleep by himself when nobody
 - **Z's:** `SleepWithZzz` (true) picks `sleep_loop_zzz` / `sleep_dream_zzz`, otherwise the plain ones, never mixed. They're drawn in the strips: don't add the menu package's `zzz.png`.
 - Silent, no snoring. Cues: `sound.md`.
 
-### Not built
-
-- The tired crash at 0 energy. Sleeping already gives energy (`stats.md`).
-
 ## How it's built
 
 - `Resting.Step` runs each frame in `PetWindow.NextFrame`, starts and wakes him; `ClipPlayer.FrameStarted` picks what follows as each clip's last frame starts, like `Stroking`.
+- `RestKind` is why he lies down: the button's nap, until there's input, a tired break, or the crash. `Resting` runs all four.
+- `Meters.IsTired` and `Meters.IsCrashed` (saved in `pet.json`) are the only places that decide it; `Wandering`, `BallPlay`, `Fetch`, `ThrowWait` and `BoneTrip` ask them.
+- `Tiredness` starts the crash. Its `Step` runs after `BoneTrip` and before `Wandering`. Why: landing with a bone he is idle for one frame, and the bone goes first.
+- The frame ticker starts with the first drop, not before. Why: a crash saved from last time would make him lie down in mid-air.
 - "Any input" is `IIdleMonitor.IdleFor` dropping below `BoredAfter`: it only grows without input, so nothing has to be remembered.
 - `WindowsIdleMonitor` reads `GetLastInputInfo`. A game controller doesn't count as input there.

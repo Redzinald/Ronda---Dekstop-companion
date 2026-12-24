@@ -13,11 +13,17 @@ public class CurrentStats(Meters meters, Hunger hunger, TimeProvider time, Ronda
         Food = (int)Math.Ceiling(Meters.Full * (hunger.FullFor / settings.MealEvery)),
         HungryAt = ClockAt(hunger.HungryAt),
         Energy = (int)meters.Energy,
+        AsleepUntil = WholeMinuteAfter(ClockAt(meters.AsleepUntil)),
         Mood = (int)meters.Mood,
         Bond = (int)meters.Bond,
         LastCare = meters.LastCare,
         LastCareAt = ClockAt(meters.LastCareAt),
     };
+
+    private static TimeOnly? WholeMinuteAfter(TimeOnly? at)
+    {
+        return at is { } clock ? new TimeOnly(clock.Hour, clock.Minute).AddMinutes(clock.Ticks % TimeSpan.TicksPerMinute == 0 ? 0 : 1) : null;
+    }
 
     private TimeOnly? ClockAt(DateTimeOffset? at)
     {

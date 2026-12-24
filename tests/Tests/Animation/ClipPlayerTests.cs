@@ -386,4 +386,30 @@ public class ClipPlayerTests
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);
     }
+
+    [Fact]
+    public void EverySecondFidgetIsAYawnWhileHeIsSleepy()
+    {
+        RondaSettings settings = Calm with
+        {
+            FidgetEveryMin = TimeSpan.FromSeconds(1),
+            FidgetEveryMax = TimeSpan.FromSeconds(1),
+            FidgetWeights = new Dictionary<string, int> { ["sniff"] = 1, ["yawn"] = 5 },
+        };
+        ClipPlayer player = Player(settings);
+        List<string> fidgets = [];
+        player.FrameStarted += (clip, frame) =>
+        {
+            if (frame == 0 && (clip is "sniff" or "yawn"))
+            {
+                fidgets.Add(clip);
+            }
+        };
+        player.IsSleepy = true;
+
+        Frames(player, 100);
+
+        Assert.True(fidgets.Count >= 6);
+        Assert.Equal(["sniff", "yawn", "sniff", "yawn", "sniff", "yawn"], fidgets.Take(6));
+    }
 }

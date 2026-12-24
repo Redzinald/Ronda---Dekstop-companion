@@ -429,4 +429,40 @@ public class BoneTripTests
 
         return others;
     }
+
+    [Fact]
+    public void StaysHomeWhileTiredAndGoesOnceHeIsRested()
+    {
+        BoneScene scene = new();
+        scene.Meters.SetForDebugging(energy: 19, mood: 100);
+        scene.Run(scene.Settings.BoneEveryMin + TimeSpan.FromMinutes(1));
+        Assert.DoesNotContain(ClipNames.BoneIdea, scene.Started);
+
+        scene.Meters.SetForDebugging(energy: 20, mood: 100);
+        scene.Run(TimeSpan.FromSeconds(5));
+
+        Assert.Contains(ClipNames.BoneIdea, scene.Started);
+    }
+
+    [Fact]
+    public void CrashesOnlyOnceYouTakeTheBone()
+    {
+        BoneScene scene = new();
+        scene.Trip.SendNow();
+        scene.RunUntil(PetState.WithBone);
+        scene.RunUntil(ClipNames.BoneHoldLoop);
+        scene.Meters.SetForDebugging(energy: 0, mood: 100);
+        scene.Run(TimeSpan.FromMinutes(1));
+        Assert.Equal(PetState.WithBone, scene.Pet.State);
+
+        scene.PickUpAndDrop();
+        scene.Run(TimeSpan.FromSeconds(5));
+        Assert.Equal(PetState.WithBone, scene.Pet.State);
+
+        scene.RunUntil(ClipNames.BoneHoldLoop);
+        scene.ClickOnTheBone();
+        scene.RunUntil(PetState.Sleeping);
+
+        Assert.Equal([ClipNames.BoneTaken, ClipNames.LieDown, ClipNames.DozeOff], scene.Started.TakeLast(3));
+    }
 }
