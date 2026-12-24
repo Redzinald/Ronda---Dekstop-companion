@@ -1,6 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 
+using App.Extensions;
+
 namespace App.Views;
 
 public partial class MenuWindow
@@ -26,6 +28,11 @@ public partial class MenuWindow
         else if (e.Key == Key.S)
         {
             _viewModel.Stats.ShowNextMockCommand.Execute(null);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.C && _pet.DogScreen is { } screen)
+        {
+            _viewModel.CollectDebugBone(_pet.DogPosition, _pet.DogDimensions, screen.ToSpaceWithoutTaskbar());
             e.Handled = true;
         }
 #endif

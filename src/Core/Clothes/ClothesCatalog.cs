@@ -24,6 +24,18 @@ public static class ClothesCatalog
         new(ClothesPiece.Box, ClothesPart.Body, [ClothesColour.Only]),
         new(ClothesPiece.TrailBoots, ClothesPart.Paws, [ClothesColour.Only]),
         new(ClothesPiece.RainBoots, ClothesPart.Paws, [ClothesColour.Only]),
+        new(ClothesPiece.CamoHelmet, ClothesPart.Head, [ClothesColour.Woodland, ClothesColour.Desert, ClothesColour.Arctic, ClothesColour.Navy]),
+        new(ClothesPiece.Fedora, ClothesPart.Head, [ClothesColour.Black, ClothesColour.Cream, ClothesColour.Burgundy]),
+        new(ClothesPiece.Plunger, ClothesPart.Head, [ClothesColour.Only]),
+        new(ClothesPiece.SixSevenGlasses, ClothesPart.Face, [ClothesColour.Lime, ClothesColour.Cyan]),
+        new(ClothesPiece.DogTags, ClothesPart.Neck, [ClothesColour.Steel, ClothesColour.Gold]),
+        new(ClothesPiece.SilkTie, ClothesPart.Neck, [ClothesColour.Red, ClothesColour.Black, ClothesColour.Gold]),
+        new(ClothesPiece.CamoJacket, ClothesPart.Body, [ClothesColour.Woodland, ClothesColour.Desert, ClothesColour.Arctic, ClothesColour.Navy]),
+        new(ClothesPiece.PinstripeSuit, ClothesPart.Body, [ClothesColour.Black, ClothesColour.Cream, ClothesColour.Burgundy]),
+        new(ClothesPiece.BananaPeel, ClothesPart.Body, [ClothesColour.Only]),
+        new(ClothesPiece.CombatBoots, ClothesPart.Paws, [ClothesColour.Black, ClothesColour.Tan]),
+        new(ClothesPiece.TwoToneShoes, ClothesPart.Paws, [ClothesColour.Black, ClothesColour.Brown]),
+        new(ClothesPiece.SocksAndSlides, ClothesPart.Paws, [ClothesColour.Blue, ClothesColour.Pink]),
     ];
 
     public static IReadOnlyList<Costume> Costumes { get; } =
@@ -34,6 +46,9 @@ public static class ClothesCatalog
         new(CostumeName.Cyber, [new(ClothesPiece.Visor), new(ClothesPiece.Harness, ClothesColour.Black), new(ClothesPiece.TrailBoots)]),
         new(CostumeName.Biker, [new(ClothesPiece.Bandana), new(ClothesPiece.BomberJacket)]),
         new(CostumeName.SnackTime, [new(ClothesPiece.PropellerHat), new(ClothesPiece.HotDog)]),
+        new(CostumeName.Military, [new(ClothesPiece.CamoHelmet, ClothesColour.Woodland), new(ClothesPiece.DogTags, ClothesColour.Steel), new(ClothesPiece.CamoJacket, ClothesColour.Woodland), new(ClothesPiece.CombatBoots, ClothesColour.Black)]),
+        new(CostumeName.Mafia, [new(ClothesPiece.Fedora, ClothesColour.Black), new(ClothesPiece.SilkTie, ClothesColour.Red), new(ClothesPiece.PinstripeSuit, ClothesColour.Black), new(ClothesPiece.TwoToneShoes, ClothesColour.Black)]),
+        new(CostumeName.Brainrot, [new(ClothesPiece.Plunger), new(ClothesPiece.SixSevenGlasses, ClothesColour.Lime), new(ClothesPiece.BananaPeel), new(ClothesPiece.SocksAndSlides, ClothesColour.Blue)]),
     ];
 
     public static ClothesInfo Of(ClothesPiece piece)

@@ -11,5 +11,15 @@ public static class SpriteFacts
     public const double JumpLeadingPawX = 34.5;
     public const int JumpFloorChangeFirstFrame = 4;
     public const int JumpFloorChangeFrames = 4;
+    public const string BoneFlyStrip = "bone_fly";
+    public const int BoneFlyFrames = 48;
+    public const string BoneShineStrip = "bone_shine";
+    public const int BoneShineFrames = 40;
+    public const double BoneShineFps = 16;
+    public const int BoneStillFrame = 22;
+    public const int BoneShowWidth = 168;
+    public const int BoneShowCenterX = 84;
+    public const int BoneShowCenterY = 64;
+    public const int BoneRestsAboveMiddle = 6;
     internal const int FrameSize = 96;
 }

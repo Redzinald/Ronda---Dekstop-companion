@@ -19,4 +19,7 @@ public enum PetEvent
     RestStarted,
     FellAsleep,
     RestDone,
+    BoneTripStarted,
+    BoneFound,
+    BoneDone,
 }

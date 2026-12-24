@@ -28,14 +28,14 @@ public class ShopStallCostumesTests
     }
 
     [Fact]
-    public void OpensWithTheFirstOfAllSixCostumesPicked()
+    public void OpensWithTheFirstOfAllNineCostumesPicked()
     {
         Assert.True(_stall.ShowsCostumes);
         Assert.Equal(ClothesCatalog.Costumes, _stall.Costumes);
         Assert.Empty(_stall.Pieces);
         Assert.Equal(WinterWalk, _stall.PickedCostume);
         Assert.Null(_stall.Picked);
-        Assert.Equal(ClothesRow.ForCostumes(6), _stall.Pager.Row);
+        Assert.Equal(ClothesRow.ForCostumes(9), _stall.Pager.Row);
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class ShopStallCostumesTests
     [Fact]
     public void ACostumeCostsThePiecesHeDoesNotOwn()
     {
-        Assert.Equal([10, 10, 10, 10, 10, 11], _stall.Costumes.Select(_stall.PriceOf));
+        Assert.Equal([10, 10, 10, 10, 10, 11, 17, 17, 17], _stall.Costumes.Select(_stall.PriceOf));
     }
 
     [Theory]
@@ -183,7 +183,7 @@ public class ShopStallCostumesTests
 
         _stall.ShowCostumes();
 
-        Assert.Equal([10, 10, 10, 3, 10, 11], _stall.Costumes.Select(_stall.PriceOf));
+        Assert.Equal([10, 10, 10, 3, 10, 11, 17, 17, 17], _stall.Costumes.Select(_stall.PriceOf));
     }
 
     private static Costume Named(CostumeName name)

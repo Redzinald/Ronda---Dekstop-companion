@@ -6,7 +6,7 @@ Grab him, carry him, let go: he falls to the ground and lands. Code: `Core/DragA
 
 - **Launch:** he appears in the middle of the screen in the hanging pose and falls onto the ground below, then stands up (the same fall as after a drag).
 - **Press vs drag:** a press alone doesn't lift him. He's picked up once the pointer moves **2 sprite px** (`DragStartDistance`; 4 screen px at 2x, Windows' own drag distance) with the button held.
-  - Released before that, within **250 ms** (`ClickMaxDuration`): a click. He stays put and his menu opens or closes.
+  - Released before that, within **250 ms** (`ClickMaxDuration`): a click. He stays put and his menu opens or closes. On the bone he has, it takes the bone instead (`bone-fetch.md`).
   - A longer press that doesn't move does nothing.
   - Caught mid-air, he's grabbed at once.
 - **Picked up:** `pick_up` while standing, `regrab` while falling, then `dragged_loop`. `dragged_blink` replaces one swing every **3–6 swings**.

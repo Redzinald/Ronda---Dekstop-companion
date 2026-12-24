@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.BoneFetch;
 using Core.DragAndDrop;
 using Core.Ground;
 using Core.Pet;
@@ -25,6 +26,7 @@ public class GrabAndDropTests
         [ClipNames.FallStart] = new(2, LowestRows: [93, 94]),
         [ClipNames.FallLoop] = new(2, LowestRows: [91, 91]),
         [ClipNames.Land] = new(3),
+        [ClipNames.BoneHoldLoop] = new(2, BoneX: [15, 15], BoneY: [56, 56]),
     });
 
     private readonly FakeTimeProvider _time = new();
@@ -37,7 +39,7 @@ public class GrabAndDropTests
         RondaSettings settings = new() { Gravity = 2000 };
         Turning turning = new(settings);
         _player = new ClipPlayer(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, _time, settings);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, new BoneSpot(_player, Clips, turning, settings), _time, settings);
     }
 
     private void Press(int cursorX, int cursorY)
@@ -139,6 +141,24 @@ public class GrabAndDropTests
         _grabAndDrop.Release(WindowPosition);
 
         Assert.Equal(1, clicks);
+    }
+
+    [Theory]
+    [InlineData(400 + 30, 400 + 112, true)]
+    [InlineData(400 + 30 + 24, 400 + 112, true)]
+    [InlineData(400 + 30 + 25, 400 + 112, false)]
+    [InlineData(400 + 30 + 20, 400 + 112 + 20, false)]
+    public void AClickWithin12SpritePixelsOfTheBoneIsOnTheBoneAndNotOnHim(int cursorX, int cursorY, bool onTheBone)
+    {
+        List<string> clicks = [];
+        _grabAndDrop.Clicked += () => clicks.Add("him");
+        _grabAndDrop.BoneClicked += () => clicks.Add("bone");
+        _player.Play(ClipNames.BoneHoldLoop, ClipNames.BoneHoldLoop);
+
+        Press(cursorX, cursorY);
+        _grabAndDrop.Release(WindowPosition);
+
+        Assert.Equal([onTheBone ? "bone" : "him"], clicks);
     }
 
     [Fact]

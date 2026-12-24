@@ -1,16 +1,20 @@
 using Core.Animation;
+using Core.BoneFetch;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
 
 namespace Core.DragAndDrop;
 
-public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, TimeProvider time, RondaSettings settings)
+public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, BoneSpot boneSpot, TimeProvider time, RondaSettings settings)
 {
     private Coordinates? _pressedAt;
     private long _pressedTime;
+    private bool _pressedOnBone;
 
     public event Action? Clicked;
+
+    public event Action? BoneClicked;
 
     public bool IsPressed => _pressedAt is not null;
 
@@ -27,6 +31,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
         _pressedAt = cursor;
         _pressedTime = time.GetTimestamp();
+        _pressedOnBone = boneSpot.IsOnBone(cursor, windowPosition, window);
         if (IsFalling)
         {
             Lift(cursor, windowPosition, window);
@@ -57,7 +62,11 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
             Drop(windowPosition);
         }
 
-        if (isClick)
+        if (isClick && _pressedOnBone)
+        {
+            BoneClicked?.Invoke();
+        }
+        else if (isClick)
         {
             Clicked?.Invoke();
         }

@@ -24,6 +24,8 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `stats.md`: the Stats page, its numbers still made up (`Core/Stats`)
   - `petting.md`: the Pet button's random kinds (strokes, pats, belly rub) and rubbing his head with the cursor (`Core/Petting`)
   - `rest.md`: the Rest button's nap, lying down and sleeping when nobody uses the PC (`Core/Rest`)
+  - `bone-fetch.md`: he fetches a bone and plays with it until you take it (`Core/BoneFetch`)
+  - `bone-collect.md`: taking the bone, its flight and "Bone collected!" (`Core/BoneCollect`)
   - `hiding.md`: hidden under a fullscreen app (`Core/Hiding`)
   - `sound.md`: cues, cooldowns, quiet times (`Core/Sound`)
 - `docs/sprite-spec.md`: sprite format, art rules, every clip.

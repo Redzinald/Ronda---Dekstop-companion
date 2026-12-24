@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.BoneFetch;
 using Core.DragAndDrop;
 using Core.Ground;
 using Core.Menu;
@@ -39,7 +40,7 @@ public class PetMenuTests
     {
         RondaSettings settings = new();
         ClipPlayer player = new(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(new Turning(settings), _time, settings), new Fall(_time, settings), player, Clips, _time, settings);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(new Turning(settings), _time, settings), new Fall(_time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), _time, settings);
         _menu = new PetMenu(_grabAndDrop, _pet, settings);
     }
 

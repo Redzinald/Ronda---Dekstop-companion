@@ -23,7 +23,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 - `Outfit.On(clip, frame, facing, items, overlays)` decides what to draw: one piece per part, in `DrawOrder` (paws, body, neck, face, head). A clip the clothes weren't built for shows him without them.
 - `DogDresser.LookOf` adds the pictures; `DressedDogView` draws him and then each piece at 2x, nearest neighbour. The Shop page uses both too, with his clothes plus the picked piece.
 - `ClothesLoader` makes each (picture, colour) once, swapping RGB and keeping alpha, and builds the shape for clicks from the alpha.
-- **Facing right**, the whole view is mirrored, so the pieces go along. The 2027 glasses have a back-to-front picture for that; `PetWindow` picks the picture again when he turns while held.
+- **Facing right**, the whole view is mirrored, so the pieces go along. The 2027 glasses and the 6 7 glasses have a back-to-front picture for that; `PetWindow` picks the picture again when he turns while held.
 - **Room:** the pet window has 32 DIP (16 sprite px) above his frame for hats, besides the 80 DIP at the sides (`feeding.md`). `PetWindow.DogPosition` leaves it out, so Core still works in his 96 px frame.
 - `PetWindow.DogScreen` finds his monitor from his frame without the room above, so that room can't make him count as on the monitor above.
 - **Coats later:** a coat's colour swap goes on his strip only; the clothes don't use his colours.
@@ -31,7 +31,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 
 ## How the page is built
 
-- `ClothesCatalog`: the 20 pieces with their part and colours, and the 6 costumes. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
+- `ClothesCatalog`: the 32 pieces with their part and colours, and the 9 costumes. New ones go at the end. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
 - The cone is on his Head and the visor on his Face: only that gives the prices the user confirmed (visor 3, cone 4).
 - `Wardrobe`: what he owns and wears. When loading, it leaves out saved clothes he doesn't own.
 - `PetMemory` is shared with `Hunger` and `Bones`, so each loads it again right before saving its own part. Otherwise a meal would undo his clothes, or the other way round.

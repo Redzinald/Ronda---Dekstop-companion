@@ -36,6 +36,18 @@ public static class ClothesTextExtensions
         ClothesPiece.Box => "Box",
         ClothesPiece.TrailBoots => "Trail boots",
         ClothesPiece.RainBoots => "Rain boots",
+        ClothesPiece.CamoHelmet => "Helmet",
+        ClothesPiece.Fedora => "Fedora",
+        ClothesPiece.Plunger => "Plunger",
+        ClothesPiece.SixSevenGlasses => "6 7",
+        ClothesPiece.DogTags => "Dog tags",
+        ClothesPiece.SilkTie => "Silk tie",
+        ClothesPiece.CamoJacket => "Camo jacket",
+        ClothesPiece.PinstripeSuit => "Suit",
+        ClothesPiece.BananaPeel => "Banana",
+        ClothesPiece.CombatBoots => "Combat boots",
+        ClothesPiece.TwoToneShoes => "Two-tone",
+        ClothesPiece.SocksAndSlides => "Slides",
         _ => throw new ArgumentOutOfRangeException(nameof(piece), piece, null),
     };
 
@@ -48,6 +60,12 @@ public static class ClothesTextExtensions
         ClothesPiece.TuxedoBowTie => "Tuxedo bow tie",
         ClothesPiece.BomberJacket => "Bomber jacket",
         ClothesPiece.HiVisVest => "Hi-vis vest",
+        ClothesPiece.CamoHelmet => "Camo helmet",
+        ClothesPiece.SixSevenGlasses => "6 7 glasses",
+        ClothesPiece.PinstripeSuit => "Pinstripe suit",
+        ClothesPiece.BananaPeel => "Banana peel",
+        ClothesPiece.TwoToneShoes => "Two-tone shoes",
+        ClothesPiece.SocksAndSlides => "Socks and slides",
         _ => piece.ToText(),
     };
 
@@ -66,6 +84,9 @@ public static class ClothesTextExtensions
         CostumeName.Cyber => "Cyber",
         CostumeName.Biker => "Biker",
         CostumeName.SnackTime => "Snack time",
+        CostumeName.Military => "Military",
+        CostumeName.Mafia => "Mafia",
+        CostumeName.Brainrot => "Brainrot",
         _ => throw new ArgumentOutOfRangeException(nameof(costume), costume, null),
     };
 

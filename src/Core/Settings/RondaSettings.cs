@@ -194,6 +194,40 @@ public record RondaSettings
 
     public double DreamChance { get; init; } = 0.15;
 
+    public TimeSpan BoneEveryMin { get; init; } = TimeSpan.FromMinutes(5);
+
+    public TimeSpan BoneEveryMax { get; init; } = TimeSpan.FromMinutes(30);
+
+    public TimeSpan BoneEveryGrowsBy { get; init; } = TimeSpan.FromSeconds(30);
+
+    public TimeSpan BoneGoneMin { get; init; } = TimeSpan.FromSeconds(1.5);
+
+    public TimeSpan BoneGoneMax { get; init; } = TimeSpan.FromSeconds(3);
+
+    public int BoneTrotLoopsMin { get; init; } = 4;
+
+    public int BoneTrotLoopsMax { get; init; } = 8;
+
+    public double BoneTossChance { get; init; } = 0.5;
+
+    public int BoneLyingLoopsMin { get; init; } = 3;
+
+    public int BoneLyingLoopsMax { get; init; } = 6;
+
+    public double BoneChewChance { get; init; } = 0.5;
+
+    public double BoneClickReach { get; init; } = 12;
+
+    public int BonesPerTake { get; init; } = 1;
+
+    public TimeSpan BoneFlight { get; init; } = TimeSpan.FromSeconds(2);
+
+    public CubicBezier BoneFlightEasing { get; init; } = new(0.45, 0.05, 0.3, 1);
+
+    public double BoneFlightBend { get; init; } = 0.2;
+
+    public TimeSpan BoneStillShown { get; init; } = TimeSpan.FromSeconds(3);
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);

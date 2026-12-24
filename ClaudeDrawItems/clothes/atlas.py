@@ -8,7 +8,7 @@ writes <out>/clothes/<item>.png (+ <item>_right.png for the 2027 glasses) and <o
 piece and colour are the app's ClothesPiece and ClothesColour names (Core/Clothes); no colours = one look (ClothesColour.Only),
 the first colour is the picture as drawn (empty swap). x, y = where the picture's top-left goes in his 96 px frame (can be
 negative: hats stick out); picture -1 = nothing on that frame."""
-import json, io, os, sys, numpy as np, items as I, items2 as I2, dress as DR
+import json, io, os, sys, numpy as np, items as I, items2 as I2, items3, dress as DR
 from PIL import Image
 A = os.path.join(os.path.dirname(DR.GEN), 'src', 'App', 'Assets', 'Sprites') + '/'
 J = json.load(open(A + 'ronda_anim.json'))['clips']
@@ -17,7 +17,9 @@ ORDER = ['paws', 'body', 'neck', 'face', 'head']             # drawn over him in
 PIECE = dict(collar='Collar', hivis='HiVisVest', raincoat='Raincoat', puffer='PufferVest', boots='TrailBoots', bowtie='BowTie',
              rainboots='RainBoots', box='Box', cone='Cone', hotdog='HotDog', propeller='PropellerHat', bandana='Bandana',
              bomber='BomberJacket', tactical='Harness', scarf='Scarf', beanie='Beanie', visor='Visor', partyhat='PartyHat',
-             tuxbow='TuxedoBowTie', glasses='NewYearGlasses', santahat='SantaHat', santacoat='SantaCoat', santaboots='SantaBoots')
+             tuxbow='TuxedoBowTie', glasses='NewYearGlasses', santahat='SantaHat', santacoat='SantaCoat', santaboots='SantaBoots',
+             fieldjacket='CamoJacket', helmet='CamoHelmet', dogtags='DogTags', combatboots='CombatBoots', suit='PinstripeSuit', fedora='Fedora',
+             tie='SilkTie', twotone='TwoToneShoes', banana='BananaPeel', plunger='Plunger', sixseven='SixSevenGlasses', slides='SocksAndSlides')
 COLOUR = {('hivis', 'yellow'): 'NeonYellow', ('hivis', 'orange'): 'NeonOrange', ('puffer', 'forest'): 'Green'}
 
 def frames(k, n):
@@ -69,7 +71,7 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(out, 'clothes'), exist_ok=True)
     items = []
     for it in I.ITEMS:
-        mainc = getattr(it, 'vel', {}).get('m') or it.pal.get('a') or (0, 0, 0)
+        mainc = getattr(it, 'vel', {}).get('m') or it.pal.get('a') or it.pal.get('l2') or it.pal.get('s2') or (0, 0, 0)
         cs = [dict(colour=COLOUR.get((it.key, v), v.capitalize()), label=l, swatch='#' + m.get('%02x%02x%02x' % mainc, '%02x%02x%02x' % mainc),
                    swap=[[int(a, 16), int(b, 16)] for a, b in m.items()]) for v, (l, m) in (it.variants or {}).items()]
         e = dict(key=it.key, piece=PIECE[it.key], name=it.name, slot=it.slot, **pack(it.key, out, it.key, [m for l, m in (it.variants or {}).values()]), colours=cs)

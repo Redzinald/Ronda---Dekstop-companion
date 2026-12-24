@@ -26,12 +26,13 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - Pick pieces per part, colours and full costumes; saved in `pet.json`. He starts with the collar, the trail boots and the beanie; the rest is bought in the Shop.
 - He wears them in every clip, on the desktop and on the page (`Outfit`, `DressedDogView`, `Sprites/wear.json`). Clicks on his clothes count as on him.
+- 32 pieces and 9 costumes; the newest are the 12 military, mafia and brainrot pieces (2026-12-24).
 - `wear.json` also has a Santa hat, coat and boots that aren't in the catalog.
 
 ## Shop (2026-12-23, `Core/Shop/`)
 
-- All 20 pieces on four shelves, and a Costumes shelf to buy a whole costume at once; he tries the picked one on. Prices, buying with bones, "Put it on" / "Take it off". Bones and bought pieces are saved in `pet.json`.
-- Not yet: earning bones (needs the focus timer; debug builds: B adds 10) and running off to fetch the parcel.
+- All 32 pieces on four shelves, and a Costumes shelf with 9 costumes to buy a whole one at once; he tries the picked one on. Prices, buying with bones, "Put it on" / "Take it off". Bones and bought pieces are saved in `pet.json`.
+- Bones come from the ones he fetches (below); debug builds: B adds 10. Not yet: earning them with the focus timer, and running off to fetch the parcel.
 
 ## Stats (2026-12-23, `Core/Stats/`)
 
@@ -72,6 +73,13 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Asleep he dreams now and then; Z's on (`SleepWithZzz`). A click or a grab wakes him.
 - Not yet: energy, the tired crash.
 
+## Fetching a bone (2026-12-24, `Core/BoneFetch/`, `Core/BoneCollect/`)
+
+- Every 5 min, 30 s longer after each bone you take (up to 30 min), he gets an idea, runs off the nearer edge with no monitor beyond, and trots back in with a bone. He tosses it, lies down to chew it and plays with it until you take it.
+- A click on the bone takes it: 1 bone, which flies to the middle of the screen, shines and says "Bone collected!" (`BoneWindow`). A click elsewhere on him still opens the menu.
+- Feed, Play ball, Pet and Rest wait until it's taken. Grabbed with the bone, he has it again after landing.
+- Debug builds: C in the open menu shows the flight.
+
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 
 - Hidden while a fullscreen game or video is the top window on his monitor: fullscreen and playing sound (`FullscreenFinder`). Checked every second; his menu closes at once.
@@ -80,5 +88,6 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Not used yet
 
+- `bone_trot_start`: he comes in already trotting.
 - From the menu package: new strips, props and `docs/menu/new_clips.json`. It isn't merged into `ronda_anim.json`, and its `eat_loop` is outdated (the feeding package replaced that clip).
 - From the pages package (2026-12-23, `docs/menu/PAGES_SPEC.md`): `props/parcel.png`.

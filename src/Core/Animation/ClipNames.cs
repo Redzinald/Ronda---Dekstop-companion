@@ -83,6 +83,18 @@ public static class ClipNames
     public const string SleepDreamZzz = "sleep_dream_zzz";
     public const string WakeUp = "wake_up";
     public const string GetUp = "get_up";
+    public const string BoneClipPrefix = "bone_";
+    public const string BoneIdea = "bone_idea";
+    public const string BoneTrotLoop = "bone_trot_loop";
+    public const string BoneTrotStop = "bone_trot_stop";
+    public const string BoneHoldLoop = "bone_hold_loop";
+    public const string BoneToss = "bone_toss";
+    public const string BoneLieDown = "bone_lie_down";
+    public const string BoneChewLoop = "bone_chew_loop";
+    public const string BonePlayLoop = "bone_play_loop";
+    public const string BoneGetUp = "bone_get_up";
+    public const string BoneTaken = "bone_taken";
+    public const string BoneTakenLying = "bone_taken_lying";
     public const string PuppyIdleLoop = "puppy_idle_loop";
     public const string PuppyTiredLoop = "puppy_tired_loop";
 }

@@ -5,4 +5,5 @@ public enum WindowLayer
     Pet,
     Ball,
     Menu,
+    Bone,
 }

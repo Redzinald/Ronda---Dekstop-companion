@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.BoneFetch;
 using Core.DragAndDrop;
 using Core.Energy;
 using Core.Ground;
@@ -38,7 +39,8 @@ public class FetchScene
         };
         Turning = new Turning(Settings);
         Player = new ClipPlayer(Clips, Settings, new Random(1));
-        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, Time, Settings);
+        BoneSpot = new BoneSpot(Player, Clips, Turning, Settings);
+        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, Time, Settings);
         Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
         Wandering = new Wandering(Pet, new WalkPlanner(Clips, new Random(1)), Player, Clips, Turning, Menu, Settings, user, Time, new Random(1));
@@ -71,6 +73,8 @@ public class FetchScene
     public Turning Turning { get; }
 
     public ClipPlayer Player { get; }
+
+    public BoneSpot BoneSpot { get; }
 
     public GrabAndDrop GrabAndDrop { get; }
 

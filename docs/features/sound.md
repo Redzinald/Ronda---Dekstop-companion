@@ -12,9 +12,10 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - feeding: bowl (`bowl_lands`, 3), crunch (`eat_loop`, 2, every bite);
   - fetch: steps on `start_run`, `run_loop` and `stop_run`, whoosh and steps in `catch_high`, squeak on each catch frame and on `ball_give` 1, bounce (`ball_drop`, 4);
   - petting: hm (`pet_start` 4, `pat_start` 4, `pet_cursor_start` 2, `belly_start` 18, half the time), sigh (`pet_end`, `pat_end`, `pet_cursor_end`, 6), land (`belly_start` 10, the roll), ear_flap (`belly_end` 14, the shake);
-  - resting: sniff (`lie_down`, 1, 60%), steps while he turns (`lie_down`), sigh (`lie_down` 68, half the time; `doze_off` 10), yawn (`wake_up`, 5); asleep he's silent.
+  - resting: sniff (`lie_down`, 1, 60%), steps while he turns (`lie_down`), sigh (`lie_down` 68, half the time; `doze_off` 10), yawn (`wake_up`, 5); asleep he's silent;
+  - fetching a bone: ear_flick and sniff (`bone_idea`, 0 and 4), steps (`bone_trot_loop`, `bone_trot_stop`), growl (`bone_toss` 7, `bone_play_loop` 48, 40%), whoosh, steps and land while he tosses it, crunch (`bone_chew_loop`, `bone_play_loop`), ear_flick (`bone_taken`, 2). Silent after `BoredAfter` (3 min) without input: he plays until you take it, so he would crunch at an empty chair.
 - **Crunch** plays on every bite (at 70% of bites, gaps of 2 s and more sounded like he'd stopped) at **0.35** loudness (`SoundLoudness`, on top of the user's volume), because it peaked much louder than the steps.
-- **Still to come**, with their states: bark, happy_bark, pant, boof, growl.
+- **Still to come**, with their states: bark, happy_bark, pant, boof.
 - **Rules:** a random version, never the same one twice in a row; pitch varies by up to **±5%** (played slightly faster or slower); each sound has a cooldown so repeats don't stack; loops make no sound of their own except paw steps.
 - **Cooldowns** (`RondaSettings`, defaults from `sounds.json`): yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, hm 6 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s.
   - To change when their clips are wired in: bark to **0.9 s** (the 3 s bark plays `bark_loop` 3 times; at 1.5 s every other pass would be silent), happy_bark to **0.45 s** (happy barks come half a second apart).

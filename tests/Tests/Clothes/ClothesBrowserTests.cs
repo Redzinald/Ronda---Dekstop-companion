@@ -20,7 +20,7 @@ public class ClothesBrowserTests
     public void StartsOnHisHead()
     {
         Assert.Equal(ClothesPart.Head, _browser.Part);
-        Assert.Equal(4, _browser.Pieces.Count);
+        Assert.Equal(7, _browser.Pieces.Count);
         Assert.Empty(_browser.Costumes);
     }
 
@@ -30,12 +30,12 @@ public class ClothesBrowserTests
         _browser.ShowCostumes();
         Assert.True(_browser.ShowsCostumes);
         Assert.Empty(_browser.Pieces);
-        Assert.Equal(6, _browser.Costumes.Count);
+        Assert.Equal(9, _browser.Costumes.Count);
 
         _browser.Show(ClothesPart.Paws);
         Assert.False(_browser.ShowsCostumes);
         Assert.Empty(_browser.Costumes);
-        Assert.Equal(2, _browser.Pieces.Count);
+        Assert.Equal(5, _browser.Pieces.Count);
     }
 
     [Fact]

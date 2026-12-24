@@ -29,6 +29,9 @@ public class PetStateMachine
             (PetState.Idle, PetEvent.RestStarted) => PetState.Resting,
             (PetState.Resting, PetEvent.FellAsleep) => PetState.Sleeping,
             (PetState.Resting or PetState.Sleeping, PetEvent.RestDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.BoneTripStarted) => PetState.FetchingBone,
+            (PetState.Idle or PetState.FetchingBone, PetEvent.BoneFound) => PetState.WithBone,
+            (PetState.WithBone, PetEvent.BoneDone) => PetState.Idle,
             _ => State,
         };
 

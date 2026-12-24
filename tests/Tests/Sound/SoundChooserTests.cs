@@ -6,6 +6,7 @@ using Core.Sound;
 using Microsoft.Extensions.Time.Testing;
 
 using Tests.Hiding;
+using Tests.Rest;
 using Tests.Settings;
 
 namespace Tests.Sound;
@@ -25,18 +26,21 @@ public class SoundChooserTests
         {
             [ClipNames.PickUp] = [new SoundCue(0, "yip")],
             [ClipNames.Land] = [new SoundCue(0, "land")],
+            [ClipNames.BoneToss] = [new SoundCue(0, "hm")],
             ["head_tilt"] = [new SoundCue(1, "hm", Chance: 0)],
         });
 
     private readonly FakeTimeProvider _time = new();
     private readonly CurrentUserSettings _user = new(new FakeSettingsStore());
     private readonly FakeForegroundApp _foreground = new();
+    private readonly FakeIdleMonitor _idle;
     private readonly SoundChooser _chooser;
 
     public SoundChooserTests()
     {
         RondaSettings settings = new();
-        _chooser = new SoundChooser(Sounds, settings, _user, new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), new FakeMicrophone(), settings, _time), _time, new Random(1));
+        _idle = new FakeIdleMonitor(_time);
+        _chooser = new SoundChooser(Sounds, settings, _user, new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), new FakeMicrophone(), settings, _time), _idle, _time, new Random(1));
     }
 
     [Fact]
@@ -58,6 +62,19 @@ public class SoundChooserTests
             Assert.Equal(0.5, sound.Volume);
             Assert.InRange(sound.Pitch, 0.95, 1.05);
         }
+    }
+
+    [Fact]
+    public void PlaysWithTheBoneInSilenceWhileNobodyUsesThePc()
+    {
+        Assert.NotNull(_chooser.ForFrame(ClipNames.BoneToss, 0));
+
+        _time.Advance(TimeSpan.FromMinutes(3));
+        Assert.Null(_chooser.ForFrame(ClipNames.BoneToss, 0));
+        Assert.NotNull(_chooser.ForFrame(ClipNames.Land, 0));
+
+        _idle.Input();
+        Assert.NotNull(_chooser.ForFrame(ClipNames.BoneToss, 0));
     }
 
     [Fact]
@@ -158,7 +175,7 @@ public class SoundChooserTests
     public void PlaysASoundWithItsOwnLoudnessQuieter()
     {
         RondaSettings settings = new() { SoundLoudness = new Dictionary<string, double> { ["land"] = 0.6 } };
-        SoundChooser chooser = new(Sounds, settings, _user, new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), new FakeMicrophone(), settings, _time), _time, new Random(1));
+        SoundChooser chooser = new(Sounds, settings, _user, new QuietTimes(_user, new FullscreenFinder(_foreground, settings, _time), new FakeMicrophone(), settings, _time), _idle, _time, new Random(1));
 
         Assert.Equal(0.3, chooser.ForFrame(ClipNames.Land, 0)!.Volume, 6);
         Assert.Equal(0.5, chooser.ForFrame(ClipNames.PickUp, 0)!.Volume, 6);

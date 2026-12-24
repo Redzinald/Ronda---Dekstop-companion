@@ -4,20 +4,20 @@ The menu's Shop tab: a market stall where he tries clothes on for free and you b
 
 ## How it behaves
 
-- **Shelves:** Head, Neck, Body, Paws, Costumes. The visor and the 2027 glasses are under Head. It opens on Head, then on the shelf it was last on; a shelf opens with its first piece picked.
-- **All 20 pieces are sold**, the 2027 glasses too (user, 2026-12-23).
+- **Shelves:** Head, Neck, Body, Paws, Costumes. The visor, the 2027 glasses and the 6 7 glasses are under Head. It opens on Head, then on the shelf it was last on; a shelf opens with its first piece picked.
+- **All 32 pieces are sold**, the 2027 glasses too (user, 2026-12-23).
 - **Prices** (`ClothesPrices`, by part, all colours included; confirmed 2026-12-23): Head 4, Face 3, Neck 3, Body 7, Paws 3.
 - **A click on a piece** picks it: he wears it on the page over his own clothes. The dog on the desktop doesn't change.
-- **Costumes:** all 6 from `ClothesCatalog.Costumes`, also the ones he doesn't own yet.
+- **Costumes:** all 9 from `ClothesCatalog.Costumes`, also the ones he doesn't own yet.
   - Picking one: he wears exactly that costume on the page, without his own clothes.
-  - Price: the sum of `ClothesPrices` for the pieces he doesn't own, no discount. So a piece bought on another shelf lowers it. With the starting clothes: 10 each, Snack time 11.
+  - Price: the sum of `ClothesPrices` for the pieces he doesn't own, no discount. So a piece bought on another shelf lowers it. With the starting clothes: 10 each, Snack time 11, and Military, Mafia and Brainrot 17 each.
   - Buying takes the bones once and gives all missing pieces together. He doesn't put it on by himself.
   - "Put it on" replaces everything he wears; "Take it off" takes everything off. It counts as worn only in its exact colours (`clothes.md`).
   - Instead of the colour dots: "3 pieces", "You have 2 of 4 pieces" or "You have all 3 pieces".
 - **Colours:** the dots change the picked piece's colour, before buying too. He keeps that colour when you buy it.
 - **The button:** "Buy for 7"; "Can't afford 7" (disabled, tooltip "2 more bones to go"); once it's his, "Put it on" / "Take it off", which changes the desktop dog too.
 - **Buying** takes the bones and gives him the piece at once. He doesn't put it on by himself.
-- **Bones:** start at **0**, saved in `pet.json`. Nothing earns them yet: that comes with the focus timer.
+- **Bones:** start at **0**, saved in `pet.json`. He fetches them (`bone-fetch.md`); earning them with the focus timer comes later.
 - **Debug builds:** B in the open menu adds **10** bones (`DebugBones`).
 - **"Look in the shop"** on the Clothes page, when he owns nothing for a part, opens that part's shelf with its first piece picked (Face: the visor). With no full costume, it opens Costumes.
 
@@ -29,7 +29,7 @@ The menu's Shop tab: a market stall where he tries clothes on for free and you b
 - `Wardrobe.Receive` makes pieces his (`PetMemory.Bought`), all in one save and one `Changed`; the bones are saved just before, by `Bones`. A piece is his if bought or in `StartingClothes`.
 - Shared with the Clothes page: `RowPager` (the row and its arrows; each page has its own), `RowViewModel`, `MenuDogViewModel` (him idling, only while his tab shows), `ColourDotViewModel`, the `MenuTile`, `MenuDot` and `MenuPlateButton` themes.
 - One tile template for all shelves: `GoodsViewModel`, with `PieceGoodsViewModel` and `CostumeGoodsViewModel`.
-- Head tiles are 80 wide with 8 px gaps, not the spec's 72 with 7: six don't fit in a row, and this way a page holds exactly four.
+- Head tiles are 80 wide with 8 px gaps, not the spec's 72 with 7: they don't all fit in a row, and this way a page holds exactly four.
 - He faces right, so the whole dog view is mirrored (`clothes.md`).
 
 ## Not yet

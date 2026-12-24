@@ -69,6 +69,18 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void HasTheBoneOnEveryFrameFromTheTrotInUntilItIsTaken()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+        string[] withBone = [ClipNames.BoneTrotLoop, ClipNames.BoneTrotStop, ClipNames.BoneHoldLoop, ClipNames.BoneToss, ClipNames.BoneLieDown, ClipNames.BoneChewLoop, ClipNames.BonePlayLoop, ClipNames.BoneGetUp];
+        string[] without = [ClipNames.BoneIdea, ClipNames.BoneTaken, ClipNames.BoneTakenLying, ClipNames.IdleLoop];
+
+        Assert.All(withBone, clip => Assert.All(Enumerable.Range(0, clips.FramesOf(clip)), frame => Assert.NotNull(clips.BonePointOf(clip, frame))));
+        Assert.All(without, clip => Assert.All(Enumerable.Range(0, clips.FramesOf(clip)), frame => Assert.Null(clips.BonePointOf(clip, frame))));
+        Assert.Equal(new SpritePoint(15, 56), clips.BonePointOf(ClipNames.BoneHoldLoop, 0));
+    }
+
+    [Fact]
     public void EveryCatchHasTheBallInHisMouthFromItsCatchFrameAndRunsAtTheRunsSpeed()
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));

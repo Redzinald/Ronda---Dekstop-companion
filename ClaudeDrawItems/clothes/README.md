@@ -5,19 +5,20 @@ These scripts make the clothes the app draws over Ronda, in every clip. The outp
 - `src/App/Assets/Sprites/clothes/<item>.png`: one picture per item, holding every frame of that item. Each frame is cropped, and repeated frames are stored once.
 - `src/App/Assets/Sprites/wear.json`: which part of the picture goes where, for every clip and frame.
 
-The app reads them with `Core/Clothes/ClothesOverlays`. There are 23 items: the 20 pieces of `ClothesCatalog`, plus a Santa hat, coat and boots that aren't in the catalog yet (`ClothesOverlays` skips them).
+The app reads them with `Core/Clothes/ClothesOverlays`. There are 35 items: the 32 pieces of `ClothesCatalog`, plus a Santa hat, coat and boots that aren't in the catalog yet (`ClothesOverlays` skips them).
 
 ## How it works
 
 `dress.py` hooks into the repo's own renderer (`dog.Layer` and `dog.compose` in `ClaudeDrawItems`). For every pixel of every drawn frame, it knows the matching spot on the standing dog, whatever his pose: bent, lying, on his back, hanging, or turned in the 3D spins. It also knows where his head is and which way he looks.
 
-`items.py` (collar, hi-vis vest, raincoat, puffer vest, trail boots, bow tie) and `items2.py` (the rest) paint each item once in those coordinates.
+`items.py` (collar, hi-vis vest, raincoat, puffer vest, trail boots, bow tie), `items2.py` (the second set and the Santa clothes) and `items3.py` (the military, mafia and brainrot pieces) paint each item once in those coordinates.
 
 For each clip and item, `build.py` draws the clip twice, with the item and without it, and keeps only the pixels that differ. Drawn over the plain dog, those pixels give exactly the dressed dog. That includes where the item goes behind his legs or head, and it keeps the petting hand, the hearts and the Z's in front of the clothes.
 
 A few items move by themselves:
 
-- The collar's tag swings like a pendulum.
+- The collar's tag and the dog tags swing like a pendulum.
+- The silk tie flies in the wind, and the plunger's stick wobbles when he moves.
 - The scarf's end and the Santa hat's tip stream back when he runs and fly up when he's dropped.
 - The propeller turns faster the more he moves.
 - The cone knocks about in his fidgets.
@@ -36,8 +37,9 @@ python ClaudeDrawItems/clothes/atlas.py          # packs ov/ into the app's clot
   - Pass items as keys, e.g. `collar,scarf`; without them it draws every item.
   - It first checks that every plain clip matches the app's strip exactly, so the renderer and the strips agree.
   - It skips pieces already in `ov/`, so a stopped run picks up where it left off. Delete `ov/<item>` to redo an item.
-  - A full run is 2016 item-clip pieces, about 20 minutes on 4 cores.
+  - A full run is 3552 item-clip pieces. 2016 of them took about 20 minutes on 4 cores.
 - `atlas.py` reads every clip in `ronda_anim.json`, including the `_zzz` clips: their Z's stay in front of the clothes. It checks that every packed frame reads back exactly. It takes about 25 seconds.
+- `tiles.py` makes the menu's small pictures of the `items3.py` pieces and costumes, from `wear.json` and `clothes/`, so run it after `atlas.py`. It puts them at the end of `clothes_tiles.png` and `costume_tiles.png`, in the order of `ClothesCatalog`; running it again replaces them.
 - `allclips.py` lists how each clip is drawn (the same functions as the exporters). Add a new clip's group there, or in `build.py` for petting and sleeping.
 
 ## wear.json
@@ -50,13 +52,13 @@ python ClaudeDrawItems/clothes/atlas.py          # packs ov/ into the app's clot
                "clips": { "idle_loop": [picture, x, y,  picture, x, y, ...], ... },   // 3 numbers per frame
                "colours": [ { "colour": "Mustard", "label": "Mustard", "swatch": "#efb92f", "swap": [] },
                             { "colour": "Charcoal", ..., "swap": [[0xRRGGBB from, 0xRRGGBB to], ...] } ],
-               "right": { "file": "clothes/glasses_right.png", "rects": ..., "clips": ... } }   // glasses only
+               "right": { "file": "clothes/glasses_right.png", "rects": ..., "clips": ... } }   // 2027 and 6 7 glasses only
   ] }
 ```
 
 - **piece and colour** are the app's `ClothesPiece` and `ClothesColour` names. No colours means one look (`ClothesColour.Only`). The first colour is the picture as drawn; the others swap colours one for one.
 - **x, y** are where the picture's top-left goes in his 96 px frame, in sprite pixels. They can be negative or reach past 96, by up to 16 px: hats, the cone, the propeller and the blowout stick out of his frame. Picture -1 means nothing of that item shows on that frame.
 - **Draw order:** him, then paws → body → neck → face → head (`ClothesOverlays.DrawOrder`), with normal alpha blending. The cone, the visor's glow and the propeller's blur are see-through.
-- **Facing right:** mirror the piece together with him, x → 96 − x − width. The 2027 glasses have a facing-right picture (`right`), drawn back to front so the mirrored "2027" still reads the right way.
+- **Facing right:** mirror the piece together with him, x → 96 − x − width. The 2027 glasses and the 6 7 glasses have a facing-right picture (`right`), drawn back to front so the mirrored digits still read the right way.
 - **Coats (skins):** the clothes never use the dog's 28 colours, so a coat colour swap can run on the clothes too without changing them.
 - **Known limit:** in the 3 quick frames where he rolls onto his back (`belly_start`, `belly_end`), the parts of a hat or cone outside his 96 px frame are left out.

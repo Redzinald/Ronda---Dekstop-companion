@@ -38,6 +38,7 @@ public partial class App(IServiceProvider services) : Application
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
             services.GetRequiredService<BallWindow>().RenderOnceOffScreen();
             services.GetRequiredService<MenuWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<BoneWindow>().RenderOnceOffScreen();
         }
 
         base.OnFrameworkInitializationCompleted();

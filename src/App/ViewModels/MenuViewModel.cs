@@ -12,6 +12,8 @@ using App.ViewModels.Clothes;
 using App.ViewModels.Shop;
 using App.ViewModels.Stats;
 
+using Core.BoneCollect;
+using Core.BoneFetch;
 using Core.Feeding;
 using Core.Ground;
 using Core.Menu;
@@ -35,6 +37,8 @@ public partial class MenuViewModel : ObservableObject
     private readonly BallPlay _ballPlay;
     private readonly Stroking _stroking;
     private readonly Resting _resting;
+    private readonly BoneSpot _boneSpot;
+    private readonly BoneCollecting _boneCollecting;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
@@ -42,13 +46,15 @@ public partial class MenuViewModel : ObservableObject
     private bool _canFeed = true;
     private string _feedText = FeedLabel;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, Feeding feeding, Hunger hunger, BallPlay ballPlay, Stroking stroking, Resting resting, BoneSpot boneSpot, BoneCollecting boneCollecting, MenuIcons icons, SceneViewModel scene, OptionsViewModel options, StatsViewModel stats, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
     {
         _feeding = feeding;
         _hunger = hunger;
         _ballPlay = ballPlay;
         _stroking = stroking;
         _resting = resting;
+        _boneSpot = boneSpot;
+        _boneCollecting = boneCollecting;
         Icons = icons;
         Options = options;
         Stats = stats;
@@ -173,6 +179,14 @@ public partial class MenuViewModel : ObservableObject
         PopLook look = _menu.Advance(sinceLastFrame);
         PopTransform = new ScaleTransform(look.Scale, look.Scale);
         PopOpacity = look.Opacity;
+    }
+
+    public void CollectDebugBone(Coordinates pet, DogWindowDimensions petSize, SpaceWithoutTaskbar workArea)
+    {
+        if (_boneSpot.MouthAt(pet, petSize) is { } bone)
+        {
+            _boneCollecting.Collect(bone, workArea, petSize.Scale);
+        }
     }
 
     [RelayCommand]

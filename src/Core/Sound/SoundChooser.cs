@@ -1,9 +1,10 @@
 using Core.Animation;
+using Core.Interfaces;
 using Core.Settings;
 
 namespace Core.Sound;
 
-public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, QuietTimes quiet, TimeProvider time, Random random)
+public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, QuietTimes quiet, IIdleMonitor idle, TimeProvider time, Random random)
 {
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];
@@ -17,7 +18,7 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
     public SoundToPlay? ForFrame(string clip, int frame)
     {
         string? sound = SoundFor(clip, frame);
-        if (sound is null || !CanPlay || IsCoolingDown(sound) || quiet.IsQuiet)
+        if (sound is null || !CanPlay || IsCoolingDown(sound) || IsPlayingAlone(clip) || quiet.IsQuiet)
         {
             return null;
         }
@@ -51,6 +52,11 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
 
         SoundCue? cue = sounds.CueAt(clip, frame);
         return cue is not null && random.NextDouble() < cue.Chance ? cue.Sound : null;
+    }
+
+    private bool IsPlayingAlone(string clip)
+    {
+        return clip.StartsWith(ClipNames.BoneClipPrefix, StringComparison.Ordinal) && idle.IdleFor >= settings.BoredAfter;
     }
 
     private bool IsCoolingDown(string sound)

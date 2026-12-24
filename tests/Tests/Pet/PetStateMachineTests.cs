@@ -220,6 +220,22 @@ public class PetStateMachineTests
     }
 
     [Fact]
+    public void FetchesABoneAndHasItUntilItIsTaken()
+    {
+        Handle(PetEvent.BoneTripStarted);
+        Assert.Equal(PetState.FetchingBone, _pet.State);
+
+        Handle(PetEvent.BoneFound);
+        Assert.Equal(PetState.WithBone, _pet.State);
+
+        Handle(PetEvent.WanderDue, PetEvent.FoodServed, PetEvent.PettingStarted, PetEvent.RestStarted, PetEvent.ChaseStarted);
+        Assert.Equal(PetState.WithBone, _pet.State);
+
+        Handle(PetEvent.BoneDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
     public void GetsUpWithoutHavingSlept()
     {
         Handle(PetEvent.RestStarted, PetEvent.RestDone);

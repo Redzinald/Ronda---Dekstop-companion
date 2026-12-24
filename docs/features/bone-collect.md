@@ -1,10 +1,10 @@
 # Bone collected
 
-Ronda has a bone in his mouth. You click it, it's yours: it floats up to the middle of the screen, turning and shining, and "Bone collected!" pops up under it, every time. **Designed 2026-12-23, not built yet.** Preview: the claude.ai artifact "Bone collected", and `ClaudeDrawItems/previews/bone_collect.gif`.
+Ronda has a bone in his mouth. You click it, it's yours: it floats up to the middle of the screen, turning and shining, and "Bone collected!" pops up under it, every time. How he gets the bone: `bone-fetch.md`. Code: `Core/BoneCollect/`, `App/Views/BoneWindow`. Preview: the claude.ai artifact "Bone collected", and `ClaudeDrawItems/previews/bone_collect.gif`.
 
 ## How it behaves
 
-- **The click** on the bone in his mouth adds **1** bone (`BonesPerTake`) with `Bones.Add` at once, so quitting mid-flight loses nothing. The bone leaves his mouth in the same frame and the show starts exactly where it was.
+- **The click** on the bone (`bone-fetch.md`) adds **1** bone (`BonesPerTake`) with `Bones.Add` at once, so quitting mid-flight loses nothing. The bone leaves his mouth in the same frame and the show starts exactly where it was.
 - **Flight, 2 s** (`BoneFlight`; the user's pick): it rises first, then drifts sideways into place. It grows, turns once and sheds stars.
 - **It lands in the middle** of the usable area of the monitor you clicked it on.
 - **Shine, 2.5 s:** flash, ring and stars, the letters pop in (0.9 s); it hangs there shining for **1 s** (the user's pick); then it shrinks into sparkles and the text fades (0.6 s). 4.5 s in all.
@@ -30,19 +30,17 @@ Two strips in `Sprites/props/`, frames of **168 x 140** side by side, shown at 2
 ## The path
 
 - Start S: the bone's centre on screen when clicked. End E: the middle of the usable area, **12 DIP higher** (the bone and its text are centred together).
+- Settings: `BoneFlightEasing`, `BoneFlightBend` (the 0.2 below).
 - e = `BoneFlightEasing`, `CubicBezier(0.45, 0.05, 0.3, 1)`, of progress p (time / `BoneFlight`).
 - Middle point C = (S.x + 0.2 x (E.x − S.x), E.y).
 - Bone's centre = (1−e)² S + 2(1−e)e C + e² E.
 - Window corner = bone's centre − (84, 64) x 2 x the screen's scaling.
 
-## How to build it
+## How it's built
 
-- `Core/BoneCollect/BoneShow`: start it with S and the usable area; at any moment it answers which strip, which frame, where, and whether it's still on. Time from `TimeProvider`. No Avalonia types.
-- `App/Views/BoneWindow`, made like `BallWindow`: one 336 x 280 DIP image, moved by its own `RefreshLoop` once per screen refresh (moving at 16 fps would stutter), `SpriteLoader.PropFrameOf(file, frame, 168)`, `ClickThroughWatcher` that never catches the mouse, `RenderOnceOffScreen` at start.
-- `WindowLayer`: a new last value, so it's above him, the ball and the menu.
-- Timings in `RondaSettings`; the frame counts, frame size and bone centre with the other sprite constants.
-- **Debug builds:** C in the open menu takes a bone from his mouth's place, to see it before the bone-bringing clip is in.
-
-## Tests
-
-Starts exactly on S; ends exactly on E; frame 0 at the start and 47 at the end of the flight; then `bone_shine` 0 to 39; off after the last frame; a second bone restarts it; a monitor left of or above the main one (negative coordinates); taking a bone adds 1 straight away.
+- `BoneCollecting.Collect` adds the bone (`Bones.Add`) and starts the show. Both the click and the debug key use it.
+- `BoneShow`: started with S, the usable area and the screen px per sprite px. `Now` answers which strip, which frame and where, or null when it's over. Time from `TimeProvider`.
+- `BoneWindow`, made like `BallWindow`: one 336 x 280 DIP image, moved by its own `RefreshLoop` once per screen refresh. Why: at 16 fps the flight would stutter. Its `ClickThroughWatcher` never catches the mouse. It's rendered once off the screen at launch, with both strips loaded.
+- `WindowLayer.Bone` is the last value, so it's above him, the ball and the menu.
+- Frame counts, frame size, the bone's centre and the 12 DIP (6 sprite px, `BoneRestsAboveMiddle`) are in `SpriteFacts`.
+- **Debug builds:** C in the open menu takes a bone from his mouth's place, to see the show without waiting for him to bring one.

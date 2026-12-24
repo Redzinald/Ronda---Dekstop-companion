@@ -49,7 +49,13 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
     public SpritePoint? BallPointOf(string clip, int frame)
     {
         ClipInfo info = clips[clip];
-        return info.BallX?[frame] is { } x && info.BallY?[frame] is { } y ? new SpritePoint(x, y) : null;
+        return PointAt(info.BallX, info.BallY, frame);
+    }
+
+    public SpritePoint? BonePointOf(string clip, int frame)
+    {
+        ClipInfo info = clips[clip];
+        return PointAt(info.BoneX, info.BoneY, frame);
     }
 
     public int? CatchFrameOf(string clip)
@@ -89,10 +95,17 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
                 clip.Value.BiteOnFrame,
                 clip.Value.BallX,
                 clip.Value.BallY,
-                clip.Value.CatchFrame)));
+                clip.Value.CatchFrame,
+                clip.Value.BoneX,
+                clip.Value.BoneY)));
+    }
+
+    private static SpritePoint? PointAt(IReadOnlyList<double?>? xs, IReadOnlyList<double?>? ys, int frame)
+    {
+        return xs?[frame] is { } x && ys?[frame] is { } y ? new SpritePoint(x, y) : null;
     }
 
     private sealed record AnimationFile(Dictionary<string, ClipJson> Clips);
 
-    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame, double?[]? BallX, double?[]? BallY, int? CatchFrame);
+    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame, double?[]? BallX, double?[]? BallY, int? CatchFrame, double?[]? BoneX, double?[]? BoneY);
 }

@@ -8,4 +8,7 @@ public enum CostumeName
     Cyber,
     Biker,
     SnackTime,
+    Military,
+    Mafia,
+    Brainrot,
 }

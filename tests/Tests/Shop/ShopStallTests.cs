@@ -33,8 +33,8 @@ public class ShopStallTests
     [Fact]
     public void KeepsTheVisorAndTheGlassesUnderHeadAtTheFacePrice()
     {
-        Assert.Equal([4, 4, 4, 4, 3, 3], _stall.Pieces.Select(_stall.PriceOf));
-        Assert.Equal([ClothesPiece.Visor, ClothesPiece.NewYearGlasses], _stall.Pieces.Skip(4).Select(info => info.Piece));
+        Assert.Equal([4, 4, 4, 4, 3, 3, 4, 4, 4, 3], _stall.Pieces.Select(_stall.PriceOf));
+        Assert.Equal([ClothesPiece.Visor, ClothesPiece.NewYearGlasses, ClothesPiece.SixSevenGlasses], _stall.Pieces.Where(info => info.Part == ClothesPart.Face).Select(info => info.Piece));
     }
 
     [Theory]

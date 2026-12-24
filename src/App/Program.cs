@@ -10,6 +10,8 @@ using App.ViewModels.Stats;
 using App.Views;
 
 using Core.Animation;
+using Core.BoneCollect;
+using Core.BoneFetch;
 using Core.Clothes;
 using Core.DragAndDrop;
 using Core.Feeding;
@@ -62,6 +64,7 @@ sealed class Program
         services.AddSingleton<Turning>();
         services.AddSingleton<Drag>();
         services.AddSingleton<Fall>();
+        services.AddSingleton<BoneSpot>();
         services.AddSingleton<GrabAndDrop>();
         services.AddSingleton<PetMenu>();
         services.AddSingleton<MenuNavigation>();
@@ -100,6 +103,9 @@ sealed class Program
         services.AddSingleton<Fetch>();
         services.AddSingleton<ThrowWait>();
         services.AddSingleton<BallPutAway>();
+        services.AddSingleton<BoneShow>();
+        services.AddSingleton<BoneCollecting>();
+        services.AddSingleton<BoneTrip>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<AlwaysOnTopWatcher>();
@@ -120,6 +126,7 @@ sealed class Program
         services.AddSingleton<StatsViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
+        services.AddSingleton<BoneWindow>();
         services.AddSingleton<MenuIcons>();
         services.AddSingleton<MenuViewModel>();
         services.AddSingleton<MenuWindow>();

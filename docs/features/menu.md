@@ -13,7 +13,7 @@ A click on him pops his menu in and out; while it's open he looks at you. The de
 - **Interactives:** Feed (`feeding.md`), Play ball (`ball-and-fetch.md`), Pet (`petting.md`: strokes, head pats or a belly rub at random) and Rest (`rest.md`).
 - **Options**, every setting saved at once: Volume with a test bark (whole percents, arrow keys move 5; the play button is off while muted or at 0%), Mute (the same setting as the tray's), Quiet in fullscreen games, Quiet during calls (`sound.md`), Walks around (`wandering.md`), Start with Windows. Gaming bark says "Coming later", its controls disabled.
 - **The living scene** on top: sun, clouds, stars, falling stars, fireflies, swaying grass and butterflies. The energy sign shows 70 until energy exists (tooltip and screen-reader name "Energy 70%").
-- **Debug builds:** T in the open menu, or the tray's "Menu look (debug)", switches day and night; B adds bones (`shop.md`); S shows the next made-up stats (`stats.md`).
+- **Debug builds:** T in the open menu, or the tray's "Menu look (debug)", switches day and night; B adds bones (`shop.md`); C takes a bone from his mouth (`bone-collect.md`); S shows the next made-up stats (`stats.md`).
 
 ## How it's built
 

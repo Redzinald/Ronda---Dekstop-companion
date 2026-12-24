@@ -128,6 +128,15 @@ public class ClothesOverlaysTests
     }
 
     [Fact]
+    public void TheSixSevenGlassesHaveTheirOwnPictureFacingRight()
+    {
+        ClothesOverlays overlays = ClothesOverlays.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal("clothes/sixseven_right.png", overlays.PieceOf(ClothesPiece.SixSevenGlasses, "idle_loop", 0, facingRight: true)!.File);
+        Assert.Equal("clothes/sixseven.png", overlays.PieceOf(ClothesPiece.SixSevenGlasses, "idle_loop", 0, facingRight: false)!.File);
+    }
+
+    [Fact]
     public void ShowsTheCollarOnHimWhenHeStands()
     {
         ClothesOverlays overlays = ClothesOverlays.Parse(File.ReadAllText(RealFile));

@@ -24,7 +24,7 @@ Build **one step at a time**, in the order the user picks. After each step: buil
 - Shop: its own tab. No text about how bones are earned. The button says "Buy for 7" and a bone, or "Can't afford 4" and a bone.
 
 - Prices (2026-12-23): neck, face and paws 3, head 4, body 7, all colours included.
-- The shop sells all 20 pieces, the 2027 glasses too (2026-12-23): 92 bones, of which he starts with 10 bones' worth.
+- The shop sells all 32 pieces, the 2027 glasses too: 143 bones, of which he starts with 10 bones' worth.
 
 ## Not confirmed: ask before building
 
@@ -46,8 +46,8 @@ All in `src/App/Assets/Menu/` unless noted. Pixel art, shown at 2x. `_day` / `_n
 | `grown_shape` | 96 x 96 | Stats: his full size as a pale shape, facing right |
 | `stat_food`, `stat_energy`, `stat_mood`, `stat_bond` | 62 x 21 | the energy sign with other pictures and 4 px of chain on top |
 | `part_tag`, `part_tag_*_on` | 48 x 21 | Clothes: swing tag, hole on the right. Mirror it for the right side |
-| `clothes_tiles.png` | 30 pictures of 56 x 51, side by side | each piece on him, him at 40% so the piece stands out, see-through around him. In the order below. One file for day and night |
-| `costume_tiles.png` | 6 pictures of 56 x 51, side by side | him in each full costume, not faded, in the order below. One file for day and night |
+| `clothes_tiles.png` | 59 pictures of 56 x 51, side by side | each piece on him, him at 40% so the piece stands out, see-through around him. In the order below. One file for day and night |
+| `costume_tiles.png` | 9 pictures of 56 x 51, side by side | him in each full costume, not faded, in the order below. One file for day and night |
 | `awning` | 194 x 13 | Shop |
 | `bones_sign` | 42 x 20 | Shop: how many bones you have |
 | `buy_button_*_5f` | 94 x 22 each, 5 under each other | the raised button: 0 green (gold at night), 1 the same pressed, 2 pale, 3 pale pressed, 4 flat, for disabled |
@@ -56,7 +56,7 @@ All in `src/App/Assets/Menu/` unless noted. Pixel art, shown at 2x. `_day` / `_n
 | `Sprites/props/parcel.png` | 12 x 12 | the parcel in his mouth |
 | `Sprites/strips/puppy_idle_loop.png`, `puppy_tired_loop.png` | 24 frames of 96 x 96, 8 fps | the puppy, facing left. Not in `ronda_anim.json` |
 
-**Order in `clothes_tiles.png`** (0 to 29): beanie mustard, beanie charcoal, propeller hat, party hat gold, party hat silver, cone, visor, glasses gold, glasses silver, scarf mustard, scarf charcoal, bandana, collar, bow tie burgundy, bow tie navy, tuxedo bow tie, puffer burgundy, puffer green, raincoat olive, raincoat navy, raincoat yellow, bomber, hi-vis yellow, hi-vis orange, harness olive, harness black, hot dog, box, trail boots, rain boots.
+**Order in `clothes_tiles.png`** (0 to 58): beanie mustard, beanie charcoal, propeller hat, party hat gold, party hat silver, cone, visor, glasses gold, glasses silver, scarf mustard, scarf charcoal, bandana, collar, bow tie burgundy, bow tie navy, tuxedo bow tie, puffer burgundy, puffer green, raincoat olive, raincoat navy, raincoat yellow, bomber, hi-vis yellow, hi-vis orange, harness olive, harness black, hot dog, box, trail boots, rain boots, camo helmet woodland, camo helmet desert, camo helmet arctic, camo helmet navy, fedora black, fedora cream, fedora burgundy, plunger, 6 7 glasses lime, 6 7 glasses cyan, dog tags steel, dog tags gold, silk tie red, silk tie black, silk tie gold, camo jacket woodland, camo jacket desert, camo jacket arctic, camo jacket navy, pinstripe suit black, pinstripe suit cream, pinstripe suit burgundy, banana peel, combat boots black, combat boots tan, two-tone shoes black, two-tone shoes brown, socks and slides blue, socks and slides pink.
 
 **Order in `costume_tiles.png`:**
 
@@ -68,6 +68,9 @@ All in `src/App/Assets/Menu/` unless noted. Pixel art, shown at 2x. `_day` / `_n
 | 3 | Cyber | visor, black harness, trail boots |
 | 4 | Biker | bandana, bomber jacket |
 | 5 | Snack time | propeller hat, hot dog |
+| 6 | Military | woodland camo helmet, steel dog tags, woodland camo jacket, black combat boots |
+| 7 | Mafia | black fedora, red silk tie, black pinstripe suit, black two-tone shoes |
+| 8 | Brainrot | plunger, lime 6 7 glasses, banana peel, blue socks and slides |
 
 ## Colours to add
 
@@ -166,7 +169,7 @@ A market stall. He tries on whatever you pick, for free.
 
 | part | position | details |
 |---|---|---|
-| Head, Neck, Body, Paws, Costumes | y 292, 42 high, from x 20: 71, 71, 70, 71, 105 wide | like the Options page names, without the 1 px line under them. The visor and the 2027 glasses are under Head |
+| Head, Neck, Body, Paws, Costumes | y 292, 42 high, from x 20: 71, 71, 70, 71, 105 wide | like the Options page names, without the 1 px line under them. The visor, the 2027 glasses and the 6 7 glasses are under Head |
 | `awning` | 20, 336, 388, 26 | in front of the posts, behind him |
 | two posts | 24 and 398, 358, 6, 138 | main wood, 2 px outline left and right |
 | him | 20, 308, 192, 192 | facing right, `idle_loop`, in his own clothes plus the picked piece; on Costumes, only the picked costume |
@@ -176,7 +179,7 @@ A market stall. He tries on whatever you pick, for free.
 | colour dots | 200, 420 | like on the Clothes page. None on Costumes |
 | pieces he has | 204, 422, 20 high | Costumes only, 14 / 600 dim: "3 pieces" (none his), "You have 2 of 4 pieces" or "You have all 3 pieces" |
 | button | 204, 446, 188, 44 | below |
-| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (six pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8, Costumes 112 with 4 (six, three at a time, pictures from `costume_tiles.png`); arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
+| goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (ten pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8, Costumes 112 with 4 (nine, three at a time, pictures from `costume_tiles.png`); arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
 
 **The button** is a picture (`buy_button`), with the text in its top 38 px so it sits above the thick lower edge, and in all 44 px when disabled. Hover: a little lighter. Pressed: the pressed picture, text 4 px lower.
 
