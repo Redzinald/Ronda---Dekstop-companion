@@ -58,7 +58,7 @@ public class ShopStall
         }
     }
 
-    public int Price => PriceOf(MissingItems.Select(item => item.Piece));
+    public int Price => PickedCostume is { } costume ? PriceOf(costume) : PriceOf(MissingItems.Select(item => item.Piece));
 
     public int MissingBones => Math.Max(0, Price - _bones.Count);
 
@@ -85,12 +85,14 @@ public class ShopStall
 
     public int PriceOf(ClothesInfo info)
     {
-        return _settings.ClothesPrices[info.Part];
+        return _settings.ClothesPrices[info.Piece];
     }
 
     public int PriceOf(Costume costume)
     {
-        return PriceOf(_wardrobe.MissingFrom(costume.Pieces));
+        IReadOnlyList<ClothesPiece> missing = _wardrobe.MissingFrom(costume.Pieces);
+        double share = missing.Count > 1 ? 1 - _settings.CostumeDiscount : 1;
+        return (int)Math.Round(PriceOf(missing) * share, MidpointRounding.AwayFromZero);
     }
 
     public void Show(ClothesPart part)

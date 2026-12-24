@@ -19,7 +19,17 @@ public static class ClipNames
     public const string LookLoop = "look_loop";
     public const string LookBlink = "look_blink";
     public const string LookBack = "look_back";
+    public const string BowlClipPrefix = "bowl_";
     public const string BowlLands = "bowl_lands";
+    public const string BowlHungry = "bowl_hungry";
+    public const string BowlWalkStart = "bowl_walk_start";
+    public const string BowlWalkLoop = "bowl_walk_loop";
+    public const string BowlWalkStop = "bowl_walk_stop";
+    public const string BowlPutDown = "bowl_put_down";
+    public const string BowlAskLook = "bowl_ask_look";
+    public const string BowlAskPaw = "bowl_ask_paw";
+    public const string BowlPickUp = "bowl_pick_up";
+    public const string BowlFill = "bowl_fill";
     public const string EatStart = "eat_start";
     public const string EatLoop = "eat_loop";
     public const string LickBowl = "lick_bowl";
@@ -100,6 +110,11 @@ public static class ClipNames
     public const string BoneTakenLying = "bone_taken_lying";
     public const string TrickPaw = "trick_paw";
     public const string TrickRoll = "trick_roll";
+    public const string SnackSit = "snack_sit";
+    public const string SnackTurn = "snack_turn";
+    public const string SnackCrunch = "snack_crunch";
+    public const string SnackCrumbs = "snack_crumbs";
+    public const string SnackUp = "snack_up";
     public const string PuppyIdleLoop = "puppy_idle_loop";
     public const string PuppyTiredLoop = "puppy_tired_loop";
 }

@@ -8,7 +8,7 @@ public class RestingTests
     private static readonly TimeSpan OneCycle = TimeSpan.FromSeconds(5);
 
     [Fact]
-    public void TheRestButtonNapsForTenMinutesThenHeWakesUp()
+    public void TheRestButtonNapsForFiveMinutesWhenHeIsNotTiredThenHeWakesUp()
     {
         RestScene scene = new();
 
@@ -18,9 +18,24 @@ public class RestingTests
         TimeSpan slept = scene.RunUntil(ClipNames.WakeUp, userIsActive: true);
         scene.RunUntil(PetState.Idle, userIsActive: true);
 
-        Assert.InRange(slept, scene.Settings.NapFor, scene.Settings.NapFor + OneCycle);
+        Assert.InRange(slept, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(5) + OneCycle);
         Assert.Equal([ClipNames.LieDown, ClipNames.RestLoop, ClipNames.DozeOff, ClipNames.SleepLoopZzz, ClipNames.WakeUp], scene.RestClips.Distinct());
         Assert.InRange(lay, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(1) + OneCycle);
+    }
+
+    [Fact]
+    public void TheRestButtonNapsUntilHisEnergyIsFullAndCheersHimUp()
+    {
+        RestScene scene = new();
+        scene.Meters.SetForDebugging(energy: 40, mood: 50);
+
+        scene.Resting.Request();
+        scene.RunUntil(PetState.Sleeping, userIsActive: true);
+        double mood = scene.Meters.Mood;
+        TimeSpan slept = scene.RunUntil(ClipNames.WakeUp, userIsActive: true);
+
+        Assert.InRange(slept, TimeSpan.FromMinutes(18), TimeSpan.FromMinutes(18.5));
+        Assert.Equal(mood + 10, scene.Meters.Mood, 1);
     }
 
     [Fact]

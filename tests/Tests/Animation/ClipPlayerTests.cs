@@ -69,6 +69,26 @@ public class ClipPlayerTests
     }
 
     [Fact]
+    public void SwapsTheLoopInTheMiddleOfAFrame()
+    {
+        ClipPlayer player = Player(Calm);
+        player.Play(ClipNames.LookLoop, ClipNames.LookLoop);
+        Frames(player, 2);
+        Assert.False(player.Tick());
+        int started = 0;
+        player.FrameStarted += (_, _) => started++;
+
+        player.SwapLoop(ClipNames.LookBlink);
+        Assert.Equal((ClipNames.LookBlink, 2), (player.CurrentClip, player.CurrentFrame));
+        Assert.Equal(0, started);
+
+        Assert.True(player.Tick());
+        Assert.Equal((ClipNames.LookBlink, 3), (player.CurrentClip, player.CurrentFrame));
+        Frames(player, 1);
+        Assert.Equal((ClipNames.LookBlink, 0), (player.CurrentClip, player.CurrentFrame));
+    }
+
+    [Fact]
     public void ShowsASixteenFpsFrameEveryTick()
     {
         ClipPlayer player = Player(Calm);
@@ -381,6 +401,29 @@ public class ClipPlayerTests
 
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
         Assert.Equal(0, player.CurrentFrame);
+    }
+
+    [Theory]
+    [InlineData(false, false, false)]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, false)]
+    public void DoesHappyFidgetsOnlyWhileHeIsHappyAndNotSleepy(bool isHappy, bool isSleepy, bool expected)
+    {
+        ClipPlayer player = Player(Calm with
+        {
+            FidgetEveryMin = TimeSpan.FromSeconds(1),
+            FidgetEveryMax = TimeSpan.FromSeconds(1),
+            FidgetWeights = new Dictionary<string, int> { ["sniff"] = 1 },
+            HappyFidgetWeights = new Dictionary<string, int> { [ClipNames.LookTurn] = 3 },
+        });
+        bool didAHappyOne = false;
+        player.FrameStarted += (clip, _) => didAHappyOne |= clip == ClipNames.LookTurn;
+        player.IsHappy = isHappy;
+        player.IsSleepy = isSleepy;
+
+        Frames(player, 200);
+
+        Assert.Equal(expected, didAHappyOne);
     }
 
     [Fact]

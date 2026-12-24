@@ -22,6 +22,21 @@ public class TiredPlayTests
     }
 
     [Fact]
+    public void WillNotPlayWhileHungry()
+    {
+        FetchScene scene = new(ClipNames.CatchLow);
+        scene.Hunger.SetLastMeal(scene.Time.GetUtcNow() - TimeSpan.FromHours(6));
+
+        scene.Play.Request();
+        scene.Frames(1);
+        Assert.False(scene.Ball.IsOut);
+
+        scene.Ball.Throw(new Coordinates(1200, 600), Facing.Right, FetchScene.WorkArea, FetchScene.Window.Scale);
+        scene.Frames(AFewSeconds);
+        Assert.Equal(PetState.Idle, scene.Pet.State);
+    }
+
+    [Fact]
     public void ForgetsAnAskedThrowInsteadOfKeepingItForLater()
     {
         FetchScene scene = new(ClipNames.CatchLow);

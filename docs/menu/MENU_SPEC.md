@@ -1,6 +1,6 @@
 # Ronda's menu: what to build
 
-A small pop-out window that opens when you click Ronda. It has a dog house scene on top, then three tabs: **Interactives** (Feed, Play ball, Pet, Rest), **Clothes** (empty for now; added 2026-12-22, after the pictures in `preview`, which show two tabs) and **Options** (Sound, Behaviour, Skin).
+A small pop-out window that opens when you click Ronda. It has a dog house scene on top, then three tabs: **Interactives** (Feed, Snacks, Play ball, Pet, Rest), **Clothes** (empty for now; added 2026-12-22, after the pictures in `preview`, which show two tabs) and **Options** (Sound, Behaviour, Skin).
 
 The pictures in `docs/menu/preview/` are the approved design. Match them. The hills and sky behind the window are only a fake desktop: don't build them.
 
@@ -30,7 +30,7 @@ Before step 1, read the existing pet window, animation player and state code, an
 
 `eat_loop` already has the bowl in it, and `ball_bow_loop` and `ball_carry_loop` already have the ball in them.
 
-**Pixel art rule:** scene pictures, signs and Ronda are shown at 2x, with no smoothing (`RenderOptions.BitmapInterpolationMode="None"`) and at whole pixel positions. The four `icon_*.png` files are already full size: show them at 1x (176 × 100). The small icons in the tabs and on small buttons are the exception: they are smooth, see "Small icons".
+**Pixel art rule:** scene pictures, signs and Ronda are shown at 2x, with no smoothing (`RenderOptions.BitmapInterpolationMode="None"`) and at whole pixel positions. The five `icon_*.png` files are already full size: show them at 1x (176 × 100). The small icons in the tabs and on small buttons are the exception: they are smooth, see "Small icons".
 
 ---
 
@@ -81,6 +81,7 @@ All positions are `x, y, width, height` in px from the card's top left corner. T
 | tail | 427, 532, 26, 36 | triangle pointing right, bg colour. Behind it the same shape in edge colour at 429, 529, 28, 42 |
 | Ronda sign | 12, 0, 208, 84 | `sign_day` / `sign_night` |
 | energy sign | 20, 152, 124, 34 | `energy_day` / `energy_night`, behind the grass |
+| snacks sign | 66, 78, 68, 38 | `snacks_tag_day` / `snacks_tag_night`, left of the bones sign on every tab. ∞ as a smooth path, 20 × 10 at 39, 16 in the sign, line 2.25, round, in the bones sign's ink. Tooltip and screen reader: "Unlimited snacks for now" |
 | bones sign | 140, 78, 68, 38 | `bones_tag_day` / `bones_tag_night`, hangs under the Ronda sign on every tab. How many bones you have: 16 / 700, centred in 174, 82, 30, 34; 4 digits shrink to fit. Tooltip and screen reader: "You have 9 bones" |
 | close button | 378, 12, 38, 38 | soft, radius 11, icon `close` |
 | tab bar | 20, 236, 388, 52 | soft, radius 16. The tabs below are the old layout: icon above the word and four tabs since 2026-12-23, see `PAGES_SPEC.md`, step 1 |
@@ -92,16 +93,17 @@ A selected tab is acc with on-coloured text and icon. Not selected: no fill, sof
 
 ### Interactives
 
-These four are its Care page; the Tricks page beside it: `docs/features/tricks.md`.
+These five are its Care page; the Tricks page beside it: `docs/features/tricks.md`.
 
 | button | position | icon |
 |---|---|---|
 | Feed | 20, 346, 188, 128 | `icon_feed` |
-| Play ball | 220, 346, 188, 128 | `icon_play` |
-| Pet | 20, 486, 188, 128 | `icon_pet` |
-| Rest | 220, 486, 188, 128 | `icon_rest` |
+| Snacks | 220, 346, 188, 128 | `icon_snacks` |
+| Play ball | 20, 486, 121, 128 | `icon_play` |
+| Pet | 153, 486, 122, 128 | `icon_pet` |
+| Rest | 287, 486, 121, 128 | `icon_rest` |
 
-Inside every button: the icon (176 × 100) is centred, at the top. The label is 15 / 600, centred, 11 px from the bottom. All four labels must be at the same height. Radius 16, soft. Hover: soft2. Pressed: moves 2 px down. While he does it: acc with on-coloured text.
+Inside every button: the icon (176 × 100) is centred, at the top; the three narrow ones cut its empty sides. The label is 15 / 600, centred, 11 px from the bottom. All labels must be at the same height. Radius 16, soft. Hover: soft2. Pressed: moves 2 px down. While he does it: acc with on-coloured text.
 
 ### Options
 Three page names at y 292, each 129.3 × 42: **Sound, Behaviour, Skin** (15 / 600, selected 15 / 700 with a 3 px acc line under it). Under all of them a 1 px line.
@@ -288,6 +290,7 @@ One thing at a time. A new press replaces the one that is running. The button is
 | button | what he does |
 |---|---|
 | **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, `docs/features/feeding.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) |
+| **Snacks** | the menu closes → a biscuit on your cursor, he sits down and takes it from your hand (`docs/features/snacks.md`) |
 | **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle (built so far, 2026-12-22: the throw, high, head height or low; he runs after it, catches it, holds it and drops it where he caught it; no bow, no bringing it back) |
 | **Pet** | `happy_loop` 2.6 s with hearts → idle (built instead, 2026-12-22: the menu closes and a drawn hand pets him with hearts, a random kind each time: strokes, head pats or a belly rub, start → loop × 3 → end, 5.75–7.1 s → idle; `docs/features/petting.md`) |
 | **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz → `lie_loop` 0.7 s → idle (built instead, 2026-12-23: `lie_down` → `rest_loop`, 1 min lying in all → `doze_off` → asleep 10 min → `wake_up`; `docs/features/rest.md`) |

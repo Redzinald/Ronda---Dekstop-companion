@@ -31,15 +31,15 @@ public class ShopStallTests
     }
 
     [Fact]
-    public void KeepsTheVisorAndTheGlassesUnderHeadAtTheFacePrice()
+    public void KeepsTheVisorAndTheGlassesUnderHead()
     {
-        Assert.Equal([4, 4, 4, 3, 3, 4, 4, 4, 3], _stall.Pieces.Select(_stall.PriceOf));
+        Assert.Equal([5, 4, 2, 2, 5, 7, 7, 6, 6], _stall.Pieces.Select(_stall.PriceOf));
         Assert.Equal([ClothesPiece.Visor, ClothesPiece.NewYearGlasses, ClothesPiece.SixSevenGlasses], _stall.Pieces.Where(info => info.Part == ClothesPart.Face).Select(info => info.Piece));
     }
 
     [Theory]
-    [InlineData(ClothesPart.Neck, ClothesPiece.Scarf, 3)]
-    [InlineData(ClothesPart.Body, ClothesPiece.HotDog, 7)]
+    [InlineData(ClothesPart.Neck, ClothesPiece.Scarf, 2)]
+    [InlineData(ClothesPart.Body, ClothesPiece.HotDog, 12)]
     [InlineData(ClothesPart.Paws, ClothesPiece.RainBoots, 3)]
     public void BuysWithExactlyEnoughBones(ClothesPart shelf, ClothesPiece piece, int price)
     {
@@ -61,13 +61,13 @@ public class ShopStallTests
     public void DoesNotSellWithOneBoneTooFew()
     {
         _stall.Show(ClothesPart.Body);
-        _bones.Add(6);
+        _bones.Add(5);
 
         _stall.BuyOrWear();
 
         Assert.Equal(Offer.CantAfford, _stall.Offer);
         Assert.Equal(1, _stall.MissingBones);
-        Assert.Equal(6, _bones.Count);
+        Assert.Equal(5, _bones.Count);
         Assert.False(_wardrobe.Owns(ClothesPiece.PufferVest));
     }
 
@@ -79,18 +79,18 @@ public class ShopStallTests
 
         _stall.BuyOrWear();
         _stall.BuyOrWear();
-        Assert.Equal(13, _bones.Count);
+        Assert.Equal(14, _bones.Count);
         Assert.True(_wardrobe.Wears(ClothesPiece.PufferVest));
 
         _stall.BuyOrWear();
-        Assert.Equal(13, _bones.Count);
+        Assert.Equal(14, _bones.Count);
         Assert.True(_wardrobe.WearsNothing);
     }
 
     [Fact]
     public void ACostumeShowsOnceItsLastPieceIsBought()
     {
-        _bones.Add(10);
+        _bones.Add(11);
         _stall.Show(ClothesPart.Neck);
         _stall.Pick(ClothesPiece.Bandana);
         _stall.BuyOrWear();
@@ -152,7 +152,7 @@ public class ShopStallTests
     {
         int shelfChanges = 0;
         _stall.ShelfChanged += () => shelfChanges++;
-        _bones.Add(4);
+        _bones.Add(5);
 
         _stall.BuyOrWear();
 

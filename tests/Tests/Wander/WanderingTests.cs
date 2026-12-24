@@ -112,6 +112,21 @@ public class WanderingTests
         Assert.Equal(0, _position.X);
     }
 
+    [Theory]
+    [InlineData(50.1, 80)]
+    [InlineData(50, 480)]
+    public void WalksOneLevelCalmerFromFiftyEnergyDown(double energy, int frames)
+    {
+        ChooseEnergy(energy > 50 ? EnergyLevel.High : EnergyLevel.Low);
+        _meters.SetForDebugging(energy, mood: 100);
+
+        Frames(frames - 1);
+        Assert.Equal(PetState.Idle, _pet.State);
+
+        Frames(1);
+        Assert.Equal(PetState.Walk, _pet.State);
+    }
+
     [Fact]
     public void FinishesTheIdleCycleBeforeSettingOff()
     {

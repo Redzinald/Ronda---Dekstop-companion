@@ -28,6 +28,7 @@ public class SoundChooserTests
             [ClipNames.Land] = [new SoundCue(0, "land")],
             [ClipNames.BoneToss] = [new SoundCue(0, "hm")],
             [ClipNames.OfferLoop] = [new SoundCue(0, "hm")],
+            [ClipNames.BowlAskPaw] = [new SoundCue(0, "hm")],
             ["head_tilt"] = [new SoundCue(1, "hm", Chance: 0)],
         });
 
@@ -68,7 +69,8 @@ public class SoundChooserTests
     [Theory]
     [InlineData(ClipNames.BoneToss)]
     [InlineData(ClipNames.OfferLoop)]
-    public void PlaysWithTheBoneAndOffersThePresentInSilenceWhileNobodyUsesThePc(string clip)
+    [InlineData(ClipNames.BowlAskPaw)]
+    public void WaitsForYouInSilenceWhileNobodyUsesThePc(string clip)
     {
         Assert.NotNull(_chooser.ForFrame(clip, 0));
 

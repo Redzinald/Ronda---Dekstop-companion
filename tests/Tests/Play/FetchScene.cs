@@ -44,9 +44,10 @@ public class FetchScene
         GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, Time, Settings);
         Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
-        FakePetMemoryStore store = new();
+        FakePetMemoryStore store = new(new PetMemory { LastMealAt = Time.GetUtcNow() });
+        Hunger = new Hunger(store, Time, Settings);
         FullscreenHiding hiding = new(new FullscreenFinder(new FakeForegroundApp(), Settings, Time), Pet, Menu);
-        Meters = new Meters(store, new Hunger(store, Time, Settings), Pet, new FakeIdleMonitor(Time), hiding, Time, Settings);
+        Meters = new Meters(store, Hunger, Pet, new FakeIdleMonitor(Time), hiding, Time, Settings);
         Wandering = new Wandering(Pet, new WalkPlanner(Clips, new Random(1)), Player, Clips, Turning, Menu, Meters, Settings, user, Time, new Random(1));
         Ball = new Ball(Time, Settings);
         Planner = new CatchPlanner(Clips, Settings);
@@ -83,6 +84,8 @@ public class FetchScene
     public GrabAndDrop GrabAndDrop { get; }
 
     public PetMenu Menu { get; }
+
+    public Hunger Hunger { get; }
 
     public Meters Meters { get; }
 

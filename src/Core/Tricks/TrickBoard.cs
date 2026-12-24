@@ -10,14 +10,16 @@ public class TrickBoard
     private readonly Teaching _teaching;
     private readonly Bones _bones;
     private readonly MenuTiles _tiles;
+    private readonly PetMenu _menu;
 
-    public TrickBoard(KnownTricks known, Performing performing, Teaching teaching, Bones bones, MenuTiles tiles)
+    public TrickBoard(KnownTricks known, Performing performing, Teaching teaching, Bones bones, MenuTiles tiles, PetMenu menu)
     {
         _known = known;
         _performing = performing;
         _teaching = teaching;
         _bones = bones;
         _tiles = tiles;
+        _menu = menu;
 
         performing.Changed += () => Changed?.Invoke();
         teaching.Changed += () => Changed?.Invoke();
@@ -26,7 +28,7 @@ public class TrickBoard
 
     public event Action? Changed;
 
-    public bool IsTooTired => !_tiles.CanPlay;
+    public bool IsTooTired => !_tiles.CanDoTricks;
 
     public TrickOffer OfferOf(Trick trick)
     {
@@ -66,13 +68,14 @@ public class TrickBoard
             return;
         }
 
-        if (_known.Knows(trick))
-        {
-            _performing.Request(trick);
-        }
-        else
+        if (!_known.Knows(trick))
         {
             _ = _teaching.TryTeach(trick);
+        }
+        else if (_performing.CanAsk)
+        {
+            _performing.Request(trick);
+            _menu.Close();
         }
     }
 }

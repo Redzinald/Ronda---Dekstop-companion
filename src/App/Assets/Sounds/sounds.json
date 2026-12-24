@@ -653,6 +653,121 @@
         "frame": 24,
         "sound": "ear_flap"
       }
+    ],
+    "bowl_hungry": [
+      {
+        "frame": 9,
+        "sound": "sniff"
+      }
+    ],
+    "bowl_walk_start": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "bowl_walk_loop": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 9,
+        "sound": "step"
+      }
+    ],
+    "bowl_walk_stop": [
+      {
+        "frame": 5,
+        "sound": "step"
+      }
+    ],
+    "bowl_put_down": [
+      {
+        "frame": 23,
+        "sound": "bowl"
+      }
+    ],
+    "bowl_ask_paw": [
+      {
+        "frame": 9,
+        "sound": "sniff",
+        "chance": 0.5
+      },
+      {
+        "frame": 37,
+        "sound": "step"
+      },
+      {
+        "frame": 45,
+        "sound": "step"
+      }
+    ],
+    "bowl_fill": [
+      {
+        "frame": 8,
+        "sound": "bowl"
+      }
+    ],
+    "snack_sit": [
+      {
+        "frame": 0,
+        "sound": "ear_flick"
+      },
+      {
+        "frame": 2,
+        "sound": "sniff"
+      }
+    ],
+    "snack_turn": [
+      {
+        "frame": 3,
+        "sound": "step"
+      },
+      {
+        "frame": 5,
+        "sound": "step"
+      },
+      {
+        "frame": 7,
+        "sound": "step"
+      }
+    ],
+    "snack_crunch": [
+      {
+        "frame": 10,
+        "sound": "crunch"
+      },
+      {
+        "frame": 15,
+        "sound": "crunch"
+      },
+      {
+        "frame": 20,
+        "sound": "crunch"
+      },
+      {
+        "frame": 26,
+        "sound": "crunch"
+      },
+      {
+        "frame": 32,
+        "sound": "crunch"
+      },
+      {
+        "frame": 38,
+        "sound": "crunch"
+      },
+      {
+        "frame": 44,
+        "sound": "crunch"
+      }
+    ],
+    "snack_crumbs": [
+      {
+        "frame": 5,
+        "sound": "sniff"
+      }
     ]
   },
   "stateEvents": {

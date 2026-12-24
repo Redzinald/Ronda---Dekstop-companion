@@ -236,6 +236,22 @@ public class PetStateMachineTests
     }
 
     [Fact]
+    public void FetchesHisBowlAndHasItUntilHePutsItAside()
+    {
+        Handle(PetEvent.BowlTripStarted);
+        Assert.Equal(PetState.FetchingBowl, _pet.State);
+
+        Handle(PetEvent.BowlFound);
+        Assert.Equal(PetState.WithBowl, _pet.State);
+
+        Handle(PetEvent.WanderDue, PetEvent.FoodServed, PetEvent.PettingStarted, PetEvent.RestStarted, PetEvent.BoneTripStarted);
+        Assert.Equal(PetState.WithBowl, _pet.State);
+
+        Handle(PetEvent.BowlDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
     public void DoesATrickFromIdleAndStandsIdleWhenItIsDone()
     {
         Handle(PetEvent.TrickStarted);

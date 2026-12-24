@@ -110,7 +110,11 @@
             <Setter Property="Width" Value="188" />
             <Setter Property="Height" Value="128" />
         </Style>
+        <Style Selector="Button.tile > Panel">
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
         <Style Selector="Button.tile > Panel > Image">
+            <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="Width" Value="176" />
             <Setter Property="Height" Value="100" />
             <Setter Property="VerticalAlignment" Value="Top" />
@@ -213,6 +217,24 @@
                                Foreground="{DynamicResource MenuBonesInk}"
                                Text="{Binding Scene.BonesCount}" />
                 </Viewbox>
+            </Panel>
+
+            <Panel Canvas.Left="66"
+                   Canvas.Top="78"
+                   Width="68"
+                   Height="38"
+                   Background="Transparent"
+                   ToolTip.Tip="Unlimited snacks for now"
+                   AutomationProperties.Name="Unlimited snacks for now">
+                <Image Source="{DynamicResource MenuSnacksSign}" />
+                <Path Margin="39,16,0,0"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Top"
+                      Stroke="{DynamicResource MenuBonesInk}"
+                      StrokeThickness="2.25"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      Data="M10,5 C8.4,2.7 6.9,1.5 5,1.5 a3.5,3.5 0 0 0 0,7 C6.9,8.5 8.4,7.3 10,5 C11.6,2.7 13.1,1.5 15,1.5 a3.5,3.5 0 0 1 0,7 C13.1,8.5 11.6,7.3 10,5 Z" />
             </Panel>
 
             <Button Classes="small"

@@ -15,5 +15,8 @@ public enum PetState
     Sleeping,
     FetchingBone,
     WithBone,
+    FetchingBowl,
+    WithBowl,
     DoingTrick,
+    Snacking,
 }

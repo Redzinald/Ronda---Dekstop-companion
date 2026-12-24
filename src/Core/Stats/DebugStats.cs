@@ -26,7 +26,7 @@ public class DebugStats(Meters meters, Hunger hunger, PresentSchedule presents, 
         meters.SetForDebugging(sample.Energy, sample.Mood, sample.Bond);
         if (sample.Bond is not null)
         {
-            presents.MakeDue();
+            presents.ForgetGiven();
         }
     }
 

@@ -7,8 +7,8 @@ namespace Tests.Tricks;
 public class TrickBoardTests
 {
     [Theory]
-    [InlineData(3, TrickOffer.Teach, 0)]
-    [InlineData(2, TrickOffer.CantAfford, 1)]
+    [InlineData(8, TrickOffer.Teach, 0)]
+    [InlineData(7, TrickOffer.CantAfford, 1)]
     public void OffersATrickHeCanPayFor(int bones, TrickOffer offer, int missing)
     {
         TrickScene scene = new(bones);
@@ -21,7 +21,7 @@ public class TrickBoardTests
     [Fact]
     public void LearnsThenGetsPraisedThenKnowsIt()
     {
-        TrickScene scene = new(bones: 3);
+        TrickScene scene = new(bones: 8);
 
         scene.Board.Press(Trick.Spin);
         Assert.Equal(TrickOffer.Learning, scene.Board.OfferOf(Trick.Spin));
@@ -43,7 +43,7 @@ public class TrickBoardTests
     [Fact]
     public void AGrabEndsTheLearning()
     {
-        TrickScene scene = new(bones: 3);
+        TrickScene scene = new(bones: 8);
         scene.Board.Press(Trick.Spin);
 
         scene.Pet.Handle(PetEvent.DragStarted);
@@ -62,6 +62,44 @@ public class TrickBoardTests
         Assert.Equal([ClipNames.TrickPaw], scene.Tricks);
         Assert.Equal(TrickOffer.Known, scene.Board.OfferOf(Trick.GivePaw));
         Assert.Equal(3, scene.Bones.Count);
+    }
+
+    [Fact]
+    public void AskingForAKnownTrickClosesTheMenu()
+    {
+        TrickScene scene = new(knows: Trick.GivePaw);
+        scene.Menu.Open();
+
+        scene.Board.Press(Trick.GivePaw);
+
+        Assert.False(scene.Menu.IsOpen);
+        scene.RunUntil(() => scene.Finished == 1);
+        Assert.Equal([ClipNames.TrickPaw], scene.Tricks);
+    }
+
+    [Fact]
+    public void TeachingKeepsTheMenuOpenSoYouSeeThePraise()
+    {
+        TrickScene scene = new(bones: 8);
+        scene.Menu.Open();
+
+        scene.Board.Press(Trick.Spin);
+        scene.RunUntil(() => scene.Finished == 1);
+
+        Assert.True(scene.Menu.IsOpen);
+        Assert.Equal(TrickOffer.Praise, scene.Board.OfferOf(Trick.Spin));
+    }
+
+    [Fact]
+    public void KeepsTheMenuOpenWhenHeIsStillBusyWithATrick()
+    {
+        TrickScene scene = new(knows: Trick.GivePaw);
+        scene.Board.Press(Trick.GivePaw);
+        scene.Menu.Open();
+
+        scene.Board.Press(Trick.GivePaw);
+
+        Assert.True(scene.Menu.IsOpen);
     }
 
     [Fact]
@@ -96,7 +134,7 @@ public class TrickBoardTests
     [Fact]
     public void TellsWhenAButtonChanges()
     {
-        TrickScene scene = new(bones: 3);
+        TrickScene scene = new(bones: 8);
         List<TrickOffer> shown = [];
         scene.Board.Changed += () => shown.Add(scene.Board.OfferOf(Trick.Spin));
 

@@ -32,14 +32,14 @@ public class TirednessTests
     }
 
     [Fact]
-    public void SleepsUntilHisEnergyIsFullWhateverYouDo()
+    public void SleepsUntilHalfHisEnergyIsBackWhateverYouDo()
     {
         RestScene scene = AsleepFromTheCrash();
 
         TimeSpan slept = scene.RunUntil(ClipNames.WakeUp, userIsActive: true);
 
-        Assert.InRange(slept, TimeSpan.FromMinutes(9.5), TimeSpan.FromMinutes(10) + OneCycle);
-        Assert.Equal(100, scene.Meters.Energy);
+        Assert.InRange(slept, TimeSpan.FromMinutes(14.5), TimeSpan.FromMinutes(15) + OneCycle);
+        Assert.InRange(scene.Meters.Energy, 50, 51);
         scene.RunUntil(PetState.Idle, userIsActive: true);
     }
 
@@ -112,7 +112,7 @@ public class TirednessTests
         TimeSpan took = scene.RunUntil(PetState.Sleeping, userIsActive: true);
 
         Assert.InRange(took, TimeSpan.Zero, OneCycle);
-        Assert.InRange(scene.RunUntil(ClipNames.WakeUp, userIsActive: true), TimeSpan.FromMinutes(9.5), TimeSpan.FromMinutes(10) + OneCycle);
+        Assert.InRange(scene.RunUntil(ClipNames.WakeUp, userIsActive: true), TimeSpan.FromMinutes(14.5), TimeSpan.FromMinutes(15) + OneCycle);
     }
 
     [Fact]

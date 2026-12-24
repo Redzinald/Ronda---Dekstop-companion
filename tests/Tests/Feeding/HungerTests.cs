@@ -111,6 +111,51 @@ public class HungerTests
     }
 
     [Fact]
+    public void ASnackKeepsHimFullLongerButTheNextMealComesNoLater()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+        _time.Advance(TimeSpan.FromHours(3));
+
+        hunger.AddFood(10);
+
+        Assert.Equal(TimeSpan.FromHours(3.6), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(3), hunger.NextMealIn);
+        Assert.Equal(TimeSpan.FromHours(3.6), NewHunger().HungryIn);
+    }
+
+    [Fact]
+    public void SnacksNeverMakeHimMoreThanFull()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+        _time.Advance(TimeSpan.FromMinutes(10));
+
+        hunger.AddFood(10);
+        hunger.AddFood(10);
+
+        Assert.Equal(TimeSpan.FromHours(6), hunger.HungryIn);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ASnackCountsFromNowWhenHeIsHungry(bool hasEatenBefore)
+    {
+        Hunger hunger = NewHunger();
+        if (hasEatenBefore)
+        {
+            hunger.Ate();
+            _time.Advance(TimeSpan.FromHours(20));
+        }
+
+        hunger.AddFood(10);
+
+        Assert.Equal(TimeSpan.FromHours(0.6), hunger.HungryIn);
+        Assert.True(hunger.IsMealDue);
+    }
+
+    [Fact]
     public void KeepsHisClothesWhenHeEats()
     {
         Hunger hunger = NewHunger();

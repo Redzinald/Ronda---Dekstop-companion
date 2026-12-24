@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.SnackWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="240"
+        Height="240"
+        Cursor="None"
+        WindowStartupLocation="Manual"
+        PointerPressed="OnPressed"
+        PointerReleased="OnReleased">
+
+    <Image Source="/Assets/Sprites/props/snack.png"
+           Width="48"
+           Height="40"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           RenderOptions.BitmapInterpolationMode="None" />
+
+</Window>

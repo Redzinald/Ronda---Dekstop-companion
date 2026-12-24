@@ -23,16 +23,19 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | lying | sleep (`Sleeping`; built 2026-12-23, `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
 | standing | fetching a bone (`FetchingBone`; `features/bone-fetch.md`) | bone_idea → start_run → run_loop off the screen, gone 1.5–3 s | none |
 | standing / lying | with the bone (`WithBone`; `features/bone-fetch.md`) | bone_trot_loop × 4–8 → bone_trot_stop → bone_hold_loop, then bone_toss, or bone_lie_down → bone_chew_loop / bone_play_loop × 3–6 → bone_get_up, over and over; the bone is in the strips. With a present (`features/presents.md`): carry_loop × 4–8 → carry_stop → ball_hold_loop, then offer_start → offer_loop × 2–5 → offer_wait_loop, over and over; the parcel is drawn over him | none |
+| standing | fetching his bowl (`FetchingBowl`; `features/bowl-fetch.md`) | bowl_hungry → start_walk → walk_loop off the screen, gone 1.5–3 s | none |
+| standing | with his bowl (`WithBowl`; `features/bowl-fetch.md`) | bowl_walk_loop × 3 or more → bowl_walk_stop → bowl_put_down, then bowl_ask_look / bowl_ask_paw, over and over; after the cursor: bowl_pick_up → bowl_walk_start → bowl_walk_loop × n → bowl_walk_stop | none |
 | standing (roll over: on his back) | doing a trick (`DoingTrick`; `features/tricks.md`) | trick_paw, happy_spin or trick_roll, once, where he stands | none |
+| sitting | having a snack (`Snacking`; `features/snacks.md`) | snack_sit → snack_look_0..8 (follows the biscuit on your cursor; snack_turn when it is behind him) → snack_take_0..8 → snack_crunch → snack_crumbs, or snack_up when you put it back | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
 ## Default timings (tweak in settings)
-- Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: **10 min**.
+- Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: until his energy is 100, at least **5 min** (`NapAtLeast`).
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
-- Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **100** (`features/rest.md`).
+- Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **50** (`features/rest.md`).
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
-- A bone after **5 min** (`BoneEveryMin`), **30 s** later after each one taken (`BoneEveryGrowsBy`), up to **30 min** (`BoneEveryMax`), all of it up to half as long with a strong bond (`features/bone-fetch.md`); he plays with it until you take it.
+- A bone every **40 min** (`BoneEveryWhenLowest`) to **10 min** (`BoneEveryWhenHappiest`) by his mood, half as long for the first 3 of a day, and up to half as long with a strong bond (`features/bone-fetch.md`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
 
 ## Ground (decided 2026-12-01)
@@ -68,12 +71,19 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | bored | energy 0 | sleep, until energy is 100 | doze_off |
 | bored | any input (after "Rest" or a tired break: only a click) | idle | get_up |
 | bored | lying for 1 min | sleep | doze_off |
-| sleep | any input (after a crash: only energy 100; after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
-| idle (menu closed, not hidden, no ball wanted) | every 5–30 min (30 s longer after each bone taken, up to half as long with a strong bond), if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
+| sleep | any input (after a crash: only energy 50; after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
+| idle (menu closed, not hidden, no ball wanted) | every 10–40 min by his mood (sooner for the day's first 3 and with a strong bond), not hungry, tired or sad, if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
 | fetching a bone | gone for 1.5–3 s | with the bone | bone_trot_loop |
 | with the bone | a click on the bone (while he trots in: once he has stopped) | idle | bone_taken, or bone_taken_lying while lying (each cuts in at once and ends on idle) |
 | with the bone, a present | a click on the parcel (while he trots in: once he has stopped) | idle | ball_give |
 | falling, grabbed with the bone | reached the ground | idle, then with the bone | land → bone_hold_loop (ball_hold_loop with a present) |
+| idle (menu closed, not hidden, PC in use, Walks around on) | hungry and Feed unlocked, energy 20 or more, a side edge has no monitor beyond; goes before coming to you | fetching his bowl | bowl_hungry (look_back first if he's looking at you) |
+| fetching his bowl | gone for 1.5–3 s | with his bowl | bowl_walk_loop |
+| with his bowl, standing on the floor | "Feed" in the menu | idle, then eating at once | the current clip finishes → bowl_fill |
+| with his bowl, standing on the floor | "Pet", "Rest", "Snacks" or a trick asked | idle, then that at once | the current clip finishes → that one's clip |
+| idle after that, still hungry | (next frame) | with his bowl | bowl_ask_look |
+| falling, grabbed with his bowl | reached the ground | idle, then with his bowl | land → bowl_put_down |
+| with his bowl | not hungry any more, or energy below 20 | idle, without the bowl | the current clip finishes |
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |
@@ -91,7 +101,11 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | being petted | a loop ends, more loops due ("Pet" again, or still rubbed for the cursor kind) | being petted | the same kind's loop |
 | being petted | the end clip's last frame starts | idle | pet_end / pat_end / belly_end / pet_cursor_end (each ends on the idle rest frame) |
 | idle | asked for a trick he knows, or just taught one | doing a trick | trick_paw, happy_spin or trick_roll; look_back first if he's looking at you |
-| doing a trick | the clip's last frame starts | idle | the same clip (ends on the idle rest frame) |
+| doing a trick | the clip's last frame starts | idle, then having a snack | the same clip (ends on the idle rest frame) |
+| idle (no fullscreen app) | "Snacks" in the menu, or a trick finished | having a snack | snack_sit; look_back first if he's looking at you |
+| having a snack, waiting | the biscuit is at his mouth | having a snack, eating | snack_take_N at once → snack_crunch → snack_crumbs |
+| having a snack, waiting | a click, 30 s, or a fullscreen app | having a snack, getting up | his head goes level → snack_up (after snack_sit or snack_turn if one plays) |
+| having a snack | the last frame of snack_crumbs or snack_up starts | idle | the same clip (ends on the idle rest frame) |
 | happy | 1.5 s | idle | bow_up |
 | idle | "Feed" in the menu | eating, where he stands | bowl_lands |
 | eating | bowl licked | pushing the bowl (ignores touch) | push_loop |
@@ -115,8 +129,10 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | lie_down / get_up | standing ⇄ lying (lie_down sniffs, turns round twice, then folds down) | done (2026-12-23) |
 | doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | done (2026-12-23) |
 | bone_idea (24), bone_trot_loop (6, loop), bone_trot_stop (6), bone_toss (62), bone_lie_down (30), bone_play_loop (84, loop), bone_get_up (9), bone_taken (28), bone_taken_lying (34), all 16 fps; bone_hold_loop (12, loop), bone_chew_loop (32, loop), 8 fps | idle → fetching a bone → with the bone → idle | done (2026-12-24) |
+| bowl_hungry (40), bowl_walk_start (6), bowl_walk_loop (16, loop), bowl_walk_stop (8), bowl_put_down (46), bowl_ask_look (57), bowl_ask_paw (78), bowl_pick_up (32), bowl_fill (32), all 16 fps | idle → fetching his bowl → with his bowl → eating or idle | done (2026-12-24) |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
 | trick_paw (40), happy_spin (33), trick_roll (28), all 16 fps | idle → doing a trick → idle | done (2026-12-24) |
+| snack_sit (14), snack_turn (13), snack_take_0..8 (8 each), snack_crunch (72), snack_crumbs (37), snack_up (6), all 16 fps; snack_look_0..8 (24 each, loop), 8 fps | idle → having a snack → idle | done (2026-12-24) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
 | bowl_lands, eat_start / lick_bowl, push_loop, push_end | idle → eating → idle (`features/feeding.md`) | done (2026-12-19) |
 | pick_up / regrab / fall_start / land | any → dragged → falling → idle | done (v0.7) |
@@ -128,8 +144,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | pet_start (10) / pet_loop (24, loop) / pet_end (10); pat_ (10 / 24 / 10); belly_ (24 / 24 / 18); pet_cursor_ (8 / 24 / 10), all 16 fps | idle → being petted → idle | done (2026-12-22) |
 
 ## Rules
-- Switch clips only at the end of a loop cycle, or at a clip's last frame. Every clip starts and ends on its state's rest frame.
+- Switch clips only at the end of a loop cycle, or at a clip's last frame (the nine snack_look loops are in step, so they swap on any frame). Every clip starts and ends on its state's rest frame.
 - start_walk → walk_loop (repeat) → stop_walk → idle_loop is one fixed chain; stop only at the end of a trot cycle.
 - One-shot states (bark, happy, eating) return to the state they came from by themselves.
-- Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride; waiting for your throw he also turns with the ball.
+- Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride; waiting for your throw he also turns with the ball, and with a snack by snack_turn.
 - Facing while dragged: `docs/features/drag-and-drop.md`.

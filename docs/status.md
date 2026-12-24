@@ -17,7 +17,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 ## Menu (`docs/menu/MENU_SPEC.md`)
 
 - A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Stats, Shop, Clothes, Options. Options pages: Sound, Behaviour, Skin.
-- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows his real energy. A small sign under the Ronda sign shows how many bones you have, on every tab (2026-12-24). Debug builds: T switches day and night.
+- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows his real energy. Small signs under the Ronda sign show your snacks (∞ for now) and how many bones you have, on every tab (2026-12-24). Debug builds: T switches day and night.
 - Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Gaming bark: "Coming later".
 - While it's open he looks at you: `look_turn` → `look_loop` / `look_blink` → `look_back` (`Core/Menu/LookAtYou`).
 - Pictures in `src/App/Assets/Menu/`, Figtree font in `src/App/Assets/Fonts/`.
@@ -39,14 +39,14 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - The page: him on the measuring post, the day he came, and the Food, Energy, Mood and Bond meters. He is always grown for now; the puppy is kept but hidden.
 - Real energy, mood and bond (2026-12-24, `Meters`), saved in `pet.json`; they also change while the app is closed. Debug builds: S sets the next state.
-- What low energy does: Rest and sleep, below. Below 20 mood he fetches no bones, and follows your cursor all the time, looking at you when he is under it (2026-12-24, `Core/Attention/`). A strong bond brings bones sooner, up to twice as often. Not yet: growing up.
+- What low energy does: Rest and sleep, below. The balance was redone on 2026-12-24: every number and the art it waits for is in `docs/balance.md`. Below 20 mood he fetches no bones, and follows your cursor all the time, looking at you when he is under it (2026-12-24, `Core/Attention/`). A strong bond brings bones sooner, up to twice as often. Not yet: growing up.
 
 ## Feed (2026-12-19, `Core/Feeding/`)
 
 - The menu closes and a bowl drops in front of him. He eats 40 bites (30 s), licks the bowl, and pushes it to the nearer screen edge and off. He can't be grabbed or clicked while pushing.
 - Clips: `bowl_lands`, `eat_start`, `eat_loop`, `lick_bowl`, `push_loop`, `push_end`. The bowl is `props/bowl_food_back.png` + `bowl_food_front.png`, drawn behind and in front of him. The pet window has an 80 DIP transparent margin on each side for it.
 - One meal every 6 h (`Hunger`, saved in `%APPDATA%\Ronda\pet.json`): the Feed tile is greyed out with a "Feed in 5 h 42 min" countdown.
-- Catches, pettings and bones use a little of his food (2026-12-24, `FoodUsedByCare`), without bringing the next meal forward. Not yet: snacks.
+- Catches and tricks use a little of his food (2026-12-24, `FoodUsedByCare`), without bringing the next meal forward. Hungry, he won't play ball or fetch bones.
 
 ## Play ball and fetch (2026-12-22, `Core/Play/`)
 
@@ -74,20 +74,31 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Give paw, Spin and Roll over: taught for bones, saved in `pet.json`, done once he's idle; a finished one changes his meters.
 - The Tricks page, beside Care on the Interactives tab: teach him a trick, then ask for it (`TrickBoard`, `TricksPage`).
 
+## Snacks (2026-12-24, `Core/Snacks/`)
+
+- The Snacks tile, and every finished trick, puts a biscuit on your cursor (`SnackWindow`). He sits down, follows it with his head, turns round after it, and takes it when it comes near his mouth. A click, 30 s or a fullscreen app puts it back.
+- +10% food, and mood: +12 after a trick (which alone gives +8), +5 without one.
+- Free and unlimited for now. Not yet: a stock, a price, snacks in parcels (they wait for the new tabs).
+
 ## Rest and sleep (2026-12-23, `Core/Rest/`)
 
-- "Rest" in the menu: he sniffs, turns round twice, lies down, dozes off after 1 min and naps for 10 min.
+- "Rest" in the menu: he sniffs, turns round twice, lies down, dozes off after 1 min and naps until his energy is full.
 - By himself: lies down after 3 min without mouse or keyboard input, asleep 1 min later, up again at any input (`IIdleMonitor`, `GetLastInputInfo`).
 - Asleep he dreams now and then; Z's on (`SleepWithZzz`). A click or a grab wakes him.
-- Sleeping gives energy (`docs/features/stats.md`). Below 20 energy he is tired: no ball, no bone trips, short walks, yawns and breaks lying down. At 0 he crashes and sleeps until 100, whatever you do (2026-12-24, `Tiredness`).
+- Sleeping gives energy (`docs/features/stats.md`). Below 20 energy he is tired: no ball, no bone trips, short walks, yawns and breaks lying down. At 0 he crashes and sleeps until 50, whatever you do (2026-12-24, `Tiredness`).
 
 ## Fetching a bone (2026-12-24, `Core/BoneFetch/`, `Core/BoneCollect/`)
 
-- Every 5 min, 30 s longer after each bone you take (up to 30 min), he gets an idea, runs off the nearer edge with no monitor beyond, and trots back in with a bone. He tosses it, lies down to chew it and plays with it until you take it.
+- Every 10 to 40 min, sooner the happier he is (`BoneClock`), he gets an idea, runs off the nearer edge with no monitor beyond, and trots back in with a bone. He tosses it, lies down to chew it and plays with it until you take it.
 - A click on the bone takes it: 1 bone, which flies to the middle of the screen, shines and says "Bone collected!" (`BoneWindow`). A click elsewhere on him still opens the menu.
 - Feed, Play ball, Pet and Rest wait until it's taken. Grabbed with the bone, he has it again after landing.
-- From bond 50, every 5 to 9 days, he brings a present instead: a click on the parcel gives a clothes piece you don't own, or 5 bones if you own them all (2026-12-24, `Core/Presents/`). Not yet: an opening animation.
+- At bond 10, 25, 50, 75 and 100 he brings a present instead: a click on the parcel gives a clothes piece you don't own, or 15 bones if you own them all. Once a day a parcel with 2 or 3 bones (2026-12-24, `Core/Presents/`). Not yet: an opening animation.
 - Debug builds: the tray's "Fetch a bone (debug)" and "Bring a present (debug)" send him at once; C in the open menu shows the flight.
+
+## Fetching his empty bowl (2026-12-24, `Core/BowlFetch/`)
+
+- Hungry with Feed unlocked, he walks off the nearer free edge and comes back with his empty bowl, puts it down under your cursor and asks, following the cursor until he's fed (`BowlTrip`).
+- Feed fills that bowl (`bowl_fill`). Petted, resting, after a trick or a grab he has it again; below 20 energy it's gone.
 
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 

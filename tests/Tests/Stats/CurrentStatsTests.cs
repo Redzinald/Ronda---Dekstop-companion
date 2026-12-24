@@ -53,15 +53,15 @@ public class CurrentStatsTests
     [Fact]
     public void TheDebugKeySetsRealStatesInTurn()
     {
-        MeterScene scene = new(bond: 12);
+        MeterScene scene = new(bond: 5);
         PresentSchedule presents = new(scene.Meters, scene.Store, scene.Time, scene.Settings, new Random(1));
         DebugStats debug = new(scene.Meters, scene.Hunger, presents, scene.Time, scene.Settings);
 
-        Assert.Equal((100, 100, 100, 12), Next());
-        Assert.Equal((100, 19, 100, 12), Next());
-        Assert.Equal((100, 0, 100, 12), Next());
-        Assert.Equal((100, 100, 10, 12), Next());
-        Assert.Equal((0, 100, 100, 12), Next());
+        Assert.Equal((100, 100, 100, 5), Next());
+        Assert.Equal((100, 19, 100, 5), Next());
+        Assert.Equal((100, 0, 100, 5), Next());
+        Assert.Equal((100, 100, 10, 5), Next());
+        Assert.Equal((0, 100, 100, 5), Next());
         Assert.False(presents.IsDue);
         Assert.Equal((100, 100, 100, 60), Next());
         Assert.True(presents.IsDue);
@@ -81,12 +81,12 @@ public class CurrentStatsTests
         Assert.Null(scene.Stats.AsleepUntil);
         scene.Pet.Handle(PetEvent.RestStarted);
         scene.Pet.Handle(PetEvent.FellAsleep);
-        Assert.Equal(new TimeOnly(9, 10), scene.Stats.AsleepUntil);
+        Assert.Equal(new TimeOnly(9, 15), scene.Stats.AsleepUntil);
 
         scene.Run(TimeSpan.FromMinutes(5));
-        Assert.Equal(new TimeOnly(9, 10), scene.Stats.AsleepUntil);
+        Assert.Equal(new TimeOnly(9, 15), scene.Stats.AsleepUntil);
 
-        scene.Run(TimeSpan.FromMinutes(6));
+        scene.Run(TimeSpan.FromMinutes(11));
         Assert.Null(scene.Stats.AsleepUntil);
     }
 }

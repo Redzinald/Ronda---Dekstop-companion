@@ -69,7 +69,7 @@ public class Fetch
         if (_ball.Throws != _throwsSeen)
         {
             _throwsSeen = _ball.Throws;
-            _wanted |= !_meters.IsTired;
+            _wanted |= _meters.WantsToPlay;
             _misses = 0;
         }
 

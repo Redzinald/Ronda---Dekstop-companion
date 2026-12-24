@@ -32,6 +32,8 @@ public class ClipPlayer
 
     public bool IsSleepy { get; set; }
 
+    public bool IsHappy { get; set; }
+
     public bool IsIdling => CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink;
 
     public IReadOnlyList<string> LookBackFirst => CurrentClip is ClipNames.LookTurn or ClipNames.LookLoop or ClipNames.LookBlink ? [ClipNames.LookBack] : [];
@@ -39,6 +41,10 @@ public class ClipPlayer
     public event Action<string, int>? FrameStarted;
 
     public event Action? ClipReplaced;
+
+    public event Action? LoopSwapped;
+
+    public event Action? Ticked;
 
     public void Play(string clip, string thenLoop)
     {
@@ -73,12 +79,26 @@ public class ClipPlayer
         _loopClip = thenLoop;
     }
 
+    public void SwapLoop(string clip)
+    {
+        CurrentClip = clip;
+        _loopClip = clip;
+        LoopSwapped?.Invoke();
+    }
+
     public void EndAfterAnyOf(IReadOnlySet<int> frames)
     {
         _endAfterFrames = frames;
     }
 
     public bool Tick()
+    {
+        bool startedAFrame = Advance();
+        Ticked?.Invoke();
+        return startedAFrame;
+    }
+
+    private bool Advance()
     {
         if (_upNext.Count == 0)
         {
@@ -205,6 +225,11 @@ public class ClipPlayer
         }
 
         List<KeyValuePair<string, int>> fidgets = [.. _settings.FidgetWeights.Where(each => !IsSleepy || each.Key != ClipNames.Yawn)];
+        if (IsHappy && !IsSleepy)
+        {
+            fidgets.AddRange(_settings.HappyFidgetWeights);
+        }
+
         return _random.PickWeighted(fidgets, ClipNames.IdleLoop);
     }
 }

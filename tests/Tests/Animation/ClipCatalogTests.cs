@@ -158,6 +158,31 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void HasThePictureOfHisEmptyBowlOnEveryFrameHeHasIt()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+        string[] withBowl = [ClipNames.BowlWalkStart, ClipNames.BowlWalkLoop, ClipNames.BowlWalkStop, ClipNames.BowlPutDown, ClipNames.BowlAskLook, ClipNames.BowlAskPaw, ClipNames.BowlPickUp, ClipNames.BowlFill];
+        string[] without = [ClipNames.BowlHungry, ClipNames.BowlLands, ClipNames.EatLoop, ClipNames.IdleLoop];
+
+        Assert.All(withBowl, clip => Assert.All(Enumerable.Range(0, clips.FramesOf(clip)), frame =>
+        {
+            Assert.InRange(clips.BowlPictureOf(clip, frame) ?? -1, 0, 81);
+            Assert.NotNull(clips.BowlXOf(clip, frame));
+        }));
+        Assert.All(without, clip => Assert.Null(clips.BowlPictureOf(clip, 0)));
+    }
+
+    [Fact]
+    public void WalksAsFarWithTheBowlAsWithoutIt()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+
+        Assert.Equal(clips.DistanceOf(ClipNames.StartWalk), clips.DistanceOf(ClipNames.BowlWalkStart));
+        Assert.Equal(clips.DistanceOf(ClipNames.WalkLoop), clips.DistanceOf(ClipNames.BowlWalkLoop));
+        Assert.Equal(clips.DistanceOf(ClipNames.StopWalk), clips.DistanceOf(ClipNames.BowlWalkStop));
+    }
+
+    [Fact]
     public void KeepsTheBowlInFrontOfHisNoseWhileHePushes()
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));

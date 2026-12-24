@@ -12,11 +12,13 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
 ## Docs: read only the ones the task needs
 
 - `docs/status.md`: what's built so far.
+- `docs/balance.md`: every change of the 2026-12-24 balance (meters, bones, prices, presents) and the art and UI it waits for.
 - `docs/state-machine.md`: states, transitions, priorities, general timings. Implement exactly; don't invent transitions or timings.
 - `docs/features/`, one file per feature (how he behaves, how it's built). Read it before changing the feature and update it after; a new feature gets its own file and a line here.
   - `drag-and-drop.md`: grab, hold, fall, land (`Core/DragAndDrop`, `Core/Ground`)
   - `wandering.md`: walks, jumping to the next monitor (`Core/Wander`)
   - `feeding.md`: the meal, 6 h hunger (`Core/Feeding`)
+  - `snacks.md`: a biscuit on your cursor that he takes from your hand, after tricks or from the Snacks tile (`Core/Snacks`)
   - `ball-and-fetch.md`: ball physics, throws, catches, jumping after it (`Core/Play`)
   - `menu.md`: the menu window, looking at you, living scene, Options (`Core/Menu`)
   - `clothes.md`: what he owns and wears, how he's drawn dressed, the Clothes page (`Core/Clothes`)
@@ -27,7 +29,8 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `coming-to-you.md`: low mood: he follows your cursor and looks at you (`Core/Attention`)
   - `rest.md`: the Rest button's nap, lying down and sleeping when nobody uses the PC (`Core/Rest`)
   - `bone-fetch.md`: he fetches a bone and plays with it until you take it (`Core/BoneFetch`)
-  - `presents.md`: at a strong bond he brings a parcel with clothes you don't have (`Core/Presents`)
+  - `bowl-fetch.md`: hungry, he brings his empty bowl and follows your cursor with it until he's fed (`Core/BowlFetch`)
+  - `presents.md`: clothes as the bond grows, a parcel with a few bones once a day (`Core/Presents`)
   - `bone-collect.md`: taking the bone, its flight and "Bone collected!" (`Core/BoneCollect`)
   - `clothes-collect.md`: bought clothes fly to the middle, "Clothing collected!" (`Core/ClothesCollect`)
   - `hiding.md`: hidden under a fullscreen app (`Core/Hiding`)

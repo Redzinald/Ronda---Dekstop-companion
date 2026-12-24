@@ -6,6 +6,9 @@ public static class SpriteFacts
     public const double Fps = 8;
     public const int BowlTopRow = 76;
     public const int BowlWidth = 24;
+    public const int BowlHeight = 17;
+    public const int EmptyBowlWidth = 25;
+    public const int EmptyBowlHeight = 89;
     public const int BallSize = 9;
     public const int BallStartLeft = 16;
     public const double JumpLeadingPawX = 34.5;

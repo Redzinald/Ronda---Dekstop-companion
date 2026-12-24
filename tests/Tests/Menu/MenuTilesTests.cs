@@ -58,7 +58,7 @@ public class MenuTilesTests
     }
 
     [Fact]
-    public void AWokenDogCanDoEverythingAgain()
+    public void AWokenDogCanDoTricksAndEatAgain()
     {
         MeterScene scene = new(energy: 0, sinceLastMeal: TimeSpan.FromHours(7));
         MenuTiles tiles = new(scene.Meters, scene.Hunger);
@@ -67,7 +67,22 @@ public class MenuTilesTests
         scene.Meters.SetForDebugging(energy: 100, mood: 100);
 
         Assert.True(tiles.IsUp);
-        Assert.True(tiles.CanPlay);
+        Assert.True(tiles.CanDoTricks);
         Assert.True(tiles.CanFeed);
+    }
+
+    [Fact]
+    public void AHungryDogDoesTricksButWillNotPlay()
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
+        MenuTiles tiles = new(scene.Meters, scene.Hunger);
+
+        Assert.True(tiles.CanDoTricks);
+        Assert.False(tiles.CanPlay);
+        Assert.True(tiles.IsTooHungryToPlay);
+
+        scene.Hunger.Ate();
+        Assert.True(tiles.CanPlay);
+        Assert.False(tiles.IsTooHungryToPlay);
     }
 }

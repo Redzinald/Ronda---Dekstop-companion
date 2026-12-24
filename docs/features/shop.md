@@ -9,11 +9,14 @@ The menu's Shop tab: a market stall where he tries clothes on for free and you b
 - **Only what he doesn't own shows** (user, 2026-12-24): a piece he owns, or a costume he has every piece of, isn't on the shelf.
   - What you just bought leaves the shelf at once. It stays picked, with "Put it on", until you pick something else or open another shelf. Why: with the next piece picked by itself, a double click would buy two.
   - A shelf with nothing left: "You have everything here", no name or button, and he wears his own clothes.
-- **Prices** (`ClothesPrices`, by part, all colours included; confirmed 2026-12-23): Head 4, Face 3, Neck 3, Body 7, Paws 3.
+- **Prices** (`ClothesPrices`, by how special the piece is, all colours included; the user, 2026-12-24). 168 in all for what he doesn't start with, about 2 weeks of bones:
+  - 2: bandana, scarf, cone, visor. 3: bow tie, rain boots, box.
+  - 4: party hat, dog tags, silk tie, tuxedo bow tie. 5: propeller hat, 2027 glasses, hi-vis vest, harness, combat boots, socks and slides. 6: puffer vest, raincoat, two-tone shoes, 6 7 glasses, plunger. 7: fedora, camo helmet.
+  - 9: bomber jacket. 12: hot dog, camo jacket. 13: banana peel. 15: pinstripe suit.
 - **A click on a piece** picks it: he wears it on the page over his own clothes. The dog on the desktop doesn't change.
 - **Costumes:** the ones from `ClothesCatalog.Costumes` (9) that he misses a piece of.
   - Picking one: he wears exactly that costume on the page, without his own clothes.
-  - Price: the sum of `ClothesPrices` for the pieces he doesn't own, no discount. So a piece bought on another shelf lowers it. With the starting clothes: 10 each, Snack time 11, and Military, Mafia and Brainrot 17 each.
+  - Price: the sum of `ClothesPrices` for the pieces he doesn't own, **20% off** (`CostumeDiscount`, rounded) while two or more are missing. Why not for the last one: it would be cheaper here than on its own shelf. With the starting clothes: Winter walk 6, Rainy day 7, New Year 10, Cyber 6, Biker 9, Snack time 14, Military 22, Mafia 26, Brainrot 24.
   - Buying takes the bones once and gives all missing pieces together. He doesn't put it on by himself.
   - "Put it on" replaces everything he wears; "Take it off" takes everything off. It counts as worn only in its exact colours (`clothes.md`).
   - Instead of the colour dots: "3 pieces", "You have 2 of 4 pieces" or "You have all 3 pieces".
@@ -40,3 +43,4 @@ The menu's Shop tab: a market stall where he tries clothes on for free and you b
 
 - Running off to fetch the piece and coming back with the parcel. It's a new state: `docs/state-machine.md` first.
 - Earning bones (needs the focus timer), and the puppy's text.
+- Selling snacks (`snacks.md`) and toys, and maybe one page for Shop and Clothes.

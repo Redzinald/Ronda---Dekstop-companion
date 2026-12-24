@@ -18,7 +18,17 @@ public record PetMemory
 
     public int Bones { get; init; }
 
-    public DateTimeOffset? NextPresentAt { get; init; }
+    public double BoneProgress { get; init; }
+
+    public DateOnly? BonesTakenOn { get; init; }
+
+    public int BonesTakenThatDay { get; init; }
+
+    public int PresentsGivenUpToBond { get; init; }
+
+    public DateTimeOffset? DailyParcelAt { get; init; }
+
+    public DateOnly? DailyParcelTakenOn { get; init; }
 
     public MeterMemory? Meters { get; init; }
 }

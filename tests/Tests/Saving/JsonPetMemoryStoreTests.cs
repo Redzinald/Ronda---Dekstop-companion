@@ -33,7 +33,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
     }
 
     [Fact]
-    public void ReadsAndWritesTheSameFormatAsBefore()
+    public void ReadsAndWritesTheSameFormat()
     {
         const string Saved = """
             {
@@ -52,7 +52,12 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
                 "RollOver"
               ],
               "bones": 7,
-              "nextPresentAt": null,
+              "boneProgress": 0.4,
+              "bonesTakenOn": "2026-12-24",
+              "bonesTakenThatDay": 5,
+              "presentsGivenUpToBond": 10,
+              "dailyParcelAt": null,
+              "dailyParcelTakenOn": "2026-12-24",
               "meters": {
                 "at": "2026-12-24T10:00:00+00:00",
                 "cameOn": "2026-12-23",
@@ -61,7 +66,22 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
                 "mood": 60,
                 "bondWhenLastCaredFor": 12,
                 "lastCaredForOn": "2026-12-24",
-                "bondGainedThatDay": 4,
+                "bondGainedThatDay": 1.8,
+                "caredForThatDayWith": [
+                  "Meal",
+                  "Trick"
+                ],
+                "missedDays": 0,
+                "lastUsedAt": "2026-12-24T09:59:00+00:00",
+                "mealWaitedFor": "00:10:00",
+                "doneLately": [
+                  {
+                    "care": "Trick",
+                    "trick": "RollOver",
+                    "times": 2,
+                    "lastAt": "2026-12-24T09:40:00+00:00"
+                  }
+                ],
                 "lastCare": "Meal",
                 "lastCareAt": "2026-12-24T09:30:00+00:00"
               }
@@ -78,6 +98,20 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
         Assert.Equal([Trick.RollOver], memory.Tricks);
         Assert.Equal(Care.Meal, memory.Meters?.LastCare);
         Assert.Equal(Saved.ReplaceLineEndings(), _folder.Read(PetFile).ReplaceLineEndings());
+    }
+
+    [Fact]
+    public void ReadsASaveFromBeforePresentsCameWithTheBond()
+    {
+        _folder.Write(PetFile, """{ "bones": 7, "nextPresentAt": "2026-12-30T17:00:08+00:00", "meters": { "energy": 81.5, "bondWhenLastCaredFor": 67.5, "bondGainedThatDay": 7.5 } }""");
+
+        PetMemory memory = _folder.OpenPet().Load();
+
+        Assert.Equal(7, memory.Bones);
+        Assert.Equal(67.5, memory.Meters?.BondWhenLastCaredFor);
+        Assert.Empty(memory.Meters!.CaredForThatDayWith);
+        Assert.Empty(memory.Meters.DoneLately);
+        Assert.Equal(0, memory.PresentsGivenUpToBond);
     }
 
     [Theory]

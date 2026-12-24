@@ -6,7 +6,7 @@ namespace Core.Sound;
 
 public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, QuietTimes quiet, IIdleMonitor idle, TimeProvider time, Random random)
 {
-    private static readonly string[] WaitingForYouPrefixes = [ClipNames.BoneClipPrefix, ClipNames.CarryClipPrefix, ClipNames.OfferClipPrefix];
+    private static readonly string[] WaitingForYouPrefixes = [ClipNames.BoneClipPrefix, ClipNames.BowlClipPrefix, ClipNames.CarryClipPrefix, ClipNames.OfferClipPrefix];
 
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];

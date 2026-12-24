@@ -32,7 +32,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 ## How the page is built
 
 - `ClothesCatalog`: the 32 pieces with their part and colours, and the 9 costumes. New ones go at the end. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
-- The cone is on his Head and the visor on his Face: only that gives the prices the user confirmed (visor 3, cone 4).
+- The cone is on his Head and the visor on his Face, so he can wear both.
 - `Wardrobe`: what he owns and wears. When loading, it leaves out saved clothes he doesn't own.
 - `PetMemory` is shared with `Hunger`, `Bones` and `Meters`, so each changes only its own part, through `IPetMemoryStore.Change` (`Core/Pet/PetMemoryStoreExtensions`), which loads it again right before saving. Otherwise a meal would undo his clothes, or the other way round.
 - `ClothesBrowser`: which part or the costumes; it shows a newly bought piece at once. `RowPager`: how far the row has moved. `ClothesRow`: where each tile is, when there are arrows.

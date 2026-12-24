@@ -50,6 +50,7 @@ public partial class App(IServiceProvider services) : Application
             services.GetRequiredService<MenuWindow>().RenderOnceOffScreen();
             services.GetRequiredService<BoneWindow>().RenderOnceOffScreen();
             services.GetRequiredService<ClothesCollectWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<SnackWindow>().RenderOnceOffScreen();
         }
 
         base.OnFrameworkInitializationCompleted();

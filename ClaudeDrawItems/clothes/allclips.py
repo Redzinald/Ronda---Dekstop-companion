@@ -9,7 +9,7 @@ if GEN not in sys.path: sys.path.insert(0, GEN)
 def clip_groups():
     import anim, walk, fall, grab, look, feed
     import bark as BK, happy as HP, packet as PK, jump as JP
-    import ballchase as B, offer as O, ballwait as W, bone, tricks
+    import ballchase as B, offer as O, ballwait as W, bone, tricks, bowl_fetch, snack
     G = {}
     for mod in (anim, walk, fall, grab, look, BK, HP, PK, JP):
         for n in mod.SEQ:
@@ -23,4 +23,6 @@ def clip_groups():
         G[n] = (lambda c=c: [W.render_one(k, f) for k, f in c['seq']])
     G.update(bone.CLIPS)                                          # the bone is drawn in, like the petting hand
     G.update(tricks.CLIPS)
+    G.update(bowl_fetch.CLIPS)                                    # the dog only: the app draws the bowl
+    G.update(snack.CLIPS)                                         # the biscuit and the crumbs are drawn in
     return G

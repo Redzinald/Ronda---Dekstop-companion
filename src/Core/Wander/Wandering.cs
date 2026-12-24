@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.Energy;
 using Core.Ground;
 using Core.Menu;
 using Core.Pet;
@@ -66,7 +67,21 @@ public class Wandering
 
     public event Action? TooTiredToWalk;
 
-    private WanderHabit Habit => _settings.WanderHabits[_meters.IsTired ? _settings.TiredWalksLike : _user.Value.Energy];
+    private WanderHabit Habit => _settings.WanderHabits[Liveliness];
+
+    private EnergyLevel Liveliness
+    {
+        get
+        {
+            if (_meters.IsTired)
+            {
+                return _settings.TiredWalksLike;
+            }
+
+            EnergyLevel picked = _user.Value.Energy;
+            return _meters.Energy > _settings.EnergyHighAbove ? picked : picked.OneCalmer();
+        }
+    }
 
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyList<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
     {

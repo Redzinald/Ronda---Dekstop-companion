@@ -29,7 +29,7 @@ public class Performing
         };
     }
 
-    public event Action? Finished;
+    public event Action<Trick>? Finished;
 
     public event Action? Changed;
 
@@ -63,7 +63,7 @@ public class Performing
         {
             _doing = null;
             _pet.Handle(PetEvent.TrickDone);
-            Finished?.Invoke();
+            Finished?.Invoke(trick);
             Changed?.Invoke();
         }
     }

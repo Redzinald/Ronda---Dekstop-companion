@@ -74,13 +74,13 @@ public partial class StatsViewModel : ObservableObject
 
     public string BondText => _stats.ToBondText();
 
-    public string FoodTip => $"Food {_stats.Food}%";
+    public string FoodTip => _stats.ToFoodTip();
 
-    public string EnergyTip => $"Energy {_stats.Energy}%";
+    public string EnergyTip => _stats.ToEnergyTip(_bar.LevelOf(_stats.Energy), _settings);
 
-    public string MoodTip => $"Mood {_stats.Mood}%";
+    public string MoodTip => _stats.ToMoodTip(_bar.LevelOf(_stats.Mood), _settings);
 
-    public string BondTip => $"Bond {_stats.Bond}%";
+    public string BondTip => _stats.ToBondTip(_settings);
 
     public IReadOnlyList<SceneDraw> Slots =>
     [

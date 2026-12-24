@@ -71,16 +71,16 @@ public class ShopStallCostumesTests
     }
 
     [Fact]
-    public void ACostumeCostsThePiecesHeDoesNotOwn()
+    public void ACostumeCostsAFifthLessThanThePiecesHeDoesNotOwn()
     {
-        Assert.Equal([10, 10, 10, 10, 10, 11, 17, 17, 17], _stall.Costumes.Select(_stall.PriceOf));
+        Assert.Equal([6, 7, 10, 6, 9, 14, 22, 26, 24], _stall.Costumes.Select(_stall.PriceOf));
     }
 
     [Theory]
     [InlineData(new ClothesPiece[0], 0, 10)]
     [InlineData(new[] { ClothesPiece.TuxedoBowTie }, 1, 7)]
-    [InlineData(new[] { ClothesPiece.TuxedoBowTie, ClothesPiece.PartyHat }, 2, 3)]
-    public void ThePriceGoesDownWithEachPieceHeOwns(ClothesPiece[] owned, int count, int price)
+    [InlineData(new[] { ClothesPiece.TuxedoBowTie, ClothesPiece.PartyHat }, 2, 5)]
+    public void ThePriceGoesDownWithEachPieceHeOwnsAndTheLastOneHasNoDiscount(ClothesPiece[] owned, int count, int price)
     {
         _wardrobe.Receive(owned);
         _stall.Pick(NewYear);
@@ -94,7 +94,7 @@ public class ShopStallCostumesTests
     [Fact]
     public void BuysWithExactlyEnoughBones()
     {
-        _bones.Add(10);
+        _bones.Add(6);
         Assert.Equal(Offer.Buy, _stall.Offer);
 
         _stall.BuyOrWear();
@@ -109,14 +109,14 @@ public class ShopStallCostumesTests
     [Fact]
     public void DoesNotSellWithOneBoneTooFew()
     {
-        _bones.Add(9);
+        _bones.Add(5);
         int saves = _store.Saves;
 
         _stall.BuyOrWear();
 
         Assert.Equal(Offer.CantAfford, _stall.Offer);
         Assert.Equal(1, _stall.MissingBones);
-        Assert.Equal(9, _bones.Count);
+        Assert.Equal(5, _bones.Count);
         Assert.Equal(2, _wardrobe.CountOwned(WinterWalk));
         Assert.Equal(saves, _store.Saves);
     }
@@ -143,7 +143,7 @@ public class ShopStallCostumesTests
     [Fact]
     public void PaysOnlyOnceThenPutsTheCostumeOnAndTakesItOff()
     {
-        _bones.Add(20);
+        _bones.Add(16);
 
         _stall.BuyOrWear();
         Assert.Equal(10, _bones.Count);
@@ -199,14 +199,14 @@ public class ShopStallCostumesTests
     [Fact]
     public void APieceFromAnotherShelfLowersThePriceOfEveryCostumeWithIt()
     {
-        _bones.Add(7);
+        _bones.Add(5);
         _stall.Show(ClothesPart.Body);
         _stall.Pick(ClothesPiece.Harness);
         _stall.BuyOrWear();
 
         _stall.ShowCostumes();
 
-        Assert.Equal([10, 10, 10, 3, 10, 11, 17, 17, 17], _stall.Costumes.Select(_stall.PriceOf));
+        Assert.Equal([6, 7, 10, 2, 9, 14, 22, 26, 24], _stall.Costumes.Select(_stall.PriceOf));
     }
 
     private static Costume Named(CostumeName name)

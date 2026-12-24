@@ -3,6 +3,7 @@ using Core.Hiding;
 using Core.Interfaces;
 using Core.Pet;
 using Core.Settings;
+using Core.Tricks;
 
 namespace Core.Stats;
 
@@ -30,7 +31,7 @@ public class Meters
         _time = time;
         _settings = settings;
         _memory = store.Load().Meters ?? FirstRun();
-        PassTime(settings.EnergyPerMinuteAsleep);
+        PassTimeAway();
     }
 
     public event Action? Changed;
@@ -42,12 +43,18 @@ public class Meters
     public bool IsCrashed => _memory.IsCrashed;
 
     public DateTimeOffset? AsleepUntil => IsCrashed && _pet.State is PetState.Resting or PetState.Sleeping
-        ? _memory.At + TimeSpan.FromMinutes((Full - Energy) / _settings.EnergyPerMinuteAsleep)
+        ? _memory.At + TimeSpan.FromMinutes((_settings.CrashSleepsUntil - Energy) / _settings.EnergyPerMinuteAsleep)
         : null;
 
     public double Mood => _memory.Mood;
 
     public bool IsSad => Mood < _settings.MoodLowBelow;
+
+    public bool IsHappy => Mood > _settings.MoodHighAbove;
+
+    public bool IsHungry => _hunger.IsHungry;
+
+    public bool WantsToPlay => !IsTired && !IsHungry;
 
     public double Bond => Limit(_memory.BondWhenLastCaredFor - BondLost());
 
@@ -57,11 +64,14 @@ public class Meters
 
     public DateTimeOffset? LastCareAt => _memory.LastCareAt;
 
-    private DateOnly Today => DateOnly.FromDateTime(_time.GetLocalNow().DateTime);
+    private DateOnly Today => DayOf(_time.GetUtcNow());
+
+    private bool IsPcInUse => _idle.IdleFor < _settings.PcInUseWithin;
 
     public void Step()
     {
         CatchUp();
+        NoticeYou();
         if (_savedAt is not { } savedAt || (_time.GetUtcNow() - savedAt).Duration() >= _settings.MetersSaveEvery)
         {
             Save();
@@ -70,23 +80,55 @@ public class Meters
         Changed?.Invoke();
     }
 
-    public void Enjoy(Care care)
+    public void Enjoy(Care care, Trick? trick = null)
     {
         CatchUp();
+        DateTimeOffset now = _time.GetUtcNow();
         DateOnly today = Today;
-        double gainedToday = _memory.LastCaredForOn == today ? _memory.BondGainedThatDay : 0;
-        double gain = Math.Clamp(_settings.BondMostPerDay - gainedToday, 0, _settings.BondPerCare);
-        SetEnergy(_memory.Energy + _settings.EnergyFromCare.GetValueOrDefault(care));
+        bool isFirstToday = _memory.LastCaredForOn != today;
+        double gainedToday = isFirstToday ? 0 : _memory.BondGainedThatDay;
+        IReadOnlyList<Care> caredForWith = isFirstToday ? [] : _memory.CaredForThatDayWith;
+        double gain = caredForWith.Contains(care) ? 0 : Math.Clamp(_settings.BondMostPerDay - gainedToday, 0, BondFromCare());
+        int timesBefore = TimesLately(care, trick);
+        SetEnergy(_memory.Energy + (trick is { } done ? _settings.EnergyFromTrick.GetValueOrDefault(done) : _settings.EnergyFromCare.GetValueOrDefault(care)));
         _hunger.UseFood(_settings.FoodUsedByCare.GetValueOrDefault(care));
         _memory = _memory with
         {
-            Mood = Limit(_memory.Mood + _settings.MoodFromCare.GetValueOrDefault(care)),
+            Mood = Limit(_memory.Mood + (MoodFrom(care) * KeptOnRepeat(care, timesBefore))),
             BondWhenLastCaredFor = Limit(Bond + gain),
             LastCaredForOn = today,
             BondGainedThatDay = gainedToday + gain,
+            CaredForThatDayWith = [.. caredForWith.Union([care])],
+            MissedDays = 0,
+            MealWaitedFor = care == Care.Meal ? TimeSpan.Zero : _memory.MealWaitedFor,
+            DoneLately = DoneLatelyWith(care, trick),
             LastCare = care,
-            LastCareAt = _time.GetUtcNow(),
+            LastCareAt = now,
         };
+        SaveAndTell();
+    }
+
+    public void EnjoySnack(Trick? forTrick = null)
+    {
+        CatchUp();
+        _hunger.AddFood(_settings.FoodFromSnack);
+        if (forTrick is not null)
+        {
+            CheerUp(_settings.MoodFromTreat * KeptOnRepeat(Care.Trick, TimesLately(Care.Trick, forTrick) - 1));
+        }
+        else
+        {
+            CheerUp(_settings.MoodFromSnack * KeptOnRepeat(Care.Snack, TimesLately(Care.Snack)));
+            _memory = _memory with { DoneLately = DoneLatelyWith(Care.Snack) };
+        }
+
+        SaveAndTell();
+    }
+
+    public void EnjoyGoodSleep()
+    {
+        CatchUp();
+        CheerUp(_settings.MoodFromGoodSleep);
         SaveAndTell();
     }
 
@@ -104,7 +146,7 @@ public class Meters
         _memory = _memory with { Mood = mood };
         if (bond is { } newBond)
         {
-            _memory = _memory with { BondWhenLastCaredFor = newBond, LastCaredForOn = Today, BondGainedThatDay = 0 };
+            _memory = _memory with { BondWhenLastCaredFor = newBond, LastCaredForOn = Today, BondGainedThatDay = 0, CaredForThatDayWith = [], MissedDays = 0 };
         }
 
         SaveAndTell();
@@ -137,15 +179,94 @@ public class Meters
 
     private void CatchUp()
     {
-        bool wasAway = _time.GetUtcNow() - _memory.At > _settings.MetersAwayAfter;
-        PassTime(wasAway ? _settings.EnergyPerMinuteAsleep : EnergyPerMinuteNow());
+        TimeSpan passed = _time.GetUtcNow() - _memory.At;
+        if (passed > _settings.MetersAwayAfter)
+        {
+            PassTimeAway();
+            return;
+        }
+
+        if (passed > TimeSpan.Zero && _hunger.IsMealDue && IsPcInUse)
+        {
+            _memory = _memory with { MealWaitedFor = _memory.MealWaitedFor + passed };
+        }
+
+        PassTime(EnergyPerMinuteNow(), moodDrops: _pet.State != PetState.Sleeping);
+    }
+
+    private void PassTimeAway()
+    {
+        PassTime(_settings.EnergyPerMinuteAsleep, moodDrops: true);
+    }
+
+    private void NoticeYou()
+    {
+        DateTimeOffset usedAt = _time.GetUtcNow() - _idle.IdleFor;
+        if (_memory.LastUsedAt is { } before)
+        {
+            if (usedAt <= before)
+            {
+                return;
+            }
+
+            if (usedAt - before >= _settings.MissesYouAfter)
+            {
+                CheerUp(_settings.MoodFromSeeingYouAgain);
+            }
+
+            DateOnly dayBefore = DayOf(before);
+            if (dayBefore < DayOf(usedAt) && dayBefore > _memory.LastCaredForOn)
+            {
+                _memory = _memory with { MissedDays = _memory.MissedDays + 1 };
+            }
+        }
+
+        _memory = _memory with { LastUsedAt = usedAt };
+    }
+
+    private void CheerUp(double mood)
+    {
+        _memory = _memory with { Mood = Limit(_memory.Mood + mood) };
+    }
+
+    private double MoodFrom(Care care)
+    {
+        return care == Care.Meal && _memory.MealWaitedFor > _settings.MealIsLateAfter
+            ? _settings.MoodFromLateMeal
+            : _settings.MoodFromCare.GetValueOrDefault(care);
+    }
+
+    private double KeptOnRepeat(Care care, int timesBefore)
+    {
+        return Math.Pow(_settings.MoodKeptOnRepeat.GetValueOrDefault(care, 1), Math.Max(0, timesBefore));
+    }
+
+    private int TimesLately(Care care, Trick? trick = null)
+    {
+        return DoneWithinRepeats().FirstOrDefault(done => done.Care == care && done.Trick == trick)?.Times ?? 0;
+    }
+
+    private IReadOnlyList<DoneLately> DoneLatelyWith(Care care, Trick? trick = null)
+    {
+        DoneLately once = new(care, trick, TimesLately(care, trick) + 1, _time.GetUtcNow());
+        return [.. DoneWithinRepeats().Where(done => done.Care != care || done.Trick != trick), once];
+    }
+
+    private IEnumerable<DoneLately> DoneWithinRepeats()
+    {
+        return _memory.DoneLately.Where(done => _time.GetUtcNow() - done.LastAt < _settings.RepeatsWithin);
+    }
+
+    private double BondFromCare()
+    {
+        return _settings.BondPerCare * (IsHappy ? _settings.BondGrowsFasterWhenHappy : 1);
     }
 
     private double EnergyPerMinuteNow()
     {
         if (_hiding.IsHidden)
         {
-            return 0;
+            return _settings.EnergyPerMinuteHidden;
         }
 
         if (_pet.State == PetState.Sleeping)
@@ -153,12 +274,12 @@ public class Meters
             return _settings.EnergyPerMinuteAsleep;
         }
 
-        double whileUsed = _idle.IdleFor < _settings.PcInUseWithin ? _settings.EnergyPerMinuteWhilePcInUse : 0;
+        double whileUsed = IsPcInUse ? _settings.EnergyPerMinuteWhilePcInUse : 0;
         double whileWalking = _pet.State == PetState.Walk ? _settings.EnergyPerMinuteWalking : 0;
         return whileUsed + whileWalking;
     }
 
-    private void PassTime(double energyPerMinute)
+    private void PassTime(double energyPerMinute, bool moodDrops)
     {
         DateTimeOffset now = _time.GetUtcNow();
         if (now > _memory.At)
@@ -167,7 +288,10 @@ public class Meters
             TimeSpan felt = passed + (_hunger.HungryBetween(_memory.At, now) * (_settings.DropsFasterWhenHungry - 1));
             double energy = energyPerMinute * (energyPerMinute < 0 ? felt : passed).TotalMinutes;
             SetEnergy(_memory.Energy + energy);
-            _memory = _memory with { Mood = Limit(_memory.Mood - (Full * (felt / _settings.MoodEmptyAfter))) };
+            if (moodDrops)
+            {
+                CheerUp(-Full * (felt / _settings.MoodEmptyAfter));
+            }
         }
 
         _memory = _memory with { At = now };
@@ -176,13 +300,17 @@ public class Meters
     private void SetEnergy(double energy)
     {
         double limited = Limit(energy);
-        _memory = _memory with { Energy = limited, IsCrashed = limited <= 0 || (_memory.IsCrashed && limited < Full) };
+        _memory = _memory with { Energy = limited, IsCrashed = limited <= 0 || (_memory.IsCrashed && limited < _settings.CrashSleepsUntil) };
     }
 
     private double BondLost()
     {
-        int daysMissed = Today.DayNumber - _memory.LastCaredForOn.DayNumber - 1;
-        return _settings.BondLostPerMissedDay * Math.Max(0, daysMissed - _settings.BondFreeMissedDays);
+        return _settings.BondLostPerMissedDay * Math.Max(0, _memory.MissedDays - _settings.BondFreeMissedDays);
+    }
+
+    private DateOnly DayOf(DateTimeOffset at)
+    {
+        return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, _time.LocalTimeZone).DateTime);
     }
 
     private static double Limit(double value)

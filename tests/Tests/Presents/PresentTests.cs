@@ -59,7 +59,7 @@ public class PresentTests
     }
 
     [Fact]
-    public void GivesOnlyPiecesYouDoNotOwnUntilYouHaveThemAllAndThen5Bones()
+    public void GivesOnlyPiecesYouDoNotOwnUntilYouHaveThemAllAndThen15Bones()
     {
         BoneScene scene = new();
         int missing = AllPieces.Count(piece => !scene.Wardrobe.Owns(piece));
@@ -74,9 +74,28 @@ public class PresentTests
 
         TakeAPresent(scene);
 
-        Assert.Equal(5, scene.Bones.Count);
+        Assert.Equal(15, scene.Bones.Count);
         Assert.NotNull(scene.Show.Now);
         Assert.False(scene.Menu.IsOpen);
+    }
+
+    [Fact]
+    public void TheDailyParcelHoldsTwoOrThreeBones()
+    {
+        BoneScene scene = new();
+        scene.Run(TimeSpan.FromMinutes(1));
+        scene.Time.Advance(TimeSpan.FromDays(1));
+        scene.Hunger.Ate();
+        scene.Meters.SetForDebugging(energy: 100, mood: 100);
+        scene.Time.Advance(TimeSpan.FromHours(5.9));
+        scene.Meters.SetForDebugging(energy: 100, mood: 100);
+
+        scene.RunUntil(PetState.WithBone);
+        scene.RunUntil(ClipNames.BallHoldLoop);
+        scene.ClickOnTheBone();
+
+        Assert.InRange(scene.Bones.Count, 2, 3);
+        Assert.Null(scene.ClothesShow.Step());
     }
 
     [Fact]
@@ -131,13 +150,12 @@ public class PresentTests
     }
 
     [Theory]
-    [InlineData(60, ClipNames.CarryLoop)]
-    [InlineData(49, ClipNames.BoneTrotLoop)]
-    public void ABoneTripBringsTheDuePresentOnlyFromBond50(double bond, string clip)
+    [InlineData(10, ClipNames.CarryLoop)]
+    [InlineData(9, ClipNames.BoneTrotLoop)]
+    public void ABoneTripBringsTheFirstPresentFromBond10(double bond, string clip)
     {
         BoneScene scene = new();
         scene.Meters.SetForDebugging(energy: 100, mood: 100, bond);
-        scene.Presents.MakeDue();
 
         scene.RunUntil(PetState.WithBone);
 

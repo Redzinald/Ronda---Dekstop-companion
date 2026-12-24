@@ -45,21 +45,28 @@
                     <TextBlock Text="{Binding FeedText}" />
                 </Panel>
             </Button>
-            <Button Classes="tile" Command="{Binding PlayBallCommand}" ToolTip.Tip="{Binding PlayTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.Name="Play ball" Canvas.Left="220" Canvas.Top="346">
+            <Button Classes="tile" Command="{Binding SnacksCommand}" AutomationProperties.Name="Snacks" Canvas.Left="220" Canvas.Top="346">
+                <Panel>
+                    <Image Source="/Assets/Menu/icon_snacks.png" IsVisible="{Binding IsUp}" />
+                    <Image Source="{Binding Icons.GreySnacks}" IsVisible="{Binding !IsUp}" />
+                    <TextBlock Text="Snacks" />
+                </Panel>
+            </Button>
+            <Button Classes="tile" Command="{Binding PlayBallCommand}" ToolTip.Tip="{Binding PlayTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.Name="Play ball" Canvas.Left="20" Canvas.Top="486" Width="121">
                 <Panel>
                     <Image Source="/Assets/Menu/icon_play.png" IsVisible="{Binding CanPlay}" />
                     <Image Source="{Binding Icons.GreyPlay}" IsVisible="{Binding !CanPlay}" />
                     <TextBlock Text="Play ball" />
                 </Panel>
             </Button>
-            <Button Classes="tile" Command="{Binding PetCommand}" AutomationProperties.Name="Pet" Canvas.Left="20" Canvas.Top="486">
+            <Button Classes="tile" Command="{Binding PetCommand}" AutomationProperties.Name="Pet" Canvas.Left="153" Canvas.Top="486" Width="122">
                 <Panel>
                     <Image Source="/Assets/Menu/icon_pet.png" IsVisible="{Binding IsUp}" />
                     <Image Source="{Binding Icons.GreyPet}" IsVisible="{Binding !IsUp}" />
                     <TextBlock Text="Pet" />
                 </Panel>
             </Button>
-            <Button Classes="tile" Command="{Binding RestCommand}" AutomationProperties.Name="Rest" Canvas.Left="220" Canvas.Top="486">
+            <Button Classes="tile" Command="{Binding RestCommand}" AutomationProperties.Name="Rest" Canvas.Left="287" Canvas.Top="486" Width="121">
                 <Panel>
                     <Image Source="/Assets/Menu/icon_rest.png" IsVisible="{Binding IsUp}" />
                     <Image Source="{Binding Icons.GreyRest}" IsVisible="{Binding !IsUp}" />

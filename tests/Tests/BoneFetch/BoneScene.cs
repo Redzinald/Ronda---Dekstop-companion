@@ -2,6 +2,7 @@ using Core.Animation;
 using Core.Attention;
 using Core.BoneCollect;
 using Core.BoneFetch;
+using Core.BowlFetch;
 using Core.Clothes;
 using Core.ClothesCollect;
 using Core.DragAndDrop;
@@ -16,6 +17,7 @@ using Core.Presents;
 using Core.Rest;
 using Core.Settings;
 using Core.Shop;
+using Core.Snacks;
 using Core.Stats;
 using Core.Tricks;
 
@@ -43,7 +45,7 @@ public class BoneScene
     private readonly SpaceWithoutTaskbar _home;
     private readonly IReadOnlyList<SpaceWithoutTaskbar> _workAreas;
 
-    public BoneScene(int dogX = 500, SpaceWithoutTaskbar? home = null, IReadOnlyList<SpaceWithoutTaskbar>? others = null, int seed = 1, bool walksAround = false)
+    public BoneScene(int dogX = 500, SpaceWithoutTaskbar? home = null, IReadOnlyList<SpaceWithoutTaskbar>? others = null, int seed = 1, bool walksAround = false, bool isHungry = false)
     {
         _home = home ?? Main;
         _workAreas = [_home, .. others ?? []];
@@ -51,31 +53,49 @@ public class BoneScene
         Position = new Coordinates(dogX, FetchScene.StandingTop);
         Hiding = new FullscreenHiding(new FullscreenFinder(Foreground, Settings, Time), Pet, Menu);
         Idle = new FakeIdleMonitor(Time);
+        Store = new FakePetMemoryStore(new PetMemory { DailyParcelTakenOn = DateOnly.FromDateTime(Time.GetLocalNow().DateTime) });
+        Meters.SetForDebugging(energy: 100, mood: 100);
         Bones = new Bones(Store);
         Wardrobe = new Wardrobe(Store, Settings);
         ClothesShow = new ClothesShow(new FakeSystemAnimations(), Time, Settings);
         Presents = new PresentSchedule(Meters, Store, Time, Settings, new Random(seed));
         Show = new BoneShow(new FakeSystemAnimations(), Time, Settings);
-        Feeding = new Core.Feeding.Feeding(Pet, Player, FetchScene.Clips, Turning, new Hunger(new FakePetMemoryStore(), Time, Settings), Settings);
+        Feeding = new Core.Feeding.Feeding(Pet, Player, FetchScene.Clips, Turning, isHungry ? Hunger : new Hunger(new FakePetMemoryStore(), Time, Settings), Settings);
+        if (isHungry)
+        {
+            Hunger.SetLastMeal(Time.GetUtcNow() - Settings.MealEvery);
+        }
+
         Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Idle, _scene.Meters, Time, Settings, new Random(1));
+        Clock = new BoneClock(Store, Meters, Time, Settings);
         BoneCollecting collecting = new(Bones, Show, Settings);
         PresentOpening opening = new(Presents, Wardrobe, ClothesShow, collecting, Settings, new Random(seed));
-        Trip = new BoneTrip(Pet, Player, FetchScene.Clips, Turning, _scene.BoneSpot, GrabAndDrop, Menu, Hiding, _scene.Fetch, collecting, Presents, opening, _scene.Meters, Time, Settings, new Random(seed));
+        Trip = new BoneTrip(Pet, Player, FetchScene.Clips, Turning, _scene.BoneSpot, GrabAndDrop, Menu, Hiding, _scene.Fetch, collecting, Clock, Presents, opening, _scene.Meters, Time, Settings, new Random(seed));
         Tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
         KnownTricks known = new(Store);
         Performing = new Performing(Pet, Player, FetchScene.Clips, known);
         Teaching = new Teaching(known, Performing, Bones, Time, Settings);
-        CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround }));
-        ComingToYou coming = new(Pet, Player, new WalkToSpot(FetchScene.Clips, Turning), _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, user, Settings);
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, Teaching, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, Tiredness, coming, Hiding);
+        Biscuit = new Biscuit(Cursor, Time, Settings);
+        Snacking = new Snacking(Pet, Player, FetchScene.Clips, Turning, new SnackAim(FetchScene.Clips), Biscuit, Performing, Hiding, Time, Settings);
+        User = new CurrentUserSettings(new FakeSettingsStore(new UserSettings { WalksAround = walksAround }));
+        WalkToSpot walks = new(FetchScene.Clips, Turning);
+        BowlTrip bowlTrip = new(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
+        ComingToYou coming = new(Pet, Player, walks, _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, User, Settings);
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, bowlTrip, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
 
+    public CurrentUserSettings User { get; }
+
     public Performing Performing { get; }
 
     public Teaching Teaching { get; }
+
+    public Biscuit Biscuit { get; }
+
+    public Snacking Snacking { get; }
 
     public FakeForegroundApp Foreground { get; } = new();
 
@@ -83,7 +103,7 @@ public class BoneScene
 
     public FakeIdleMonitor Idle { get; }
 
-    public FakePetMemoryStore Store { get; } = new();
+    public FakePetMemoryStore Store { get; }
 
     public Bones Bones { get; }
 
@@ -92,6 +112,10 @@ public class BoneScene
     public ClothesShow ClothesShow { get; }
 
     public PresentSchedule Presents { get; }
+
+    public BoneClock Clock { get; }
+
+    public Hunger Hunger => _scene.Hunger;
 
     public BoneSpot Spot => _scene.BoneSpot;
 

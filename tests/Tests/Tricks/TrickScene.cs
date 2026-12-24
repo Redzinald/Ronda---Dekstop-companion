@@ -23,8 +23,8 @@ public class TrickScene
         Bones = new Bones(Store);
         Performing = new Performing(Pet, Player, FetchScene.Clips, Known);
         Teaching = new Teaching(Known, Performing, Bones, _scene.Time, Settings);
-        Board = new TrickBoard(Known, Performing, Teaching, Bones, new MenuTiles(Meters, new Hunger(Store, _scene.Time, Settings)));
-        Performing.Finished += () => Finished++;
+        Board = new TrickBoard(Known, Performing, Teaching, Bones, new MenuTiles(Meters, new Hunger(Store, _scene.Time, Settings)), Menu);
+        Performing.Finished += _ => Finished++;
         Player.FrameStarted += (clip, frame) => Frames.Add((clip, frame, Pet.State));
     }
 

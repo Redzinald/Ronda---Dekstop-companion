@@ -32,8 +32,13 @@ public class PetStateMachine
             (PetState.Idle, PetEvent.BoneTripStarted) => PetState.FetchingBone,
             (PetState.Idle or PetState.FetchingBone, PetEvent.BoneFound) => PetState.WithBone,
             (PetState.WithBone, PetEvent.BoneDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.BowlTripStarted) => PetState.FetchingBowl,
+            (PetState.Idle or PetState.FetchingBowl, PetEvent.BowlFound) => PetState.WithBowl,
+            (PetState.WithBowl, PetEvent.BowlDone) => PetState.Idle,
             (PetState.Idle, PetEvent.TrickStarted) => PetState.DoingTrick,
             (PetState.DoingTrick, PetEvent.TrickDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.SnackStarted) => PetState.Snacking,
+            (PetState.Snacking, PetEvent.SnackDone) => PetState.Idle,
             _ => State,
         };
 

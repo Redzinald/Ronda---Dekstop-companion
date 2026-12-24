@@ -13,7 +13,9 @@ public class PresentSchedule
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
     private readonly Random _random;
-    private DateTimeOffset? _next;
+    private int _givenUpToBond;
+    private DateTimeOffset? _dailyAt;
+    private DateOnly? _dailyTakenOn;
 
     public PresentSchedule(Meters meters, IPetMemoryStore store, TimeProvider time, RondaSettings settings, Random random)
     {
@@ -22,36 +24,63 @@ public class PresentSchedule
         _time = time;
         _settings = settings;
         _random = random;
-        _next = store.Load().NextPresentAt;
-        meters.Changed += PlanTheFirst;
-        PlanTheFirst();
+
+        PetMemory memory = store.Load();
+        _givenUpToBond = memory.PresentsGivenUpToBond;
+        _dailyAt = memory.DailyParcelAt;
+        _dailyTakenOn = memory.DailyParcelTakenOn;
+        meters.Changed += PlanTheDailyOne;
+        PlanTheDailyOne();
     }
 
-    public bool IsDue => IsCloseEnough && _time.GetUtcNow() >= _next;
+    public bool IsDue => ReachedBond is not null || IsDailyDue;
 
-    private bool IsCloseEnough => _meters.Bond >= _settings.PresentFromBond;
+    private int? ReachedBond => _settings.PresentsAtBond
+        .Where(bond => bond > _givenUpToBond && bond <= _meters.Bond)
+        .Select(bond => (int?)bond)
+        .Min();
 
-    public void PlanNext()
+    private bool IsDailyDue => _dailyAt is { } at && _time.GetUtcNow() >= at;
+
+    private DateOnly Today => DateOnly.FromDateTime(_time.GetLocalNow().DateTime);
+
+    public PresentKind Take()
     {
-        PlanAt(_time.GetUtcNow() + _random.Between(_settings.PresentEveryMin, _settings.PresentEveryMax));
-    }
-
-    public void MakeDue()
-    {
-        PlanAt(_time.GetUtcNow());
-    }
-
-    private void PlanTheFirst()
-    {
-        if (_next is null && IsCloseEnough)
+        if (ReachedBond is { } bond)
         {
-            PlanNext();
+            _givenUpToBond = bond;
+            Save();
+            return PresentKind.Clothes;
+        }
+
+        if (!IsDailyDue)
+        {
+            return PresentKind.Clothes;
+        }
+
+        _dailyAt = null;
+        _dailyTakenOn = Today;
+        Save();
+        return PresentKind.Bones;
+    }
+
+    public void ForgetGiven()
+    {
+        _givenUpToBond = 0;
+        Save();
+    }
+
+    private void PlanTheDailyOne()
+    {
+        if (_dailyAt is null && _dailyTakenOn != Today)
+        {
+            _dailyAt = _time.GetUtcNow() + _random.Between(TimeSpan.Zero, _settings.DailyParcelWithin);
+            Save();
         }
     }
 
-    private void PlanAt(DateTimeOffset next)
+    private void Save()
     {
-        _next = next;
-        _ = _store.Change(memory => memory with { NextPresentAt = next });
+        _ = _store.Change(memory => memory with { PresentsGivenUpToBond = _givenUpToBond, DailyParcelAt = _dailyAt, DailyParcelTakenOn = _dailyTakenOn });
     }
 }

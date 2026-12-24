@@ -13,24 +13,13 @@ public class BoneTripTests
     private static readonly string[] LyingClips = [ClipNames.BoneLieDown, ClipNames.BoneChewLoop, ClipNames.BonePlayLoop];
 
     [Fact]
-    public void SetsOffFiveMinutesAfterLaunch()
-    {
-        Assert.InRange(new BoneScene().RunUntil(PetState.FetchingBone).TotalMinutes, 5, 5.05);
-    }
-
-    [Fact]
-    public void Waits30SecondsLongerAfterEachBoneTakenUpTo30Minutes()
+    public void TheFirstThreeBonesOfTheDayTakeHalfTheWait()
     {
         BoneScene scene = new();
-        scene.RunUntil(PetState.FetchingBone);
-        for (int taken = 1; taken <= 53; taken++)
+        foreach (int minutes in (int[])[5, 5, 5, 10, 10])
         {
-            scene.RunUntil(PetState.WithBone);
-            scene.RunUntil(ClipNames.BoneHoldLoop);
-            scene.ClickOnTheBone();
-
-            double expected = Math.Min(5 + (0.5 * taken), 30);
-            Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, expected, expected + 0.05);
+            Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, minutes, minutes + 0.05);
+            TakeTheBone(scene);
         }
     }
 
@@ -42,7 +31,7 @@ public class BoneTripTests
 
         scene.ClickOnTheBone();
 
-        Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, 5.5, 5.55);
+        Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, 5, 5.05);
     }
 
     [Fact]
@@ -403,7 +392,14 @@ public class BoneTripTests
 
         scene.ClickOnTheBone();
 
-        Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, 5.5, 5.55);
+        Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, 5, 5.05);
+    }
+
+    private static void TakeTheBone(BoneScene scene)
+    {
+        scene.RunUntil(PetState.WithBone);
+        scene.RunUntil(ClipNames.BoneHoldLoop);
+        scene.ClickOnTheBone();
     }
 
     private static BoneScene WithTheBone()
@@ -435,7 +431,7 @@ public class BoneTripTests
     {
         BoneScene scene = new();
         scene.Meters.SetForDebugging(energy: 19, mood: 100);
-        scene.Run(scene.Settings.BoneEveryMin + TimeSpan.FromMinutes(1));
+        scene.Run(TimeSpan.FromMinutes(45));
         Assert.DoesNotContain(ClipNames.BoneIdea, scene.Started);
 
         scene.Meters.SetForDebugging(energy: 20, mood: 100);
@@ -467,14 +463,27 @@ public class BoneTripTests
     }
 
     [Fact]
-    public void StaysHomeWhileHisMoodIsLow()
+    public void StaysHomeWhileHisMoodIsLowAndTheWaitStandsStill()
     {
         BoneScene scene = new();
         scene.Meters.SetForDebugging(energy: 100, mood: 19);
-        scene.Run(scene.Settings.BoneEveryMin + TimeSpan.FromMinutes(1));
+        scene.Run(TimeSpan.FromMinutes(45));
         Assert.DoesNotContain(ClipNames.BoneIdea, scene.Started);
 
-        scene.Meters.SetForDebugging(energy: 100, mood: 20);
+        scene.Meters.SetForDebugging(energy: 100, mood: 100);
+
+        Assert.InRange(scene.RunUntil(ClipNames.BoneIdea).TotalMinutes, 5, 5.05);
+    }
+
+    [Fact]
+    public void StaysHomeWhileHeIsHungry()
+    {
+        BoneScene scene = new();
+        scene.Hunger.SetLastMeal(scene.Time.GetUtcNow() - TimeSpan.FromHours(7));
+        scene.Run(TimeSpan.FromMinutes(45));
+        Assert.DoesNotContain(ClipNames.BoneIdea, scene.Started);
+
+        scene.Hunger.Ate();
         scene.Run(TimeSpan.FromSeconds(5));
 
         Assert.Contains(ClipNames.BoneIdea, scene.Started);
@@ -492,24 +501,5 @@ public class BoneTripTests
         TimeSpan waited = scene.RunUntil(ClipNames.BoneIdea);
 
         Assert.InRange(waited, TimeSpan.FromSeconds(seconds), TimeSpan.FromSeconds(seconds + 3));
-    }
-
-    [Fact]
-    public void ABondShortensTheLongestWaitToo()
-    {
-        BoneScene scene = new();
-        scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: 100);
-        for (int taken = 0; taken < 60; taken++)
-        {
-            scene.Trip.SendNow();
-            scene.RunUntil(PetState.WithBone);
-            scene.RunUntil(ClipNames.BoneHoldLoop);
-            scene.ClickOnTheBone();
-            scene.RunUntil(PetState.Idle);
-        }
-
-        TimeSpan waited = scene.RunUntil(ClipNames.BoneIdea);
-
-        Assert.InRange(waited, TimeSpan.FromMinutes(15) - TimeSpan.FromSeconds(10), TimeSpan.FromMinutes(15) + TimeSpan.FromSeconds(3));
     }
 }

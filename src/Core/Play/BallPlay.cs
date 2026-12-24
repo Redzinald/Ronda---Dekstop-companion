@@ -18,7 +18,7 @@ public class BallPlay(Ball ball, Turning turning, PetStateMachine pet, ClipPlaye
 
     public void Step(Coordinates dog, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
-        _requested &= !meters.IsTired;
+        _requested &= meters.WantsToPlay;
         if (!_requested || pet.State != PetState.Idle || !player.IsIdling)
         {
             return;

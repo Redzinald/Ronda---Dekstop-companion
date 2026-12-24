@@ -7,4 +7,5 @@ public enum WindowLayer
     Menu,
     Bone,
     Clothes,
+    Snack,
 }

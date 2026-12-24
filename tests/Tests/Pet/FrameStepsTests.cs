@@ -11,15 +11,17 @@ public class FrameStepsTests
 {
     private static readonly TimeSpan WalkIsDue = TimeSpan.FromMinutes(4);
     private static readonly TimeSpan BoneIsDueToo = TimeSpan.FromMinutes(6);
+    private static readonly TimeSpan HalfAMinute = TimeSpan.FromSeconds(30);
 
     [Theory]
     [InlineData(0, PetState.Feeding)]
     [InlineData(1, PetState.BeingPetted)]
     [InlineData(2, PetState.DoingTrick)]
-    [InlineData(3, PetState.Resting)]
-    [InlineData(4, PetState.Fetching)]
-    [InlineData(5, PetState.WaitingForThrow)]
-    [InlineData(6, PetState.FetchingBone)]
+    [InlineData(3, PetState.Snacking)]
+    [InlineData(4, PetState.Resting)]
+    [InlineData(5, PetState.Fetching)]
+    [InlineData(6, PetState.WaitingForThrow)]
+    [InlineData(7, PetState.FetchingBone)]
     public void DoesWhatComesFirstWhenEverythingIsDueAtOnce(int skipped, PetState expected)
     {
         BoneScene scene = new(walksAround: true);
@@ -28,6 +30,7 @@ public class FrameStepsTests
             scene.Feeding.Serve,
             scene.Stroking.Request,
             () => TeachHimToSpin(scene),
+            scene.Snacking.Request,
             scene.Resting.Request,
             scene.BallPlay.Request,
             () => HoldTheBall(scene),
@@ -37,7 +40,12 @@ public class FrameStepsTests
             ask();
         }
 
-        scene.Time.Advance(BoneIsDueToo);
+        for (TimeSpan waited = TimeSpan.Zero; waited < BoneIsDueToo; waited += HalfAMinute)
+        {
+            scene.Time.Advance(HalfAMinute);
+            scene.Clock.Step();
+        }
+
         scene.Idle.Input();
         scene.NextFrame();
 

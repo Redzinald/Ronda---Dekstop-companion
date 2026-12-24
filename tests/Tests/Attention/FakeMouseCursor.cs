@@ -7,8 +7,10 @@ public class FakeMouseCursor(int x) : IMouseCursor
 {
     public int X { get; set; } = x;
 
+    public int Y { get; set; } = 300;
+
     public Coordinates? GetPosition()
     {
-        return new Coordinates(X, 300);
+        return new Coordinates(X, Y);
     }
 }

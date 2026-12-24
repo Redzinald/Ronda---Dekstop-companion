@@ -19,7 +19,6 @@ public class Resting
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
     private readonly Random _random;
-    private bool _asked;
     private RestKind _kind;
     private bool _gettingUp;
     private long _lyingSince;
@@ -45,10 +44,12 @@ public class Resting
         {
             if (state == PetState.Dragged)
             {
-                _asked = false;
+                IsAsked = false;
             }
         };
     }
+
+    public bool IsAsked { get; private set; }
 
     private bool IsLying => _pet.State is PetState.Resting or PetState.Sleeping;
 
@@ -65,14 +66,14 @@ public class Resting
             return;
         }
 
-        _asked = true;
+        IsAsked = true;
     }
 
     public void Step()
     {
         if (_pet.State == PetState.Idle)
         {
-            if (_asked)
+            if (IsAsked)
             {
                 LieDown(RestKind.Nap);
             }
@@ -97,6 +98,11 @@ public class Resting
             }
             else if (HasRestedEnough())
             {
+                if (_kind == RestKind.Nap)
+                {
+                    _meters.EnjoyGoodSleep();
+                }
+
                 GetUpUnlessUserIsAway();
             }
         }
@@ -125,14 +131,14 @@ public class Resting
         {
             RestKind.Crash => !_meters.IsCrashed,
             RestKind.Break => _breakSince is { } since && _time.GetElapsedTime(since) >= _breakFor,
-            _ => _pet.State == PetState.Sleeping && _time.GetElapsedTime(_asleepSince) >= _settings.NapFor,
+            _ => _pet.State == PetState.Sleeping && _meters.Energy >= Meters.Full && _time.GetElapsedTime(_asleepSince) >= _settings.NapAtLeast,
         };
     }
 
     private void LieDown(RestKind kind)
     {
         _kind = kind;
-        _asked = false;
+        IsAsked = false;
         _gettingUp = false;
         _breakSince = null;
         if (kind == RestKind.Crash)

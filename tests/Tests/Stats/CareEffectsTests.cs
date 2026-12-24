@@ -10,9 +10,11 @@ using Core.Petting;
 using Core.Presents;
 using Core.Settings;
 using Core.Shop;
+using Core.Snacks;
 using Core.Stats;
 using Core.Tricks;
 
+using Tests.Attention;
 using Tests.Hiding;
 using Tests.Menu.Scene;
 using Tests.Pet;
@@ -29,6 +31,9 @@ public class CareEffectsTests
     private readonly Core.Feeding.Feeding _feeding;
     private readonly BoneTrip _boneTrip;
     private readonly Performing _performing;
+    private readonly FakeMouseCursor _cursor = new(400);
+    private readonly Biscuit _biscuit;
+    private readonly Snacking _snacking;
     private readonly Meters _meters;
     private Coordinates _position = new(500, FetchScene.StandingTop);
 
@@ -45,12 +50,14 @@ public class CareEffectsTests
         _idle = new FakeIdleMonitor(_scene.Time);
         _stroking = new Stroking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Fetch, _scene.Ball, _scene.Time, settings, new Random(1));
         _feeding = new Core.Feeding.Feeding(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, hunger, settings);
-        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, presents, opening, _scene.Meters, _scene.Time, settings, new Random(1));
+        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, new BoneClock(store, _scene.Meters, _scene.Time, settings), presents, opening, _scene.Meters, _scene.Time, settings, new Random(1));
         _meters = new Meters(store, hunger, _scene.Pet, _idle, hiding, _scene.Time, settings);
         KnownTricks known = new(store);
         known.Learn(Trick.GivePaw);
         _performing = new Performing(_scene.Pet, _scene.Player, FetchScene.Clips, known);
-        _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip, _performing);
+        _biscuit = new Biscuit(_cursor, _scene.Time, settings);
+        _snacking = new Snacking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, new SnackAim(FetchScene.Clips), _biscuit, _performing, hiding, _scene.Time, settings);
+        _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip, _performing, _snacking);
         _scene.Time.Advance(settings.PcInUseWithin);
         _meters.SetForDebugging(energy: 50, mood: 20);
     }
@@ -65,7 +72,7 @@ public class CareEffectsTests
         RunUntil(() => _scene.Pet.State == PetState.Idle);
 
         Assert.Equal(Care.Petting, _meters.LastCare);
-        Assert.Equal(0.5, _meters.Bond);
+        Assert.Equal(0.9, _meters.Bond);
     }
 
     [Fact]
@@ -81,7 +88,7 @@ public class CareEffectsTests
     }
 
     [Fact]
-    public void ATrickCheersHimUpAndTakesHalfHisEnergyOnceItIsFinished()
+    public void ATrickCheersHimUpAndTiresHimOnceItIsFinished()
     {
         _meters.SetForDebugging(energy: 80, mood: 40);
         _performing.Request(Trick.GivePaw);
@@ -91,7 +98,22 @@ public class CareEffectsTests
         RunUntil(() => _scene.Pet.State == PetState.Idle);
 
         Assert.Equal(Care.Trick, _meters.LastCare);
-        Assert.Equal(30, _meters.Energy, 6);
+        Assert.Equal(79, _meters.Energy, 6);
+        Assert.InRange(_meters.Mood, 47, 48);
+    }
+
+    [Fact]
+    public void TheTreatAfterATrickCountsOnceHeHasIt()
+    {
+        _meters.SetForDebugging(energy: 80, mood: 40);
+        _performing.Request(Trick.GivePaw);
+        RunUntil(() => _biscuit.IsOut);
+        Assert.InRange(_meters.Mood, 47, 48);
+
+        _cursor.X = _position.X + 30;
+        _cursor.Y = _position.Y + 101;
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.SnackCrunch);
+
         Assert.InRange(_meters.Mood, 59, 60);
     }
 
@@ -131,7 +153,7 @@ public class CareEffectsTests
 
         _scene.FramesUntil(() => _scene.Pet.State == PetState.Idle);
 
-        Assert.Equal(0.5, bond);
+        Assert.Equal(0.9, bond);
         Assert.Equal(bond, _meters.Bond);
     }
 
@@ -172,6 +194,7 @@ public class CareEffectsTests
                 _position = _feeding.Step(_position, FetchScene.WorkArea, FetchScene.Window);
                 _stroking.Step();
                 _performing.Step();
+                _snacking.Step(_position, FetchScene.Window);
                 _position = _boneTrip.Step(_position, FetchScene.WorkArea, [FetchScene.WorkArea], FetchScene.Window);
             }
         }

@@ -14,9 +14,13 @@ public class Hunger(IPetMemoryStore store, TimeProvider time, RondaSettings sett
 
     public TimeSpan HungryIn => Until(HungryAt);
 
-    public DateTimeOffset? HungryAt => NextMealAt is { } nextMeal ? _memory.HungryAt ?? nextMeal : null;
+    public bool IsHungry => HungryIn == TimeSpan.Zero;
 
-    private DateTimeOffset? NextMealAt => _memory.LastMealAt is { } lastMeal && lastMeal <= time.GetUtcNow() ? lastMeal + settings.MealEvery : null;
+    public DateTimeOffset? HungryAt => HasEatenInTheFuture ? null : _memory.HungryAt ?? NextMealAt;
+
+    private bool HasEatenInTheFuture => _memory.LastMealAt > time.GetUtcNow();
+
+    private DateTimeOffset? NextMealAt => HasEatenInTheFuture ? null : _memory.LastMealAt + settings.MealEvery;
 
     public void Ate()
     {
@@ -36,6 +40,15 @@ public class Hunger(IPetMemoryStore store, TimeProvider time, RondaSettings sett
             DateTimeOffset sooner = hungryAt - (settings.MealEvery * (percent / 100));
             _memory = store.Change(memory => memory with { HungryAt = sooner > now ? sooner : now });
         }
+    }
+
+    public void AddFood(double percent)
+    {
+        DateTimeOffset now = time.GetUtcNow();
+        DateTimeOffset full = now + settings.MealEvery;
+        DateTimeOffset from = HungryAt is { } hungryAt && hungryAt > now ? hungryAt : now;
+        DateTimeOffset later = from + (settings.MealEvery * (percent / 100));
+        _memory = store.Change(memory => memory with { HungryAt = later < full ? later : full });
     }
 
     public TimeSpan HungryBetween(DateTimeOffset from, DateTimeOffset to)

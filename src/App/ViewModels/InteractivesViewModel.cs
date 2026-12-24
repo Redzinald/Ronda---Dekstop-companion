@@ -10,6 +10,7 @@ using Core.Menu;
 using Core.Petting;
 using Core.Play;
 using Core.Rest;
+using Core.Snacks;
 using Core.Stats;
 
 namespace App.ViewModels;
@@ -22,20 +23,23 @@ public partial class InteractivesViewModel : ObservableObject
     private readonly MenuNavigation _navigation;
     private readonly MenuTiles _tiles;
     private readonly Feeding _feeding;
+    private readonly Snacking _snacking;
     private readonly BallPlay _ballPlay;
     private readonly Stroking _stroking;
     private readonly Resting _resting;
     private bool _canFeed = true;
     private bool _canPlay = true;
     private bool _isUp = true;
+    private string? _playTip;
     private string _feedText = FeedLabel;
 
-    public InteractivesViewModel(PetMenu menu, MenuNavigation navigation, MenuTiles tiles, Feeding feeding, BallPlay ballPlay, Stroking stroking, Resting resting, Meters meters, MenuIcons icons, TricksViewModel tricks)
+    public InteractivesViewModel(PetMenu menu, MenuNavigation navigation, MenuTiles tiles, Feeding feeding, Snacking snacking, BallPlay ballPlay, Stroking stroking, Resting resting, Meters meters, MenuIcons icons, TricksViewModel tricks)
     {
         _menu = menu;
         _navigation = navigation;
         _tiles = tiles;
         _feeding = feeding;
+        _snacking = snacking;
         _ballPlay = ballPlay;
         _stroking = stroking;
         _resting = resting;
@@ -75,13 +79,16 @@ public partial class InteractivesViewModel : ObservableObject
         {
             if (SetProperty(ref _canPlay, value))
             {
-                OnPropertyChanged(nameof(PlayTip));
                 PlayBallCommand.NotifyCanExecuteChanged();
             }
         }
     }
 
-    public string? PlayTip => CanPlay ? null : "Too tired to play";
+    public string? PlayTip
+    {
+        get => _playTip;
+        private set => SetProperty(ref _playTip, value);
+    }
 
     public bool IsUp
     {
@@ -90,6 +97,7 @@ public partial class InteractivesViewModel : ObservableObject
         {
             if (SetProperty(ref _isUp, value))
             {
+                SnacksCommand.NotifyCanExecuteChanged();
                 PetCommand.NotifyCanExecuteChanged();
                 RestCommand.NotifyCanExecuteChanged();
             }
@@ -112,6 +120,13 @@ public partial class InteractivesViewModel : ObservableObject
     private void Feed()
     {
         _feeding.Serve();
+        _menu.Close();
+    }
+
+    [RelayCommand(CanExecute = nameof(IsUp))]
+    private void Snacks()
+    {
+        _snacking.Request();
         _menu.Close();
     }
 
@@ -147,6 +162,12 @@ public partial class InteractivesViewModel : ObservableObject
         TimeSpan nextMealIn = _tiles.NextMealIn;
         IsUp = _tiles.IsUp;
         CanPlay = _tiles.CanPlay;
+        PlayTip = _tiles switch
+        {
+            { CanPlay: true } => null,
+            { IsTooHungryToPlay: true } => "Too hungry to play",
+            _ => "Too tired to play",
+        };
         CanFeed = _tiles.CanFeed;
         FeedText = nextMealIn == TimeSpan.Zero ? FeedLabel : $"{FeedLabel} in {nextMealIn.ToWaitText()}";
     }

@@ -9,7 +9,11 @@ public class MenuTiles(Meters meters, Hunger hunger)
 
     public bool IsUp => !meters.IsCrashed;
 
-    public bool CanPlay => IsUp && !meters.IsTired;
+    public bool CanDoTricks => IsUp && !meters.IsTired;
+
+    public bool CanPlay => IsUp && meters.WantsToPlay;
+
+    public bool IsTooHungryToPlay => CanDoTricks && meters.IsHungry;
 
     public bool CanFeed => IsUp && hunger.IsMealDue;
 }

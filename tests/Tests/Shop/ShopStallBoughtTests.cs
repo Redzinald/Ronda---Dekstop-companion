@@ -55,7 +55,7 @@ public class ShopStallBoughtTests
     [Fact]
     public void PuttingItOnAndTakingItOffTellsNothing()
     {
-        _bones.Add(4);
+        _bones.Add(5);
         _stall.BuyOrWear();
         _bought.Clear();
         Assert.Equal(Offer.Yours, _stall.Offer);

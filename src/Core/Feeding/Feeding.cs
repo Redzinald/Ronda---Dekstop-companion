@@ -15,7 +15,6 @@ public class Feeding
     private readonly RondaSettings _settings;
     private readonly Stride _stride;
 
-    private bool _requested;
     private bool _faced;
 
     public Feeding(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, Hunger hunger, RondaSettings settings)
@@ -42,14 +41,19 @@ public class Feeding
 
     public int Bites { get; private set; }
 
+    public bool IsAsked { get; private set; }
+
+    public bool HasHisBowl { get; set; }
+
     public BowlLook? Bowl
     {
         get
         {
             string clip = _player.CurrentClip;
             int frame = _player.CurrentFrame;
-            return IsEating && _clips.BowlXOf(clip, frame) is { } x
-                ? new BowlLook(x, SpriteFacts.BowlTopRow + _clips.BowlYOf(clip, frame), Bites)
+            int? emptyPicture = _clips.BowlPictureOf(clip, frame);
+            return (IsEating || emptyPicture is not null) && _clips.BowlXOf(clip, frame) is { } x
+                ? new BowlLook(x, SpriteFacts.BowlTopRow + _clips.BowlYOf(clip, frame), Bites, emptyPicture)
                 : null;
         }
     }
@@ -62,13 +66,13 @@ public class Feeding
     {
         if (!IsEating && _hunger.IsMealDue && _pet.State is not (PetState.Dragged or PetState.Falling))
         {
-            _requested = true;
+            IsAsked = true;
         }
     }
 
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
-        if (_requested && _pet.State == PetState.Idle)
+        if (IsAsked && _pet.State == PetState.Idle)
         {
             Start(position, workArea, window);
         }
@@ -80,13 +84,15 @@ public class Feeding
     {
         int leftRoom = workArea.RoomToward(Facing.Left, position.X, window);
         int rightRoom = workArea.RoomToward(Facing.Right, position.X, window);
+        Facing nearerEdge = leftRoom <= rightRoom ? Facing.Left : Facing.Right;
 
-        _player.ReplaceNext([.. _player.LookBackFirst, ClipNames.BowlLands, ClipNames.EatStart, .. Enumerable.Repeat(ClipNames.EatLoop, _settings.FeedBites), ClipNames.LickBowl], ClipNames.IdleLoop);
+        _player.ReplaceNext([.. _player.LookBackFirst, HasHisBowl ? ClipNames.BowlFill : ClipNames.BowlLands, ClipNames.EatStart, .. Enumerable.Repeat(ClipNames.EatLoop, _settings.FeedBites), ClipNames.LickBowl], ClipNames.IdleLoop);
 
-        _requested = false;
+        IsAsked = false;
         _faced = false;
         Bites = 0;
-        _stride.Begin(position.X, leftRoom <= rightRoom ? Facing.Left : Facing.Right);
+        _stride.Begin(position.X, HasHisBowl ? _turning.Facing : nearerEdge);
+        HasHisBowl = false;
         _pet.Handle(PetEvent.FoodServed);
     }
 
@@ -140,7 +146,7 @@ public class Feeding
 
     private void Forget()
     {
-        _requested = false;
+        IsAsked = false;
         Bites = 0;
     }
 }

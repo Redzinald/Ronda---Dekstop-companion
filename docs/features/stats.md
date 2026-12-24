@@ -11,44 +11,53 @@ All go from 0 to 100.
 ### Food
 
 - 100 after a meal, empty **6 h** later (`MealEvery`).
-- `FoodUsedByCare`: a ball he catches **-1**, a finished petting **-0.5**, a bone you take **-0.5**. Each 1 makes him hungry 3.6 min sooner.
+- `FoodUsedByCare`: a ball he catches **-1**, a finished trick **-1**, nothing else. Each 1 makes him hungry 3.6 min sooner.
 - It doesn't bring the next meal forward: Feed stays off until 6 h after the last one (`feeding.md`).
+- A snack: **+10** (`FoodFromSnack`), never past 100; the next meal doesn't move (`snacks.md`).
 
 ### Energy
 
 | when | change | setting |
 |---|---|---|
-| awake, and you used the PC in the last 3 min (`PcInUseWithin`) | -0.3 a minute | `EnergyPerMinuteWhilePcInUse` |
+| awake, and you used the PC in the last 3 min (`PcInUseWithin`) | -0.2 a minute | `EnergyPerMinuteWhilePcInUse` |
 | walking around by himself, on top of that | -0.2 a minute | `EnergyPerMinuteWalking` |
-| asleep, or the app is closed | +10 a minute | `EnergyPerMinuteAsleep` |
-| hidden by a fullscreen app | none | |
-| a ball he catches | -5 | `EnergyFromCare` |
+| asleep, or the app is closed | +3.3 a minute, 30 min from 0 to 100 | `EnergyPerMinuteAsleep` |
+| hidden by a fullscreen app | +0.5 a minute | `EnergyPerMinuteHidden` |
+| a ball he catches | -3 | `EnergyFromCare` |
 | a finished meal | +10 | `EnergyFromCare` |
-| a finished trick | -50 (for now) | `EnergyFromCare` |
+| a finished trick | Give paw -1, Spin -2, Roll over -5 | `EnergyFromTrick` |
 | a bone trip, as he sets out | -0.5 | `EnergyPerBoneTrip` |
 
 - Lying awake counts as awake.
 
 ### Tired and crashed
 
-- **Below 20** (`EnergyLowBelow`) he is tired, from **0** until **100** he has crashed. What he does then: `rest.md`.
+- **Below 20** (`EnergyLowBelow`) he is tired, from **0** until **50** (`CrashSleepsUntil`) he has crashed. What he does then: `rest.md`.
 
 ### Mood
 
-- Drops 100 in **8 h** (`MoodEmptyAfter`), always: also asleep, hidden or with the app closed.
-- `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**, a finished trick **+20**.
+- Drops 100 in **5.5 h** (`MoodEmptyAfter`), also hidden or with the app closed, but not while he sleeps with the app open.
+- `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**, a finished trick **+8**.
+- **A snack** (`snacks.md`): after a trick **+12** (`MoodFromTreat`), weakened like that trick; without one **+5** (`MoodFromSnack`), half for each one before it within 30 min. No bond, no energy.
+- **The same thing again within 30 min** (`RepeatsWithin`, counted from the last time) gives less each time (`MoodKeptOnRepeat`): petting and tricks **half** of the time before, each trick on its own; a catch **a fifth less**, so a ball session gives at most +50. Meals and bones never weaken. Saved, so a restart doesn't reset it. Why: four pettings in a row filled his mood.
+- **A late meal:** **+15** (`MoodFromLateMeal`) once Feed has been unlocked for more than **1 h** (`MealIsLateAfter`) of you using the PC. Why only that time: Feed often unlocks at night, and breakfast would always be late.
+- **You're back** after **6 h** or more without input (`MissesYouAfter`; the app closed and the PC asleep count too): **+40** (`MoodFromSeeingYouAgain`). A greeting animation comes later.
+- **A good sleep:** **+10** (`MoodFromGoodSleep`) when the Rest button's nap ends by itself (`rest.md`).
+- **Above 70** (`MoodHighAbove`) he is happy: 1.5x bond, and happy fidgets among the others (`HappyFidgetWeights`: `happy_bow`, `happy_feet`, `happy_spin`, 1 each; not while tired).
+- It decides how often he brings bones: `bone-fetch.md`.
 
 - **Below 20** (`MoodLowBelow`) he comes to you and fetches no bones: `coming-to-you.md`.
 
 ### Hungry
 
+- He won't play ball (`Meters.WantsToPlay`) and goes on no bone trips; tricks still work. A new dog is hungry until his first meal.
 - Energy and mood go down **1.5x** as fast (`DropsFasterWhenHungry`) while his food is empty. If he gets hungry while the app is closed, only the time after that counts as hungry. Energy he gains is the same.
 
 ### Bond
 
-- **+0.5** for each petting, meal, catch, bone taken and trick (`BondPerCare`), at most **7.5** a day (`BondMostPerDay`).
-- A calendar day with none of these: the first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. A day counts as missed once it's over.
-- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. From 50 he brings presents: `presents.md`.
+- **+0.9** (`BondPerCare`) for the day's **first** petting, meal, catch, bone taken and trick, **1.5x** while he is happy (`BondGrowsFasterWhenHappy`), at most **3.5** a day (`BondMostPerDay`). So 4 of the 5 reach it, and 100 takes about a month. Why: 15 quick pettings gave a whole day's bond.
+- **A missed day** is one you used the PC with him there and did none of these. The first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. It counts once you use the PC on a later day. Why: holidays cost nothing.
+- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. At 10, 25, 50, 75 and 100 he brings a present: `presents.md`.
 
 ### What counts as finished
 
@@ -58,7 +67,7 @@ All go from 0 to 100.
 ## The page
 
 - **Him on the beam:** always grown for now (`DaysToGrow` 0): 48 cm (`GrownHeightCm`), in the clothes he wears, "Grown up" / "here since 24 Dec". The date beside him is the day he came. The arm of the measuring post touches his back.
-- **Meters:** ten slots, green above 50, orange from 20, red below (`EnergyHighAbove`, `EnergyLowBelow`); Bond is always blue. Tooltip and screen reader: "Food 60%". The percent is rounded down (Food up). Why: he then never shows 20% while he counts as below 20, and never 0% food before he's hungry.
+- **Meters:** ten slots, green above 50, orange from 20, red below (`EnergyHighAbove`, `EnergyLowBelow`); Bond is always blue. Tooltip and screen reader: the percent, what raises it and what happens when it's low ("Mood 10%. He misses you and brings no bones. Pet him, play or do tricks."). The percent is rounded down (Food up). Why: he then never shows 20% while he counts as below 20, and never 0% food before he's hungry.
 
 | row | above 50 | 20 to 50 | below 20 |
 |---|---|---|---|
@@ -68,15 +77,15 @@ All go from 0 to 100.
 | Bond | "Day 8 together", counted from the day he came | same | same |
 
 - The energy sign in the scene shows the same energy.
-- **Debug builds:** S in the open menu sets the next real state, saved like any other: all good → energy 19 → energy 0 → mood 10 → hungry → bond 60. The rest is all good each time; bond stays as it was until the last one, which also makes a present due (`presents.md`).
+- **Debug builds:** S in the open menu sets the next real state, saved like any other: all good → energy 19 → energy 0 → mood 10 → hungry → bond 60. The rest is all good each time; bond stays as it was until the last one, which also makes the presents up to it due again (`presents.md`).
 
 ## How it's built
 
 - `Meters` holds energy, mood and bond. `MeterTicker` calls `Meters.Step` every **1 s** (`MetersCheckInterval`); each step counts the time since the one before.
 - More than **1 min** since the last step (`MetersAwayAfter`) counts as the app being closed. Why: the PC was asleep.
 - Saved in `pet.json` (`PetMemory.Meters`, a `MeterMemory`) every **1 min** (`MetersSaveEvery`), after each care and when the app closes. `MeterTicker` also tries failed saves again (`docs/tech-decisions.md`, Saving safely).
-- Bond is saved as it was at the last care, with that day; the missed days are taken off when it's read. Why: nothing has to run at midnight.
-- `CareEffects` listens to `Stroking.Finished`, `Feeding.Finished`, `Fetch.Caught`, `BoneTrip.Taken`, `BoneTrip.SetOut` and `Performing.Finished`.
+- Bond is saved as it was at the last care, with that day and the missed days since; those are taken off when it's read. `LastUsedAt`, the last input he saw, finds both the missed days and your return.
+- `CareEffects` listens to `Stroking.Finished`, `Feeding.Finished`, `Fetch.Caught`, `BoneTrip.Taken`, `BoneTrip.SetOut`, `Performing.Finished` and `Snacking.Eaten`.
 - `CurrentStats` puts together `DogStats`, everything the page shows. The page reads only this.
 - A PC clock set back changes nothing.
 - `StatsPose` picks his clip, `MeasuringPost` places the arm and the dates.
@@ -86,3 +95,4 @@ All go from 0 to 100.
 ## Not yet
 
 - Growing up.
+- A greeting animation and what a bond unlocks: `docs/balance.md`.

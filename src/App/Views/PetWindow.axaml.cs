@@ -24,6 +24,8 @@ public partial class PetWindow : Window
     private const double SpriteScale = 2;
     private const string BowlBackFile = "bowl_food_back.png";
     private const string BowlFrontFile = "bowl_food_front.png";
+    private const string EmptyBowlBackFile = "empty_bowl_back.png";
+    private const string EmptyBowlFrontFile = "empty_bowl_front.png";
     private const string ParcelFile = "parcel.png";
 
     private readonly GrabAndDrop _grabAndDrop;
@@ -57,10 +59,10 @@ public partial class PetWindow : Window
         _wardrobe = wardrobe;
         _cursor = cursor;
         _frameTicker = frameTicker;
-        BowlFront.Source = _sprites.PropFrameOf(BowlFrontFile, 0, SpriteFacts.BowlWidth);
         Parcel.Source = _sprites.PropFrameOf(ParcelFile, 0, SpriteFacts.ParcelSize);
         ShowFrame();
         _player.ClipReplaced += ShowFrame;
+        _player.LoopSwapped += ShowFrame;
         _wardrobe.Changed += ShowDog;
         Opened += DropOnFirstOpen;
         clickThroughWatcher.Watch(this, mouse =>
@@ -183,9 +185,16 @@ public partial class PetWindow : Window
 
         double left = DogLeft + (SpriteScale * (_shift + bowl.LeftInFrame(_turning.Facing)));
         double top = DogTop + (SpriteScale * bowl.Y);
-        BowlBack.Source = _sprites.PropFrameOf(BowlBackFile, bowl.FoodState, SpriteFacts.BowlWidth);
+        BowlBack.Source = bowl.EmptyPicture is { } back
+            ? _sprites.PropFrameOf(EmptyBowlBackFile, back, bowl.Width)
+            : _sprites.PropFrameOf(BowlBackFile, bowl.FoodState, bowl.Width);
+        BowlFront.Source = bowl.EmptyPicture is { } front
+            ? _sprites.PropFrameOf(EmptyBowlFrontFile, front, bowl.Width)
+            : _sprites.PropFrameOf(BowlFrontFile, 0, bowl.Width);
         foreach (Image layer in new[] { BowlBack, BowlFront })
         {
+            layer.Width = SpriteScale * bowl.Width;
+            layer.Height = SpriteScale * bowl.Height;
             Canvas.SetLeft(layer, left);
             Canvas.SetTop(layer, top);
             layer.ShowFacing(_turning.Facing);

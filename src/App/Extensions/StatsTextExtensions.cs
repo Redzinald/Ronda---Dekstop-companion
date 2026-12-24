@@ -1,6 +1,7 @@
 using System.Globalization;
 
 using Core.Menu.Scene;
+using Core.Settings;
 using Core.Stats;
 
 namespace App.Extensions;
@@ -39,6 +40,31 @@ public static class StatsTextExtensions
     };
 
     public static string ToBondText(this DogStats stats) => $"Day {stats.DaysTogether} together";
+
+    public static string ToFoodTip(this DogStats stats) => $"Food {stats.Food}%. " + (stats.IsHungry
+        ? "He’s hungry: no ball and no bones until he eats, and he gets tired and sad faster."
+        : "Catches and tricks use a little. When it’s empty he won’t play ball or fetch bones.");
+
+    public static string ToEnergyTip(this DogStats stats, MeterLevel energy, RondaSettings settings) => $"Energy {stats.Energy}%. " + energy switch
+    {
+        _ when stats.AsleepUntil is not null => $"He’s worn out. Nothing wakes him until {settings.CrashSleepsUntil:0}%.",
+        MeterLevel.Low => "Too tired for ball, tricks and bones. Press Rest.",
+        _ => "Playing and a long day tire him. Sleep gives it back.",
+    };
+
+    public static string ToMoodTip(this DogStats stats, MeterLevel mood, RondaSettings settings) => $"Mood {stats.Mood}%. " + mood switch
+    {
+        MeterLevel.Low => "He misses you and brings no bones. Pet him, play or do tricks.",
+        _ when stats.Mood > settings.MoodHighAbove => "He’s happy: he brings bones more often and your bond grows faster.",
+        _ => "Pet him, play or do tricks. Mix them: the same thing again helps less. The happier he is, the more bones he brings.",
+    };
+
+    public static string ToBondTip(this DogStats stats, RondaSettings settings)
+    {
+        int? nextPresent = settings.PresentsAtBond.Where(bond => bond > stats.Bond).Select(bond => (int?)bond).Min();
+        string present = nextPresent is { } bond ? $" Next present at {bond}%." : string.Empty;
+        return $"Bond {stats.Bond}%. Do different things with him every day: feed, pet, play, tricks, take his bones.{present}";
+    }
 
     private static string ToLastCareText(this DogStats stats) => (stats.LastCare, stats.LastCareAt) switch
     {

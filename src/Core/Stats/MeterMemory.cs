@@ -18,6 +18,16 @@ public record MeterMemory
 
     public double BondGainedThatDay { get; init; }
 
+    public IReadOnlyList<Care> CaredForThatDayWith { get; init; } = [];
+
+    public int MissedDays { get; init; }
+
+    public DateTimeOffset? LastUsedAt { get; init; }
+
+    public TimeSpan MealWaitedFor { get; init; }
+
+    public IReadOnlyList<DoneLately> DoneLately { get; init; } = [];
+
     public Care? LastCare { get; init; }
 
     public DateTimeOffset? LastCareAt { get; init; }

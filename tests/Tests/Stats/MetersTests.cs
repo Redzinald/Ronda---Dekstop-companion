@@ -1,6 +1,7 @@
 using Core.Clothes;
 using Core.Pet;
 using Core.Stats;
+using Core.Tricks;
 
 namespace Tests.Stats;
 
@@ -45,7 +46,7 @@ public class MetersTests
 
         scene.Run(TenMinutes);
 
-        Assert.Equal(97, scene.Meters.Energy, Decimals);
+        Assert.Equal(98, scene.Meters.Energy, Decimals);
     }
 
     [Fact]
@@ -55,7 +56,7 @@ public class MetersTests
 
         scene.Run(TenMinutes, userIsActive: false);
 
-        Assert.InRange(scene.Meters.Energy, 100 - (3 * 0.3) - 0.01, 100 - (3 * 0.3) + 0.01);
+        Assert.InRange(scene.Meters.Energy, 100 - (3 * 0.2) - 0.01, 100 - (3 * 0.2) + 0.01);
     }
 
     [Fact]
@@ -66,7 +67,7 @@ public class MetersTests
 
         scene.Run(TenMinutes);
 
-        Assert.Equal(95, scene.Meters.Energy, Decimals);
+        Assert.Equal(96, scene.Meters.Energy, Decimals);
     }
 
     [Fact]
@@ -75,25 +76,25 @@ public class MetersTests
         MeterScene scene = new(energy: 50);
         scene.Pet.Handle(PetEvent.RestStarted);
         scene.Run(TimeSpan.FromMinutes(1));
-        Assert.Equal(49.7, scene.Meters.Energy, Decimals);
+        Assert.Equal(49.8, scene.Meters.Energy, Decimals);
 
         scene.Pet.Handle(PetEvent.FellAsleep);
         scene.Run(TimeSpan.FromMinutes(3));
-        Assert.Equal(79.7, scene.Meters.Energy, Decimals);
+        Assert.Equal(59.8, scene.Meters.Energy, Decimals);
 
-        scene.Run(TenMinutes);
+        scene.Run(TimeSpan.FromMinutes(13));
         Assert.Equal(100, scene.Meters.Energy);
     }
 
     [Fact]
-    public void KeepsHisEnergyWhileAFullscreenAppHidesHim()
+    public void RestsSlowlyWhileAFullscreenAppHidesHim()
     {
         MeterScene scene = new(energy: 50);
         scene.PlayFullscreen();
 
         scene.Run(TenMinutes);
 
-        Assert.Equal(50, scene.Meters.Energy);
+        Assert.Equal(55, scene.Meters.Energy, Decimals);
         Assert.True(scene.Meters.Mood < 100);
     }
 
@@ -109,9 +110,9 @@ public class MetersTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void LosesHalfHisMoodInFourHoursAwakeOrAsleep(bool asleep)
+    [InlineData(false, 50)]
+    [InlineData(true, 100)]
+    public void LosesHalfHisMoodInTwoAndThreeQuarterHoursButNotAsleep(bool asleep, double mood)
     {
         MeterScene scene = new();
         if (asleep)
@@ -120,9 +121,9 @@ public class MetersTests
             scene.Pet.Handle(PetEvent.FellAsleep);
         }
 
-        scene.Run(TimeSpan.FromHours(4));
+        scene.Run(TimeSpan.FromHours(2.75));
 
-        Assert.Equal(50, scene.Meters.Mood, Decimals);
+        Assert.Equal(mood, scene.Meters.Mood, Decimals);
     }
 
     [Fact]
@@ -131,9 +132,9 @@ public class MetersTests
         MeterScene scene = new(energy: 10);
 
         scene.CloseFor(TimeSpan.FromMinutes(6));
-        Assert.Equal(70, scene.Meters.Energy, Decimals);
+        Assert.Equal(30, scene.Meters.Energy, Decimals);
 
-        scene.CloseFor(TimeSpan.FromHours(4) - TimeSpan.FromMinutes(6));
+        scene.CloseFor(TimeSpan.FromHours(2.75) - TimeSpan.FromMinutes(6));
         Assert.Equal(100, scene.Meters.Energy);
         Assert.Equal(50, scene.Meters.Mood, Decimals);
     }
@@ -146,7 +147,7 @@ public class MetersTests
         scene.Time.Advance(TimeSpan.FromMinutes(6));
         scene.Meters.Step();
 
-        Assert.Equal(70, scene.Meters.Energy, Decimals);
+        Assert.Equal(30, scene.Meters.Energy, Decimals);
     }
 
     [Fact]
@@ -156,8 +157,8 @@ public class MetersTests
 
         scene.Run(TimeSpan.FromHours(1));
 
-        Assert.Equal(100 - (60 * 0.3 * 1.5), scene.Meters.Energy, Decimals);
-        Assert.Equal(100 - (12.5 * 1.5), scene.Meters.Mood, Decimals);
+        Assert.Equal(100 - (60 * 0.2 * 1.5), scene.Meters.Energy, Decimals);
+        Assert.Equal(100 - (100 / 5.5 * 1.5), scene.Meters.Mood, Decimals);
     }
 
     [Fact]
@@ -167,7 +168,7 @@ public class MetersTests
 
         scene.CloseFor(TimeSpan.FromMinutes(6));
 
-        Assert.Equal(70, scene.Meters.Energy, Decimals);
+        Assert.Equal(30, scene.Meters.Energy, Decimals);
     }
 
     [Fact]
@@ -177,14 +178,15 @@ public class MetersTests
 
         scene.CloseFor(TimeSpan.FromHours(3));
 
-        Assert.Equal(100 - (12.5 * (1 + (2 * 1.5))), scene.Meters.Mood, Decimals);
+        Assert.Equal(100 - (100 / 5.5 * (1 + (2 * 1.5))), scene.Meters.Mood, Decimals);
     }
 
     [Theory]
-    [InlineData(Care.Petting, 95)]
+    [InlineData(Care.Petting, 100)]
     [InlineData(Care.Meal, 100)]
     [InlineData(Care.Catch, 90)]
-    [InlineData(Care.Bone, 95)]
+    [InlineData(Care.Bone, 100)]
+    [InlineData(Care.Trick, 90)]
     public void DoingThingsWithHimUsesALittleFood(Care care, int foodAfterTen)
     {
         MeterScene scene = new();
@@ -200,7 +202,7 @@ public class MetersTests
     [Theory]
     [InlineData(Care.Petting, 50, 45)]
     [InlineData(Care.Meal, 60, 50)]
-    [InlineData(Care.Catch, 45, 30)]
+    [InlineData(Care.Catch, 47, 30)]
     [InlineData(Care.Bone, 50, 23)]
     public void EachCareChangesEnergyAndMood(Care care, double energy, double mood)
     {
@@ -210,7 +212,7 @@ public class MetersTests
 
         Assert.Equal(energy, scene.Meters.Energy);
         Assert.Equal(mood, scene.Meters.Mood);
-        Assert.Equal(0.5, scene.Meters.Bond);
+        Assert.Equal(0.9, scene.Meters.Bond);
         Assert.Equal(care, scene.Meters.LastCare);
         Assert.Equal(scene.Time.GetUtcNow(), scene.Meters.LastCareAt);
     }
@@ -239,48 +241,210 @@ public class MetersTests
     }
 
     [Fact]
-    public void BondGrowsAtMostSevenAndAHalfADay()
+    public void OnlyTheFirstOfEachKindADayGrowsTheBondUpToThreeAndAHalf()
     {
-        MeterScene scene = new();
+        MeterScene scene = new(mood: 0);
 
-        CareTimes(scene, 20);
-        Assert.Equal(7.5, scene.Meters.Bond);
+        foreach (double bond in (double[])[0.9, 0.9])
+        {
+            scene.Meters.Enjoy(Care.Bone);
+            Assert.Equal(bond, scene.Meters.Bond, Decimals);
+        }
+
+        EnjoyEverything(scene);
+        Assert.Equal(3.5, scene.Meters.Bond, Decimals);
 
         scene.CloseFor(TimeSpan.FromHours(1));
-        CareTimes(scene, 1);
-        Assert.Equal(7.5, scene.Meters.Bond);
+        EnjoyEverything(scene);
+        Assert.Equal(3.5, scene.Meters.Bond, Decimals);
 
         scene.CloseFor(TimeSpan.FromDays(1));
-        CareTimes(scene, 20);
-        Assert.Equal(15, scene.Meters.Bond);
+        EnjoyEverything(scene);
+        Assert.Equal(7, scene.Meters.Bond, Decimals);
+    }
+
+    [Theory]
+    [InlineData(70, 0.9)]
+    [InlineData(71, 1.35)]
+    public void AHappyDogBondsFaster(double mood, double bond)
+    {
+        MeterScene scene = new(mood: mood);
+
+        scene.Meters.Enjoy(Care.Bone);
+
+        Assert.Equal(mood > 70, scene.Meters.Mood > 73);
+        Assert.Equal(bond, scene.Meters.Bond, Decimals);
     }
 
     [Theory]
     [InlineData(1, 40)]
-    [InlineData(2, 40)]
-    [InlineData(3, 38)]
-    [InlineData(4, 36)]
-    [InlineData(60, 0)]
-    public void BondDropsFromTheSecondDayWithoutCare(int daysLater, double bond)
+    [InlineData(2, 38)]
+    [InlineData(3, 36)]
+    [InlineData(30, 0)]
+    public void BondDropsFromTheSecondDayYouUsedThePcAndIgnoredHim(int daysIgnored, double bond)
     {
         MeterScene scene = new(bond: 40);
+        scene.Meters.Enjoy(Care.Bone);
+        scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: 40);
+        UseThePcOnDays(scene, daysIgnored + 1);
 
-        scene.CloseFor(TimeSpan.FromDays(daysLater));
+        Assert.Equal(bond, scene.Meters.Bond, Decimals);
+    }
 
-        Assert.Equal(bond, scene.Meters.Bond);
+    [Fact]
+    public void AHolidayCostsNoBond()
+    {
+        MeterScene scene = new(bond: 40);
+        scene.Run(TimeSpan.FromSeconds(5));
+
+        scene.CloseFor(TimeSpan.FromDays(14));
+        scene.Run(TimeSpan.FromSeconds(5));
+
+        Assert.Equal(40, scene.Meters.Bond);
     }
 
     [Fact]
     public void ADayWithCareGivesAFreeDayAgain()
     {
         MeterScene scene = new(bond: 40);
-        scene.CloseFor(TimeSpan.FromDays(3));
+        UseThePcOnDays(scene, 3);
+        Assert.Equal(38, scene.Meters.Bond);
+        scene.Meters.SetForDebugging(energy: 100, mood: 50);
         scene.Meters.Enjoy(Care.Petting);
-        Assert.Equal(38.5, scene.Meters.Bond);
+        Assert.Equal(38.9, scene.Meters.Bond, Decimals);
 
-        scene.CloseFor(TimeSpan.FromDays(2));
+        UseThePcOnDays(scene, 2);
 
-        Assert.Equal(38.5, scene.Meters.Bond);
+        Assert.Equal(38.9, scene.Meters.Bond, Decimals);
+    }
+
+    [Theory]
+    [InlineData(Care.Petting, 25, 12.5, 6.25)]
+    [InlineData(Care.Catch, 10, 8, 6.4)]
+    [InlineData(Care.Bone, 3, 3, 3)]
+    public void TheSameThingAgainCheersHimUpLess(Care care, double first, double second, double third)
+    {
+        MeterScene scene = new(mood: 0);
+        double mood = 0;
+        foreach (double more in (double[])[first, second, third])
+        {
+            scene.Meters.Enjoy(care);
+            mood += more;
+            Assert.Equal(mood, scene.Meters.Mood, Decimals);
+        }
+
+        scene.Time.Advance(TimeSpan.FromMinutes(30));
+        scene.Meters.SetForDebugging(energy: 100, mood: 0);
+        scene.Meters.Enjoy(care);
+        Assert.Equal(first, scene.Meters.Mood, Decimals);
+    }
+
+    [Fact]
+    public void EachTrickWeakensAndTiresOnItsOwn()
+    {
+        MeterScene scene = new(mood: 0);
+
+        scene.Meters.Enjoy(Care.Trick, Trick.GivePaw);
+        scene.Meters.Enjoy(Care.Trick, Trick.Spin);
+        Assert.Equal(16, scene.Meters.Mood, Decimals);
+        Assert.Equal(97, scene.Meters.Energy, Decimals);
+
+        scene.Open();
+        scene.Meters.Enjoy(Care.Trick, Trick.Spin);
+        Assert.Equal(20, scene.Meters.Mood, Decimals);
+
+        scene.Meters.Enjoy(Care.Trick, Trick.RollOver);
+        Assert.Equal(90, scene.Meters.Energy, Decimals);
+    }
+
+    [Fact]
+    public void ATreatFillsUpTheTricksMoodAndWeakensWithTheTrick()
+    {
+        MeterScene scene = new(mood: 0);
+        double mood = 0;
+        foreach ((double trick, double treat) in ((double, double)[])[(8, 12), (4, 6), (2, 3)])
+        {
+            scene.Meters.Enjoy(Care.Trick, Trick.Spin);
+            mood += trick;
+            Assert.Equal(mood, scene.Meters.Mood, Decimals);
+
+            scene.Meters.EnjoySnack(Trick.Spin);
+            mood += treat;
+            Assert.Equal(mood, scene.Meters.Mood, Decimals);
+        }
+
+        scene.Meters.EnjoySnack();
+        Assert.Equal(mood + 5, scene.Meters.Mood, Decimals);
+    }
+
+    [Fact]
+    public void ASnackCheersHimUpHalfAsMuchEachTimeAndGivesNoBondOrEnergy()
+    {
+        MeterScene scene = new(energy: 50, mood: 0, sinceLastMeal: TimeSpan.FromHours(3));
+
+        scene.Meters.EnjoySnack();
+        Assert.Equal(5, scene.Meters.Mood, Decimals);
+        scene.Open();
+        scene.Meters.EnjoySnack();
+        Assert.Equal(7.5, scene.Meters.Mood, Decimals);
+
+        Assert.Equal(70, scene.Stats.Food);
+        Assert.Equal(50, scene.Meters.Energy, Decimals);
+        Assert.Equal(0, scene.Meters.Bond);
+        Assert.Null(scene.Meters.LastCare);
+
+        scene.Time.Advance(scene.Settings.RepeatsWithin);
+        scene.Meters.SetForDebugging(energy: 50, mood: 0);
+        scene.Meters.EnjoySnack();
+        Assert.Equal(5, scene.Meters.Mood, Decimals);
+    }
+
+    [Theory]
+    [InlineData(59, 30)]
+    [InlineData(61, 15)]
+    public void ALateMealCheersHimUpHalfAsMuch(int minutesLate, double mood)
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
+        scene.Run(TimeSpan.FromMinutes(minutesLate));
+        scene.Meters.SetForDebugging(energy: 50, mood: 0);
+
+        scene.Meters.Enjoy(Care.Meal);
+
+        Assert.Equal(mood, scene.Meters.Mood, Decimals);
+    }
+
+    [Fact]
+    public void BreakfastIsNotLateBecauseThePcWasOffAtNight()
+    {
+        MeterScene scene = new();
+        scene.CloseFor(TimeSpan.FromHours(12));
+        scene.Run(TimeSpan.FromMinutes(10));
+        scene.Meters.SetForDebugging(energy: 50, mood: 0);
+
+        scene.Meters.Enjoy(Care.Meal);
+
+        Assert.Equal(30, scene.Meters.Mood, Decimals);
+    }
+
+    [Theory]
+    [InlineData(5.9, 0)]
+    [InlineData(6.1, 40)]
+    public void IsGladToSeeYouAfterSixHours(double hoursAway, double mood)
+    {
+        MeterScene closed = new(mood: 0);
+        closed.Run(TimeSpan.FromSeconds(5));
+        closed.CloseFor(TimeSpan.FromHours(hoursAway));
+        closed.Idle.Input();
+        closed.Meters.Step();
+        Assert.Equal(mood, closed.Meters.Mood, 1);
+
+        MeterScene idle = new(mood: 0);
+        idle.Run(TimeSpan.FromSeconds(5));
+        idle.Run(TimeSpan.FromHours(hoursAway), userIsActive: false);
+        Assert.Equal(0, idle.Meters.Mood);
+        idle.Idle.Input();
+        idle.Meters.Step();
+        Assert.Equal(mood, idle.Meters.Mood, 1);
     }
 
     [Fact]
@@ -311,16 +475,28 @@ public class MetersTests
         Assert.Equal([new ClothesItem(ClothesPiece.Collar)], scene.Store.Saved.Wears);
     }
 
-    private static void CareTimes(MeterScene scene, int times)
+    private static void EnjoyEverything(MeterScene scene)
     {
-        for (int i = 0; i < times; i++)
+        foreach (Care care in Enum.GetValues<Care>())
         {
-            scene.Meters.Enjoy(Care.Petting);
+            scene.Meters.Enjoy(care);
         }
     }
 
+    private static void UseThePcOnDays(MeterScene scene, int days)
+    {
+        for (int day = 0; day < days; day++)
+        {
+            scene.Run(TimeSpan.FromSeconds(5));
+            scene.CloseFor(TimeSpan.FromDays(1));
+        }
+
+        scene.Idle.Input();
+        scene.Meters.Step();
+    }
+
     [Fact]
-    public void IsTiredBelowTwentyAndCrashedFromZeroUntilFull()
+    public void IsTiredBelowTwentyAndCrashedFromZeroUntilFifty()
     {
         MeterScene scene = new(energy: 20);
         Assert.False(scene.Meters.IsTired);
@@ -329,7 +505,7 @@ public class MetersTests
         Assert.True(scene.Meters.IsTired);
         Assert.False(scene.Meters.IsCrashed);
 
-        scene.Meters.SetForDebugging(energy: 0.2, mood: 100);
+        scene.Meters.SetForDebugging(energy: 0.1, mood: 100);
         scene.Run(TimeSpan.FromMinutes(1));
         Assert.True(scene.Meters.IsCrashed);
 
@@ -337,7 +513,7 @@ public class MetersTests
         Assert.True(scene.Meters.IsCrashed);
         scene.Pet.Handle(PetEvent.RestStarted);
         scene.Pet.Handle(PetEvent.FellAsleep);
-        scene.Run(TimeSpan.FromMinutes(8.9));
+        scene.Run(TimeSpan.FromMinutes(11.9));
         Assert.True(scene.Meters.IsCrashed);
 
         scene.Run(TimeSpan.FromMinutes(0.2));
@@ -345,8 +521,8 @@ public class MetersTests
     }
 
     [Theory]
-    [InlineData(4, true, 40)]
-    [InlineData(10, false, 100)]
+    [InlineData(12, true, 40)]
+    [InlineData(15, false, 50)]
     public void ClosingTheAppDoesNotCancelTheCrash(int minutes, bool stillCrashed, double energy)
     {
         MeterScene scene = new(energy: 0);

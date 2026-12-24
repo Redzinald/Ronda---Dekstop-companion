@@ -47,14 +47,43 @@ public record RondaSettings
 
     public IReadOnlySet<ClothesPiece> StartingClothes { get; init; } = new HashSet<ClothesPiece> { ClothesPiece.Collar, ClothesPiece.TrailBoots, ClothesPiece.Beanie };
 
-    public IReadOnlyDictionary<ClothesPart, int> ClothesPrices { get; init; } = new Dictionary<ClothesPart, int>
+    public IReadOnlyDictionary<ClothesPiece, int> ClothesPrices { get; init; } = new Dictionary<ClothesPiece, int>
     {
-        [ClothesPart.Head] = 4,
-        [ClothesPart.Face] = 3,
-        [ClothesPart.Neck] = 3,
-        [ClothesPart.Body] = 7,
-        [ClothesPart.Paws] = 3,
+        [ClothesPiece.Bandana] = 2,
+        [ClothesPiece.Scarf] = 2,
+        [ClothesPiece.Cone] = 2,
+        [ClothesPiece.Visor] = 2,
+        [ClothesPiece.BowTie] = 3,
+        [ClothesPiece.RainBoots] = 3,
+        [ClothesPiece.Box] = 3,
+        [ClothesPiece.Collar] = 3,
+        [ClothesPiece.TrailBoots] = 3,
+        [ClothesPiece.Beanie] = 4,
+        [ClothesPiece.PartyHat] = 4,
+        [ClothesPiece.DogTags] = 4,
+        [ClothesPiece.SilkTie] = 4,
+        [ClothesPiece.TuxedoBowTie] = 4,
+        [ClothesPiece.PropellerHat] = 5,
+        [ClothesPiece.NewYearGlasses] = 5,
+        [ClothesPiece.HiVisVest] = 5,
+        [ClothesPiece.Harness] = 5,
+        [ClothesPiece.CombatBoots] = 5,
+        [ClothesPiece.SocksAndSlides] = 5,
+        [ClothesPiece.PufferVest] = 6,
+        [ClothesPiece.Raincoat] = 6,
+        [ClothesPiece.TwoToneShoes] = 6,
+        [ClothesPiece.SixSevenGlasses] = 6,
+        [ClothesPiece.Plunger] = 6,
+        [ClothesPiece.Fedora] = 7,
+        [ClothesPiece.CamoHelmet] = 7,
+        [ClothesPiece.BomberJacket] = 9,
+        [ClothesPiece.HotDog] = 12,
+        [ClothesPiece.CamoJacket] = 12,
+        [ClothesPiece.BananaPeel] = 13,
+        [ClothesPiece.PinstripeSuit] = 15,
     };
+
+    public double CostumeDiscount { get; init; } = 0.2;
 
     public int DebugBones { get; init; } = 10;
 
@@ -78,31 +107,40 @@ public record RondaSettings
 
     public double BondAtFirst { get; init; }
 
-    public double EnergyPerMinuteWhilePcInUse { get; init; } = -0.3;
+    public double EnergyPerMinuteWhilePcInUse { get; init; } = -0.2;
 
     public TimeSpan PcInUseWithin { get; init; } = TimeSpan.FromMinutes(3);
 
     public double EnergyPerMinuteWalking { get; init; } = -0.2;
 
-    public double EnergyPerMinuteAsleep { get; init; } = 10;
+    public double EnergyPerMinuteAsleep { get; init; } = 100.0 / 30;
+
+    public double EnergyPerMinuteHidden { get; init; } = 0.5;
+
+    public double CrashSleepsUntil { get; init; } = 50;
 
     public double EnergyPerBoneTrip { get; init; } = -0.5;
 
     public IReadOnlyDictionary<Care, double> EnergyFromCare { get; init; } = new Dictionary<Care, double>
     {
-        [Care.Catch] = -5,
+        [Care.Catch] = -3,
         [Care.Meal] = 10,
-        [Care.Trick] = -50,
+    };
+
+    public IReadOnlyDictionary<Trick, double> EnergyFromTrick { get; init; } = new Dictionary<Trick, double>
+    {
+        [Trick.GivePaw] = -1,
+        [Trick.Spin] = -2,
+        [Trick.RollOver] = -5,
     };
 
     public IReadOnlyDictionary<Care, double> FoodUsedByCare { get; init; } = new Dictionary<Care, double>
     {
-        [Care.Petting] = 0.5,
         [Care.Catch] = 1,
-        [Care.Bone] = 0.5,
+        [Care.Trick] = 1,
     };
 
-    public TimeSpan MoodEmptyAfter { get; init; } = TimeSpan.FromHours(8);
+    public TimeSpan MoodEmptyAfter { get; init; } = TimeSpan.FromHours(5.5);
 
     public IReadOnlyDictionary<Care, double> MoodFromCare { get; init; } = new Dictionary<Care, double>
     {
@@ -110,14 +148,44 @@ public record RondaSettings
         [Care.Meal] = 30,
         [Care.Catch] = 10,
         [Care.Bone] = 3,
-        [Care.Trick] = 20,
+        [Care.Trick] = 8,
     };
+
+    public double MoodFromTreat { get; init; } = 12;
+
+    public double MoodFromSnack { get; init; } = 5;
+
+    public double FoodFromSnack { get; init; } = 10;
+
+    public IReadOnlyDictionary<Care, double> MoodKeptOnRepeat { get; init; } = new Dictionary<Care, double>
+    {
+        [Care.Petting] = 0.5,
+        [Care.Catch] = 0.8,
+        [Care.Trick] = 0.5,
+        [Care.Snack] = 0.5,
+    };
+
+    public TimeSpan RepeatsWithin { get; init; } = TimeSpan.FromMinutes(30);
+
+    public double MoodFromLateMeal { get; init; } = 15;
+
+    public TimeSpan MealIsLateAfter { get; init; } = TimeSpan.FromHours(1);
+
+    public double MoodFromGoodSleep { get; init; } = 10;
+
+    public double MoodFromSeeingYouAgain { get; init; } = 40;
+
+    public TimeSpan MissesYouAfter { get; init; } = TimeSpan.FromHours(6);
+
+    public int MoodHighAbove { get; init; } = 70;
 
     public double DropsFasterWhenHungry { get; init; } = 1.5;
 
-    public double BondPerCare { get; init; } = 0.5;
+    public double BondPerCare { get; init; } = 0.9;
 
-    public double BondMostPerDay { get; init; } = 7.5;
+    public double BondGrowsFasterWhenHappy { get; init; } = 1.5;
+
+    public double BondMostPerDay { get; init; } = 3.5;
 
     public int BondFreeMissedDays { get; init; } = 1;
 
@@ -160,6 +228,13 @@ public record RondaSettings
         ["head_tilt"] = 2,
         ["sniff"] = 2,
         ["yawn"] = 1,
+    };
+
+    public IReadOnlyDictionary<string, int> HappyFidgetWeights { get; init; } = new Dictionary<string, int>
+    {
+        [ClipNames.HappyBow] = 1,
+        [ClipNames.HappyFeet] = 1,
+        [ClipNames.HappySpin] = 1,
     };
 
     public IReadOnlyDictionary<EnergyLevel, WanderHabit> WanderHabits { get; init; } = new Dictionary<EnergyLevel, WanderHabit>
@@ -263,28 +338,40 @@ public record RondaSettings
 
     public IReadOnlyDictionary<Trick, int> TrickPrices { get; init; } = new Dictionary<Trick, int>
     {
-        [Trick.GivePaw] = 2,
-        [Trick.Spin] = 3,
-        [Trick.RollOver] = 5,
+        [Trick.GivePaw] = 3,
+        [Trick.Spin] = 8,
+        [Trick.RollOver] = 15,
     };
 
     public TimeSpan TrickPraiseFor { get; init; } = TimeSpan.FromSeconds(1.6);
+
+    public double SnackReach { get; init; } = 13;
+
+    public double SnackTurnPast { get; init; } = 60;
+
+    public TimeSpan SnackTurnAfter { get; init; } = TimeSpan.FromSeconds(0.3);
+
+    public TimeSpan SnackWaitFor { get; init; } = TimeSpan.FromSeconds(30);
+
+    public double SnackClickMovesUnder { get; init; } = 10;
 
     public TimeSpan BoredAfter { get; init; } = TimeSpan.FromMinutes(3);
 
     public TimeSpan AsleepAfterLyingFor { get; init; } = TimeSpan.FromMinutes(1);
 
-    public TimeSpan NapFor { get; init; } = TimeSpan.FromMinutes(10);
+    public TimeSpan NapAtLeast { get; init; } = TimeSpan.FromMinutes(5);
 
     public bool SleepWithZzz { get; init; } = true;
 
     public double DreamChance { get; init; } = 0.15;
 
-    public TimeSpan BoneEveryMin { get; init; } = TimeSpan.FromMinutes(5);
+    public TimeSpan BoneEveryWhenLowest { get; init; } = TimeSpan.FromMinutes(40);
 
-    public TimeSpan BoneEveryMax { get; init; } = TimeSpan.FromMinutes(30);
+    public TimeSpan BoneEveryWhenHappiest { get; init; } = TimeSpan.FromMinutes(10);
 
-    public TimeSpan BoneEveryGrowsBy { get; init; } = TimeSpan.FromSeconds(30);
+    public int QuickBonesPerDay { get; init; } = 3;
+
+    public double QuickBoneWaitShare { get; init; } = 0.5;
 
     public double BoneWaitCutAtFullBond { get; init; } = 0.5;
 
@@ -308,17 +395,23 @@ public record RondaSettings
 
     public int BonesPerTake { get; init; } = 1;
 
-    public double PresentFromBond { get; init; } = 50;
+    public double BowlPawChance { get; init; } = 0.35;
 
-    public TimeSpan PresentEveryMin { get; init; } = TimeSpan.FromDays(5);
+    public int BowlWalkInLoopsMin { get; init; } = 3;
 
-    public TimeSpan PresentEveryMax { get; init; } = TimeSpan.FromDays(9);
+    public IReadOnlyList<int> PresentsAtBond { get; init; } = [10, 25, 50, 75, 100];
+
+    public TimeSpan DailyParcelWithin { get; init; } = TimeSpan.FromHours(6);
+
+    public int DailyParcelBonesMin { get; init; } = 2;
+
+    public int DailyParcelBonesMax { get; init; } = 3;
 
     public int PresentOfferLoopsMin { get; init; } = 2;
 
     public int PresentOfferLoopsMax { get; init; } = 5;
 
-    public int PresentBones { get; init; } = 5;
+    public int PresentBones { get; init; } = 15;
 
     public TimeSpan BoneFlight { get; init; } = TimeSpan.FromSeconds(2);
 

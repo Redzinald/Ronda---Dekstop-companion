@@ -26,6 +26,7 @@
             <SolidColorBrush x:Key="MenuBonesInk" Color="#3A2113" />
             <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_day.png" SourceRect="0,0,194,13" />
             <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_tag_day.png" SourceRect="0,0,34,19" />
+            <CroppedBitmap x:Key="MenuSnacksSign" Source="avares://Ronda/Assets/Menu/snacks_tag_day.png" SourceRect="0,0,34,19" />
             <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_day.png" SourceRect="0,0,194,6" />
             <CroppedBitmap x:Key="MenuMeasuringPost" Source="avares://Ronda/Assets/Menu/measuring_post_day.png" SourceRect="0,0,18,58" />
             <CroppedBitmap x:Key="MenuGrownShape" Source="avares://Ronda/Assets/Menu/grown_shape_day.png" SourceRect="0,0,96,96" />
@@ -67,6 +68,7 @@
             <SolidColorBrush x:Key="MenuBonesInk" Color="#F6E6C8" />
             <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_night.png" SourceRect="0,0,194,13" />
             <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_tag_night.png" SourceRect="0,0,34,19" />
+            <CroppedBitmap x:Key="MenuSnacksSign" Source="avares://Ronda/Assets/Menu/snacks_tag_night.png" SourceRect="0,0,34,19" />
             <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_night.png" SourceRect="0,0,194,6" />
             <CroppedBitmap x:Key="MenuMeasuringPost" Source="avares://Ronda/Assets/Menu/measuring_post_night.png" SourceRect="0,0,18,58" />
             <CroppedBitmap x:Key="MenuGrownShape" Source="avares://Ronda/Assets/Menu/grown_shape_night.png" SourceRect="0,0,96,96" />

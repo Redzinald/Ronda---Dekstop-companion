@@ -32,7 +32,7 @@ public class ThrowWait(PetStateMachine pet, ClipPlayer player, ClipCatalog clips
     {
         return pet.State == PetState.Idle
             && !menu.IsOpen
-            && !meters.IsTired
+            && meters.WantsToPlay
             && player.IsIdling
             && ball.Grabs != _waitedForGrab
             && ball.HeldFor > settings.ClickMaxDuration;

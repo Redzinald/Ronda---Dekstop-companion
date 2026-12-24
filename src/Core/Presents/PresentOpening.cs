@@ -11,7 +11,13 @@ public class PresentOpening(PresentSchedule schedule, Wardrobe wardrobe, Clothes
 {
     public void Open(Coordinates parcel, SpaceWithoutTaskbar workArea, double scale)
     {
-        schedule.PlanNext();
+        if (schedule.Take() == PresentKind.Bones)
+        {
+            int bones = random.Next(settings.DailyParcelBonesMin, settings.DailyParcelBonesMax + 1);
+            boneCollecting.Collect(parcel, workArea, scale, bones);
+            return;
+        }
+
         IReadOnlyList<ClothesPiece> missing = wardrobe.MissingFrom(ClothesCatalog.Pieces.Select(info => info.Piece));
         if (missing.Count == 0)
         {

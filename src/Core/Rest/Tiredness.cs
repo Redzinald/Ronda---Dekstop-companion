@@ -14,6 +14,7 @@ public class Tiredness
     private readonly Resting _resting;
     private readonly Fetch _fetch;
     private readonly PetMenu _menu;
+    private readonly ClipPlayer _player;
 
     public Tiredness(Meters meters, PetStateMachine pet, ClipPlayer player, Wandering wandering, Resting resting, Fetch fetch, PetMenu menu)
     {
@@ -22,9 +23,10 @@ public class Tiredness
         _resting = resting;
         _fetch = fetch;
         _menu = menu;
+        _player = player;
 
-        player.IsSleepy = meters.IsTired;
-        meters.Changed += () => player.IsSleepy = meters.IsTired;
+        ShowInFidgets();
+        meters.Changed += ShowInFidgets;
         wandering.TooTiredToWalk += resting.LieDownForAWhile;
     }
 
@@ -36,5 +38,11 @@ public class Tiredness
         {
             _resting.Crash();
         }
+    }
+
+    private void ShowInFidgets()
+    {
+        _player.IsSleepy = _meters.IsTired;
+        _player.IsHappy = _meters.IsHappy;
     }
 }

@@ -18,8 +18,6 @@
             Height="224"
             RenderOptions.BitmapInterpolationMode="None">
         <Image x:Name="BowlBack"
-               Width="48"
-               Height="34"
                IsVisible="False"
                IsHitTestVisible="False" />
         <controls:DressedDogView x:Name="Dog"
@@ -37,8 +35,6 @@
                IsVisible="False"
                IsHitTestVisible="False" />
         <Image x:Name="BowlFront"
-               Width="48"
-               Height="34"
                IsVisible="False"
                IsHitTestVisible="False" />
     </Canvas>

@@ -9,7 +9,7 @@ The menu's Rest button, lying down and falling asleep by himself when nobody use
 
 ### "Rest" in the menu
 
-- Closes the menu. `lie_down` → `rest_loop` until he's been lying **1 min** (`AsleepAfterLyingFor`) → `doze_off` → asleep for **10 min** (`NapFor`) → `wake_up`.
+- Closes the menu. `lie_down` → `rest_loop` until he's been lying **1 min** (`AsleepAfterLyingFor`) → `doze_off` → asleep until his energy is **100**, at least **5 min** (`NapAtLeast`) → `wake_up`. From 0 energy that is 30 min. Ending by itself, it cheers him up (`stats.md`).
 - Using the mouse and keyboard doesn't wake him: you asked him to rest while you work.
 - Nap over but nobody at the PC (no input for `BoredAfter`): he sleeps on until there's input. Why: he'd only get up and lie down again.
 - If he's busy (walking, eating, fetching), he lies down once he's idle. Ignored while he's held or falls; a grab forgets it.
@@ -29,11 +29,11 @@ The menu's Rest button, lying down and falling asleep by himself when nobody use
 ### The crash: energy 0
 
 - He finishes what he's doing (a walk, a meal, a fetch; with a bone, once you take it), also with the menu open. Then `lie_down` → `doze_off`, with no lying awake between. Already lying awake: `doze_off` as soon as the clip ends.
-- He sleeps until his energy is **100**: 10 min at +10 a minute (longer if a fullscreen app hides him, that gives no energy).
+- He sleeps until his energy is **50** (`CrashSleepsUntil`): 15 min at +3.3 a minute (longer if a fullscreen app hides him, that gives only 0.5).
 - **Nothing wakes him:** no input, click, cursor or button. A click still opens the menu; all four Interactives tiles are greyed out and Stats says "Asleep until 14:32".
 - **Dragged:** he hangs and falls as usual, then lies down and sleeps on.
-- **App closed:** the crash is saved. Started again before he's at 100, he lands, lies down and sleeps on.
-- At 100 with nobody at the PC he sleeps on until there's input, like after a nap.
+- **App closed:** the crash is saved. Started again before he's at 50, he lands, lies down and sleeps on.
+- At 50 with nobody at the PC he sleeps on until there's input, like after a nap.
 
 ### Waking and getting up
 
