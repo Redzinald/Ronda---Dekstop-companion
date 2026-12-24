@@ -77,7 +77,8 @@ public class BoneTrip
         get
         {
             TimeSpan grown = _settings.BoneEveryMin + (_settings.BoneEveryGrowsBy * _taken);
-            return grown < _settings.BoneEveryMax ? grown : _settings.BoneEveryMax;
+            TimeSpan wait = grown < _settings.BoneEveryMax ? grown : _settings.BoneEveryMax;
+            return wait * (1 - (_settings.BoneWaitCutAtFullBond * _meters.Bond / Meters.Full));
         }
     }
 

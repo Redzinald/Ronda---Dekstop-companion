@@ -479,4 +479,37 @@ public class BoneTripTests
 
         Assert.Contains(ClipNames.BoneIdea, scene.Started);
     }
+
+    [Theory]
+    [InlineData(0, 300)]
+    [InlineData(50, 225)]
+    [InlineData(100, 150)]
+    public void GoesSoonerTheStrongerTheBond(double bond, int seconds)
+    {
+        BoneScene scene = new();
+        scene.Meters.SetForDebugging(energy: 100, mood: 100, bond);
+
+        TimeSpan waited = scene.RunUntil(ClipNames.BoneIdea);
+
+        Assert.InRange(waited, TimeSpan.FromSeconds(seconds), TimeSpan.FromSeconds(seconds + 3));
+    }
+
+    [Fact]
+    public void ABondShortensTheLongestWaitToo()
+    {
+        BoneScene scene = new();
+        scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: 100);
+        for (int taken = 0; taken < 60; taken++)
+        {
+            scene.Trip.SendNow();
+            scene.RunUntil(PetState.WithBone);
+            scene.RunUntil(ClipNames.BoneHoldLoop);
+            scene.ClickOnTheBone();
+            scene.RunUntil(PetState.Idle);
+        }
+
+        TimeSpan waited = scene.RunUntil(ClipNames.BoneIdea);
+
+        Assert.InRange(waited, TimeSpan.FromMinutes(15) - TimeSpan.FromSeconds(10), TimeSpan.FromMinutes(15) + TimeSpan.FromSeconds(3));
+    }
 }

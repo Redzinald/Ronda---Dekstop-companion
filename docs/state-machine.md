@@ -31,7 +31,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
 - Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **100** (`features/rest.md`).
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
-- A bone after **5 min** (`BoneEveryMin`), **30 s** later after each one taken (`BoneEveryGrowsBy`), up to **30 min** (`BoneEveryMax`); he plays with it until you take it.
+- A bone after **5 min** (`BoneEveryMin`), **30 s** later after each one taken (`BoneEveryGrowsBy`), up to **30 min** (`BoneEveryMax`), all of it up to half as long with a strong bond (`features/bone-fetch.md`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
 
 ## Ground (decided 2026-12-01)
@@ -68,7 +68,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | bored | any input (after "Rest" or a tired break: only a click) | idle | get_up |
 | bored | lying for 1 min | sleep | doze_off |
 | sleep | any input (after a crash: only energy 100; after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
-| idle (menu closed, not hidden, no ball wanted) | every 5–30 min (30 s longer after each bone taken), if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
+| idle (menu closed, not hidden, no ball wanted) | every 5–30 min (30 s longer after each bone taken, up to half as long with a strong bond), if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
 | fetching a bone | gone for 1.5–3 s | with the bone | bone_trot_loop |
 | with the bone | a click on the bone (while he trots in: once he has stopped) | idle | bone_taken, or bone_taken_lying while lying (each cuts in at once and ends on idle) |
 | falling, grabbed with the bone | reached the ground | idle, then with the bone | land → bone_hold_loop |

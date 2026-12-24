@@ -265,6 +265,8 @@ public record RondaSettings
 
     public TimeSpan BoneEveryGrowsBy { get; init; } = TimeSpan.FromSeconds(30);
 
+    public double BoneWaitCutAtFullBond { get; init; } = 0.5;
+
     public TimeSpan BoneGoneMin { get; init; } = TimeSpan.FromSeconds(1.5);
 
     public TimeSpan BoneGoneMax { get; init; } = TimeSpan.FromSeconds(3);

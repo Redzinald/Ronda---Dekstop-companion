@@ -41,6 +41,7 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 - **+0.5** for each petting, meal, catch and bone taken (`BondPerCare`), at most **7.5** a day (`BondMostPerDay`).
 - A calendar day with none of these: the first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. A day counts as missed once it's over.
+- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`.
 
 ### What counts as finished
 
@@ -77,6 +78,5 @@ All go from 0 to 100. Food is his hunger (`feeding.md`).
 
 ## Not yet
 
-- What a high bond does: more bones and presents.
-- The debug key's bond 60 should also make a present due.
+- Presents at a high bond (put off: `bone-fetch.md`, Later).
 - Growing up.
