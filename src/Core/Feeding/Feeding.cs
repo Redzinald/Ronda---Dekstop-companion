@@ -38,6 +38,8 @@ public class Feeding
         };
     }
 
+    public event Action? Finished;
+
     public int Bites { get; private set; }
 
     public BowlLook? Bowl
@@ -140,6 +142,7 @@ public class Feeding
             if (Bites == _settings.FeedBites)
             {
                 _hunger.Ate();
+                Finished?.Invoke();
             }
         }
     }

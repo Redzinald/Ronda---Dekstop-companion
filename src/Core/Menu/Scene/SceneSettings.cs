@@ -4,8 +4,6 @@ public record SceneSettings
 {
     public TimeSpan RedrawInterval { get; init; } = TimeSpan.FromSeconds(1.0 / 30);
 
-    public int ShownEnergy { get; init; } = 70;
-
     public TimeSpan SunTrip { get; init; } = TimeSpan.FromSeconds(48);
 
     public TimeSpan SunStartsAt { get; init; } = TimeSpan.FromSeconds(15);

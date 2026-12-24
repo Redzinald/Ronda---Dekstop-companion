@@ -17,7 +17,7 @@ The menu's Shop tab: a market stall where he tries clothes on for free and you b
 - **Colours:** the dots change the picked piece's colour, before buying too. He keeps that colour when you buy it.
 - **The button:** "Buy for 7"; "Can't afford 7" (disabled, tooltip "2 more bones to go"); once it's his, "Put it on" / "Take it off", which changes the desktop dog too.
 - **Buying** takes the bones and gives him the piece at once. He doesn't put it on by himself.
-- **Bones:** start at **0**, saved in `pet.json`. He fetches them (`bone-fetch.md`); earning them with the focus timer comes later.
+- **Bones:** start at **0**, saved in `pet.json`. He fetches them (`bone-fetch.md`); earning them with the focus timer comes later. The count is on the sign in the scene, on every tab (`menu.md`), not in the stall.
 - **Debug builds:** B in the open menu adds **10** bones (`DebugBones`).
 - **"Look in the shop"** on the Clothes page, when he owns nothing for a part, opens that part's shelf with its first piece picked (Face: the visor). With no full costume, it opens Costumes.
 

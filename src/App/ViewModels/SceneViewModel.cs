@@ -2,11 +2,14 @@ using Avalonia.Threading;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
+using App.Extensions;
 using App.Services;
 
 using Core.Menu;
 using Core.Menu.Scene;
 using Core.Settings;
+using Core.Shop;
+using Core.Stats;
 
 namespace App.ViewModels;
 
@@ -14,15 +17,17 @@ public class SceneViewModel : ObservableObject
 {
     private readonly LivingScene _scene;
     private readonly SceneClock _clock;
-    private readonly RondaSettings _settings;
+    private readonly Bones _bones;
+    private int _energy;
     private DayOrNight _look;
     private IReadOnlyList<SceneDraw> _draws = [];
 
-    public SceneViewModel(LivingScene scene, SceneClock clock, ScenePictures pictures, RondaSettings settings)
+    public SceneViewModel(LivingScene scene, SceneClock clock, ScenePictures pictures, Bones bones, Meters meters, RondaSettings settings)
     {
         _scene = scene;
         _clock = clock;
-        _settings = settings;
+        _bones = bones;
+        _energy = (int)meters.Energy;
         Pictures = pictures;
 
         DispatcherTimer timer = new() { Interval = settings.Scene.RedrawInterval };
@@ -40,6 +45,20 @@ public class SceneViewModel : ObservableObject
 
             Redraw();
         };
+        meters.Changed += () =>
+        {
+            if (_energy != (int)meters.Energy)
+            {
+                _energy = (int)meters.Energy;
+                OnPropertyChanged(nameof(EnergyText));
+                Redraw();
+            }
+        };
+        bones.Changed += () =>
+        {
+            OnPropertyChanged(nameof(BonesCount));
+            OnPropertyChanged(nameof(BonesText));
+        };
     }
 
     public ScenePictures Pictures { get; }
@@ -50,7 +69,11 @@ public class SceneViewModel : ObservableObject
         private set => SetProperty(ref _draws, value);
     }
 
-    public string EnergyText => $"Energy {_settings.Scene.ShownEnergy}%";
+    public string EnergyText => $"Energy {_energy}%";
+
+    public int BonesCount => _bones.Count;
+
+    public string BonesText => $"You have {_bones.Count.ToBonesText()}";
 
     public void Show(DayOrNight look)
     {
@@ -60,6 +83,6 @@ public class SceneViewModel : ObservableObject
 
     private void Redraw()
     {
-        Draws = _scene.At(_clock.Seconds, _look, _settings.Scene.ShownEnergy);
+        Draws = _scene.At(_clock.Seconds, _look, _energy);
     }
 }

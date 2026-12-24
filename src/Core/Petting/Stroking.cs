@@ -41,6 +41,8 @@ public class Stroking
         };
     }
 
+    public event Action? Finished;
+
     public bool IsAsked { get; private set; }
 
     public bool RubbingKeepsItUp => _kind == PetKind.Cursor && !_ending;
@@ -148,6 +150,7 @@ public class Stroking
         {
             _kind = null;
             _pet.Handle(PetEvent.PettingDone);
+            Finished?.Invoke();
         }
     }
 

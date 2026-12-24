@@ -91,7 +91,11 @@ sealed class Program
         services.AddSingleton<Bones>();
         services.AddSingleton<ShopStall>();
         services.AddSingleton<EnergyBar>();
-        services.AddSingleton<MockStats>();
+        services.AddSingleton<Meters>();
+        services.AddSingleton<CareEffects>();
+        services.AddSingleton<CurrentStats>();
+        services.AddSingleton<DebugStats>();
+        services.AddSingleton<MeterTicker>();
         services.AddSingleton<Feeding>();
         services.AddSingleton<Stroking>();
         services.AddSingleton<CursorPetting>();

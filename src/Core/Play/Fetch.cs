@@ -57,6 +57,8 @@ public class Fetch
         };
     }
 
+    public event Action? Caught;
+
     public bool WantsBall => _wanted;
 
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
@@ -337,6 +339,7 @@ public class Fetch
             _lastClip = ClipNames.BallDrop;
             _ball.CarryAt(mouth, workArea);
             _player.ReplaceNext([.. Enumerable.Repeat(ClipNames.BallHoldLoop, _settings.BallHoldLoops), ClipNames.BallDrop], ClipNames.IdleLoop);
+            Caught?.Invoke();
             return;
         }
 

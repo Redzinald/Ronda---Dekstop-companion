@@ -34,7 +34,7 @@ The menu's Rest button, and lying down and falling asleep by himself when nobody
 
 ### Not built
 
-- Energy: how fast he gets sleepy, +8 a minute while resting, and the tired crash.
+- The tired crash at 0 energy. Sleeping already gives energy (`stats.md`).
 
 ## How it's built
 

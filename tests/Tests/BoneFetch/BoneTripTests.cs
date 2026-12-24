@@ -369,6 +369,43 @@ public class BoneTripTests
         Assert.True(scene.RunUntil(PetState.FetchingBone) < TimeSpan.FromMinutes(1.1));
     }
 
+    [Fact]
+    public void SentNowHeClosesTheMenuAndGoesWithoutWaiting()
+    {
+        BoneScene scene = new();
+        scene.Menu.Open();
+
+        scene.Trip.SendNow();
+
+        Assert.False(scene.Menu.IsOpen);
+        Assert.True(scene.RunUntil(PetState.FetchingBone) < TimeSpan.FromSeconds(3));
+    }
+
+    [Fact]
+    public void SentNowWhileHeIsBusyHeGoesOnceHeIsFree()
+    {
+        BoneScene scene = new();
+        scene.Pet.Handle(PetEvent.WanderDue);
+        scene.Trip.SendNow();
+        scene.Run(TimeSpan.FromSeconds(5));
+        Assert.Equal(PetState.Walk, scene.Pet.State);
+
+        scene.Pet.Handle(PetEvent.Arrived);
+
+        Assert.True(scene.RunUntil(PetState.FetchingBone) < TimeSpan.FromSeconds(3));
+    }
+
+    [Fact]
+    public void SentNowWithTheBoneDoesNotStartAnotherTrip()
+    {
+        BoneScene scene = WithTheBone();
+        scene.Trip.SendNow();
+
+        scene.ClickOnTheBone();
+
+        Assert.InRange(scene.RunUntil(PetState.FetchingBone).TotalMinutes, 5.5, 5.55);
+    }
+
     private static BoneScene WithTheBone()
     {
         BoneScene scene = new();

@@ -21,6 +21,9 @@
                                         ToggleType="CheckBox"
                                         IsChecked="{Binding IsMuted, Mode=OneWay}"
                                         Command="{Binding ToggleMuteCommand}" />
+                        <NativeMenuItem Header="Fetch a bone (debug)"
+                                        IsVisible="{x:Static vm:TrayViewModel.IsDebugBuild}"
+                                        Click="OnFetchBoneClicked" />
                         <NativeMenuItem Header="Menu look (debug)"
                                         IsVisible="{x:Static vm:TrayViewModel.IsDebugBuild}">
                             <NativeMenuItem.Menu>

@@ -1,26 +1,76 @@
 # Stats
 
-The menu's Stats tab: how big he is, how long until he's grown, and four meters. The page's design: `docs/menu/PAGES_SPEC.md`, step 1. Code: `Core/Stats/`, `App/ViewModels/Stats/`, `App/Views/MenuPages/StatsPage`.
+His four meters (Food, Energy, Mood, Bond) and the menu's Stats tab that shows them. The page's design: `docs/menu/PAGES_SPEC.md`, step 1. Code: `Core/Stats/`, `App/ViewModels/Stats/`, `App/Views/MenuPages/StatsPage`. All numbers: the user, 2026-12-24.
 
-**Every number on it is made up** (`MockStats`; the user asked for a mock first, 2026-12-23). Replace it before a release.
+## The meters
 
-## How it behaves
+All go from 0 to 100. Food is his hunger (`feeding.md`).
 
-- **Him on the beam:** a puppy (29 cm, `PuppyHeightCm`) with his full size as a pale shape behind him, or grown (48 cm, `GrownHeightCm`) in the clothes he wears. The arm of the measuring post touches his back.
-- **Puppy clips:** `puppy_idle_loop`, or `puppy_tired_loop` below 20 energy (`EnergyLowBelow`). He wears nothing: the clothes are drawn for the grown dog only.
-- **Dates:** the day he came and the day he's grown; the one he is at now is bold.
-- **Meters:** ten slots, green above 50, orange from 20, red below (`EnergyHighAbove`, `EnergyLowBelow`); Bond is always blue. Tooltip and screen reader: "Food 60%".
-- **Food** says "Hungry at 18:40", and "Hungry since 12:10" once the meter is empty (not already below 20: he isn't hungry yet then).
-- **The mock:** a puppy on day 8; the dates follow today's date. The dog on the desktop stays grown, and the scene's energy sign stays at 70.
-- **Debug builds:** S in the open menu shows the next mock: puppy → hungry and tired puppy → grown.
+- **First run:** energy 100, mood 70, bond 0 (`EnergyAtFirst`, `MoodAtFirst`, `BondAtFirst`), and he came today.
+
+### Energy
+
+| when | change | setting |
+|---|---|---|
+| awake, and you used the PC in the last 3 min (`PcInUseWithin`) | -0.3 a minute | `EnergyPerMinuteWhilePcInUse` |
+| walking around by himself, on top of that | -0.2 a minute | `EnergyPerMinuteWalking` |
+| asleep, or the app is closed | +10 a minute | `EnergyPerMinuteAsleep` |
+| hidden by a fullscreen app | none | |
+| a ball he catches | -5 | `EnergyFromCare` |
+| a finished meal | +10 | `EnergyFromCare` |
+| a bone trip, as he sets out | -0.5 | `EnergyPerBoneTrip` |
+
+- Lying awake counts as awake.
+
+### Mood
+
+- Drops 100 in **8 h** (`MoodEmptyAfter`), always: also asleep, hidden or with the app closed.
+- `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**.
+
+### Hungry
+
+- Energy and mood go down **1.5x** as fast (`DropsFasterWhenHungry`) from 6 h after his last meal. If he gets hungry while the app is closed, only the time after that counts as hungry. Energy he gains is the same.
+
+### Bond
+
+- **+0.5** for each petting, meal, catch and bone taken (`BondPerCare`), at most **7.5** a day (`BondMostPerDay`).
+- A calendar day with none of these: the first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. A day counts as missed once it's over.
+
+### What counts as finished
+
+- **Petting:** its end clip has played. **Meal:** the last bite, where the 6 h start too. A grab before that: it doesn't count.
+- **Catch:** the ball is in his mouth. **Bone:** your click takes it.
+
+## The page
+
+- **Him on the beam:** always grown for now (`DaysToGrow` 0): 48 cm (`GrownHeightCm`), in the clothes he wears, "Grown up" / "here since 24 Dec". The date beside him is the day he came. The arm of the measuring post touches his back.
+- **Meters:** ten slots, green above 50, orange from 20, red below (`EnergyHighAbove`, `EnergyLowBelow`); Bond is always blue. Tooltip and screen reader: "Food 60%". The percent is rounded down (Food up). Why: he then never shows 20% while he counts as below 20, and never 0% food before he's hungry.
+
+| row | above 50 | 20 to 50 | below 20 |
+|---|---|---|---|
+| Food | "Hungry at 18:40" | same | same; "Hungry since 12:10" once it's empty, "Hungry" if he has never eaten |
+| Energy | "Ready to play" | "Getting tired" | "Needs a nap" |
+| Mood | what last cheered him up: "Petted at 14:20", "Played at", "Fed at" or "Bone taken at"; "Happy to be here" before the first one | "Wants attention" | "Misses you" |
+| Bond | "Day 8 together", counted from the day he came | same | same |
+
+- The energy sign in the scene shows the same energy.
+- **Debug builds:** S in the open menu sets the next real state, saved like any other: all good → energy 19 → energy 0 → mood 10 → hungry → bond 60. The rest is all good each time; bond stays as it was until the last one.
 
 ## How it's built
 
-- `DogStats`: everything the page shows, with the days worked out from the dates. The page reads only this, so real data replaces `MockStats` and nothing else changes.
+- `Meters` holds energy, mood and bond. `MeterTicker` calls `Meters.Step` every **1 s** (`MetersCheckInterval`); each step counts the time since the one before.
+- More than **1 min** since the last step (`MetersAwayAfter`) counts as the app being closed. Why: the PC was asleep.
+- Saved in `pet.json` (`PetMemory.Meters`, a `MeterMemory`) every **1 min** (`MetersSaveEvery`), after each care and when the app closes.
+- Bond is saved as it was at the last care, with that day; the missed days are taken off when it's read. Why: nothing has to run at midnight.
+- `CareEffects` listens to `Stroking.Finished`, `Feeding.Finished`, `Fetch.Caught`, `BoneTrip.Taken` and `BoneTrip.SetOut`.
+- `CurrentStats` puts together `DogStats`, everything the page shows. The page reads only this.
+- A PC clock set back changes nothing.
 - `StatsPose` picks his clip, `MeasuringPost` places the arm and the dates.
 - The meters are `Scene/EnergyBar` blocks drawn by a second `SceneView` over the signs.
-- `PuppyClips` adds the two puppy clips to the `ClipCatalog` in `Program.cs`, because `ronda_anim.json` is an export that is dropped in unchanged and doesn't have them.
+- **The puppy is kept but hidden.** With `DaysToGrow` above 0 he starts as one: 29 cm (`PuppyHeightCm`), his full size as a pale shape behind him, two dates, `puppy_idle_loop` or below 20 energy `puppy_tired_loop`, no clothes. `PuppyClips` adds those clips to the `ClipCatalog` in `Program.cs`, because `ronda_anim.json` is an export that is dropped in unchanged and doesn't have them. The dog on the desktop would still be grown.
 
 ## Not yet
 
-- Real numbers: hunger exists (`Core/Feeding/Hunger`); energy, mood, bond and growing up don't.
+- What low energy, low mood and a high bond do: being tired, the crash, coming to you, more bones and presents.
+- The debug key's bond 60 should also make a present due.
+- Growing up.

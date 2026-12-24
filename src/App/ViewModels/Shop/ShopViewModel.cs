@@ -65,10 +65,6 @@ public partial class ShopViewModel : ObservableObject
         private set => SetProperty(ref _dots, value);
     }
 
-    public int BonesCount => _bones.Count;
-
-    public string BonesText => $"You have {_bones.Count.ToBonesText()}";
-
     public string? PickedName => _stall.PickedCostume?.Name.ToText() ?? _stall.Picked?.Piece.ToFullText();
 
     public string? PiecesText => _stall.PickedCostume is { } costume ? costume.ToOwnedText(_wardrobe.CountOwned(costume)) : null;
@@ -124,8 +120,6 @@ public partial class ShopViewModel : ObservableObject
 
     private void Refresh()
     {
-        OnPropertyChanged(nameof(BonesCount));
-        OnPropertyChanged(nameof(BonesText));
         OnPropertyChanged(nameof(PickedName));
         OnPropertyChanged(nameof(PiecesText));
         OnPropertyChanged(nameof(CanBuy));

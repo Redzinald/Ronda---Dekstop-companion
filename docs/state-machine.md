@@ -30,7 +30,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 ## Default timings (tweak in settings)
 - Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: **10 min**.
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
-- Energy: starts at 100. A focus minute costs 1, a finished task 5. **Below 20** he gets tired at the next safe moment, crashes **~10 s** later, and sleeps **10 min**, then energy is back to 100.
+- Energy, mood and bond: how fast they change is in `features/stats.md`. They don't change his states yet: the `tired` state and the crash aren't built.
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
 - A bone after **5 min** (`BoneEveryMin`), **30 s** later after each one taken (`BoneEveryGrowsBy`), up to **30 min** (`BoneEveryMax`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).

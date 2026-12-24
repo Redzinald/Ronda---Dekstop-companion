@@ -3,6 +3,7 @@ using Core.Clothes;
 using Core.Energy;
 using Core.Menu.Scene;
 using Core.Petting;
+using Core.Stats;
 using Core.Wander;
 
 namespace Core.Settings;
@@ -59,6 +60,56 @@ public record RondaSettings
     public int EnergyHighAbove { get; init; } = 50;
 
     public int EnergyLowBelow { get; init; } = 20;
+
+    public double EnergyAtFirst { get; init; } = 100;
+
+    public double MoodAtFirst { get; init; } = 70;
+
+    public double BondAtFirst { get; init; }
+
+    public double EnergyPerMinuteWhilePcInUse { get; init; } = -0.3;
+
+    public TimeSpan PcInUseWithin { get; init; } = TimeSpan.FromMinutes(3);
+
+    public double EnergyPerMinuteWalking { get; init; } = -0.2;
+
+    public double EnergyPerMinuteAsleep { get; init; } = 10;
+
+    public double EnergyPerBoneTrip { get; init; } = -0.5;
+
+    public IReadOnlyDictionary<Care, double> EnergyFromCare { get; init; } = new Dictionary<Care, double>
+    {
+        [Care.Catch] = -5,
+        [Care.Meal] = 10,
+    };
+
+    public TimeSpan MoodEmptyAfter { get; init; } = TimeSpan.FromHours(8);
+
+    public IReadOnlyDictionary<Care, double> MoodFromCare { get; init; } = new Dictionary<Care, double>
+    {
+        [Care.Petting] = 25,
+        [Care.Meal] = 30,
+        [Care.Catch] = 10,
+        [Care.Bone] = 3,
+    };
+
+    public double DropsFasterWhenHungry { get; init; } = 1.5;
+
+    public double BondPerCare { get; init; } = 0.5;
+
+    public double BondMostPerDay { get; init; } = 7.5;
+
+    public int BondFreeMissedDays { get; init; } = 1;
+
+    public double BondLostPerMissedDay { get; init; } = 2;
+
+    public TimeSpan MetersCheckInterval { get; init; } = TimeSpan.FromSeconds(1);
+
+    public TimeSpan MetersSaveEvery { get; init; } = TimeSpan.FromMinutes(1);
+
+    public TimeSpan MetersAwayAfter { get; init; } = TimeSpan.FromMinutes(1);
+
+    public int DaysToGrow { get; init; }
 
     public int PuppyHeightCm { get; init; } = 29;
 

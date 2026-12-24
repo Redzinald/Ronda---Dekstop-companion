@@ -27,7 +27,7 @@ public partial class MenuWindow
         }
         else if (e.Key == Key.S)
         {
-            _viewModel.Stats.ShowNextMockCommand.Execute(null);
+            _viewModel.Stats.SetNextDebugStatsCommand.Execute(null);
             e.Handled = true;
         }
         else if (e.Key == Key.C && _pet.DogScreen is { } screen)

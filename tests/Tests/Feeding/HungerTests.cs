@@ -70,4 +70,19 @@ public class HungerTests
 
         Assert.False(NewHunger().IsFull);
     }
+
+    [Fact]
+    public void KnowsHowLongHeWasHungryInAStretchOfTime()
+    {
+        DateTimeOffset now = _time.GetUtcNow();
+        Hunger hunger = NewHunger();
+        Assert.Equal(TimeSpan.FromHours(3), hunger.HungryBetween(now, now + TimeSpan.FromHours(3)));
+
+        hunger.Ate();
+
+        Assert.Equal(now + TimeSpan.FromHours(6), hunger.HungryAt);
+        Assert.Equal(TimeSpan.Zero, hunger.HungryBetween(now, now + TimeSpan.FromHours(5)));
+        Assert.Equal(TimeSpan.FromHours(1), hunger.HungryBetween(now, now + TimeSpan.FromHours(7)));
+        Assert.Equal(TimeSpan.FromHours(1), hunger.HungryBetween(now + TimeSpan.FromHours(7), now + TimeSpan.FromHours(8)));
+    }
 }

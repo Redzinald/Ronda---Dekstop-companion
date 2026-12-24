@@ -10,17 +10,21 @@ public record DogStats
 
     public required int Food { get; init; }
 
-    public required TimeOnly HungryAt { get; init; }
+    public required TimeOnly? HungryAt { get; init; }
 
     public required int Energy { get; init; }
 
     public required int Mood { get; init; }
 
-    public required TimeOnly PettedAt { get; init; }
-
     public required int Bond { get; init; }
 
+    public required Care? LastCare { get; init; }
+
+    public required TimeOnly? LastCareAt { get; init; }
+
     public bool IsGrown => Today >= GrownOn;
+
+    public bool CameGrown => GrownOn <= CameOn;
 
     public bool IsHungry => Food <= 0;
 

@@ -152,6 +152,24 @@
                     Background="Transparent"
                     ToolTip.Tip="{Binding Scene.EnergyText}"
                     AutomationProperties.Name="{Binding Scene.EnergyText}" />
+            <Panel Canvas.Left="140"
+                   Canvas.Top="78"
+                   Width="68"
+                   Height="38"
+                   Background="Transparent"
+                   ToolTip.Tip="{Binding Scene.BonesText}"
+                   AutomationProperties.Name="{Binding Scene.BonesText}">
+                <Image Source="{DynamicResource MenuBonesSign}" />
+                <Viewbox Margin="34,4,4,0"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         StretchDirection="DownOnly">
+                    <TextBlock FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource MenuBonesInk}"
+                               Text="{Binding Scene.BonesCount}" />
+                </Viewbox>
+            </Panel>
 
             <Button Classes="small"
                     Canvas.Left="378"

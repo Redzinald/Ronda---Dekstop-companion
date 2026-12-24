@@ -21,7 +21,7 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `menu.md`: the menu window, looking at you, living scene, Options (`Core/Menu`)
   - `clothes.md`: what he owns and wears, how he's drawn dressed, the Clothes page (`Core/Clothes`)
   - `shop.md`: the Shop page, bones, prices, buying (`Core/Shop`)
-  - `stats.md`: the Stats page, its numbers still made up (`Core/Stats`)
+  - `stats.md`: energy, mood and bond, and the Stats page (`Core/Stats`)
   - `petting.md`: the Pet button's random kinds (strokes, pats, belly rub) and rubbing his head with the cursor (`Core/Petting`)
   - `rest.md`: the Rest button's nap, lying down and sleeping when nobody uses the PC (`Core/Rest`)
   - `bone-fetch.md`: he fetches a bone and plays with it until you take it (`Core/BoneFetch`)
@@ -31,7 +31,7 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
 - `docs/sprite-spec.md`: sprite format, art rules, every clip.
 - `docs/tech-decisions.md`: stack, versions, what all features share (windows, click-through, tick, DI, settings), open questions.
 - `docs/menu/MENU_SPEC.md`: the menu's design, step by step; approved pictures in `docs/menu/preview/`.
-- `docs/menu/PAGES_SPEC.md`: the design of three more menu pages (Stats, Shop, Clothes), all built, Stats with made-up numbers; pictures in the same `preview/`.
+- `docs/menu/PAGES_SPEC.md`: the design of three more menu pages (Stats, Shop, Clothes), all built; pictures in the same `preview/`.
 
 Write docs as short bullets with each number's `RondaSettings` name; keep a one-line "why" for choices that aren't obvious, no history.
 

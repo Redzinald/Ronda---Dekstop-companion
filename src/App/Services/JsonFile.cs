@@ -35,6 +35,9 @@ public static class JsonFile
     public static void Write<T>(string name, T value)
     {
         Directory.CreateDirectory(Folder);
-        File.WriteAllText(Path.Combine(Folder, name), JsonSerializer.Serialize(value, JsonOptions));
+        string file = Path.Combine(Folder, name);
+        string written = file + ".new";
+        File.WriteAllText(written, JsonSerializer.Serialize(value, JsonOptions));
+        File.Move(written, file, overwrite: true);
     }
 }

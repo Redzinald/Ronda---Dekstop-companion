@@ -78,33 +78,15 @@
                                  RenderTransform="scaleX(-1)"
                                  Look="{Binding Dog.Look}" />
 
-        <Panel Canvas.Left="204"
-               Canvas.Top="360"
-               Width="84"
-               Height="40"
-               Background="Transparent"
-               ToolTip.Tip="{Binding BonesText}"
-               AutomationProperties.Name="{Binding BonesText}">
-            <Image Source="{DynamicResource MenuBonesSign}" />
-            <TextBlock Margin="36,6,8,0"
-                       Height="34"
-                       Padding="0,6,0,0"
-                       FontSize="17"
-                       FontWeight="Bold"
-                       Foreground="{DynamicResource MenuBonesInk}"
-                       TextAlignment="Center"
-                       Text="{Binding BonesCount}" />
-        </Panel>
-
         <TextBlock Canvas.Left="204"
-                   Canvas.Top="400"
+                   Canvas.Top="378"
                    Height="22"
                    FontSize="17"
                    FontWeight="Bold"
                    Text="{Binding PickedName}" />
 
         <TextBlock Canvas.Left="204"
-                   Canvas.Top="422"
+                   Canvas.Top="400"
                    Height="20"
                    FontSize="14"
                    FontWeight="SemiBold"
@@ -112,7 +94,7 @@
                    Text="{Binding PiecesText}" />
 
         <ItemsControl Canvas.Left="200"
-                      Canvas.Top="420"
+                      Canvas.Top="398"
                       ClipToBounds="False"
                       ItemsSource="{Binding Dots}">
             <ItemsControl.ItemsPanel>
@@ -139,7 +121,7 @@
                 ToolTip.ShowOnDisabled="True"
                 AutomationProperties.Name="{Binding ButtonTip}"
                 Canvas.Left="204"
-                Canvas.Top="446">
+                Canvas.Top="434">
             <StackPanel Orientation="Horizontal"
                         Spacing="5"
                         HorizontalAlignment="Center"

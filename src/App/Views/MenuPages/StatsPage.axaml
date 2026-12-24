@@ -50,8 +50,8 @@
             Height="634">
         <TextBlock Classes="date" Classes.now="{Binding IsGrown}" Canvas.Left="20" Canvas.Top="{Binding GrownOnTop}" Text="{Binding GrownOnText}" />
         <Border Classes="tick" Classes.now="{Binding IsGrown}" Canvas.Left="66" Canvas.Top="{Binding GrownOnTop}" />
-        <TextBlock Classes="date" Classes.now="{Binding !IsGrown}" Canvas.Left="20" Canvas.Top="{Binding CameOnTop}" Text="{Binding CameOnText}" />
-        <Border Classes="tick" Classes.now="{Binding !IsGrown}" Canvas.Left="66" Canvas.Top="{Binding CameOnTop}" />
+        <TextBlock Classes="date" Classes.now="{Binding !IsGrown}" IsVisible="{Binding ShowsPuppyDate}" Canvas.Left="20" Canvas.Top="{Binding CameOnTop}" Text="{Binding CameOnText}" />
+        <Border Classes="tick" Classes.now="{Binding !IsGrown}" IsVisible="{Binding ShowsPuppyDate}" Canvas.Left="66" Canvas.Top="{Binding CameOnTop}" />
 
         <Image Canvas.Left="74"
                Canvas.Top="318"

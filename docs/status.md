@@ -17,7 +17,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 ## Menu (`docs/menu/MENU_SPEC.md`)
 
 - A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Stats, Shop, Clothes, Options. Options pages: Sound, Behaviour, Skin.
-- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows 70 until energy exists. Debug builds: T switches day and night.
+- Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows his real energy. A small sign under the Ronda sign shows how many bones you have, on every tab (2026-12-24). Debug builds: T switches day and night.
 - Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Gaming bark: "Coming later".
 - While it's open he looks at you: `look_turn` → `look_loop` / `look_blink` → `look_back` (`Core/Menu/LookAtYou`).
 - Pictures in `src/App/Assets/Menu/`, Figtree font in `src/App/Assets/Fonts/`.
@@ -36,8 +36,9 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Stats (2026-12-23, `Core/Stats/`)
 
-- The page is built: him on the measuring post as a puppy or grown, the two dates, and the Food, Energy, Mood and Bond meters.
-- **Its numbers are made up** (`MockStats`). Real energy, mood, bond and growing up don't exist yet. Debug builds: S switches between three mocks.
+- The page: him on the measuring post, the day he came, and the Food, Energy, Mood and Bond meters. He is always grown for now; the puppy is kept but hidden.
+- Real energy, mood and bond (2026-12-24, `Meters`), saved in `pet.json`; they also change while the app is closed. Debug builds: S sets the next state.
+- Not yet: anything he does because of them (tired, the crash, coming to you, presents), and growing up.
 
 ## Feed (2026-12-19, `Core/Feeding/`)
 
@@ -71,14 +72,14 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - "Rest" in the menu: he sniffs, turns round twice, lies down, dozes off after 1 min and naps for 10 min.
 - By himself: lies down after 3 min without mouse or keyboard input, asleep 1 min later, up again at any input (`IIdleMonitor`, `GetLastInputInfo`).
 - Asleep he dreams now and then; Z's on (`SleepWithZzz`). A click or a grab wakes him.
-- Not yet: energy, the tired crash.
+- Sleeping gives energy (`docs/features/stats.md`). Not yet: the tired crash.
 
 ## Fetching a bone (2026-12-24, `Core/BoneFetch/`, `Core/BoneCollect/`)
 
 - Every 5 min, 30 s longer after each bone you take (up to 30 min), he gets an idea, runs off the nearer edge with no monitor beyond, and trots back in with a bone. He tosses it, lies down to chew it and plays with it until you take it.
 - A click on the bone takes it: 1 bone, which flies to the middle of the screen, shines and says "Bone collected!" (`BoneWindow`). A click elsewhere on him still opens the menu.
 - Feed, Play ball, Pet and Rest wait until it's taken. Grabbed with the bone, he has it again after landing.
-- Debug builds: C in the open menu shows the flight.
+- Debug builds: the tray's "Fetch a bone (debug)" sends him at once; C in the open menu shows the flight.
 
 ## Hidden in fullscreen (2026-12-22, `Core/Hiding/`)
 

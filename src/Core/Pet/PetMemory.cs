@@ -1,4 +1,5 @@
 using Core.Clothes;
+using Core.Stats;
 
 namespace Core.Pet;
 
@@ -11,4 +12,6 @@ public record PetMemory
     public IReadOnlyList<ClothesPiece> Bought { get; init; } = [];
 
     public int Bones { get; init; }
+
+    public MeterMemory? Meters { get; init; }
 }

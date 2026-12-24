@@ -9,8 +9,10 @@ using App.Services;
 using App.ViewModels;
 using App.Views;
 
+using Core.BoneFetch;
 using Core.Menu;
 using Core.Settings;
+using Core.Stats;
 
 namespace App;
 
@@ -34,6 +36,9 @@ public partial class App(IServiceProvider services) : Application
             services.GetRequiredService<StartWithWindows>().Apply();
 #endif
             _ = services.GetRequiredService<LookAtYou>();
+            _ = services.GetRequiredService<CareEffects>();
+            services.GetRequiredService<MeterTicker>().Start();
+            desktop.Exit += (_, _) => services.GetRequiredService<Meters>().Save();
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
             services.GetRequiredService<BallWindow>().RenderOnceOffScreen();
@@ -54,6 +59,11 @@ public partial class App(IServiceProvider services) : Application
         }
 
         _settingsWindow.Activate();
+    }
+
+    private void OnFetchBoneClicked(object? sender, EventArgs e)
+    {
+        services.GetRequiredService<BoneTrip>().SendNow();
     }
 
     private void OnQuitClicked(object? sender, EventArgs e)

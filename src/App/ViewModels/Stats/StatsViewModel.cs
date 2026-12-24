@@ -22,29 +22,24 @@ public partial class StatsViewModel : ObservableObject
     private const int MoodSlotY = 548;
     private const int BondSlotY = 590;
 
-    private readonly MockStats _mock;
+    private readonly CurrentStats _current;
+    private readonly DebugStats _debug;
     private readonly EnergyBar _bar;
     private readonly RondaSettings _settings;
     private DogStats _stats;
 
-    public StatsViewModel(MockStats mock, EnergyBar bar, Wardrobe wardrobe, MenuNavigation navigation, MenuDogFactory dogs, ScenePictures pictures, RondaSettings settings)
+    public StatsViewModel(CurrentStats current, Meters meters, DebugStats debug, EnergyBar bar, Wardrobe wardrobe, MenuDogFactory dogs, ScenePictures pictures, RondaSettings settings)
     {
-        _mock = mock;
+        _current = current;
+        _debug = debug;
         _bar = bar;
         _settings = settings;
-        _stats = mock.Current;
+        _stats = current.Value;
         Pictures = pictures;
         Dog = dogs.DogOn(MenuTab.Stats, Facing.Right, () => _stats.IsGrown ? wardrobe.Worn : [], () => StatsPose.ClipFor(_stats, settings));
 
-        mock.Changed += Refresh;
+        meters.Changed += Refresh;
         wardrobe.Changed += Dog.Refresh;
-        navigation.Changed += () =>
-        {
-            if (navigation.Tab == MenuTab.Stats)
-            {
-                Refresh();
-            }
-        };
     }
 
     public MenuDogViewModel Dog { get; }
@@ -52,6 +47,8 @@ public partial class StatsViewModel : ObservableObject
     public ScenePictures Pictures { get; }
 
     public bool IsGrown => _stats.IsGrown;
+
+    public bool ShowsPuppyDate => !_stats.CameGrown;
 
     public string AgeText => _stats.ToAgeText();
 
@@ -94,14 +91,20 @@ public partial class StatsViewModel : ObservableObject
     ];
 
     [RelayCommand]
-    private void ShowNextMock()
+    private void SetNextDebugStats()
     {
-        _mock.ShowNext();
+        _debug.SetNext();
     }
 
     private void Refresh()
     {
-        _stats = _mock.Current;
+        DogStats stats = _current.Value;
+        if (stats == _stats)
+        {
+            return;
+        }
+
+        _stats = stats;
         Dog.Refresh();
         OnPropertyChanged(string.Empty);
     }

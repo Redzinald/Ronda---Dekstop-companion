@@ -1,16 +1,16 @@
 # Stats, Shop and Clothes: what to build
 
-Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Stats page with made-up numbers (`docs/features/stats.md`), the Clothes page (`docs/features/clothes.md`) and the Shop page (`docs/features/shop.md`), both without the puppy text; the Shop also without him fetching the parcel.
+Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Stats page (`docs/features/stats.md`; always grown for now, 2026-12-24), the Clothes page (`docs/features/clothes.md`) and the Shop page (`docs/features/shop.md`), both without the puppy text; the Shop also without him fetching the parcel.
 
 The pictures in `docs/menu/preview/` named `*-stats-*`, `*-shop*` and `*-clothes*` are the approved design. Match them. Their names, dates and numbers are examples.
 
 ## How to work
 
-Build **one step at a time**, in the order the user picks. After each step: build, run the tests, stop and tell the user what to click. Never show made-up numbers in the app: if something below doesn't exist yet, build it first or leave that part out, and say so. (Exception, user, 2026-12-23: Stats was built with made-up numbers first.)
+Build **one step at a time**, in the order the user picks. After each step: build, run the tests, stop and tell the user what to click. Never show made-up numbers in the app: if something below doesn't exist yet, build it first or leave that part out, and say so.
 
 | step | page | needs first |
 |---|---|---|
-| 1 | Five tabs and **Stats** | energy, mood, bond (only hunger exists). Growing up needs the puppy's clips (only his idle and tired loops are drawn) |
+| 1 | Five tabs and **Stats** | built, with real energy, mood and bond (2026-12-24). Growing up needs the puppy's clips (only his idle and tired loops are drawn) |
 | 2 | **Clothes** | the clothes drawn over him in every clip (in the repo: `Sprites/clothes/`, `Sprites/wear.json`, scripts in `ClaudeDrawItems/clothes/`) |
 | 3 | **Shop** | step 2, the focus timer (it earns the bones), and leaving the screen and coming back |
 
@@ -26,11 +26,12 @@ Build **one step at a time**, in the order the user picks. After each step: buil
 - Prices (2026-12-23): neck, face and paws 3, head 4, body 7, all colours included.
 - The shop sells all 32 pieces, the 2027 glasses too: 143 bones, of which he starts with 10 bones' worth.
 
+- Energy, mood and bond (2026-12-24): all numbers in `docs/features/stats.md`. Bond can also go down.
+- He is always grown for now (2026-12-24): no puppy, no puppy date, no pale shape.
+
 ## Not confirmed: ask before building
 
 - 1 bone per finished focus session; nothing for feeding, playing or petting (so nobody grinds).
-- Mood: Pet +20, Play ball +15; how fast it drops.
-- Bond: only goes up, +1 for Feed, Play ball or Pet.
 - Grown on day 27, or sooner with focus and care.
 - What's in the six costumes.
 - If he's grabbed, or the app closes, while he fetches a piece, it's still yours.
@@ -49,7 +50,7 @@ All in `src/App/Assets/Menu/` unless noted. Pixel art, shown at 2x. `_day` / `_n
 | `clothes_tiles.png` | 59 pictures of 56 x 51, side by side | each piece on him, him at 40% so the piece stands out, see-through around him. In the order below. One file for day and night |
 | `costume_tiles.png` | 9 pictures of 56 x 51, side by side | him in each full costume, not faded, in the order below. One file for day and night |
 | `awning` | 194 x 13 | Shop |
-| `bones_sign` | 42 x 20 | Shop: how many bones you have |
+| `bones_tag` | 34 x 19 | the scene, on every tab: how many bones you have (`MENU_SPEC.md`, Layout) |
 | `buy_button_*_5f` | 94 x 22 each, 5 under each other | the raised button: 0 green (gold at night), 1 the same pressed, 2 pale, 3 pale pressed, 4 flat, for disabled |
 | `wardrobe_icons.png` | 4 pictures of 28 x 22, side by side | Clothes: trunk shut, trunk open, basket empty, basket full. One file for day and night |
 | `bone.png` | 11 x 7 | Shop: the bone on the button |
@@ -115,7 +116,7 @@ Him on a beam beside a measuring post; four signs hang from the beam.
 | him | 100, 248, 192, 192 | facing right (mirrored): `idle_loop`, or the puppy's idle (tired below 20 energy). Behind a puppy: `grown_shape` in the same place |
 | arm | 106, y, 92 or 100, 8 | touches his back: y = 434 - 2 x cm - 8. Puppy 29 cm, 92 wide; grown 48 cm, 100 wide. 2 px wood outline, 2 px light, 2 px main |
 | two dates | x 20, y = 434 - 2 x cm - 7, 14 high | the day he came (at 29) and the day he's grown (at 48), 13 / 600 dim, with a 8 x 2 line at x 66. The one he is at now: 13 / 700 ink |
-| text | 284, 340, 124 wide | "Puppy" or "Grown up" 24 / 700, under it "19 days until he's grown" or "since 11 Jan" 14 / 600 dim |
+| text | 284, 340, 124 wide | "Grown up" 24 / 700, under it "here since 24 Dec" (the day he came) 14 / 600 dim. With the puppy: "Puppy" and "19 days until he's grown" |
 | `beam` | 20, 434, 388, 12 | |
 | signs | 284, 446 / 488 / 530 / 572, 124 x 42 | food, energy, mood, bond. Each one's chain joins it to the one above |
 | rows | y 454 / 496 / 538 / 580, 34 high | name at x 20, 16 / 700; text at x 86, 14 / 600 dim |
@@ -126,7 +127,7 @@ Meters: ten slots like the energy bar in the scene (reuse `Scene/EnergyBar`), fi
 |---|---|---|---|
 | Food | "Hungry at 18:40" (last meal + 6 h) | same | "Hungry since 12:10" |
 | Energy | "Ready to play" | "Getting tired" | "Needs a nap" |
-| Mood | "Petted at 14:20" | "Wants to be petted" | "Wants to be petted" |
+| Mood | the last thing that cheered him up: "Petted at 14:20", "Played at", "Fed at" or "Bone taken at" | "Wants attention" | "Misses you" |
 | Bond | "Day 8 together" | same | same |
 
 ---
@@ -167,6 +168,8 @@ Strings, drawn without smoothing in card coordinates, each ending in a ring on h
 
 A market stall. He tries on whatever you pick, for free.
 
+The `*-shop*` previews still show the old bones sign in the stall. The count now hangs under the Ronda sign (`MENU_SPEC.md`, Layout), and the name, dots, pieces and button moved up: the positions below are right, not the pictures.
+
 | part | position | details |
 |---|---|---|
 | Head, Neck, Body, Paws, Costumes | y 292, 42 high, from x 20: 71, 71, 70, 71, 105 wide | like the Options page names, without the 1 px line under them. The visor, the 2027 glasses and the 6 7 glasses are under Head |
@@ -174,11 +177,10 @@ A market stall. He tries on whatever you pick, for free.
 | two posts | 24 and 398, 358, 6, 138 | main wood, 2 px outline left and right |
 | him | 20, 308, 192, 192 | facing right, `idle_loop`, in his own clothes plus the picked piece; on Costumes, only the picked costume |
 | `beam` | 20, 494, 388, 12 | the counter |
-| `bones_sign` | 204, 360, 84, 40 | number 17 / 700, centred in 240, 366, 40, 34. Screen reader: "You have 9 bones" |
-| name | 204, 400 | 17 / 700, 22 high |
-| colour dots | 200, 420 | like on the Clothes page. None on Costumes |
-| pieces he has | 204, 422, 20 high | Costumes only, 14 / 600 dim: "3 pieces" (none his), "You have 2 of 4 pieces" or "You have all 3 pieces" |
-| button | 204, 446, 188, 44 | below |
+| name | 204, 378 | 17 / 700, 22 high |
+| colour dots | 200, 398 | like on the Clothes page. None on Costumes |
+| pieces he has | 204, 400, 20 high | Costumes only, 14 / 600 dim: "3 pieces" (none his), "You have 2 of 4 pieces" or "You have all 3 pieces" |
+| button | 204, 434, 188, 44 | below |
 | goods | 20, 510, 388 x 102 | the same tiles as on the Clothes page, 48 px lower: Head 80 wide with 8 px gaps (ten pieces, four at a time), Neck 72 with 7, Body 112 with 4, Paws 112 with 8, Costumes 112 with 4 (nine, three at a time, pictures from `costume_tiles.png`); arrows at 370, 520 and 370, 566. Every tile has the 28 px strip: the price and the bone (15 / 700, 5 px apart), or "Yours" (13 / 700). Picked: 3 px acc frame, strip in acc, text in `on` |
 
 **The button** is a picture (`buy_button`), with the text in its top 38 px so it sits above the thick lower edge, and in all 44 px when disabled. Hover: a little lighter. Pressed: the pressed picture, text 4 px lower.

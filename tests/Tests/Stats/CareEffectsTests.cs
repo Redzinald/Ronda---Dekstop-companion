@@ -1,0 +1,139 @@
+using Core.Animation;
+using Core.BoneCollect;
+using Core.BoneFetch;
+using Core.Feeding;
+using Core.Hiding;
+using Core.Pet;
+using Core.Petting;
+using Core.Settings;
+using Core.Shop;
+using Core.Stats;
+
+using Tests.Hiding;
+using Tests.Menu.Scene;
+using Tests.Pet;
+using Tests.Play;
+using Tests.Rest;
+
+namespace Tests.Stats;
+
+public class CareEffectsTests
+{
+    private readonly FetchScene _scene = new(ClipNames.CatchLow);
+    private readonly FakeIdleMonitor _idle;
+    private readonly Stroking _stroking;
+    private readonly Core.Feeding.Feeding _feeding;
+    private readonly BoneTrip _boneTrip;
+    private readonly Meters _meters;
+    private Coordinates _position = new(500, FetchScene.StandingTop);
+
+    public CareEffectsTests()
+    {
+        RondaSettings settings = _scene.Settings;
+        FakePetMemoryStore store = new();
+        Hunger hunger = new(store, _scene.Time, settings);
+        FullscreenHiding hiding = new(new FullscreenFinder(new FakeForegroundApp(), settings, _scene.Time), _scene.Pet, _scene.Menu);
+        BoneCollecting collecting = new(new Bones(store), new BoneShow(new FakeSystemAnimations(), _scene.Time, settings), settings);
+        _idle = new FakeIdleMonitor(_scene.Time);
+        _stroking = new Stroking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Fetch, _scene.Ball, _scene.Time, settings, new Random(1));
+        _feeding = new Core.Feeding.Feeding(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, hunger, settings);
+        _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, _scene.Time, settings, new Random(1));
+        _meters = new Meters(store, hunger, _scene.Pet, _idle, hiding, _scene.Time, settings);
+        _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip);
+        _scene.Time.Advance(settings.PcInUseWithin);
+        _meters.SetForDebugging(energy: 50, mood: 20);
+    }
+
+    [Fact]
+    public void APettingCountsOnceItIsFinished()
+    {
+        _stroking.Request();
+        RunUntil(() => _scene.Player.CurrentClip is ClipNames.PetLoop or ClipNames.PatLoop or ClipNames.BellyLoop);
+        Assert.Null(_meters.LastCare);
+
+        RunUntil(() => _scene.Pet.State == PetState.Idle);
+
+        Assert.Equal(Care.Petting, _meters.LastCare);
+        Assert.Equal(0.5, _meters.Bond);
+    }
+
+    [Fact]
+    public void APettingCutShortByAGrabDoesNotCount()
+    {
+        _stroking.Request();
+        RunUntil(() => _scene.Pet.State == PetState.BeingPetted);
+
+        _scene.Pet.Handle(PetEvent.DragStarted);
+        Run(200);
+
+        Assert.Null(_meters.LastCare);
+    }
+
+    [Fact]
+    public void AMealCountsWithItsLastBite()
+    {
+        _feeding.Serve();
+        RunUntil(() => _feeding.Bites == _scene.Settings.FeedBites - 1);
+        Assert.Null(_meters.LastCare);
+
+        RunUntil(() => _feeding.Bites == _scene.Settings.FeedBites);
+
+        Assert.Equal(Care.Meal, _meters.LastCare);
+        Assert.Equal(60, _meters.Energy, 6);
+    }
+
+    [Fact]
+    public void ACatchCountsOnce()
+    {
+        _scene.Play.Request();
+        _scene.FramesUntil(() => _scene.Ball.IsWithRonda);
+        Assert.Equal(Care.Catch, _meters.LastCare);
+        double bond = _meters.Bond;
+
+        _scene.FramesUntil(() => _scene.Pet.State == PetState.Idle);
+
+        Assert.Equal(0.5, bond);
+        Assert.Equal(bond, _meters.Bond);
+    }
+
+    [Fact]
+    public void ABoneTripCostsEnergyAsHeSetsOutAndCountsOnceYouTakeTheBone()
+    {
+        _boneTrip.SendNow();
+        RunUntil(() => _scene.Pet.State == PetState.FetchingBone);
+        Assert.Equal(49.5, _meters.Energy, 6);
+
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.BoneHoldLoop && _scene.Pet.State == PetState.WithBone);
+        Assert.Null(_meters.LastCare);
+
+        Coordinates bone = _scene.BoneSpot.BoneAt(_position, FetchScene.Window)!;
+        _scene.GrabAndDrop.Press(bone, _position, FetchScene.Window);
+        _scene.GrabAndDrop.Release(_position);
+
+        Assert.Equal(Care.Bone, _meters.LastCare);
+        Assert.Equal(49.5, _meters.Energy, 6);
+    }
+
+    private void RunUntil(Func<bool> done)
+    {
+        for (int i = 0; !done(); i++)
+        {
+            Assert.True(i < 4000, "it never happened");
+            Run(1);
+        }
+    }
+
+    private void Run(int ticks)
+    {
+        for (int i = 0; i < ticks; i++)
+        {
+            _scene.Time.Advance(_scene.Settings.TickInterval);
+            if (_scene.Player.Tick())
+            {
+                _position = _feeding.Step(_position, FetchScene.WorkArea, FetchScene.Window);
+                _stroking.Step();
+                _position = _boneTrip.Step(_position, FetchScene.WorkArea, [FetchScene.WorkArea], FetchScene.Window);
+            }
+        }
+    }
+}

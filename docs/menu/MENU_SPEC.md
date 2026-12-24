@@ -13,7 +13,7 @@ Build **one step at a time**. After each step: build, run the tests, then stop a
 1. **The window.** Click on Ronda opens and closes it. Full look in day and night, both tabs, all pages. The scene may stand still. Buttons only show hover and pressed looks.
 2. **The living background.** Sun, grass, butterflies, stars, falling stars, fireflies, and the energy sign.
 3. **Options.** All settings work and are saved.
-4. **Interactives.** The four buttons make Ronda do things and change his energy.
+4. **Interactives.** The four buttons make Ronda do things.
 
 Before step 1, read the existing pet window, animation player and state code, and reuse them. Don't write a second animation player.
 
@@ -81,6 +81,7 @@ All positions are `x, y, width, height` in px from the card's top left corner. T
 | tail | 427, 532, 26, 36 | triangle pointing right, bg colour. Behind it the same shape in edge colour at 429, 529, 28, 42 |
 | Ronda sign | 12, 0, 208, 84 | `sign_day` / `sign_night` |
 | energy sign | 20, 152, 124, 34 | `energy_day` / `energy_night`, behind the grass |
+| bones sign | 140, 78, 68, 38 | `bones_tag_day` / `bones_tag_night`, hangs under the Ronda sign on every tab. How many bones you have: 16 / 700, centred in 174, 82, 30, 34; 4 digits shrink to fit. Tooltip and screen reader: "You have 9 bones" |
 | close button | 378, 12, 38, 38 | soft, radius 11, icon `close` |
 | tab bar | 20, 236, 388, 52 | soft, radius 16. The tabs below are the old layout: icon above the word and four tabs since 2026-12-23, see `PAGES_SPEC.md`, step 1 |
 | tab Interactives | 24, 240, 124, 44 | radius 12, icon `paw`, 8 px gap, text 15 / 600 |
@@ -117,7 +118,7 @@ The rows start at y 335, x 20, 388 wide, **68 high**, with a 1 px line under eac
 
 **Skin page:** three places at y 353, each 121 × 154, 12 px apart, radius 16. The first is his current look: 4 px acc frame, soft behind the picture `skin_blue` (2x = 112 × 104), and a 38 px high acc strip with "Blue". The other two are empty: 2 px dashed frame in line colour with a `lock` in off colour, centred. They can't be clicked. Centred below, at y 546: "More skins are coming later" (16 / 700).
 
-There are **no** settings for snoring, quiet hours, when he gets bored, when he sleeps or how long he naps. His energy decides that.
+There are **no** settings for snoring, quiet hours, when he gets bored, when he sleeps or how long he naps.
 
 ### Small icons (path data, one colour: the text colour)
 
@@ -226,7 +227,7 @@ Each picture is 214 × 120 and is drawn **twice side by side** to fill 428.
 - x = `-6 + 12 × a` (and 214 more for the second copy), y = `110 - 8 × a`, opacity = `0.15 + 0.85 × a`
 
 ## Energy bar
-Ten slots inside the sign. Slot `i` (0 to 9) is at x = 54 + 8 × i, y = 162, 6 × 14 px. Filled slots = energy / 10, rounded up. The top 4 px of a slot are lighter. Until step 4 is built, show 70.
+Ten slots inside the sign. Slot `i` (0 to 9) is at x = 54 + 8 × i, y = 162, 6 × 14 px. Filled slots = energy / 10, rounded up. The top 4 px of a slot are lighter. Energy is his real one (`docs/features/stats.md`).
 
 | energy | light | main |
 |---|---|---|
@@ -282,36 +283,21 @@ The falling star positions are before rounding to whole pixels.
 
 One thing at a time. A new press replaces the one that is running. The button is lit while he does it. `ronda-actions.png` shows every pose.
 
-| button | what he does | energy |
-|---|---|---|
-| **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, `docs/features/feeding.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) | +10 while eating |
-| **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle (built so far, 2026-12-22: the throw, high, head height or low; he runs after it, catches it, holds it and drops it where he caught it; no bow, no bringing it back, no energy cost) | -15 |
-| **Pet** | `happy_loop` 2.6 s with hearts → idle (built instead, 2026-12-22: the menu closes and a drawn hand pets him with hearts, a random kind each time: strokes, head pats or a belly rub, start → loop × 3 → end, 5.75–7.1 s → idle; `docs/features/petting.md`) | 0 |
-| **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz until his energy is 100 (at least 5 s) → `lie_loop` 0.7 s → idle (built instead, 2026-12-23: `lie_down` → `rest_loop`, 1 min lying in all → `doze_off` → asleep 10 min → `wake_up`; no energy yet; `docs/features/rest.md`) | +8 a minute |
+| button | what he does |
+|---|---|
+| **Feed** | the menu closes → the bowl lands where he stands → eats 30 s (40 bites) → licks the bowl → pushes it to the nearer screen edge and off it (can't be grabbed or clicked while pushing) → idle (no `happy_loop`; built 2026-12-19, `docs/features/feeding.md`). Once every 6 h: after his last bite the tile is greyed out and says "Feed in 5 h 42 min" until he's hungry again (built 2026-12-22) |
+| **Play ball** | `ball_bow_loop` 0.9 s → the ball flies away → he runs after it (`run_loop`) and back with the ball in his mouth → `ball_carry_loop` 1.3 s → idle (built so far, 2026-12-22: the throw, high, head height or low; he runs after it, catches it, holds it and drops it where he caught it; no bow, no bringing it back) |
+| **Pet** | `happy_loop` 2.6 s with hearts → idle (built instead, 2026-12-22: the menu closes and a drawn hand pets him with hearts, a random kind each time: strokes, head pats or a belly rub, start → loop × 3 → end, 5.75–7.1 s → idle; `docs/features/petting.md`) |
+| **Rest** | `sit` 0.4 s → `lie_loop` 0.9 s → `sleep_loop` with zzz → `lie_loop` 0.7 s → idle (built instead, 2026-12-23: `lie_down` → `rest_loop`, 1 min lying in all → `doze_off` → asleep 10 min → `wake_up`; `docs/features/rest.md`) |
 
-- **Too tired:** below 20 energy, Play ball shows `tired_loop` for 2 s with the sweat drop and a bubble "Too tired...", then he does Rest.
 - **Waking him:** any button, a click or a drag wakes him up.
 - **The ball:** use `ball_red.png` at 2x. It starts at his front paws, flies about 340 px to the side with more room, 110 px high, in 0.4 s. He turns, runs there, takes it, turns and runs back. Never leave the screen. The ball needs its own small click-through window, or a bigger pet window. Built so far (2026-12-22): the button closes the menu and throws the ball from his paws with gravity and bounces, in its own click-through window; he doesn't bow, chase or carry it yet (numbers in `docs/features/ball-and-fetch.md`).
 - **Hearts:** three `heart.png` at 2x, at (22, 46), (58, 30) and (94, 44) in his 192 × 192 box, 0.4 s apart. Each rises 42 px and fades in 1.2 s, again and again.
 - **zzz:** `zzz.png` at 2x at (66, 92), rises and fades in 2 s. **Sweat drop:** `sweat.png` at 2x at (72, 6).
 - Switch clips when a loop cycle ends, like the rest of the app. Dragging him stops everything at once.
-
-## Energy
-0 to 100, starts at 100, saved between runs. The sign in the scene always shows the real number. A focus minute costs 1 and a finished task costs 5 (when those exist).
-
-His energy also decides when he lies down bored and when he falls asleep, if nobody touches the PC:
-
-| energy | bored after | then asleep after |
-|---|---|---|
-| above 50 | 4 min | 8 more min |
-| 20 to 50 | 2 min | 3 more min |
-| below 20 | tired, asleep in about 10 s | |
-
-After a crash below 20 he sleeps 10 minutes and wakes up with 100.
-
-Put the energy rules in `src/Core`, with unit tests: the limits 20 and 50, never below 0 or above 100, and Play ball at 19 and at 20.
+- What each of them does to his energy: `docs/features/stats.md`.
 
 ---
 
 # Not decided yet
-Keep these as constants in one place, because the user may change them: when night starts (20:00 to 7:00), all energy amounts and times, the 2 h gaming limit, and closing the menu when a drag starts.
+Keep these as constants in one place, because the user may change them: when night starts (20:00 to 7:00), the 2 h gaming limit, and closing the menu when a drag starts.

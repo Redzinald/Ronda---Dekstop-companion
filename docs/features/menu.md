@@ -12,8 +12,9 @@ A click on him pops his menu in and out; while it's open he looks at you. The de
 - **Tabs:** Interactives, Stats (`stats.md`), Shop (`shop.md`), Clothes (`clothes.md`), Options. It always opens on Interactives; Options shows the page it was last on (Sound, Behaviour, Skin).
 - **Interactives:** Feed (`feeding.md`), Play ball (`ball-and-fetch.md`), Pet (`petting.md`: strokes, head pats or a belly rub at random) and Rest (`rest.md`).
 - **Options**, every setting saved at once: Volume with a test bark (whole percents, arrow keys move 5; the play button is off while muted or at 0%), Mute (the same setting as the tray's), Quiet in fullscreen games, Quiet during calls (`sound.md`), Walks around (`wandering.md`), Start with Windows. Gaming bark says "Coming later", its controls disabled.
-- **The living scene** on top: sun, clouds, stars, falling stars, fireflies, swaying grass and butterflies. The energy sign shows 70 until energy exists (tooltip and screen-reader name "Energy 70%").
-- **Debug builds:** T in the open menu, or the tray's "Menu look (debug)", switches day and night; B adds bones (`shop.md`); C takes a bone from his mouth (`bone-collect.md`); S shows the next made-up stats (`stats.md`).
+- **The living scene** on top: sun, clouds, stars, falling stars, fireflies, swaying grass and butterflies. The energy sign shows his real energy (`stats.md`; tooltip and screen-reader name "Energy 70%").
+- **The bones sign** hangs under the Ronda sign on every tab, day and night: how many bones you have (tooltip and screen-reader name "You have 9 bones"). It changes at once when a bone is taken or spent.
+- **Debug builds:** T in the open menu, or the tray's "Menu look (debug)", switches day and night; B adds bones (`shop.md`); C takes a bone from his mouth (`bone-collect.md`); S sets the next state of his meters (`stats.md`).
 
 ## How it's built
 
@@ -27,6 +28,7 @@ A click on him pops his menu in and out; while it's open he looks at you. The de
   - `t` comes from one clock, `Scene/SceneClock`: the time since the menu opened, read from `TimeProvider`, never added up frame by frame. It restarts at 0 on each open and stops when the pop-out starts.
   - `SceneViewModel` asks for a new list about 30 times a second (`DispatcherTimer`, `RedrawInterval`), only while the menu is open, so a closed menu costs nothing.
   - `SceneView` draws the list in its own `Render` with `DrawImage(picture, sourceRect, destRect)` from strips loaded once (`ScenePictures`), at 2x, nearest neighbour, whole pixels (rounding half to even: the falling star's −7.5 becomes −8, like the motion picture), clipped to the card's top corners.
+  - The bones sign isn't in that list: it's a picture and a number in `MenuWindow`, bound to `SceneViewModel.BonesCount`, which follows `Bones.Changed`.
   - With Windows animations off (`ISystemAnimations`, `SPI_GETCLIENTAREAANIMATION` in `WindowsSystemAnimations`) it draws `t = 0` once and starts no timer.
 - **Font:** the window gets Figtree through `DynamicResource`; `StaticResource` there is looked up before the window's own resources exist, and silently leaves the default font.
 - **Assets:** pictures in `src/App/Assets/Menu/`, the Figtree font in `src/App/Assets/Fonts/`.

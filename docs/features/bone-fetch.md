@@ -6,6 +6,7 @@ Now and then he has an idea, runs off the screen, comes back with a bone and pla
 
 - **When:** **5 min** after launch (`BoneEveryMin`), then counted from each bone taken. Each bone taken makes the wait **30 s** longer (`BoneEveryGrowsBy`), up to **30 min** (`BoneEveryMax`, after 50 bones). A new launch starts at 5 min again.
   - Only from idle (in `idle_loop` or `idle_blink`), with the menu closed, not hidden under a fullscreen app, and no ball he wants. Otherwise he goes as soon as that's true.
+- **Debug builds:** the tray's "Fetch a bone (debug)" closes the menu and sends him without the wait (`BoneTrip.SendNow`). If he's busy he goes once he's idle; with a trip on or a bone in his mouth it does nothing.
 - **Which way:** the nearer side edge with no monitor beyond (`MonitorBeyond.Edge`). None free: he skips it and waits the same time again.
   - A monitor with a fullscreen app still counts as a monitor. Why: he'd run across the game.
 - **Off he goes:** `bone_idea` → `start_run` → `run_loop` until his 96 px frame is just past the edge.

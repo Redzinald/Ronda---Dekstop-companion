@@ -28,6 +28,7 @@ public class BoneTrip
 
     private long _waitingSince;
     private int _taken;
+    private bool _isSent;
     private bool _tripIsOn;
     private long? _goneSince;
     private TimeSpan _goneFor;
@@ -64,6 +65,10 @@ public class BoneTrip
         WaitForNextTrip();
     }
 
+    public event Action? SetOut;
+
+    public event Action? Taken;
+
     private TimeSpan Wait
     {
         get
@@ -73,7 +78,7 @@ public class BoneTrip
         }
     }
 
-    private bool IsDue => _time.GetElapsedTime(_waitingSince) >= Wait;
+    private bool IsDue => _isSent || _time.GetElapsedTime(_waitingSince) >= Wait;
 
     private bool IsFree => !_menu.IsOpen
         && !_hiding.IsHidden
@@ -81,6 +86,17 @@ public class BoneTrip
         && _player.CurrentClip is ClipNames.IdleLoop or ClipNames.IdleBlink;
 
     private bool IsTrotting => _player.CurrentClip is ClipNames.BoneTrotLoop or ClipNames.BoneTrotStop;
+
+    public void SendNow()
+    {
+        if (_tripIsOn || _hasBone)
+        {
+            return;
+        }
+
+        _isSent = true;
+        _menu.Close();
+    }
 
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyCollection<SpaceWithoutTaskbar> everyWorkArea, DogWindowDimensions window)
     {
@@ -128,6 +144,7 @@ public class BoneTrip
         _player.Play(ClipNames.BoneIdea, ClipNames.RunLoop);
         _player.PlayNext([ClipNames.StartRun]);
         _pet.Handle(PetEvent.BoneTripStarted);
+        SetOut?.Invoke();
     }
 
     private Facing? NearestFreeEdge(IReadOnlyCollection<SpaceWithoutTaskbar> everyWorkArea)
@@ -268,6 +285,7 @@ public class BoneTrip
         WaitForNextTrip();
         _player.Play(isLying ? ClipNames.BoneTakenLying : ClipNames.BoneTaken, ClipNames.IdleLoop);
         _collecting.Collect(bone, _home, _window.Scale);
+        Taken?.Invoke();
     }
 
     private void BreakOff()
@@ -282,6 +300,7 @@ public class BoneTrip
 
     private void WaitForNextTrip()
     {
+        _isSent = false;
         _waitingSince = _time.GetTimestamp();
     }
 
