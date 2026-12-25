@@ -43,6 +43,7 @@ python ClaudeDrawItems/clothes/atlas.py          # packs ov/ into the app's clot
 - `collect.py [items]` makes the "Clothing collected!" pictures (`Sprites/clothes_collect/`): each piece as a small 3D model (`collect3d.c`, `collect_models.py`), and the light and text. Needs gcc; all of it takes about 3 minutes. How the app shows them: `docs/features/clothes-collect.md`.
 - `shop.py` makes the pictures of the Shop's front page (`src/App/Assets/Menu/`): the stalls, `stall_pieces.png` (every piece, in the order of `ClothesCatalog.Pieces`: run it again after adding one), `snack_amounts.png` and the narrower Buy plate `snack_button`. The goods are the 3D models of `collect_models.py`, so it needs gcc. What the app does with them: `docs/features/shop.md`.
 - `allclips.py` lists how each clip is drawn (the same functions as the exporters). Add a new clip's group there, or in `build.py` for petting and sleeping.
+  - Building the bone or bowl clips: leave `snack` out of `allclips.py` (its import and its `G.update` line) for that run. `snack.py` reuses `bone.py`'s colour letters 1-5 and `bowl_fetch.py`'s `lick1` and `lick2`, so with it imported those clips don't match their strips and `build.py` stops.
 
 ## wear.json
 

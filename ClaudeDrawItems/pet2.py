@@ -115,45 +115,14 @@ def pat_end():
 
 
 # ================================================================ belly rub
-# The fall rig (fall.py) with optional legs and a light belly. On his back = a frame drawn the right way up with his
-# legs tucked, flipped top to bottom; FLIP_C puts his back and his head on the floor (row 92) in every belly frame,
-# so nothing jumps when the legs or the tail move.
-from dog import Layer, compose, spline
-import poses3 as PS
+# sleep.py's lying rig, so his neck runs smoothly into his head all the way over. On his back = a frame drawn the right
+# way up with his legs tucked and a light belly, flipped top to bottom; FLIP_C puts his back and his head on the floor
+# in every belly frame, so nothing jumps when the legs or the tail move.
 
 FLIP_C = 135
 BELLY_PLACES = [((52, 54), 0.15), ((34, 56), -0.3), ((70, 50), 0.35)]
 BELLY = [(64, 69.5), (60, 66.5), (57, 65), (50, 66.4), (44, 68.8), (37, 70.6), (33, 68), (36, 64.5),
          (42, 62.5), (49, 61.5), (56, 60.8), (61, 62.5), (65, 66)]       # his tan underside, chest to groin
-
-
-def rig(pitch=0.0, dy=0.0, nf=((42, 92), 0, 0), ff=((34.5, 91), 0, 0), nh=((75, 92), 0), fh=((70, 91), 0),
-        head=None, tail=('hang', -24), legs=True, belly=False):
-    """fall.frame, with the legs left out (rolling over: they swing out of sight) and a tan belly (on his back)"""
-    hd = dict(eyes='open', mouth='closed', ear=0.0, tilt=0.0, dx=0.0, dy=0.0)
-    hd.update(head or {})
-    pose = F.Pose(pitch, 0, dy)
-    far = Layer(sep=True, side=True)
-    if legs:
-        F.front_leg(far, pose, F.FF_ELBOW, ff[0], ff[1], ff[2], dark=True, paw='small')
-        F.hind_leg(far, pose, F.FH_STIFLE, F.FH_BACK, fh[0], fh[1], dark=True)
-    kind, tang = tail
-    tl = PS.tail_layer(pose.T(F.TAIL_UP if kind == 'up' else F.TAIL_HANG), tang, hang=(kind == 'hang'))
-    body = F.body_layer(pose, (hd['dx'], hd['dy']))
-    if belly:
-        body.shape(spline([pose.T(p) for p in BELLY]), 'tan', 12)
-    layers = [tl, far, body]
-    if legs:
-        nhl = Layer(sep=True, side=True)
-        F.hind_leg(nhl, pose, F.NH_STIFLE, F.NH_BACK, nh[0], nh[1])
-        nhl.merge_poly([pose.T(p) for p in F.NH_MERGE])
-        nfl = Layer(sep=True, side=True)
-        F.front_leg(nfl, pose, F.NF_ELBOW, nf[0], nf[1], nf[2], paw='big')
-        nfl.merge_poly([pose.T(p) for p in F.NF_MERGE])
-        layers += [nhl, nfl]
-    at = pose.T((A.HEAD_AT[0] + hd['dx'], A.HEAD_AT[1] + hd['dy']))
-    layers.append(A.head_layer(A.head_img(hd['eyes'], hd['mouth'], hd['ear']), at, hd['tilt']))
-    return compose(layers)
 
 
 def upside(img):
@@ -165,18 +134,17 @@ def upside(img):
     return out
 
 
-def back_pose(kick=(0.0, 0.0, 0.0), paws=0.0, tail=-93.0, eyes='closed', mouth='bark', flail=0.0, legs=True):
+def back_pose(kick=(0.0, 0.0, 0.0), paws=0.0, tail=78.0, eyes='closed', mouth='bark', flail=0.0, legs=True):
     """him on his back: forelegs folded over his chest with the paws flopped, hind legs bent and up, tan belly,
     head upside down on the floor with his mouth open. kick: near hind paw offset and turn (the scratch reflex);
-    paws: front paws bob (px); tail: along the floor; flail: legs thrown about as he lands on his back"""
+    paws: front paws bob (px); tail: on the floor behind him; flail: legs thrown about as he lands on his back"""
     kx, ky, ka = kick
     s = math.sin(flail * 2.1)
-    img = rig(nf=((32 + 2 * flail, 82 - paws - 2 * abs(flail)), 80 + 12 * s, 2),
-              ff=((27 - flail, 81 + paws * 0.5), 80 - 10 * s, 2),
-              nh=((70 + kx + 2 * flail, 84 + ky), 60 + ka), fh=((66 - flail, 82), 65 - 6 * s),
-              head=dict(eyes=eyes, mouth=mouth, ear=30, tilt=-10, dx=-2, dy=20), tail=('up', tail),
-              legs=legs, belly=True)
-    return upside(img)
+    return upside(S.rig(dy=-1, nf=((32 + 2 * flail, 81 - paws - 2 * abs(flail)), 80 + 12 * s, 2),
+                        ff=((27 - flail, 80 + paws * 0.5), 80 - 10 * s, 2),
+                        nh=((70 + kx + 2 * flail, 83 + ky), 60 + ka), fh=((66 - flail, 81), 65 - 6 * s),
+                        head=dict(eyes=eyes, mouth=mouth, ear=30, tilt=-10, dx=-2, dy=20), tail=('up', tail),
+                        u=1.0, legs=legs, belly=True))
 
 
 # lying down: front end first (elbows to the floor, forearms forward), then the hind end folds under
@@ -196,21 +164,51 @@ UP = [
 ]
 
 
-def step(d, eyes='open', ear=10, legs=True, head_up=0):
+def step(d, eyes='open', ear=10, head_up=0):
     hdy, tilt = d['h']
-    return rig(pitch=d['pitch'], dy=d['dy'], nf=d['nf'], ff=d['ff'], nh=d['nh'], fh=d['fh'],
-               head=dict(eyes=eyes, mouth='closed', ear=ear, tilt=tilt + head_up, dy=hdy - head_up * 0.3),
-               tail=('hang', d['tail']), legs=legs)
+    return F.frame(pitch=d['pitch'], dy=d['dy'], nf=d['nf'], ff=d['ff'], nh=d['nh'], fh=d['fh'],
+                   head=dict(eyes=eyes, ear=ear, tilt=tilt + head_up, dy=hdy - head_up * 0.3), tail=('hang', d['tail']))
+
+
+# lying down for a roll, 5 frames, then sleep.rest_pose: the pose (between sleep.DOWN_KEYS), how much of the smooth lying
+# neck, the tail sinking to the floor
+FOLD = [(0.5, 0.15, -38), (1, 0.4, -42), (2, 0.65, -46), (3, 0.85, -50), (4, 1.0, -54)]
+
+
+def fold(i, ear=6):
+    at, u, tail = FOLD[i]
+    a = min(int(at), len(S.DOWN_KEYS) - 2)
+    pitch, dy, k, nf, ff, nh, fh, hdy, tilt, _ = (S.lerp(p, q, at - a) for p, q in zip(S.DOWN_KEYS[a], S.DOWN_KEYS[a + 1]))
+    return S.rig(pitch=pitch, dy=dy, nf=nf, ff=ff, nh=nh, fh=fh, k=k, u=u, tail=('hang', tail),
+                 head=dict(ear=ear, tilt=tilt, dy=hdy))
+
+
+def on_side(ear):
+    """half way over: his back toward us, legs out of sight"""
+    d = S.LYING
+    return squash(S.rig(pitch=d['pitch'], dy=d['dy'], k=S.FLAT, legs=False, tail=('hang', S.TAIL),
+                        head=dict(ear=ear, tilt=2, dy=7)), 0.82)
 
 
 def squash(img, s):
     """a roll frame: the picture squashed to s of its height, standing on the floor (half way over he shows his
-    back or his belly, which are about 0.6 of his depth)"""
+    back or his belly, which are about 0.6 of his depth). His outline stays closed: where the squash skips the
+    outline's row, the edge pixel takes the outline's colour"""
     out = np.zeros_like(img)
-    for y in range(93):
-        src = int(round(92 - (92 - y) / s))
+    op = img[..., 3] > 0
+    rows = [int(round(92 - (92 - y) / s)) for y in range(93)]
+    for y, src in enumerate(rows):
         if 0 <= src < 93:
             out[y] = img[src]
+    for up in (-1, 1):                                                  # top edges, then bottom edges
+        for y, src in enumerate(rows):
+            nxt = rows[y + up] if 0 <= y + up < 93 else src + 2 * up
+            for x in range(96):
+                if 0 <= src < 93 and op[src, x] and not (0 <= nxt < 93 and op[nxt, x]):
+                    r = src
+                    while 0 <= r + up < 93 and r + up != nxt and op[r + up, x]:
+                        r += up
+                    out[y, x] = img[r, x]
     return out
 
 
@@ -218,7 +216,7 @@ KICK = [(0, 0, 0), (-3, 2, 8), (-5, 4, 14), (-2, 1, 6)]             # pedalling 
 KICKING = range(2, 18)
 SCRATCH = [0, 2, 0, -2]                                             # the hand jiggles 4 times a second
 WANDER = [52, 52, 53, 54, 55, 56, 57, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 48, 49, 50, 51, 51, 52, 52]
-TAIL_SWEEP = [-93, -90, -88, -87, -88, -90, -93, -96, -99, -101, -99, -96]
+TAIL_SWEEP = [78, 81, 83, 84, 83, 81, 78, 75, 73, 72, 73, 75]            # his tail sweeps the floor behind him
 
 
 def belly_hand(im, cx, air=0):
@@ -253,16 +251,15 @@ def belly_start():
     """24 frames: lies down (0-6), a beat (7-8), rolls onto his back (9-11), settles (12-14), the hand comes down
     (15-17) and starts scratching on frame 18"""
     frames = [P.dog(ear=8, tail=('hang', -40))]                      # the idle rig: no jump from idle
-    frames += [step(d, ear=8 + 3 * i) for i, d in enumerate(DOWN)]
-    lying = DOWN[-1]
-    frames += [step(lying, eyes='half', ear=24), step(lying, ear=26, head_up=4)]
-    frames.append(squash(step(lying, ear=26, legs=False, head_up=4), 0.62))   # over onto his side...
-    frames.append(squash(back_pose(legs=False, eyes='open', tail=-88), 0.62))  # ...and his back
-    frames.append(squash(back_pose(flail=1.0, eyes='open', tail=-90), 0.82))   # legs swing up
-    frames += [back_pose(flail=0.7, eyes='open', tail=-90), back_pose(flail=-0.3, eyes='open', tail=-94),
-               back_pose(flail=0.1, eyes='half', tail=-96)]
+    frames += [fold(i, ear=8 + 3 * i) for i in range(5)] + [S.rest_pose(ear=22)]
+    frames += [S.rest_pose(eyes='half', ear=24), S.rest_pose(ear=26, hdy=7, tilt=2)]
+    frames.append(on_side(26))                                                  # over onto his side...
+    frames.append(squash(back_pose(legs=False, eyes='open', tail=74), 0.62))    # ...and his back
+    frames.append(squash(back_pose(flail=1.0, eyes='open', tail=74), 0.82))     # legs swing up
+    frames += [back_pose(flail=0.7, eyes='open', tail=78), back_pose(flail=-0.3, eyes='open', tail=82),
+               back_pose(flail=0.1, eyes='half', tail=80)]
     for air in (24, 15, 6):                                          # the hand comes down
-        frames.append(belly_hand(back_pose(eyes='half', tail=-94), 52, air=air))
+        frames.append(belly_hand(back_pose(eyes='half', tail=78), 52, air=air))
     for i in range(6):                                               # contact on frame 18, scratching: the
         f = 18 + i                                                   # last 6 loop frames' hand, legs and tail
         kick = KICK[f % 4] if i >= 3 else (0, 0, 0)
@@ -279,13 +276,11 @@ def belly_end():
     for i, air in enumerate([5, 11, 19, 28]):
         im = back_pose(tail=TAIL_SWEEP[i], eyes='half' if i < 2 else 'open')
         frames.append(hearts(belly_hand(im, 52 + i, air=air), BELLY_PLACES, [(2, 6 + i)]))
-    frames.append(hearts(back_pose(flail=0.4, eyes='open', tail=-92), BELLY_PLACES, [(2, 10)]))
-    frames.append(hearts(squash(back_pose(flail=-0.6, eyes='open', tail=-92), 0.82), BELLY_PLACES, [(2, 11)]))
-    frames.append(squash(back_pose(legs=False, eyes='open', tail=-92), 0.62))
-    lying = DOWN[-1]
-    frames.append(squash(step(lying, ear=20, legs=False, head_up=4), 0.62))
-    frames += [step(lying, ear=16, head_up=4), step(lying, ear=10, head_up=2)]
-    frames += [step(d, ear=6) for d in UP]
+    frames.append(hearts(back_pose(flail=0.4, eyes='open', tail=80), BELLY_PLACES, [(2, 10)]))
+    frames.append(hearts(squash(back_pose(flail=-0.6, eyes='open', tail=76), 0.82), BELLY_PLACES, [(2, 11)]))
+    frames.append(squash(back_pose(legs=False, eyes='open', tail=74), 0.62))
+    frames += [on_side(20), S.rest_pose(ear=16, hdy=7, tilt=2), S.rest_pose(ear=10)]
+    frames += S.get_up_frames()
     for spec in F.land_frames()[4:]:                                 # stretch, head shake, idle
         frames.append(A.idle_frame() if spec is None else F.frame(**spec))
     return frames
@@ -300,3 +295,6 @@ SOUNDS = {'pat_start': [{'frame': 4, 'sound': 'hm', 'chance': 0.5}],
           'pat_end': [{'frame': 6, 'sound': 'sigh'}],
           'belly_start': [{'frame': 10, 'sound': 'land'}, {'frame': 18, 'sound': 'hm', 'chance': 0.5}],
           'belly_end': [{'frame': 14, 'sound': 'ear_flap'}]}
+
+
+import sleep as S                                       # last: sleep.py builds on DOWN, UP and BELLY above

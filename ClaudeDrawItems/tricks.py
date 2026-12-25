@@ -13,6 +13,7 @@ import anim as A
 import poses3 as P
 import pet2 as Q
 import fall as F
+import sleep as S
 from dog import Layer, compose, spline, ell, capsule, rot, HPAW, HPAW_PIV, FPAW_BIG, FPAW_BIG_PIV
 
 
@@ -82,19 +83,16 @@ def give_paw():
 
 
 def roll_over():
-    lying = Q.DOWN[-1]
-    frames = [Q.step(d, ear=6) for d in Q.DOWN]                                                   # lies down (0-5)
-    frames += [Q.step(lying, ear=14), Q.step(lying, ear=22, head_up=4)]                           # a beat (6-7)
-    frames += [Q.squash(Q.step(lying, ear=26, legs=False, head_up=4), 0.62),                      # over his side...
-               Q.squash(Q.back_pose(legs=False, eyes='open', tail=-88), 0.62),                    # ...onto his back (9)
-               Q.squash(Q.back_pose(flail=1.0, eyes='open', tail=-90), 0.82)]
-    frames += [Q.back_pose(flail=0.7, eyes='open', tail=-90), Q.back_pose(flail=-0.4, eyes='half', tail=-94),    # legs in the air (11-14)
-               Q.back_pose(flail=0.5, eyes='open', tail=-98), Q.back_pose(flail=-0.6, eyes='open', tail=-92)]
-    frames += [Q.squash(Q.back_pose(flail=-0.9, eyes='open', tail=-92), 0.82),                    # on over (15-17)
-               Q.squash(Q.back_pose(legs=False, eyes='open', tail=-92), 0.62),
-               Q.squash(Q.step(lying, ear=20, legs=False, head_up=4), 0.62)]
-    frames += [Q.step(lying, ear=16, head_up=4), Q.step(lying, ear=10, head_up=2)]                # lies a moment (18-19)
-    frames += [Q.step(d, ear=6) for d in Q.UP]                                                    # gets up (20-22)
+    frames = [Q.fold(i) for i in range(5)] + [S.rest_pose(ear=6)]                                 # lies down (0-5)
+    frames += [S.rest_pose(ear=14), S.rest_pose(ear=22, hdy=7, tilt=2)]                           # a beat (6-7)
+    frames += [Q.on_side(26), Q.squash(Q.back_pose(legs=False, eyes='open', tail=74), 0.62),      # over his side, onto his back (9)
+               Q.squash(Q.back_pose(flail=1.0, eyes='open', tail=74), 0.82)]
+    frames += [Q.back_pose(flail=0.7, eyes='open', tail=78), Q.back_pose(flail=-0.4, eyes='half', tail=82),    # legs in the air (11-14)
+               Q.back_pose(flail=0.5, eyes='open', tail=78), Q.back_pose(flail=-0.6, eyes='open', tail=74)]
+    frames += [Q.squash(Q.back_pose(flail=-0.9, eyes='open', tail=72), 0.82),                     # on over (15-17)
+               Q.squash(Q.back_pose(legs=False, eyes='open', tail=74), 0.62), Q.on_side(20)]
+    frames += [S.rest_pose(ear=16, hdy=7, tilt=2), S.rest_pose(ear=10)]                           # lies a moment (18-19)
+    frames += S.get_up_frames()                                                                   # gets up (20-22)
     for spec in F.land_frames()[4:]:                                                              # shakes his head, idle (23-27)
         frames.append(A.idle_frame() if spec is None else F.frame(**spec))
     return frames

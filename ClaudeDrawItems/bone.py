@@ -145,12 +145,13 @@ def reach_body(pose, neck, breath=0.0, at=(0, 0), soft=0.0):
         lift = breath if y <= 56 else 0.0
         return pose.T((x + neck[0] * k, y + neck[1] * k - lift))
 
+    top, u = S.crest(pose, neck, breath), S.lying_amount(pose)
     throat = lambda p: (1.0 if p[1] < 46 else 0.8) if p[0] < 41 and p[1] < 52 else 0.0
     B = Layer(sep=True)
-    B.shape(spline([bend(p, throat(p), S.neck_weight(*p)) for p in PS.STAND_SIL]), 'coat', 7, at)
+    B.shape(spline([S.on_crest(p, bend(p, throat(p), S.neck_weight(*p)), top, u) for p in PS.STAND_SIL]), 'coat', 7, at)
     B.shape(spline([bend(p, 0.0) for p in F.SAD]), 'saddle', 8, at)
     B.shape(spline([pose.T(p) for p in F.BELLY]), 'coat_dk', 10, at)
-    B.shape(spline([bend(p, 1.0 if p[1] < 46 else 0.8, 1.0) for p in F.NAPE]), 'saddle_dk', 11, at)
+    S.fill_nape(B, [bend(p, 1.0 if p[1] < 46 else 0.8, 1.0) for p in F.NAPE], top, u, at)
     B.shape(spline([pose.T(p) for p in F.CHEST]), 'chest', 9, at)
     return B
 
@@ -189,8 +190,12 @@ def dog(pitch=0.0, dx=0.0, dy=0.0, nf=((42, 92), 0, 0), ff=((34.5, 91), 0, 0), n
     nfl = Layer(sep=True, side=True)
     F.front_leg(nfl, pose, F.NF_ELBOW, nf[0], nf[1], nf[2], paw='big')
     nfl.merge_poly([pose.T(p) for p in F.NF_MERGE])
+    u = S.lying_amount(pose)
+    if u:
+        S.merge_shoulder(nfl, pose)
     at = pose.T((A.HEAD_AT[0] + hd['dx'], A.HEAD_AT[1] + hd['dy']))
     hl = A.head_layer(A.head_img(hd['eyes'], hd['mouth'], hd['ear']), at, hd['tilt'])
+    S.soften_ruff(hl, [body, nfl], at, u)
     layers = [tl, far, body, nhl, nfl, hl]
     if bone:
         bl = bone_layer(*bone)
