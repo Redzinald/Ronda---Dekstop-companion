@@ -10,7 +10,7 @@ How the menu looks: under the lawn is earth, planks hold the lawn up, things lie
 
 - No rounded corners, no blur, no soft shadow, no thin line icons, no Figtree, no see-through "disabled" buttons.
 - Two kinds of buttons: things you give him lie loose and lift when you point at them; anything that costs bones is a raised plate.
-- Nothing says "coming later". What doesn't work yet isn't shown (the grey Toys stall is the user's own choice and stays).
+- Nothing says "coming later". What doesn't work yet isn't shown.
 
 ## Text
 
@@ -50,6 +50,11 @@ How the menu looks: under the lawn is earth, planks hold the lawn up, things lie
 | `plate_64`, `plate_70`, `plate_94` `_*_5f` | 64 / 70 / 94 x 22 | green (gold), pressed, cream, pressed, disabled: the order of `buy_button` |
 | `plate_94_wood_*_5f` | 94 x 22 | cream (selected), pressed, wood, pressed, disabled |
 | `tile_36`, `_40`, `_45`, `_56` `_*_4f` | (width + 2) x 54 | layers on top of each other: 0 plate, 1 wooden strip, 2 strip of the picked one, 3 yellow ring |
+| `stall_toys` | 84 x 56 | 1 |
+| `awning_toys` | 194 x 13 | 1 |
+| `swap_button` | 14 x 14 | 1 |
+| `toy_tile_tennis.png`, `toy_tile_rope.png` and `toy_counter_tennis.png`, `toy_counter_rope.png` (one file each) | 56 x 51, 22 x 24 | 1 |
+| `icon_tennis.png`, `icon_rope.png` (one file each) | 176 x 100 | 1, shown 1:1 |
 | `switch_*_2f` | 30 x 13 | off, on |
 | `play_button_*_2f` | 20 x 19 | normal, disabled |
 | `slider_ball.png` (one file) | 13 x 13 | 1 |
@@ -69,14 +74,15 @@ The old border, shadow and tail paths go. `MenuLayout`'s numbers stay.
 
 ## Navigation
 
-- `MenuTab`: **Care, Tricks, Shop, Clothes, Stats, Options**. `InteractivesPage` and `OptionsPage` go; the menu opens on Care. Shop keeps `ShopPage` (Front, Clothing).
+- `MenuTab`: **Care, Tricks, Shop, Clothes, Stats, Options**. `InteractivesPage` and `OptionsPage` go; the menu opens on Care. Shop keeps `ShopPage` (Front, Clothing, Toys).
 - Tab buttons, see-through, y 222, 60 high: x 0, 86, 172, 256, 342, widths 86, 86, 84, 86, 86. Name centred, top at y 259 in `MenuWoodInk`; picked at y 263 in `MenuCreamInk`.
 - Options has no plank: the gear lights up instead.
 
 ## Care
 
-- Buttons: Feed 20, 298 and Snacks 218, 298 (190 x 146); Play ball 20, 454, Pet 152, 454 and Rest 284, 454 (124 x 146). The holes are in the ground picture.
+- Buttons: Feed 20, 298 and Snacks 218, 298 (190 x 146); Play ball or Play rope 20, 454, Pet 152, 454 and Rest 284, 454 (124 x 146). The holes are in the ground picture.
 - The 176 x 100 icon centred, 12 px from the top; name centred, 33 px above the bottom edge.
+- Swap button ("Change toy"), over the toy's hole: 28 x 28 at 114, 456, clickable 38 x 38 at 109, 451.
 - Hover: the icon sits 6 px higher; pressed: 2 px lower. No background.
 - Off (rules as now): the grey icon, the name in `MenuOff` ("Feed in 5 h 42 min"), no lift.
 
@@ -88,17 +94,23 @@ The old border, shadow and tail paths go. `MenuLayout`'s numbers stay.
 
 ## Shop, front
 
-The three stalls, the grey one too, are in the ground picture, so `stall_snacks`, `stall_clothing`, `stall_toys_off` and `snack_button` aren't used any more.
+The three stalls, the grey one too, are in the ground picture, and `stall_toys` goes over the grey one; `stall_snacks`, `stall_clothing`, `stall_toys_off` and `snack_button` aren't used any more.
 
 - Snacks: amount picture 42, 330 (88 x 74); minus 136, 348 and plus 210, 348 (38 x 38); amount centred in x 174 to 210, y 353, Jersey 15, `MenuWallInk`; plate 256, 346 (128 x 44, `plate_64`); "Snacks" centred, y 417.
 - Clothing: button 20, 454 (190 x 146), hover tint; its three pieces at x 34, 78 and 124, y 486 (72 x 74); name centred, y 574.
-- Toys: only the text "Not available yet...", centred in x 218 to 408, y 574, `MenuOff`.
+- Toys: button 218, 454 (190 x 146), hover tint; `stall_toys` at 228, 458 (168 x 112) covers the grey stall in the ground picture; name centred, y 574, `MenuInk`.
 
 ## Shop, Clothing
 
 - Back 20, 294 (38 x 38). Shelf tabs from x 64, y 294, 38 high, 4 px apart: Head, Neck, Body, Paws 62 wide, Costumes 80. Name centred, y + 8; `MenuWoodInk`, picked `MenuCreamInk`.
 - Awning, posts, beam, him and the plate (`plate_94`, 204, 434) stay where they are, in front of the wall in the ground picture. Name 204, 374, Jersey 15; dots from y 402; pieces text y 404, Jersey 10; all `MenuWallInk`.
 - Goods 4 px lower than now: tiles at y 514, arrows at 370, 522 and 568 (`wood_buttons`). Sold out: "You have everything here" in `MenuDim`.
+
+## Shop, Toys
+
+- The ground, posts, beam, back button, him and the plate of Clothing. "Toys" at 70, 299, Jersey 15, `MenuInk`; `awning_toys` at 20, 336 (388 x 26).
+- The picked toy 156, 448 (44 x 48), in front of him; its name 204, 374, Jersey 15, `MenuWallInk`.
+- Tiles from x 20, y 514, 90 wide. Sold out: as in Clothing.
 
 ## Tiles (Shop and Clothes)
 
@@ -125,8 +137,8 @@ The three stalls, the grey one too, are in the ground picture, so `stall_snacks`
 
 ## Options, one page
 
-- Names at x 34, Jersey 15, `MenuWoodInk`, at y: Volume 304, Mute 354, Quiet in fullscreen games 402, Quiet during calls 450, Walks around 514, Start with Windows 562.
-- Switches (60 x 26) at x 336, y 356, 404, 452, 516, 564; clickable 68 x 40 around them.
+- Names at x 34, Jersey 15, `MenuWoodInk`, at y: Volume 304, Mute 350, Quiet in fullscreen games 392, Quiet during calls 434, Walks around 482, Grabs windows 524, Start with Windows 566.
+- Switches (60 x 26) at x 336, y 352, 394, 436, 484, 526, 568; clickable 68 x 40 around them.
 - Volume: groove 132, 316 (168 x 12), 2 px `MenuWoodEdge` line, square; empty 4A2E1B with a 2 px 2D1A0E top; filled 4D9A4A with a 7DBB68 top (night E0A23C, FFD98A). The knob is `slider_ball` (26 x 26, centre y 321). Percent centred in x 306 to 352, y 308. Test bark 356, 302 (40 x 38, `play_button`).
 - Skin and Gaming bark aren't shown until they do something. Their saved settings, if any, stay.
 

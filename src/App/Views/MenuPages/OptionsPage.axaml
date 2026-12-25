@@ -30,17 +30,19 @@
                 Width="40"
                 Command="{Binding PlayTestBarkCommand}"
                 AutomationProperties.Name="Play a test bark" />
-        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="354" Text="Mute" />
-        <ToggleButton Canvas.Left="332" Canvas.Top="349" IsChecked="{Binding IsMuted}" AutomationProperties.Name="Mute" />
-        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="402" Text="Quiet in fullscreen games" />
-        <ToggleButton Canvas.Left="332" Canvas.Top="397" IsChecked="{Binding QuietInFullscreen}" AutomationProperties.Name="Quiet in fullscreen games" />
-        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="450" Text="Quiet during calls" />
-        <ToggleButton Canvas.Left="332" Canvas.Top="445" IsChecked="{Binding QuietDuringCalls}" AutomationProperties.Name="Quiet during calls" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="350" Text="Mute" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="345" IsChecked="{Binding IsMuted}" AutomationProperties.Name="Mute" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="392" Text="Quiet in fullscreen games" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="387" IsChecked="{Binding QuietInFullscreen}" AutomationProperties.Name="Quiet in fullscreen games" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="434" Text="Quiet during calls" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="429" IsChecked="{Binding QuietDuringCalls}" AutomationProperties.Name="Quiet during calls" />
 
-        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="514" Text="Walks around" />
-        <ToggleButton Canvas.Left="332" Canvas.Top="509" IsChecked="{Binding WalksAround}" AutomationProperties.Name="Walks around" />
-        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="562" Text="Start with Windows" />
-        <ToggleButton Canvas.Left="332" Canvas.Top="557" IsChecked="{Binding StartsWithWindows}" AutomationProperties.Name="Start with Windows" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="482" Text="Walks around" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="477" IsChecked="{Binding WalksAround}" AutomationProperties.Name="Walks around" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="524" Text="Grabs windows" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="519" IsChecked="{Binding GrabsWindows}" AutomationProperties.Name="Grabs windows" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="566" Text="Start with Windows" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="561" IsChecked="{Binding StartsWithWindows}" AutomationProperties.Name="Start with Windows" />
     </Canvas>
 
 </UserControl>

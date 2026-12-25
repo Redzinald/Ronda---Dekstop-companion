@@ -8,12 +8,13 @@ using Core.Feeding;
 using Core.Hiding;
 using Core.Pet;
 using Core.Play;
+using Core.Rope;
 using Core.Sound;
 using Core.Tricks;
 
 namespace App.Services;
 
-public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer sounds, BoneTrip bone, BowlTrip bowl, ComingToYou coming, Feeding feeding, Ball ball, BoneShow boneShow, ClothesShow clothesShow, PawShaking pawShaking, FullscreenHiding hiding)
+public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer sounds, BoneTrip bone, BowlTrip bowl, RopeTrip rope, ComingToYou coming, Feeding feeding, Ball ball, BoneShow boneShow, ClothesShow clothesShow, PawShaking pawShaking, FullscreenHiding hiding)
 {
     private SoundMoment Now => new()
     {
@@ -21,6 +22,7 @@ public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer so
         StepsAreHeard = coming.StepsAreHeard,
         HasReachedYou = coming.HasReachedYou,
         GivesPresent = bone.GivesPresent,
+        PlaysWithTheRope = rope.IsOn,
         BiteLoudness = feeding.BiteLoudness,
     };
 

@@ -48,6 +48,10 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
               "bought": [
                 "Scarf"
               ],
+              "toysBought": [
+                "TennisBall"
+              ],
+              "toy": "TennisBall",
               "coat": "Silver",
               "tricks": [
                 "RollOver"

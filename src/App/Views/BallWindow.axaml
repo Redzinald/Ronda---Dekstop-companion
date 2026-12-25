@@ -14,7 +14,6 @@
         WindowStartupLocation="Manual">
 
     <Image x:Name="BallImage"
-           Source="/Assets/Sprites/props/ball_red.png"
            Width="18"
            Height="18"
            HorizontalAlignment="Left"

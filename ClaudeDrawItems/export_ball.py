@@ -7,7 +7,7 @@ Writes each clip's strip to src/App/Assets/Sprites/strips/<clip>.png, puts (or
 replaces) each clip's entry in ronda_anim.json (with `ballX`/`ballY` per frame and `catchFrame` for the ball clips)
 and its sound cues in sounds.json's clipEvents (both files keep their formatting and every other entry), and draws
 GIF previews into ClaudeDrawItems/previews/. The strips are the dog only: the app draws the ball. The ball entry
-points at props/ball_red.png, the 9x9 ball BallWindow throws; ballX/ballY are its centre in his 96 px frame."""
+points at props/ball_tennis.png, the 9x9 ball BallWindow throws (8 roll pictures, drawn by menu_toys.py); ballX/ballY are its centre in his 96 px frame."""
 import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -150,8 +150,8 @@ def main():
         if cues:
             sounds['clipEvents'][name] = cues
         print(f'{name}: {len(fr)} frames at {c["fps"]} fps, moves {sum(c["move"])} px' + (f', catch on frame {c["catch"]}' if 'catch' in c else ''))
-    assert Image.open(os.path.join(PROPS, 'ball_red.png')).size == B.BALL.shape[1::-1], 'ballX/ballY assume a 9x9 ball'
-    anim.setdefault('ball', {'file': 'props/ball_red.png', 'size': [9, 9], 'restY': 88.5})
+    assert Image.open(os.path.join(PROPS, 'ball_tennis.png')).size == (B.BALL.shape[1] * 8, B.BALL.shape[0]), 'ballX/ballY assume a 9x9 ball'
+    anim.setdefault('ball', {'file': 'props/ball_tennis.png', 'frames': 8, 'size': [9, 9], 'restY': 88.5})
     open(ANIM, 'w', encoding='utf-8', newline='\n').write(json.dumps(anim, indent=2))
     open(SOUNDS, 'w', encoding='utf-8', newline='\n').write(json.dumps(sounds, indent=2) + '\n')
     # previews: the run on its own, and each catch with a ball bouncing in

@@ -55,7 +55,7 @@ public class LookAtYouTests
         FakeTimeProvider time = new();
         PetStateMachine pet = new();
         ClipPlayer player = new(Clips, settings, new Random(1));
-        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), time, settings);
+        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, Clips, new Turning(settings), settings), time, settings);
         PetMenu menu = new(grabAndDrop, pet, settings);
         _ = new LookAtYou(menu, pet, player);
         return (player, menu, grabAndDrop, pet);

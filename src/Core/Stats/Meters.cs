@@ -275,8 +275,13 @@ public class Meters
         }
 
         double whileUsed = IsPcInUse ? _settings.EnergyPerMinuteWhilePcInUse : 0;
-        double whileWalking = _pet.State == PetState.Walk ? _settings.EnergyPerMinuteWalking : 0;
-        return whileUsed + whileWalking;
+        double whileMoving = _pet.State switch
+        {
+            PetState.Walk => _settings.EnergyPerMinuteWalking,
+            PetState.Tugging => _settings.EnergyPerMinuteTugging,
+            _ => 0,
+        };
+        return whileUsed + whileMoving;
     }
 
     private void PassTime(double energyPerMinute, bool moodDrops)

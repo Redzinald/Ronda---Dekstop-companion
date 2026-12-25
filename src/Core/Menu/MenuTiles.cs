@@ -1,10 +1,11 @@
 using Core.Feeding;
+using Core.Play;
 using Core.Snacks;
 using Core.Stats;
 
 namespace Core.Menu;
 
-public class MenuTiles(Meters meters, Hunger hunger, SnackStock snacks)
+public class MenuTiles(Meters meters, Hunger hunger, SnackStock snacks, ToyBox toys)
 {
     public TimeSpan NextMealIn => hunger.NextMealIn;
 
@@ -16,7 +17,9 @@ public class MenuTiles(Meters meters, Hunger hunger, SnackStock snacks)
 
     public bool CanDoTricks => IsUp && !meters.IsTired;
 
-    public bool CanPlay => IsUp && meters.WantsToPlay;
+    public bool HasNoToy => toys.HasNone;
+
+    public bool CanPlay => IsUp && meters.WantsToPlay && !HasNoToy;
 
     public bool IsTooHungryToPlay => CanDoTricks && meters.IsHungry;
 

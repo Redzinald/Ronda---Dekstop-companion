@@ -377,6 +377,68 @@ public class BallTests
         return heights;
     }
 
+    [Theory]
+    [InlineData(Facing.Right)]
+    [InlineData(Facing.Left)]
+    public void RollsForwardGoingRightAndBackwardGoingLeft(Facing toward)
+    {
+        Ball ball = new(_time, _settings);
+        ball.Throw(new Coordinates(900, Floor), toward, WorkArea, Scale);
+        List<int> turns = [];
+
+        Assert.Equal(0, ball.RollPicture);
+        while (ball.IsMoving)
+        {
+            int before = ball.RollPicture;
+            _ = StepEvery(ball, _time, Millisecond, 1);
+            if (ball.RollPicture != before)
+            {
+                turns.Add((ball.RollPicture - before + 8) % 8);
+            }
+        }
+
+        double moved = Math.Abs(ball.Position.X - 900) / Scale;
+        Assert.All(turns, turn => Assert.Equal(toward == Facing.Right ? 1 : 7, turn));
+        Assert.InRange(turns.Count, (moved / 2.8) - 1, (moved / 2.8) + 1);
+    }
+
+    [Fact]
+    public void KeepsItsRollPictureWhileHeldCarriedAndThrownAgain()
+    {
+        Ball ball = new(_time, _settings);
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        while (ball.RollPicture != 3)
+        {
+            _ = StepEvery(ball, _time, Millisecond, 1);
+        }
+
+        ball.Grab(ball.Position);
+        _ = ball.Hold(new Coordinates(300, 400), WorkArea);
+        Assert.Equal(3, ball.RollPicture);
+
+        ball.Release();
+        ball.CarryAt(new BallPoint(1000, 900), WorkArea);
+        Assert.Equal(3, ball.RollPicture);
+
+        ball.Throw(new Coordinates(500, Floor), Facing.Left, WorkArea, Scale);
+        Assert.Equal(3, ball.RollPicture);
+    }
+
+    [Fact]
+    public void PredictingLeavesTheRollPictureAlone()
+    {
+        Ball ball = new(_time, _settings);
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        _ = Fly(ball, TimeSpan.FromMilliseconds(100), Frame);
+        int before = ball.RollPicture;
+
+        for (int count = 1; count < 20; count++)
+        {
+            _ = ball.Predict([WorkArea], Frame, count);
+            Assert.Equal(before, ball.RollPicture);
+        }
+    }
+
     [Fact]
     public void TellsHowHardItLandsInSpritePixelsEachTimeSofterThanBefore()
     {

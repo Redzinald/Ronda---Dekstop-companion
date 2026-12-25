@@ -28,7 +28,7 @@ public class SceneClockTests
         RondaSettings settings = new();
         PetStateMachine pet = new();
         ClipPlayer player = new(Clips, settings, new Random(1));
-        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), _time, settings), new Fall(_time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), _time, settings);
+        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), _time, settings), new Fall(_time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, Clips, new Turning(settings), settings), _time, settings);
         _menu = new PetMenu(grabAndDrop, pet, settings);
         _clock = new SceneClock(_menu, _animations, _time);
     }

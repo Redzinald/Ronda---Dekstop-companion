@@ -1,4 +1,5 @@
 using Core.Clothes;
+using Core.Play;
 using Core.Stats;
 using Core.Tricks;
 
@@ -13,6 +14,10 @@ public record PetMemory
     public IReadOnlyList<ClothesItem> Wears { get; init; } = [];
 
     public IReadOnlyList<ClothesPiece> Bought { get; init; } = [];
+
+    public IReadOnlyList<Toy> ToysBought { get; init; } = [];
+
+    public Toy Toy { get; init; }
 
     public Coat Coat { get; init; }
 

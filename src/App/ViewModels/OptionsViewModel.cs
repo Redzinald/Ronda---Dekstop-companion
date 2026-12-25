@@ -60,6 +60,12 @@ public partial class OptionsViewModel : ObservableObject
         set => _user.Change(_user.Value with { WalksAround = value });
     }
 
+    public bool GrabsWindows
+    {
+        get => _user.Value.GrabsWindows;
+        set => _user.Change(_user.Value with { GrabsWindows = value });
+    }
+
     public bool StartsWithWindows
     {
         get => _user.Value.StartsWithWindows;

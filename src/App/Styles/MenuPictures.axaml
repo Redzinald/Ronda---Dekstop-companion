@@ -61,7 +61,10 @@
             <CroppedBitmap x:Key="MenuTile56StripPicked" Source="avares://Ronda/Assets/Menu/tile_56_day_4f.png" SourceRect="0,108,58,54" />
             <CroppedBitmap x:Key="MenuTile56Ring" Source="avares://Ronda/Assets/Menu/tile_56_day_4f.png" SourceRect="0,162,58,54" />
             <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_day.png" SourceRect="0,0,194,13" />
+            <CroppedBitmap x:Key="MenuAwningToys" Source="avares://Ronda/Assets/Menu/awning_toys_day.png" SourceRect="0,0,194,13" />
             <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_day.png" SourceRect="0,0,194,6" />
+            <CroppedBitmap x:Key="MenuStallToys" Source="avares://Ronda/Assets/Menu/stall_toys_day.png" SourceRect="0,0,84,56" />
+            <CroppedBitmap x:Key="MenuSwap" Source="avares://Ronda/Assets/Menu/swap_button_day.png" SourceRect="0,0,14,14" />
             <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_tag_day.png" SourceRect="0,0,34,19" />
             <CroppedBitmap x:Key="MenuSnacksSign" Source="avares://Ronda/Assets/Menu/snacks_tag_day.png" SourceRect="0,0,34,19" />
             <CroppedBitmap x:Key="MenuMeasuringPost" Source="avares://Ronda/Assets/Menu/measuring_post_day.png" SourceRect="0,0,18,58" />
@@ -129,7 +132,10 @@
             <CroppedBitmap x:Key="MenuTile56StripPicked" Source="avares://Ronda/Assets/Menu/tile_56_night_4f.png" SourceRect="0,108,58,54" />
             <CroppedBitmap x:Key="MenuTile56Ring" Source="avares://Ronda/Assets/Menu/tile_56_night_4f.png" SourceRect="0,162,58,54" />
             <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_night.png" SourceRect="0,0,194,13" />
+            <CroppedBitmap x:Key="MenuAwningToys" Source="avares://Ronda/Assets/Menu/awning_toys_night.png" SourceRect="0,0,194,13" />
             <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_night.png" SourceRect="0,0,194,6" />
+            <CroppedBitmap x:Key="MenuStallToys" Source="avares://Ronda/Assets/Menu/stall_toys_night.png" SourceRect="0,0,84,56" />
+            <CroppedBitmap x:Key="MenuSwap" Source="avares://Ronda/Assets/Menu/swap_button_night.png" SourceRect="0,0,14,14" />
             <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_tag_night.png" SourceRect="0,0,34,19" />
             <CroppedBitmap x:Key="MenuSnacksSign" Source="avares://Ronda/Assets/Menu/snacks_tag_night.png" SourceRect="0,0,34,19" />
             <CroppedBitmap x:Key="MenuMeasuringPost" Source="avares://Ronda/Assets/Menu/measuring_post_night.png" SourceRect="0,0,18,58" />

@@ -79,6 +79,8 @@ public class BoneTrip
 
     public event Action? Taken;
 
+    public bool IsOn => _tripIsOn || _hasBone;
+
     public bool WaitsQuietly => _hasBone && _hasShownIt;
 
     public bool GivesPresent => _pet.State == PetState.WithBone && _player.CurrentClip == ClipNames.BallGive;

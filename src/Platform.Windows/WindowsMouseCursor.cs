@@ -14,4 +14,13 @@ public class WindowsMouseCursor : IMouseCursor
 
         return null;
     }
+
+    public void MoveBy(Coordinates distance)
+    {
+        if (OperatingSystem.IsWindows() && GetPosition() is { } position)
+        {
+            (int x, int y) = position + distance;
+            _ = NativeMethods.SetCursorPos(x, y);
+        }
+    }
 }

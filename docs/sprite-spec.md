@@ -1,12 +1,12 @@
 # Sprite spec
 
-The format and art rules every clip shares. The clips themselves (frames, moves, props), one file per group in `docs/clips/`: `idle-and-walk`, `feeding`, `happy-and-bark` (also jump forward), `ball-and-fetch`, `petting`, `tricks`, `rest`, `bone-fetch`, `snacks`, `bowl-fetch`.
+The format and art rules every clip shares. The clips themselves (frames, moves, props), one file per group in `docs/clips/`: `idle-and-walk`, `feeding`, `happy-and-bark` (also jump forward), `ball-and-fetch`, `petting`, `tricks`, `rest`, `bone-fetch`, `snacks`, `bowl-fetch`, `rope`, `window-grab`.
 
 ## Format
 
 - 96x96 px frames side by side in one transparent PNG strip per clip, facing left (mirror for right). Near paws on row 92. Shown at 2x, nearest neighbour.
 - `ronda_anim.json` holds each clip's frame count, loop flag, `movePxPerFrame`, its own `fps` if it isn't 8, and per-frame anchors, `lowestRow` and prop positions. Facing right, a prop at x goes to 96 − x (minus its width if x is its left edge).
-- Props are separate sprites in `props/`: `ball_red.png` 9x9, the food bowl 24x17, the empty bowl 25x89, the biscuit 24x20. Emotes are 20x20 icons drawn above his head.
+- Props are separate sprites in `props/`: `ball_tennis.png` 9x9 (8 roll pictures side by side, each an eighth of a turn clockwise), the food bowl 24x17, the empty bowl 25x89, the biscuit 24x20. Emotes are 20x20 icons drawn above his head.
 - **8 fps** (125 ms a frame) for a classic pixel-art feel; moving clips (walk, run, catches, jump) **16 fps**. Why: at 8 fps a swinging paw jumped 6.5–9.5 px a frame, wider than the leg, and read as flickering legs.
 - Switch clips only at the end of a loop cycle. Every one-shot starts and ends on a rest pose.
 - Constants the app keeps (`Core/Animation/SpriteFacts`): frame size 96 and the standing paws' bottom edge, row 93 (a test checks it against the JSON's `groundY`). Hanging, the bottom edge is row 95 and the scruff is at (47, 28).

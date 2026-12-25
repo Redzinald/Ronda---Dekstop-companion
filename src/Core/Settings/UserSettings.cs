@@ -16,5 +16,7 @@ public record UserSettings
 
     public bool WalksAround { get; init; } = true;
 
+    public bool GrabsWindows { get; init; } = true;
+
     public bool StartsWithWindows { get; init; } = true;
 }

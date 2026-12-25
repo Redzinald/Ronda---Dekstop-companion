@@ -144,6 +144,15 @@
             <Setter Property="Source" Value="{DynamicResource MenuPlusOff}" />
         </Style>
 
+        <Style Selector="^.swap /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuSwap}" />
+            <Setter Property="Margin" Value="5" />
+        </Style>
+
+        <Style Selector="^.swap /template/ Border#PART_Tint">
+            <Setter Property="Margin" Value="7" />
+        </Style>
+
         <Style Selector="^.play /template/ Image#PART_Picture">
             <Setter Property="Source" Value="{DynamicResource MenuPlay}" />
         </Style>

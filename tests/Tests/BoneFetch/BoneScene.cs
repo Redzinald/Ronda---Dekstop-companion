@@ -15,11 +15,13 @@ using Core.Petting;
 using Core.Play;
 using Core.Presents;
 using Core.Rest;
+using Core.Rope;
 using Core.Settings;
 using Core.Shop;
 using Core.Snacks;
 using Core.Stats;
 using Core.Tricks;
+using Core.WindowGrab;
 
 using Microsoft.Extensions.Time.Testing;
 
@@ -31,6 +33,7 @@ using Tests.Play;
 using Tests.Rest;
 using Tests.Settings;
 using Tests.Tricks;
+using Tests.WindowGrab;
 
 namespace Tests.BoneFetch;
 
@@ -44,13 +47,14 @@ public class BoneScene
 
     private readonly FetchScene _scene;
     private readonly SpaceWithoutTaskbar _home;
+    private int _refreshes;
     private readonly IReadOnlyList<SpaceWithoutTaskbar> _workAreas;
 
-    public BoneScene(int dogX = 500, SpaceWithoutTaskbar? home = null, IReadOnlyList<SpaceWithoutTaskbar>? others = null, int seed = 1, bool walksAround = false, bool isHungry = false)
+    public BoneScene(int dogX = 500, SpaceWithoutTaskbar? home = null, IReadOnlyList<SpaceWithoutTaskbar>? others = null, int seed = 1, bool walksAround = false, bool isHungry = false, RondaSettings? settings = null)
     {
         _home = home ?? Main;
         _workAreas = [_home, .. others ?? []];
-        _scene = new FetchScene(ClipNames.CatchLow, walksAround: walksAround, workAreas: _workAreas);
+        _scene = new FetchScene(ClipNames.CatchLow, walksAround: walksAround, workAreas: _workAreas, settings: settings);
         Position = new Coordinates(dogX, FetchScene.StandingTop);
         Hiding = new FullscreenHiding(new FullscreenFinder(Foreground, Settings, Time), Pet, Menu);
         Idle = new FakeIdleMonitor(Time);
@@ -77,6 +81,10 @@ public class BoneScene
         BoneCollecting collecting = new(Bones, Show, Settings);
         PresentOpening opening = new(Presents, Wardrobe, ClothesShow, collecting, Settings, new Random(seed));
         Trip = new BoneTrip(Pet, Player, FetchScene.Clips, Turning, _scene.BoneSpot, GrabAndDrop, Menu, Hiding, _scene.Fetch, collecting, Clock, Presents, opening, _scene.Meters, Time, Settings, new Random(seed));
+        Rope = new TugRope(_scene.RopeSpot, Turning, Cursor, Settings);
+        Tug = new TugOfWar(Pet, Player, FetchScene.Clips, Turning, Rope, Cursor, Time, Settings, new Random(seed));
+        Tug.HeMoved += dog => Position = dog;
+        RopeTrip = new RopeTrip(Pet, Player, FetchScene.Clips, Turning, _scene.RopeSpot, Rope, Tug, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Cursor, Escape, Time, Settings);
         Tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
         Teaching = new Teaching(known, Performing, Bones, Time, Settings);
@@ -87,7 +95,8 @@ public class BoneScene
         WalkToSpot walks = new(FetchScene.Clips, Turning);
         BowlTrip = new BowlTrip(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
         ComingToYou coming = new(Pet, Player, walks, _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, User, Settings);
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, BowlTrip, Tiredness, coming, Hiding);
+        WindowTrip = new WindowTrip(Pet, Player, FetchScene.Clips, Turning, Menu, Hiding, _scene.Fetch, Meters, Idle, Windows, new WindowGrabPlanner(FetchScene.Clips, Settings, new Random(seed)), new WindowInTeeth(Windows, FetchScene.Clips, Settings), new WindowGrabClock(GrabAndDrop, Menu, Pet, Time, Settings), User, Settings, new Random(seed));
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, RopeTrip, Trip, BowlTrip, WindowTrip, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
@@ -153,6 +162,18 @@ public class BoneScene
     public BoneTrip Trip { get; }
 
     public BowlTrip BowlTrip { get; }
+
+    public TugRope Rope { get; }
+
+    public TugOfWar Tug { get; }
+
+    public RopeTrip RopeTrip { get; }
+
+    public RopeSpot RopeSpot => _scene.RopeSpot;
+
+    public WindowTrip WindowTrip { get; }
+
+    public FakeAppWindows Windows { get; } = new();
 
     public RondaSettings Settings => _scene.Settings;
 
@@ -232,6 +253,22 @@ public class BoneScene
         Run(TimeSpan.FromSeconds(1));
         Position = GrabAndDrop.Hold(new Coordinates(900, 500), Position, _home, FetchScene.Window);
         GrabAndDrop.Release(Position);
+        Land();
+    }
+
+    public void Refresh()
+    {
+        _ = Tug.Follow();
+        Time.Advance(Settings.TickInterval / 4);
+        _refreshes++;
+        if (_refreshes % 4 == 0 && Player.Tick())
+        {
+            NextFrame();
+        }
+    }
+
+    public void Land()
+    {
         while (GrabAndDrop.IsFalling)
         {
             Time.Advance(TimeSpan.FromMilliseconds(16));

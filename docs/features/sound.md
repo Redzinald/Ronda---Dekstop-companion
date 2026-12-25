@@ -13,7 +13,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - low mood: sad_whine (`look_turn`, 3) when he reaches you, at most every **10 min** (`SadWhineEvery`), never because the menu opened;
   - feeding: clunk (`bowl_lands`, 3), pour (`bowl_fill`, 8), chew (`eat_loop`, 2, every bite), lick (`lick_bowl`), scrape (`push_loop`, 0, once per meal by its cooldown);
   - his empty bowl: sniff (`bowl_hungry` 9, `bowl_ask_paw` 9 half the time), steps while he walks with it and asks, clunk (`bowl_put_down`, 23);
-  - fetch: steps on `start_run`, `run_loop` and `stop_run`, whoosh and steps in `catch_high`, squeak on each catch frame, bounce (`ball_drop`, 4: that bounce is in the clip);
+  - fetch: steps on `start_run`, `run_loop` and `stop_run`, whoosh and steps in `catch_high`, squeak on each catch frame, bounce (`ball_drop`, 4: that bounce is in the clip; silent when he drops the rope);
   - the flying ball: bounce at every landing (below);
   - petting: grumble (`pet_loop`, `pat_loop`, `belly_loop`, `pet_cursor_loop`, 20), sigh (`pet_end`, `pat_end`, `pet_cursor_end`, 6), land (`belly_start` 10, the roll), ear_flap (`belly_end` 14, the shake);
   - snacks: sniff (`snack_sit`, 2; `snack_crumbs`, 5), steps (`snack_turn`), biscuit, chew twice and gulp (`snack_crunch`, 10, 20, 32, 48);
@@ -26,7 +26,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - Bone: from the end of his first `bone_toss` or first lying loop until it's taken.
   - Empty bowl: from the end of the first `bowl_put_down` until Feed fills it.
   - Present: from the first `offer_wait_loop` until it's opened.
-  - It covers his waiting clips (`bone_`, `bowl_`, `carry_`, `offer_`), so picking him up, petting or a trick still sounds. Taking the bone or parcel and filling the bowl always do.
+  - It covers his waiting clips (`bone_`, `bowl_`, `carry_`, `offer_`, `rope_`), so picking him up, petting or a trick still sounds. Taking the bone or parcel and filling the bowl always do.
   - `walk_loop` and `stop_walk` are always quiet, except on the first walk to you of a low mood.
   - After `BoredAfter` (3 min) without input those waiting clips are fully silent: nobody is there to hear them.
 - **The ball bounces** each time it lands at **60** sprite px/s or faster (`BallHeardFromSpeed`). Loudness = that speed / **405** (`BallLoudestAtSpeed`, about a menu throw's first landing), at most 1.

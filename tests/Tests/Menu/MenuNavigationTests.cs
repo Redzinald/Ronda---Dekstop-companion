@@ -22,7 +22,7 @@ public class MenuNavigationTests
         PetStateMachine pet = new();
         ClipCatalog clips = new(new Dictionary<string, ClipInfo> { [ClipNames.IdleLoop] = new(4) });
         ClipPlayer player = new(clips, settings, new Random(1));
-        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, clips, new BoneSpot(player, clips, new Turning(settings), settings), time, settings);
+        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, clips, new BoneSpot(player, clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, clips, new Turning(settings), settings), time, settings);
         _menu = new PetMenu(grabAndDrop, pet, settings);
         _navigation = new MenuNavigation(_menu);
     }
@@ -93,6 +93,17 @@ public class MenuNavigationTests
         Assert.False(_navigation.ShowsShopClothing);
         _navigation.Show(MenuTab.Shop);
         Assert.True(_navigation.ShowsShopFront);
+    }
+
+    [Fact]
+    public void ToysIsAPageOfTheShop()
+    {
+        _navigation.Show(ShopPage.Toys);
+
+        Assert.Equal(MenuTab.Shop, _navigation.Tab);
+        Assert.True(_navigation.ShowsShopToys);
+        Assert.False(_navigation.ShowsShopFront);
+        Assert.False(_navigation.ShowsShopClothing);
     }
 
     [Fact]

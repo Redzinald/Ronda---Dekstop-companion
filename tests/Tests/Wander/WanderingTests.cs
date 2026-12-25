@@ -72,7 +72,7 @@ public class WanderingTests
     public WanderingTests()
     {
         _player = new ClipPlayer(Clips, OneCycleEveryTenSeconds, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips, new BoneSpot(_player, Clips, _turning, OneCycleEveryTenSeconds), _time, OneCycleEveryTenSeconds);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(_turning, _time, OneCycleEveryTenSeconds), new Fall(_time, OneCycleEveryTenSeconds), _player, Clips, new BoneSpot(_player, Clips, _turning, OneCycleEveryTenSeconds), new Core.Rope.RopeSpot(_player, Clips, _turning, OneCycleEveryTenSeconds), _time, OneCycleEveryTenSeconds);
         _menu = new PetMenu(_grabAndDrop, _pet, OneCycleEveryTenSeconds);
         _wandering = new Wandering(_pet, new WalkPlanner(Clips, new Random(1)), _player, Clips, _turning, _menu, _meters, OneCycleEveryTenSeconds, _user, _time, new Random(1));
     }

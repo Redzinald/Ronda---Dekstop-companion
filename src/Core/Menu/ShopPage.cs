@@ -4,4 +4,5 @@ public enum ShopPage
 {
     Front,
     Clothing,
+    Toys,
 }

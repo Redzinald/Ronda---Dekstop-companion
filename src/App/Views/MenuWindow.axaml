@@ -70,7 +70,7 @@
         <Style Selector="Image.ground.shop">
             <Setter Property="Source" Value="{DynamicResource MenuGroundShop}" />
         </Style>
-        <Style Selector="Image.ground.clothing">
+        <Style Selector="Image.ground.clothing, Image.ground.toys">
             <Setter Property="Source" Value="{DynamicResource MenuGroundClothing}" />
         </Style>
         <Style Selector="Image.ground.clothes">
@@ -130,6 +130,7 @@
                    Classes.tricks="{Binding ShowsTricks}"
                    Classes.shop="{Binding ShowsShopFront}"
                    Classes.clothing="{Binding ShowsShopClothing}"
+                   Classes.toys="{Binding ShowsShopToys}"
                    Classes.clothes="{Binding ShowsClothes}"
                    Classes.stats="{Binding ShowsStats}"
                    Classes.options="{Binding ShowsOptions}"
@@ -269,6 +270,7 @@
             <pages:TricksPage DataContext="{Binding Tricks}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsTricks}" />
             <pages:ShopFrontPage DataContext="{Binding ShopFront}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopFront}" />
             <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopClothing}" />
+            <pages:ToysPage DataContext="{Binding Toys}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopToys}" />
             <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
             <pages:StatsPage DataContext="{Binding Stats}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsStats}" />
             <pages:OptionsPage DataContext="{Binding Options}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsOptions}" />

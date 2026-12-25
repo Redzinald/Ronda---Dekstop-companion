@@ -10,5 +10,7 @@ public record SoundMoment
 
     public bool GivesPresent { get; init; }
 
+    public bool PlaysWithTheRope { get; init; }
+
     public double BiteLoudness { get; init; } = 1;
 }

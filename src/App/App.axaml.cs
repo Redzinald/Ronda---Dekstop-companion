@@ -12,8 +12,10 @@ using App.Views;
 using Core.BoneFetch;
 using Core.Interfaces;
 using Core.Menu;
+using Core.Rope;
 using Core.Settings;
 using Core.Stats;
+using Core.WindowGrab;
 
 namespace App;
 
@@ -53,6 +55,7 @@ public partial class App(IServiceProvider services) : Application
             services.GetRequiredService<SnackWindow>().RenderOnceOffScreen();
             services.GetRequiredService<KissWindow>().RenderOnceOffScreen();
             services.GetRequiredService<HandWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<RopeWindow>().RenderOnceOffScreen();
         }
 
         base.OnFrameworkInitializationCompleted();
@@ -78,6 +81,11 @@ public partial class App(IServiceProvider services) : Application
     private void OnBringPresentClicked(object? sender, EventArgs e)
     {
         services.GetRequiredService<BoneTrip>().SendNow(forPresent: true);
+    }
+
+    private void OnGrabWindowClicked(object? sender, EventArgs e)
+    {
+        services.GetRequiredService<WindowTrip>().SendNow();
     }
 
     private void OnQuitClicked(object? sender, EventArgs e)

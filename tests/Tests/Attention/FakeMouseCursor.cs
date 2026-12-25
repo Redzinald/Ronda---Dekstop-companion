@@ -13,4 +13,10 @@ public class FakeMouseCursor(int x) : IMouseCursor
     {
         return new Coordinates(X, Y);
     }
+
+    public void MoveBy(Coordinates distance)
+    {
+        X += distance.X;
+        Y += distance.Y;
+    }
 }

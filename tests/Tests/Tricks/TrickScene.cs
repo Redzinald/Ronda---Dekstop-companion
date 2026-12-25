@@ -4,6 +4,7 @@ using Core.Ground;
 using Core.Hiding;
 using Core.Menu;
 using Core.Pet;
+using Core.Play;
 using Core.Settings;
 using Core.Shop;
 using Core.Snacks;
@@ -33,7 +34,7 @@ public class TrickScene
         _pawShaking = new PawShaking(Pet, Player, FetchScene.Clips, _scene.Turning, new FakeMouseCursor(0), hiding, _scene.Time, Settings);
         _wallFlip = new WallFlip(Pet, Performing, new WallFlipPlanner(FetchScene.Clips, Settings), Player, FetchScene.Clips, _scene.Turning);
         Teaching = new Teaching(Known, Performing, Bones, _scene.Time, Settings);
-        Board = new TrickBoard(Known, Performing, Teaching, _wallFlip, Bones, new MenuTiles(Meters, new Hunger(Store, _scene.Time, Settings), new SnackStock(Store)), Menu);
+        Board = new TrickBoard(Known, Performing, Teaching, _wallFlip, Bones, new MenuTiles(Meters, new Hunger(Store, _scene.Time, Settings), new SnackStock(Store), new ToyBox(Store, Bones, Settings)), Menu);
         Performing.Finished += _ => Finished++;
         Player.FrameStarted += (clip, frame) => Frames.Add((clip, frame, Pet.State));
     }

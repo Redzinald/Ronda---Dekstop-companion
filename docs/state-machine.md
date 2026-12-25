@@ -27,6 +27,9 @@ This is the exact table to implement: states, transitions, priorities and the ge
 | standing | with his bowl (`WithBowl`; `features/bowl-fetch.md`) | bowl_walk_loop × 3 or more → bowl_walk_stop → bowl_put_down, then bowl_ask_look / bowl_ask_paw, over and over; after the cursor: bowl_pick_up → bowl_walk_start → bowl_walk_loop × n → bowl_walk_stop | none |
 | standing (roll over: on his back) | doing a trick (`DoingTrick`; `features/tricks.md`) | happy_spin or trick_roll, once; paw_up → paw_offer_loop → paw_hold_0..16 while you hold his paw → paw_down; where he stands. Backflip: start_run → run_loop × n → trick_flip off the side of the screen (too close: start_run → run_loop → stop_run away from it first). Kiss: start_run → run_loop × n → stop_run to the middle (not if he's near it) → kiss_turn → kiss_show (full screen) → kiss_wag | none |
 | sitting | having a snack (`Snacking`; `features/snacks.md`) | snack_sit → snack_look_0..8 (follows the biscuit on your cursor; snack_turn when it is behind him) → snack_take_0..8 → snack_crunch → snack_crumbs, or snack_up when you put it back | none |
+| standing | with the rope (`WithRope`; `features/rope.md`) | rope_trot_loop × n → rope_trot_stop, to the cursor, then rope_offer_start → rope_offer_loop (rope_offer_up_ when it's above him); after a tug tug_win or tug_slip; the rope on the floor: start_run → run_loop × n → rope_pick | none |
+| standing (hind legs, or off the floor) | tugging (`Tugging`; `features/rope.md`) | tug_start, then tug_loop / tug_shake / tug_back_loop / tug_slide_loop / tug_rear_loop / tug_hang_loop by where your hand is | none |
+| standing | grabbing a window (`GrabbingWindow`; `features/window-grab.md`) | start_walk → walk_loop × n → stop_walk → window_spot → window_bite / window_rear_low / window_rear / window_jump → window_heave → window_walk_ start, loop × 2–5, stop (or window_back_ start, loop × 3–8, stop) → window_hold_loop → window_shake (half the time) → window_let_go | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
@@ -84,6 +87,17 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle after that, still hungry | (next frame) | with his bowl | bowl_ask_look |
 | falling, grabbed with his bowl | reached the ground | idle, then with his bowl | land → bowl_put_down |
 | with his bowl | not hungry any more, or energy below 20 | idle, without the bowl | the current clip finishes |
+| idle (menu closed, not hidden, no ball wanted) | "Play rope" in the menu, no bone trip on, not hungry or tired | with the rope, which flies from his paws | idle_loop until it lies still, then start_run |
+| with the rope | you press on it | tugging | tug_start (cuts in at once) |
+| tugging | you let go, Esc, Alt+Tab, or a fullscreen app | with the rope | tug_win at once |
+| tugging | dragged 3000 px (hard tugs count for more), or further than he can follow | with the rope; it's in your hand | tug_slip at once |
+| tugging | 2 s off the floor, or let go while he hangs | falling, without the rope | fall_loop |
+| falling, a rope trip on | reached the ground | idle, then with the rope | land (the rope hangs from his mouth), then rope_hold_loop if he has it |
+| with the rope | nobody took it for 3 s | with the rope, which lies on the floor | ball_drop → idle_loop (offering up: rope_offer_up_end → rope_offer_start first) |
+| with the rope, dropped | you lift it and your hand is near his mouth | tugging | tug_start (cuts in at once) |
+| with the rope, dropped | nobody took it for 10 s | idle, the rope is gone | idle_loop goes on |
+| idle (menu closed, not hidden, no ball wanted) | energy 90 or more, no attention for 10 min, 30 min since the last window, someone at the PC, not hungry, tired or sad, "Grabs windows" on, a window he can reach | grabbing a window | start_walk, or window_spot if he's there already (cuts idle_loop / idle_blink at once) |
+| grabbing a window | he's done, or you take the window, click him, open the menu or turn the switch off, or a fullscreen app hides him | idle | window_let_go (cuts in at once); on his way there: stop_walk, or window_spot ends |
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |

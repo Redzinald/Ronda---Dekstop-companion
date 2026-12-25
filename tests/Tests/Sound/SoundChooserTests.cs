@@ -35,6 +35,7 @@ public class SoundChooserTests
         {
             [ClipNames.PickUp] = [new SoundCue(0, "yip")],
             [ClipNames.Land] = [new SoundCue(0, "land")],
+            [ClipNames.BallDrop] = [new SoundCue(4, SoundNames.Bounce)],
             [ClipNames.BoneToss] = [new SoundCue(0, "sniff")],
             [ClipNames.OfferLoop] = [new SoundCue(0, "sniff")],
             [ClipNames.BowlAskPaw] = [new SoundCue(0, "sniff")],
@@ -320,6 +321,16 @@ public class SoundChooserTests
 
         Assert.Null(PlayAfter(599, ClipNames.LookTurn, 3));
         Assert.NotNull(PlayAfter(1, ClipNames.LookTurn, 3));
+    }
+
+    [Fact]
+    public void DroppingTheRopeDoesNotSoundLikeABall()
+    {
+        _now = new SoundMoment { PlaysWithTheRope = true };
+        Assert.Null(Play(ClipNames.BallDrop, 4));
+
+        _now = new SoundMoment();
+        Assert.NotNull(Play(ClipNames.BallDrop, 4));
     }
 
     [Fact]

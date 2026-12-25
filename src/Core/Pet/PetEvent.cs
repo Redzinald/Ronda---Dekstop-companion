@@ -29,4 +29,10 @@ public enum PetEvent
     TrickDone,
     SnackStarted,
     SnackDone,
+    RopeFound,
+    TugStarted,
+    TugDone,
+    RopeDone,
+    WindowGrabStarted,
+    WindowGrabDone,
 }

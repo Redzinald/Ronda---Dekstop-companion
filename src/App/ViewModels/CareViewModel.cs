@@ -1,3 +1,5 @@
+using Avalonia.Media;
+
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -22,7 +24,9 @@ public partial class CareViewModel : ObservableObject
     private readonly MenuTiles _tiles;
     private readonly Feeding _feeding;
     private readonly Snacking _snacking;
-    private readonly BallPlay _ballPlay;
+    private readonly Playing _playing;
+    private readonly ToyBox _toys;
+    private readonly ToyPictures _toyPictures;
     private readonly Stroking _stroking;
     private readonly Resting _resting;
     private bool _canFeed = true;
@@ -33,19 +37,23 @@ public partial class CareViewModel : ObservableObject
     private string? _playTip;
     private string _feedText = FeedLabel;
 
-    public CareViewModel(PetMenu menu, MenuTiles tiles, Feeding feeding, Snacking snacking, SnackStock stock, BallPlay ballPlay, Stroking stroking, Resting resting, Meters meters, MenuIcons icons)
+    public CareViewModel(PetMenu menu, MenuTiles tiles, Feeding feeding, Snacking snacking, SnackStock stock, Playing playing, ToyBox toys, ToyPictures toyPictures, Stroking stroking, Resting resting, Meters meters, MenuIcons icons)
     {
         _menu = menu;
         _tiles = tiles;
         _feeding = feeding;
         _snacking = snacking;
-        _ballPlay = ballPlay;
+        _playing = playing;
+        _toys = toys;
+        _toyPictures = toyPictures;
         _stroking = stroking;
         _resting = resting;
         Icons = icons;
 
         meters.Changed += CheckTiles;
         stock.Changed += CheckTiles;
+        toys.Changed += CheckTiles;
+        toys.Changed += ShowToy;
         menu.Opened += CheckTiles;
         CheckTiles();
     }
@@ -89,10 +97,17 @@ public partial class CareViewModel : ObservableObject
         {
             if (SetProperty(ref _canPlay, value))
             {
-                PlayBallCommand.NotifyCanExecuteChanged();
+                OnPropertyChanged(nameof(PlayPicture));
+                PlayCommand.NotifyCanExecuteChanged();
             }
         }
     }
+
+    public IImage PlayPicture => _toyPictures.ToPlayWith(_toys.Picked, CanPlay);
+
+    public string PlayText => _toys.Picked.ToPlayText();
+
+    public bool CanSwapToy => _toys.CanSwap;
 
     public string? PlayTip
     {
@@ -134,10 +149,16 @@ public partial class CareViewModel : ObservableObject
     }
 
     [RelayCommand(CanExecute = nameof(CanPlay))]
-    private void PlayBall()
+    private void Play()
     {
-        _ballPlay.Request();
+        _playing.Request();
         _menu.Close();
+    }
+
+    [RelayCommand]
+    private void SwapToy()
+    {
+        _toys.Next();
     }
 
     [RelayCommand(CanExecute = nameof(IsUp))]
@@ -154,6 +175,13 @@ public partial class CareViewModel : ObservableObject
         _menu.Close();
     }
 
+    private void ShowToy()
+    {
+        OnPropertyChanged(nameof(PlayPicture));
+        OnPropertyChanged(nameof(PlayText));
+        OnPropertyChanged(nameof(CanSwapToy));
+    }
+
     private void CheckTiles()
     {
         TimeSpan nextMealIn = _tiles.NextMealIn;
@@ -164,6 +192,7 @@ public partial class CareViewModel : ObservableObject
         PlayTip = _tiles switch
         {
             { CanPlay: true } => null,
+            { HasNoToy: true } => "Buy a toy in the Shop first",
             { IsTooHungryToPlay: true } => "Too hungry to play",
             _ => "Too tired to play",
         };

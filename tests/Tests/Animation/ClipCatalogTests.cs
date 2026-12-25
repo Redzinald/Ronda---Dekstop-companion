@@ -90,6 +90,19 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void HasTheRopeInHisMouthWheneverHePulls()
+    {
+        ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
+        string[] pulling = [ClipNames.TugLoop, ClipNames.TugUpLoop, ClipNames.TugShake, ClipNames.TugUpShake];
+
+        Assert.All(pulling, clip => Assert.All(Enumerable.Range(0, clips.FramesOf(clip)), frame => Assert.NotNull(clips.RopePointOf(clip, frame))));
+        Assert.Equal(1, clips.PullOf(ClipNames.TugLoop, 3));
+        Assert.Equal(0, clips.PullOf(ClipNames.TugBackLoop, 3));
+        Assert.Null(clips.RopePointOf(ClipNames.RopePick, 1));
+        Assert.NotNull(clips.RopePointOf(ClipNames.RopePick, 2));
+    }
+
+    [Fact]
     public void EveryCatchHasTheBallInHisMouthFromItsCatchFrameAndRunsAtTheRunsSpeed()
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
@@ -333,7 +346,7 @@ public class ClipCatalogTests
         JsonElement root = document.RootElement;
         JsonElement all = root.GetProperty("clips");
 
-        Assert.Equal("props/ball_red.png", root.GetProperty("ball").GetProperty("file").GetString());
+        Assert.Equal("props/ball_tennis.png", root.GetProperty("ball").GetProperty("file").GetString());
         string[] withBall = [ClipNames.CatchHigh, ClipNames.CatchMid, ClipNames.CatchLow, ClipNames.BallHoldLoop, ClipNames.BallDrop, ClipNames.CarryStart, ClipNames.CarryLoop, ClipNames.CarryStop, ClipNames.OfferStart, ClipNames.OfferLoop, ClipNames.OfferEnd, ClipNames.OfferWaitLoop, ClipNames.OfferUpStart, ClipNames.OfferUpLoop, ClipNames.OfferUpWaitLoop, ClipNames.OfferUpEnd, ClipNames.BallGive, ClipNames.BallGiveUp];
         foreach (string name in withBall)
         {

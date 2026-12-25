@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.RopeWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="480"
+        Height="480"
+        WindowStartupLocation="Manual">
+
+    <Canvas Width="480"
+            Height="480"
+            IsHitTestVisible="False"
+            RenderOptions.BitmapInterpolationMode="None">
+        <Image x:Name="Rope"
+               Width="480"
+               Height="480" />
+        <Image x:Name="Hand"
+               Source="/Assets/Sprites/props/hand_hold.png"
+               Width="40"
+               Height="28" />
+    </Canvas>
+
+</Window>

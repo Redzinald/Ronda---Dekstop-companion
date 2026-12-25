@@ -60,19 +60,26 @@
             </Panel>
         </Button>
         <Button Classes="care"
-                Command="{Binding PlayBallCommand}"
+                Command="{Binding PlayCommand}"
                 ToolTip.Tip="{Binding PlayTip}"
                 ToolTip.ShowOnDisabled="True"
-                AutomationProperties.Name="Play ball"
+                AutomationProperties.Name="{Binding PlayText}"
                 Canvas.Left="20"
                 Canvas.Top="454"
                 Width="124">
             <Panel>
-                <Image Source="/Assets/Menu/icon_play.png" IsVisible="{Binding CanPlay}" />
-                <Image Source="{Binding Icons.GreyPlay}" IsVisible="{Binding !CanPlay}" />
-                <TextBlock Text="Play ball" />
+                <Image Source="{Binding PlayPicture}" />
+                <TextBlock Text="{Binding PlayText}" />
             </Panel>
         </Button>
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="swap"
+                Canvas.Left="109"
+                Canvas.Top="451"
+                Command="{Binding SwapToyCommand}"
+                IsVisible="{Binding CanSwapToy}"
+                ToolTip.Tip="Change toy"
+                AutomationProperties.Name="Change toy" />
         <Button Classes="care"
                 Command="{Binding PetCommand}"
                 AutomationProperties.Name="Pet"

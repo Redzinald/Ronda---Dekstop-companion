@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels.Shop"
+             xmlns:app="using:App.ViewModels"
+             xmlns:menu="using:Core.Menu"
+             xmlns:controls="using:App.Controls"
+             x:Class="App.Views.MenuPages.ToysPage"
+             x:DataType="vm:ToysViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.post">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="Height" Value="138" />
+            <Setter Property="BorderThickness" Value="2,0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MenuWoodEdge}" />
+            <Setter Property="Background" Value="{DynamicResource MenuWood}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Canvas Width="428"
+            Height="634">
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="earlier"
+                Canvas.Left="20"
+                Canvas.Top="294"
+                Command="{Binding $parent[Window].((app:MenuViewModel)DataContext).ShowTabCommand}"
+                CommandParameter="{x:Static menu:MenuTab.Shop}"
+                ToolTip.Tip="Back to the shop"
+                AutomationProperties.Name="Back to the shop" />
+        <TextBlock Classes="big"
+                   Canvas.Left="70"
+                   Canvas.Top="299"
+                   Foreground="{DynamicResource MenuInk}"
+                   Text="Toys" />
+
+        <Border Classes="post" Canvas.Left="24" Canvas.Top="358" />
+        <Border Classes="post" Canvas.Left="398" Canvas.Top="358" />
+        <Image Canvas.Left="20"
+               Canvas.Top="336"
+               Width="388"
+               Height="26"
+               IsHitTestVisible="False"
+               Source="{DynamicResource MenuAwningToys}" />
+        <Image Canvas.Left="20"
+               Canvas.Top="494"
+               Width="388"
+               Height="12"
+               IsHitTestVisible="False"
+               Source="{DynamicResource MenuBeam}" />
+        <controls:DressedDogView Canvas.Left="20"
+                                 Canvas.Top="308"
+                                 Width="192"
+                                 Height="192"
+                                 IsHitTestVisible="False"
+                                 RenderTransform="scaleX(-1)"
+                                 Look="{Binding Dog.Look}" />
+        <Image Canvas.Left="156"
+               Canvas.Top="448"
+               Width="44"
+               Height="48"
+               IsHitTestVisible="False"
+               Source="{Binding OnCounter}" />
+
+        <TextBlock Classes="big"
+                   Canvas.Left="204"
+                   Canvas.Top="374"
+                   Foreground="{DynamicResource MenuWallInk}"
+                   Text="{Binding PickedName}" />
+
+        <Button Theme="{StaticResource MenuPlateButton}"
+                Classes.selected="{Binding CanBuy}"
+                Command="{Binding BuyCommand}"
+                IsVisible="{Binding HasPicked}"
+                ToolTip.Tip="{Binding ButtonTip}"
+                ToolTip.ShowOnDisabled="True"
+                AutomationProperties.Name="{Binding ButtonTip}"
+                Canvas.Left="204"
+                Canvas.Top="434">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{Binding ButtonText}" />
+                <Image Classes="bone" IsVisible="{Binding !IsYours}" />
+            </StackPanel>
+        </Button>
+
+        <ItemsControl Canvas.Left="20"
+                      Canvas.Top="514"
+                      ClipToBounds="False"
+                      ItemsSource="{Binding Goods}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="8" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ToyGoodsViewModel">
+                    <controls:TileButton Theme="{StaticResource MenuTile}"
+                                         Classes.selected="{Binding IsPicked}"
+                                         Command="{Binding PickCommand}"
+                                         AutomationProperties.Name="{Binding ScreenReaderName}"
+                                         Width="90"
+                                         Height="102"
+                                         Picture="{Binding Picture}">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="5">
+                            <TextBlock Text="{Binding Price}" />
+                            <Image Classes="bone" />
+                        </StackPanel>
+                    </controls:TileButton>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Panel Canvas.Left="20"
+               Canvas.Top="554"
+               Width="388"
+               IsVisible="{Binding IsSoldOut}">
+            <TextBlock HorizontalAlignment="Center"
+                       Foreground="{DynamicResource MenuDim}"
+                       Text="You have everything here" />
+        </Panel>
+    </Canvas>
+
+</UserControl>

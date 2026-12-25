@@ -15,6 +15,8 @@ public class MenuNavigation
 
     public bool ShowsShopClothing => Tab == MenuTab.Shop && ShopPage == ShopPage.Clothing;
 
+    public bool ShowsShopToys => Tab == MenuTab.Shop && ShopPage == ShopPage.Toys;
+
     public event Action? Changed;
 
     public void Show(MenuTab tab)

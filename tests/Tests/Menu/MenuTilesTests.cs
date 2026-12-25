@@ -1,4 +1,8 @@
 using Core.Menu;
+using Core.Pet;
+using Core.Play;
+using Core.Settings;
+using Core.Shop;
 using Core.Snacks;
 using Core.Stats;
 
@@ -8,6 +12,24 @@ namespace Tests.Menu;
 
 public class MenuTilesTests
 {
+    [Fact]
+    public void PlayNeedsABallFromTheShop()
+    {
+        MeterScene scene = new();
+        ToyBox toys = new(scene.Store, new Bones(scene.Store), new RondaSettings());
+        MenuTiles tiles = new(scene.Meters, scene.Hunger, new SnackStock(scene.Store), toys);
+        Assert.True(tiles.HasNoToy);
+        Assert.False(tiles.CanPlay);
+
+        _ = scene.Store.Change(memory => memory with { Bones = 5 });
+        toys = new(scene.Store, new Bones(scene.Store), new RondaSettings());
+        tiles = new(scene.Meters, scene.Hunger, new SnackStock(scene.Store), toys);
+        toys.Buy(Toy.TennisBall);
+
+        Assert.False(tiles.HasNoToy);
+        Assert.True(tiles.CanPlay);
+    }
+
     [Theory]
     [InlineData(100, true, true)]
     [InlineData(20, true, true)]
@@ -16,7 +38,7 @@ public class MenuTilesTests
     public void PlayNeedsEnergyAndTheRestNeedsHimAwake(double energy, bool isUp, bool canPlay)
     {
         MeterScene scene = new(energy);
-        MenuTiles tiles = new(scene.Meters, scene.Hunger, new SnackStock(scene.Store));
+        MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
 
         Assert.Equal(isUp, tiles.IsUp);
         Assert.Equal(canPlay, tiles.CanPlay);
@@ -31,14 +53,14 @@ public class MenuTilesTests
     {
         MeterScene scene = new(energy, sinceLastMeal: TimeSpan.FromHours(hoursSinceTheMeal));
 
-        Assert.Equal(canFeed, new MenuTiles(scene.Meters, scene.Hunger, new SnackStock(scene.Store)).CanFeed);
+        Assert.Equal(canFeed, Tiles(scene, new SnackStock(scene.Store)).CanFeed);
     }
 
     [Fact]
     public void PlayingUntilHeIsHungryDoesNotBringTheNextMealForward()
     {
         MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(5));
-        MenuTiles tiles = new(scene.Meters, scene.Hunger, new SnackStock(scene.Store));
+        MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
 
         for (int i = 0; i < 20; i++)
         {
@@ -55,14 +77,14 @@ public class MenuTilesTests
     {
         MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(2));
 
-        Assert.Equal(TimeSpan.FromHours(4), new MenuTiles(scene.Meters, scene.Hunger, new SnackStock(scene.Store)).NextMealIn);
+        Assert.Equal(TimeSpan.FromHours(4), Tiles(scene, new SnackStock(scene.Store)).NextMealIn);
     }
 
     [Fact]
     public void AWokenDogCanDoTricksAndEatAgain()
     {
         MeterScene scene = new(energy: 0, sinceLastMeal: TimeSpan.FromHours(7));
-        MenuTiles tiles = new(scene.Meters, scene.Hunger, new SnackStock(scene.Store));
+        MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
         Assert.False(tiles.IsUp);
 
         scene.Meters.SetForDebugging(energy: 100, mood: 100);
@@ -76,7 +98,7 @@ public class MenuTilesTests
     public void AHungryDogDoesTricksButWillNotPlay()
     {
         MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
-        MenuTiles tiles = new(scene.Meters, scene.Hunger, new SnackStock(scene.Store));
+        MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
 
         Assert.True(tiles.CanDoTricks);
         Assert.False(tiles.CanPlay);
@@ -96,9 +118,15 @@ public class MenuTilesTests
         MeterScene scene = new(energy);
         SnackStock stock = new(scene.Store);
         stock.Add(snacks);
-        MenuTiles tiles = new(scene.Meters, scene.Hunger, stock);
+        MenuTiles tiles = Tiles(scene, stock);
 
         Assert.Equal(canSnack, tiles.CanSnack);
         Assert.Equal(snacks == 0, tiles.IsOutOfSnacks);
+    }
+
+    private static MenuTiles Tiles(MeterScene scene, SnackStock snacks)
+    {
+        _ = scene.Store.Change(memory => memory with { ToysBought = [Toy.TennisBall] });
+        return new MenuTiles(scene.Meters, scene.Hunger, snacks, new ToyBox(scene.Store, new Bones(scene.Store), new RondaSettings()));
     }
 }

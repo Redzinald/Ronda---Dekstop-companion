@@ -25,8 +25,7 @@ public class BallPlay(Ball ball, Turning turning, PetStateMachine pet, ClipPlaye
         }
 
         _requested = false;
-        bool moreRoomOnTheLeft = workArea.RoomToward(Facing.Left, dog.X, window) > workArea.RoomToward(Facing.Right, dog.X, window);
-        Facing toward = moreRoomOnTheLeft ? Facing.Left : Facing.Right;
+        Facing toward = workArea.SideWithMoreRoom(dog.X, window);
         turning.Face(toward);
 
         double leftInFrame = toward.InFrame(SpriteFacts.BallStartLeft, SpriteFacts.BallSize);

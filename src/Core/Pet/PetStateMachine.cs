@@ -13,7 +13,7 @@ public class PetStateMachine
         PetState next = (State, petEvent) switch
         {
             (_, PetEvent.DragStarted) when !IgnoresTouch => PetState.Dragged,
-            (PetState.Idle or PetState.Dragged, PetEvent.Dropped) => PetState.Falling,
+            (PetState.Idle or PetState.Dragged or PetState.Tugging, PetEvent.Dropped) => PetState.Falling,
             (PetState.Falling, PetEvent.Landed) => PetState.Idle,
             (PetState.Idle, PetEvent.WanderDue) => PetState.Walk,
             (PetState.Walk, PetEvent.Arrived) => PetState.Idle,
@@ -39,6 +39,12 @@ public class PetStateMachine
             (PetState.DoingTrick, PetEvent.TrickDone) => PetState.Idle,
             (PetState.Idle, PetEvent.SnackStarted) => PetState.Snacking,
             (PetState.Snacking, PetEvent.SnackDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.RopeFound) => PetState.WithRope,
+            (PetState.WithRope, PetEvent.TugStarted) => PetState.Tugging,
+            (PetState.Tugging, PetEvent.TugDone) => PetState.WithRope,
+            (PetState.WithRope, PetEvent.RopeDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.WindowGrabStarted) => PetState.GrabbingWindow,
+            (PetState.GrabbingWindow, PetEvent.WindowGrabDone) => PetState.Idle,
             _ => State,
         };
 

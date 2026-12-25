@@ -4,6 +4,7 @@ using Avalonia.Platform;
 using App.Extensions;
 using App.Services;
 
+using Core.Animation;
 using Core.Ground;
 using Core.Hiding;
 using Core.Interfaces;
@@ -15,18 +16,23 @@ namespace App.Views;
 public partial class BallWindow : Window
 {
     private readonly Ball _ball;
+    private readonly ToyInPlay _toy;
     private readonly FullscreenHiding _hiding;
     private readonly RefreshLoop _refreshLoop;
     private readonly IMouseCursor _cursor;
+    private readonly SpriteLoader _sprites;
 
-    public BallWindow(Ball ball, FullscreenHiding hiding, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, IMouseCursor cursor)
+    public BallWindow(Ball ball, ToyInPlay toy, FullscreenHiding hiding, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, IMouseCursor cursor, SpriteLoader sprites)
     {
         InitializeComponent();
 
         _ball = ball;
+        _toy = toy;
         _hiding = hiding;
         _refreshLoop = refreshLoop;
         _cursor = cursor;
+        _sprites = sprites;
+        ShowPicture();
         _ball.Launched += Fly;
         _ball.Carried += ShowInHisMouth;
         _ball.Gone += ShowWhileOut;
@@ -42,6 +48,7 @@ public partial class BallWindow : Window
 
     private void Fly()
     {
+        ShowPicture();
         Position = _ball.Position.ToPixelPoint();
         ShowWhileOut();
         StartMoving();
@@ -64,6 +71,7 @@ public partial class BallWindow : Window
         {
             List<SpaceWithoutTaskbar> workAreas = _hiding.WithoutFullscreen(Screens.All.Select(each => each.ToSpaceWithoutTaskbar()));
             Position = _ball.Step(workAreas).ToPixelPoint();
+            ShowPicture();
             ShowWhileOut();
             return _ball.IsMoving;
         }
@@ -77,6 +85,11 @@ public partial class BallWindow : Window
         }
 
         return true;
+    }
+
+    private void ShowPicture()
+    {
+        BallImage.Source = _sprites.PropFrameOf(_toy.Toy.ToPictureFile(), _toy.Picture, SpriteFacts.BallSize);
     }
 
     private void ShowWhileOut()

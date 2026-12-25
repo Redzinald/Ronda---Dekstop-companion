@@ -21,9 +21,10 @@ All go from 0 to 100.
 |---|---|---|
 | awake, and you used the PC in the last 3 min (`PcInUseWithin`) | -0.2 a minute | `EnergyPerMinuteWhilePcInUse` |
 | walking around by himself, on top of that | -0.2 a minute | `EnergyPerMinuteWalking` |
+| tugging the rope, on top of that | -30 a minute (0.5 a second) | `EnergyPerMinuteTugging` |
 | asleep, or the app is closed | +3.3 a minute, 30 min from 0 to 100 | `EnergyPerMinuteAsleep` |
 | hidden by a fullscreen app | +0.5 a minute | `EnergyPerMinuteHidden` |
-| a ball he catches | -3 | `EnergyFromCare` |
+| a ball he catches | -2 | `EnergyFromCare` |
 | a finished meal | +10 | `EnergyFromCare` |
 | a finished trick | Give paw -1, Spin -2, Roll over -5, High five -1, Backflip -5, Kiss -5 | `EnergyFromTrick` |
 | a bone trip, as he sets out | -0.5 | `EnergyPerBoneTrip` |

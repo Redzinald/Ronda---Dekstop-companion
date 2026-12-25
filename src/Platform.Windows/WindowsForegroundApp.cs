@@ -15,7 +15,6 @@ public class WindowsForegroundApp : IForegroundApp
 {
     private const string StoreAppFrameClass = "ApplicationFrameWindow";
     private const string StoreAppContentClass = "Windows.UI.Core.CoreWindow";
-    private static readonly string[] DesktopClasses = ["Progman", "WorkerW"];
 
     public IReadOnlyList<MonitorBounds> Monitors
     {
@@ -40,9 +39,9 @@ public class WindowsForegroundApp : IForegroundApp
             _ = NativeMethods.EnumWindows((window, _) =>
             {
                 int extended = NativeMethods.GetWindowLong(window, NativeMethods.GwlExStyle);
-                uint process = ProcessOf(window);
-                string className = ClassName(window);
-                if (process != ownProcess && CanBeSeen(window, extended, className) && NativeMethods.GetWindowRect(window, out NativeRect rect))
+                uint process = WindowFacts.ProcessOf(window);
+                string className = WindowFacts.ClassName(window);
+                if (process != ownProcess && WindowFacts.CanBeSeen(window, extended, className) && NativeMethods.GetWindowRect(window, out NativeRect rect))
                 {
                     bool topmost = (extended & NativeMethods.WsExTopmost) != 0;
                     windows.Add(new ScreenWindow(rect.Left, rect.Top, rect.Right, rect.Bottom, topmost, NativeMethods.IsZoomed(window), (int)AppProcess(window, process, className)));
@@ -132,33 +131,6 @@ public class WindowsForegroundApp : IForegroundApp
         }
 
         nint content = NativeMethods.FindWindowEx(window, 0, StoreAppContentClass, null);
-        return content == 0 ? process : ProcessOf(content);
-    }
-
-    private static uint ProcessOf(nint window)
-    {
-        _ = NativeMethods.GetWindowThreadProcessId(window, out uint process);
-        return process;
-    }
-
-    private static bool CanBeSeen(nint window, int extended, string className)
-    {
-        return (extended & (NativeMethods.WsExToolWindow | NativeMethods.WsExTransparent)) == 0
-            && NativeMethods.IsWindowVisible(window)
-            && !NativeMethods.IsIconic(window)
-            && !IsCloaked(window)
-            && !DesktopClasses.Contains(className);
-    }
-
-    private static bool IsCloaked(nint window)
-    {
-        return NativeMethods.DwmGetWindowAttribute(window, NativeMethods.DwmwaCloaked, out int cloaked, sizeof(int)) == 0 && cloaked != 0;
-    }
-
-    private static string ClassName(nint window)
-    {
-        char[] name = new char[64];
-        int length = NativeMethods.GetClassName(window, name, name.Length);
-        return new string(name, 0, length);
+        return content == 0 ? process : WindowFacts.ProcessOf(content);
     }
 }

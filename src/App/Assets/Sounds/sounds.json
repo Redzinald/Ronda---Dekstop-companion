@@ -875,6 +875,291 @@
         "frame": 22,
         "sound": "land"
       }
+    ],
+    "rope_trot_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "rope_trot_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "rope_trot_stop": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "rope_offer_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "rope_offer_up_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "rope_pick": [
+      {
+        "frame": 2,
+        "sound": "tooth"
+      }
+    ],
+    "tug_start": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      }
+    ],
+    "tug_loop": [
+      {
+        "frame": 1,
+        "sound": "growl",
+        "chance": 0.5
+      }
+    ],
+    "tug_up_loop": [
+      {
+        "frame": 1,
+        "sound": "growl",
+        "chance": 0.5
+      }
+    ],
+    "tug_shake": [
+      {
+        "frame": 0,
+        "sound": "growl"
+      }
+    ],
+    "tug_up_shake": [
+      {
+        "frame": 0,
+        "sound": "growl"
+      }
+    ],
+    "tug_back_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "tug_slide_loop": [
+      {
+        "frame": 0,
+        "sound": "scrape",
+        "chance": 0.3
+      }
+    ],
+    "tug_rear_start": [
+      {
+        "frame": 0,
+        "sound": "growl",
+        "chance": 0.5
+      }
+    ],
+    "tug_slip": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      },
+      {
+        "frame": 3,
+        "sound": "ear_flap"
+      }
+    ],
+    "tug_win": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "growl",
+        "chance": 0.5
+      },
+      {
+        "frame": 6,
+        "sound": "ear_flap"
+      }
+    ],
+    "window_spot": [
+      {
+        "frame": 3,
+        "sound": "sniff",
+        "chance": 0.5
+      }
+    ],
+    "window_bite": [
+      {
+        "frame": 6,
+        "sound": "tooth"
+      }
+    ],
+    "window_rear_low": [
+      {
+        "frame": 5,
+        "sound": "tooth"
+      },
+      {
+        "frame": 6,
+        "sound": "growl",
+        "chance": 0.5
+      },
+      {
+        "frame": 10,
+        "sound": "step"
+      }
+    ],
+    "window_rear": [
+      {
+        "frame": 5,
+        "sound": "tooth"
+      },
+      {
+        "frame": 6,
+        "sound": "growl",
+        "chance": 0.5
+      },
+      {
+        "frame": 10,
+        "sound": "step"
+      }
+    ],
+    "window_jump": [
+      {
+        "frame": 5,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 8,
+        "sound": "tooth"
+      },
+      {
+        "frame": 12,
+        "sound": "land"
+      }
+    ],
+    "window_shake": [
+      {
+        "frame": 1,
+        "sound": "growl"
+      },
+      {
+        "frame": 3,
+        "sound": "ear_flap"
+      }
+    ],
+    "window_heave": [
+      {
+        "frame": 3,
+        "sound": "growl"
+      },
+      {
+        "frame": 8,
+        "sound": "scrape"
+      },
+      {
+        "frame": 12,
+        "sound": "growl"
+      },
+      {
+        "frame": 17,
+        "sound": "scrape"
+      }
+    ],
+    "window_walk_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "window_walk_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      },
+      {
+        "frame": 8,
+        "sound": "step"
+      },
+      {
+        "frame": 12,
+        "sound": "step"
+      }
+    ],
+    "window_walk_stop": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "window_back_start": [
+      {
+        "frame": 1,
+        "sound": "growl"
+      }
+    ],
+    "window_back_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "growl",
+        "chance": 0.2
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "window_back_stop": [
+      {
+        "frame": 1,
+        "sound": "step"
+      }
+    ],
+    "window_let_go": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      },
+      {
+        "frame": 5,
+        "sound": "ear_flap"
+      }
     ]
   },
   "stateEvents": {

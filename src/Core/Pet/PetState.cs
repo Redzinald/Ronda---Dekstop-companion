@@ -19,4 +19,7 @@ public enum PetState
     WithBowl,
     DoingTrick,
     Snacking,
+    WithRope,
+    Tugging,
+    GrabbingWindow,
 }

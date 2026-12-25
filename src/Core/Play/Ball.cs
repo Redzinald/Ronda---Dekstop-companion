@@ -1,3 +1,4 @@
+using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 using Core.Settings;
@@ -12,6 +13,8 @@ public class Ball(TimeProvider time, RondaSettings settings)
     private long _grabbedAt;
     private TimeSpan _notSimulated;
     private Coordinates _grabOffset = new(0, 0);
+
+    public event Action? Placed;
 
     public event Action? Launched;
 
@@ -38,6 +41,15 @@ public class Ball(TimeProvider time, RondaSettings settings)
     public Coordinates Position => new((int)Math.Round(_flight.X), (int)Math.Round(_flight.Y));
 
     public Coordinates Center => new((int)Math.Round(_flight.Center.X), (int)Math.Round(_flight.Center.Y));
+
+    public int RollPicture
+    {
+        get
+        {
+            int turned = (int)Math.Round(_flight.Rolled / settings.BallRollsPicturePer) % SpriteFacts.BallRollPictures;
+            return turned < 0 ? turned + SpriteFacts.BallRollPictures : turned;
+        }
+    }
 
     public void Throw(Coordinates from, Facing toward, SpaceWithoutTaskbar workArea, double scale)
     {
@@ -205,6 +217,7 @@ public class Ball(TimeProvider time, RondaSettings settings)
         IsHeld = false;
         IsWithRonda = false;
         IsOut = true;
+        Placed?.Invoke();
     }
 
     private void ThrowWith(double speedX, double speedY)

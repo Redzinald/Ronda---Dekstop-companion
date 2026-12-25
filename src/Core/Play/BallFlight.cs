@@ -21,6 +21,8 @@ internal sealed class BallFlight(RondaSettings settings)
 
     public bool IsMoving { get; private set; }
 
+    public double Rolled { get; private set; }
+
     public double Size => SpriteFacts.BallSize * Scale;
 
     public double Floor => WorkArea.Bottom - Size;
@@ -53,6 +55,14 @@ internal sealed class BallFlight(RondaSettings settings)
     }
 
     public double? Simulate(double seconds, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)
+    {
+        double before = X;
+        double? landingSpeed = Move(seconds, workAreas);
+        Rolled += (X - before) / Scale;
+        return landingSpeed;
+    }
+
+    private double? Move(double seconds, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)
     {
         double? landingSpeed = null;
         if (_rolling)

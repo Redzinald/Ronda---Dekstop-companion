@@ -3,6 +3,7 @@ using Core.Clothes;
 using Core.Energy;
 using Core.Menu.Scene;
 using Core.Petting;
+using Core.Play;
 using Core.Stats;
 using Core.Tricks;
 using Core.Wander;
@@ -118,6 +119,8 @@ public record RondaSettings
 
     public double EnergyPerMinuteWalking { get; init; } = -0.2;
 
+    public double EnergyPerMinuteTugging { get; init; } = -30;
+
     public double EnergyPerMinuteAsleep { get; init; } = 100.0 / 30;
 
     public double EnergyPerMinuteHidden { get; init; } = 0.5;
@@ -128,7 +131,7 @@ public record RondaSettings
 
     public IReadOnlyDictionary<Care, double> EnergyFromCare { get; init; } = new Dictionary<Care, double>
     {
-        [Care.Catch] = -3,
+        [Care.Catch] = -2,
         [Care.Meal] = 10,
     };
 
@@ -280,6 +283,8 @@ public record RondaSettings
 
     public double BallRollFriction { get; init; } = 400;
 
+    public double BallRollsPicturePer { get; init; } = 2.8;
+
     public TimeSpan BallSimulationStep { get; init; } = TimeSpan.FromMilliseconds(1);
 
     public TimeSpan BallLongestFrame { get; init; } = TimeSpan.FromMilliseconds(50);
@@ -388,6 +393,12 @@ public record RondaSettings
 
     public TimeSpan HighFiveAgainFor { get; init; } = TimeSpan.FromSeconds(1.4);
 
+    public IReadOnlyDictionary<Toy, int> ToyPrices { get; init; } = new Dictionary<Toy, int>
+    {
+        [Toy.TennisBall] = 5,
+        [Toy.Rope] = 6,
+    };
+
     public int SnacksPerBone { get; init; } = 3;
 
     public int SnackBonesMost { get; init; } = 9;
@@ -461,6 +472,118 @@ public record RondaSettings
     public int PresentOfferLoopsMax { get; init; } = 5;
 
     public int PresentBones { get; init; } = 15;
+
+    public double RopeThrowHeight { get; init; } = 55;
+
+    public double RopeThrowDistance { get; init; } = 120;
+
+    public TimeSpan RopeOfferFor { get; init; } = TimeSpan.FromSeconds(3);
+
+    public TimeSpan RopeLiesForYouFor { get; init; } = TimeSpan.FromSeconds(10);
+
+    public double RopeBitesBelow { get; init; } = 10;
+
+    public double RopeClickReach { get; init; } = 14;
+
+    public double RopeUpAboveRow { get; init; } = 44;
+
+    public double RopeLength { get; init; } = 34;
+
+    public double RopeGive { get; init; } = 7;
+
+    public double RopeFollowsBy { get; init; } = 14;
+
+    public double RopeStretchMost { get; init; } = 12;
+
+    public double RopeLooseAcross { get; init; } = 6;
+
+    public double RopeDragsFrom { get; init; } = 1;
+
+    public double RopeSnapsPast { get; init; } = 20;
+
+    public double RopeLosesAfter { get; init; } = 3000;
+
+    public double RopeHardTugFrom { get; init; } = 500;
+
+    public double RopeHardTugCosts { get; init; } = 8;
+
+    public double RopeHardTugMost { get; init; } = 30;
+
+    public double RopeTugFeltBy { get; init; } = 50;
+
+    public double RopeWinsBackPerFrame { get; init; } = 1.2;
+
+    public double RopePull { get; init; } = 4.6;
+
+    public double RopeTautWithin { get; init; } = 8;
+
+    public double RopeShakeChance { get; init; } = 0.5;
+
+    public TimeSpan RopeTiresIn { get; init; } = TimeSpan.FromSeconds(16);
+
+    public double RopeStrengthLeast { get; init; } = 0.35;
+
+    public double RopeSlackToStepBack { get; init; } = 9;
+
+    public double RopeSlackToStop { get; init; } = 1;
+
+    public double RopeBackShare { get; init; } = 0.25;
+
+    public double RopeBackSlowest { get; init; } = 2;
+
+    public double RopeBackFastest { get; init; } = 4;
+
+    public double RopeStandingMouthRow { get; init; } = 62;
+
+    public double RopeRearsPast { get; init; } = 7;
+
+    public double RopeHangsPast { get; init; } = 36;
+
+    public double RopeLandsPast { get; init; } = 22;
+
+    public int RopeHangFrames { get; init; } = 32;
+
+    public double RopeRestsPerFrame { get; init; } = 0.25;
+
+    public double RopeTurnsPast { get; init; } = 12;
+
+    public int RopeModeFrames { get; init; } = 3;
+
+    public int RopeLoopFrames { get; init; } = 2;
+
+    public TimeSpan RopeLiesFor { get; init; } = TimeSpan.FromSeconds(0.4);
+
+    public int WindowGrabEnergyFrom { get; init; } = 90;
+
+    public TimeSpan WindowGrabAfter { get; init; } = TimeSpan.FromMinutes(10);
+
+    public TimeSpan WindowGrabEvery { get; init; } = TimeSpan.FromMinutes(30);
+
+    public TimeSpan WindowLookAgainAfter { get; init; } = TimeSpan.FromMinutes(1);
+
+    public double WindowWalkOffChance { get; init; } = 0.5;
+
+    public int WindowWalkLoopsMin { get; init; } = 2;
+
+    public int WindowWalkLoopsMax { get; init; } = 5;
+
+    public int WindowBackLoopsMin { get; init; } = 3;
+
+    public int WindowBackLoopsMax { get; init; } = 8;
+
+    public double WindowShakeChance { get; init; } = 0.5;
+
+    public double WindowGapKeptPerFrame { get; init; } = 0.55;
+
+    public double WindowSmallestSide { get; init; } = 50;
+
+    public double WindowWalkStretchMin { get; init; } = 0.75;
+
+    public double WindowWalkStretchMax { get; init; } = 1.35;
+
+    public int WindowMayLagMoves { get; init; } = 8;
+
+    public int WindowTakenPast { get; init; } = 3;
 
     public TimeSpan BoneFlight { get; init; } = TimeSpan.FromSeconds(2);
 

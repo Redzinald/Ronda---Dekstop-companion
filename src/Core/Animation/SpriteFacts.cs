@@ -10,6 +10,8 @@ public static class SpriteFacts
     public const int EmptyBowlWidth = 25;
     public const int EmptyBowlHeight = 89;
     public const int BallSize = 9;
+
+    public const int BallRollPictures = 8;
     public const int BallStartLeft = 16;
     public const double JumpLeadingPawX = 34.5;
     public const int JumpFloorChangeFirstFrame = 4;
@@ -31,7 +33,12 @@ public static class SpriteFacts
     public const int ClothesShowCenterX = 96;
     public const int ClothesShowCenterY = 64;
     public const int ClothesShowPieceSize = 112;
+    public const int RopePictureSize = 240;
     public const int ParcelSize = 12;
     public const int ParcelBelowMouth = 3;
+    public const double WindowPastTeethWalkingOff = 8;
+    public const double WindowPastTeethBackwards = 4;
+    public const double WindowBottomLowestRow = 66;
+    public const double WindowBottomHighestRow = -10;
     internal const int FrameSize = 96;
 }

@@ -19,7 +19,12 @@ internal static class NativeMethods
     internal const nint HwndTopmost = -1;
     internal const uint SwpNoSize = 0x1;
     internal const uint SwpNoMove = 0x2;
+    internal const uint SwpNoZOrder = 0x4;
     internal const uint SwpNoActivate = 0x10;
+    internal const uint SwpAsyncWindowPos = 0x4000;
+    internal const int DwmwaExtendedFrameBounds = 9;
+    internal const uint TokenQuery = 0x8;
+    internal const int TokenElevation = 20;
     internal const int VkEscape = 0x1B;
 
     [DllImport("dwmapi.dll")]
@@ -38,6 +43,10 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetCursorPos(out NativePoint point);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetCursorPos(int x, int y);
 
     [DllImport("user32.dll")]
     internal static extern short GetAsyncKeyState(int key);
@@ -96,6 +105,20 @@ internal static class NativeMethods
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmGetWindowAttribute(nint window, int attribute, out int value, int size);
+
+    [DllImport("dwmapi.dll")]
+    internal static extern int DwmGetWindowAttribute(nint window, int attribute, out NativeRect value, int size);
+
+    [DllImport("user32.dll")]
+    internal static extern nint GetForegroundWindow();
+
+    [DllImport("advapi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool OpenProcessToken(nint process, uint access, out nint token);
+
+    [DllImport("advapi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetTokenInformation(nint token, int kind, out int value, int size, out int needed);
 
     [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)]
     internal static extern int GetClassName(nint window, char[] name, int length);

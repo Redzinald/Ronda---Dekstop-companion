@@ -50,6 +50,21 @@ public class MetersTests
     }
 
     [Fact]
+    public void TuggingTiresHimMoreThanACatch()
+    {
+        MeterScene ball = new();
+        ball.Meters.Enjoy(Care.Catch);
+        MeterScene rope = new();
+        rope.Pet.Handle(PetEvent.RopeFound);
+        rope.Pet.Handle(PetEvent.TugStarted);
+
+        rope.Run(TimeSpan.FromSeconds(8));
+
+        Assert.InRange(rope.Meters.Energy, 95.9, 96.1);
+        Assert.True(100 - rope.Meters.Energy > 100 - ball.Meters.Energy);
+    }
+
+    [Fact]
     public void StopsGettingTiredThreeMinutesAfterYourLastInput()
     {
         MeterScene scene = new();
@@ -202,7 +217,7 @@ public class MetersTests
     [Theory]
     [InlineData(Care.Petting, 50, 45)]
     [InlineData(Care.Meal, 60, 50)]
-    [InlineData(Care.Catch, 47, 30)]
+    [InlineData(Care.Catch, 48, 30)]
     [InlineData(Care.Bone, 50, 23)]
     public void EachCareChangesEnergyAndMood(Care care, double energy, double mood)
     {

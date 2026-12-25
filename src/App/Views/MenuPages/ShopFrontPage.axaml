@@ -110,14 +110,26 @@
             </Panel>
         </Button>
 
-        <Panel Canvas.Left="218"
-               Canvas.Top="574"
-               Width="190">
-            <TextBlock HorizontalAlignment="Center"
-                       Foreground="{DynamicResource MenuOff}"
-                       AutomationProperties.Name="Toys, not available yet"
-                       Text="Not available yet..." />
-        </Panel>
+        <Button Classes="wooden"
+                Canvas.Left="218"
+                Canvas.Top="454"
+                Width="190"
+                Height="146"
+                Command="{Binding ShowToysCommand}"
+                AutomationProperties.Name="Toys">
+            <Panel>
+                <Image Width="168"
+                       Height="112"
+                       Margin="10,4,0,0"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Top"
+                       Source="{DynamicResource MenuStallToys}" />
+                <TextBlock Margin="0,120,0,0"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource MenuInk}"
+                           Text="Toys" />
+            </Panel>
+        </Button>
     </Canvas>
 
 </UserControl>

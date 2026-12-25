@@ -9,7 +9,7 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
     private const int SadWhineFrame = 3;
     private const int PaperFrame = 1;
 
-    private static readonly string[] WaitingForYouPrefixes = [ClipNames.BoneClipPrefix, ClipNames.BowlClipPrefix, ClipNames.CarryClipPrefix, ClipNames.OfferClipPrefix];
+    private static readonly string[] WaitingForYouPrefixes = [ClipNames.BoneClipPrefix, ClipNames.RopeClipPrefix, ClipNames.BowlClipPrefix, ClipNames.CarryClipPrefix, ClipNames.OfferClipPrefix];
 
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];
@@ -93,6 +93,11 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
         if (clip == ClipNames.BallGive && frame == PaperFrame && now.GivesPresent)
         {
             return new SoundCue(frame, SoundNames.Paper);
+        }
+
+        if (clip == ClipNames.BallDrop && now.PlaysWithTheRope)
+        {
+            return null;
         }
 
         SoundCue? cue = sounds.CueAt(clip, frame);

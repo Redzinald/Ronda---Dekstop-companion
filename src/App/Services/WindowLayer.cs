@@ -10,4 +10,5 @@ public enum WindowLayer
     Snack,
     Kiss,
     Hand,
+    Rope,
 }

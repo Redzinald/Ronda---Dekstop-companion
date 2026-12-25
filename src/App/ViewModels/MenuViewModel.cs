@@ -33,7 +33,7 @@ public partial class MenuViewModel : ObservableObject
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, CareViewModel care, TricksViewModel tricks, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, CareViewModel care, TricksViewModel tricks, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ToysViewModel toys, ClothesViewModel clothes, RondaSettings settings)
     {
         _boneSpot = boneSpot;
         _boneCollecting = boneCollecting;
@@ -43,6 +43,7 @@ public partial class MenuViewModel : ObservableObject
         Stats = stats;
         ShopFront = shopFront;
         Shop = shop;
+        Toys = toys;
         Clothes = clothes;
         _menu = menu;
         _navigation = navigation;
@@ -72,6 +73,8 @@ public partial class MenuViewModel : ObservableObject
     public ShopFrontViewModel ShopFront { get; }
 
     public ShopViewModel Shop { get; }
+
+    public ToysViewModel Toys { get; }
 
     public ClothesViewModel Clothes { get; }
 
@@ -108,6 +111,8 @@ public partial class MenuViewModel : ObservableObject
     public bool ShowsShopFront => _navigation.ShowsShopFront;
 
     public bool ShowsShopClothing => _navigation.ShowsShopClothing;
+
+    public bool ShowsShopToys => _navigation.ShowsShopToys;
 
     public bool ShowsClothes => _navigation.Tab == MenuTab.Clothes;
 
@@ -174,6 +179,7 @@ public partial class MenuViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsShop));
         OnPropertyChanged(nameof(ShowsShopFront));
         OnPropertyChanged(nameof(ShowsShopClothing));
+        OnPropertyChanged(nameof(ShowsShopToys));
         OnPropertyChanged(nameof(ShowsClothes));
         OnPropertyChanged(nameof(ShowsStats));
         OnPropertyChanged(nameof(ShowsOptions));

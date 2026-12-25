@@ -71,6 +71,12 @@ public partial class ShopFrontViewModel : ObservableObject
         _navigation.Show(ShopPage.Clothing);
     }
 
+    [RelayCommand]
+    private void ShowToys()
+    {
+        _navigation.Show(ShopPage.Toys);
+    }
+
     private void RefreshSnacks()
     {
         OnPropertyChanged(nameof(SnacksPicture));

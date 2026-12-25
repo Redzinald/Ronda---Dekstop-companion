@@ -29,6 +29,7 @@ using Core.Petting;
 using Core.Play;
 using Core.Presents;
 using Core.Rest;
+using Core.Rope;
 using Core.Saving;
 using Core.Settings;
 using Core.Shop;
@@ -38,6 +39,7 @@ using Core.Startup;
 using Core.Stats;
 using Core.Tricks;
 using Core.Wander;
+using Core.WindowGrab;
 
 using Platform.Windows;
 
@@ -84,6 +86,7 @@ sealed class Program
         services.AddSingleton<Drag>();
         services.AddSingleton<Fall>();
         services.AddSingleton<BoneSpot>();
+        services.AddSingleton<RopeSpot>();
         services.AddSingleton<GrabAndDrop>();
         services.AddSingleton<PetMenu>();
         services.AddSingleton<MenuNavigation>();
@@ -111,6 +114,9 @@ sealed class Program
         services.AddSingleton<ClothesBrowser>();
         services.AddSingleton<Bones>();
         services.AddSingleton<ShopStall>();
+        services.AddSingleton<ToyBox>();
+        services.AddSingleton<ToyInPlay>();
+        services.AddSingleton<ToyStall>();
         services.AddSingleton<SnackStock>();
         services.AddSingleton<SnackOrder>();
         services.AddSingleton<StallPieces>();
@@ -156,7 +162,15 @@ sealed class Program
         services.AddSingleton<PresentSchedule>();
         services.AddSingleton<PresentOpening>();
         services.AddSingleton<BoneTrip>();
+        services.AddSingleton<TugRope>();
+        services.AddSingleton<TugOfWar>();
+        services.AddSingleton<RopeTrip>();
+        services.AddSingleton<Playing>();
         services.AddSingleton<BowlTrip>();
+        services.AddSingleton<WindowGrabPlanner>();
+        services.AddSingleton<WindowInTeeth>();
+        services.AddSingleton<WindowGrabClock>();
+        services.AddSingleton<WindowTrip>();
         services.AddSingleton<FrameTicker>();
         services.AddSingleton<ClickThroughWatcher>();
         services.AddSingleton<AlwaysOnTopWatcher>();
@@ -176,6 +190,8 @@ sealed class Program
         services.AddSingleton<ShopViewModel>();
         services.AddSingleton<StallPictures>();
         services.AddSingleton<ShopFrontViewModel>();
+        services.AddSingleton<ToyPictures>();
+        services.AddSingleton<ToysViewModel>();
         services.AddSingleton<StatsViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
@@ -185,6 +201,7 @@ sealed class Program
         services.AddSingleton<KissPictures>();
         services.AddSingleton<KissWindow>();
         services.AddSingleton<HandWindow>();
+        services.AddSingleton<RopeWindow>();
         services.AddSingleton<MenuIcons>();
         services.AddSingleton<TrickPhotos>();
         services.AddSingleton<TricksViewModel>();
@@ -208,6 +225,7 @@ sealed class Program
             services.AddSingleton<ISystemAnimations, WindowsSystemAnimations>();
             services.AddSingleton<IAutostart, RegistryAutostart>();
             services.AddSingleton<IForegroundApp, WindowsForegroundApp>();
+            services.AddSingleton<IAppWindows, WindowsAppWindows>();
             services.AddSingleton<IMicrophone, WindowsMicrophone>();
         }
 

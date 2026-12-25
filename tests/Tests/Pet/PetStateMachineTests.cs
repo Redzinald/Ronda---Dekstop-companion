@@ -252,6 +252,31 @@ public class PetStateMachineTests
     }
 
     [Fact]
+    public void PlaysWithTheRopeAndTugsUntilItIsDone()
+    {
+        Handle(PetEvent.RopeFound);
+        Handle(PetEvent.WanderDue, PetEvent.FoodServed, PetEvent.BoneTripStarted);
+        Assert.Equal(PetState.WithRope, _pet.State);
+
+        Handle(PetEvent.TugStarted);
+        Assert.Equal(PetState.Tugging, _pet.State);
+
+        Handle(PetEvent.TugDone);
+        Assert.Equal(PetState.WithRope, _pet.State);
+
+        Handle(PetEvent.RopeDone);
+        Assert.Equal(PetState.Idle, _pet.State);
+    }
+
+    [Fact]
+    public void FallsWhenHeLosesTheRopeInTheAir()
+    {
+        Handle(PetEvent.RopeFound, PetEvent.TugStarted, PetEvent.Dropped);
+
+        Assert.Equal(PetState.Falling, _pet.State);
+    }
+
+    [Fact]
     public void DoesATrickFromIdleAndStandsIdleWhenItIsDone()
     {
         Handle(PetEvent.TrickStarted);

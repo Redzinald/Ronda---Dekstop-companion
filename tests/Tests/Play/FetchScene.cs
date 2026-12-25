@@ -8,6 +8,7 @@ using Core.Hiding;
 using Core.Menu;
 using Core.Pet;
 using Core.Play;
+using Core.Rope;
 using Core.Settings;
 using Core.Stats;
 using Core.Wander;
@@ -32,17 +33,18 @@ public class FetchScene
     public static readonly DogWindowDimensions Window = DogAtTwoTimes.Window;
     public static readonly ClipCatalog Clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json"))).With(KissFile.Show.Clips);
 
-    public FetchScene(string throwFor, int dogX = 500, bool walksAround = false, IReadOnlyList<SpaceWithoutTaskbar>? workAreas = null)
+    public FetchScene(string throwFor, int dogX = 500, bool walksAround = false, IReadOnlyList<SpaceWithoutTaskbar>? workAreas = null, RondaSettings? settings = null)
     {
         WorkAreas = workAreas ?? [WorkArea];
-        Settings = CalmSettings.NoBlinksOrFidgets with
+        Settings = (settings ?? CalmSettings.NoBlinksOrFidgets) with
         {
             BallThrowWeights = new Dictionary<string, int> { [throwFor] = 1 },
         };
         Turning = new Turning(Settings);
         Player = new ClipPlayer(Clips, Settings, new Random(1));
         BoneSpot = new BoneSpot(Player, Clips, Turning, Settings);
-        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, Time, Settings);
+        RopeSpot = new RopeSpot(Player, Clips, Turning, Settings);
+        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, RopeSpot, Time, Settings);
         Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
         FakePetMemoryStore store = new(new PetMemory { LastMealAt = Time.GetUtcNow() });
@@ -81,6 +83,8 @@ public class FetchScene
     public ClipPlayer Player { get; }
 
     public BoneSpot BoneSpot { get; }
+
+    public RopeSpot RopeSpot { get; }
 
     public GrabAndDrop GrabAndDrop { get; }
 

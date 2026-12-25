@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Platform;
 
 using App.Extensions;
@@ -14,6 +15,7 @@ using Core.Ground;
 using Core.Interfaces;
 using Core.Pet;
 using Core.Presents;
+using Core.Rope;
 using Core.Tricks;
 
 namespace App.Views;
@@ -29,10 +31,15 @@ public partial class PetWindow : Window
     private const string EmptyBowlFrontFile = "empty_bowl_front.png";
     private const string ParcelFile = "parcel.png";
 
+    private static readonly Cursor HandCursor = new(StandardCursorType.Hand);
+    private static readonly Cursor NoCursor = new(StandardCursorType.None);
+
     private readonly GrabAndDrop _grabAndDrop;
     private readonly FrameSteps _steps;
     private readonly Feeding _feeding;
     private readonly BoneSpot _boneSpot;
+    private readonly RopeTrip _rope;
+    private readonly TugRope _tugRope;
     private readonly HighFive _highFive;
     private readonly Kissing _kissing;
     private readonly Turning _turning;
@@ -46,7 +53,7 @@ public partial class PetWindow : Window
     private double _shift;
     private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, HighFive highFive, Kissing kissing, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, HighFive highFive, Kissing kissing, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -54,6 +61,8 @@ public partial class PetWindow : Window
         _steps = steps;
         _feeding = feeding;
         _boneSpot = boneSpot;
+        _rope = rope;
+        _tugRope = tugRope;
         _highFive = highFive;
         _kissing = kissing;
         _turning = turning;
@@ -71,9 +80,13 @@ public partial class PetWindow : Window
         _wardrobe.Changed += ShowDog;
         coat.Changed += ShowDog;
         Opened += DropOnFirstOpen;
+        tug.HeMoved += MoveDogTo;
+        Deactivated += (_, _) => _rope.LetGo();
         clickThroughWatcher.Watch(this, mouse =>
             !_kissing.IsAtTheScreen
-            && (_sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
+            && (_rope.IsInHand
+            || _rope.IsLyingUnder(mouse)
+            || _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
             || Dog.Look?.Outfit.CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, clothes.ShapeOf) == true
             || _boneSpot.IsOnParcel(mouse, DogPosition, DogDimensions)
             || _highFive.CatchesMouse(mouse, DogPosition, DogDimensions)));
@@ -111,6 +124,7 @@ public partial class PetWindow : Window
         _shift = _feeding.Shift;
         Position = new PixelPoint(dog.X - DogMargin - DogDimensions.ToScreen(_shift), dog.Y - HeadRoom);
         Canvas.SetLeft(Dog, DogLeft + (SpriteScale * _shift));
+        _tugRope.MoveWithHim(dog);
     }
 
     private void NextFrame()
@@ -123,6 +137,10 @@ public partial class PetWindow : Window
         }
 
         ShowFrame();
+        if (_grabAndDrop.IsFalling)
+        {
+            StartMoving();
+        }
     }
 
     private void StartMoving()
@@ -164,6 +182,7 @@ public partial class PetWindow : Window
         ShowParcel(_boneSpot.Parcel);
         ShowBowl(_feeding.Bowl);
         ShowHandSpot(_highFive.HandSpot);
+        Dog.Cursor = _rope.IsInHand ? NoCursor : HandCursor;
     }
 
     private void ShowDog()
