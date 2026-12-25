@@ -40,6 +40,7 @@ public static class ClipNames
     public const string BarkEnd = "bark_end";
     public const string HappyTurn = "happy_turn";
     public const string HappyBark = "happy_bark";
+    public const string HappyBarkOnce = "happy_bark_once";
     public const string HappySpin = "happy_spin";
     public const string HappySpinBark = "happy_spin_bark";
     public const string HappySpinHop = "happy_spin_hop";

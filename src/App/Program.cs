@@ -177,7 +177,7 @@ sealed class Program
         services.AddSingleton<MenuIcons>();
         services.AddSingleton<TrickPhotos>();
         services.AddSingleton<TricksViewModel>();
-        services.AddSingleton<InteractivesViewModel>();
+        services.AddSingleton<CareViewModel>();
         services.AddSingleton<MenuViewModel>();
         services.AddSingleton<MenuWindow>();
         services.AddSingleton<TrayViewModel>();

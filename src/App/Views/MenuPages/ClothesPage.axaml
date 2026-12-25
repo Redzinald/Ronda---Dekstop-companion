@@ -8,51 +8,66 @@
              x:DataType="vm:ClothesViewModel">
 
     <UserControl.Resources>
-        <CroppedBitmap x:Key="TrunkShut" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="0,0,28,22" />
-        <CroppedBitmap x:Key="TrunkOpen" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="28,0,28,22" />
-        <CroppedBitmap x:Key="BasketEmpty" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="56,0,28,22" />
-        <CroppedBitmap x:Key="BasketFull" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="84,0,28,22" />
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_94_wood_day_5f.png" SourceRect="0,0,94,22" />
+                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_94_wood_day_5f.png" SourceRect="0,22,94,22" />
+                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_94_wood_day_5f.png" SourceRect="0,44,94,22" />
+                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_94_wood_day_5f.png" SourceRect="0,66,94,22" />
+                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_94_wood_day_5f.png" SourceRect="0,88,94,22" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_94_wood_night_5f.png" SourceRect="0,0,94,22" />
+                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_94_wood_night_5f.png" SourceRect="0,22,94,22" />
+                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_94_wood_night_5f.png" SourceRect="0,44,94,22" />
+                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_94_wood_night_5f.png" SourceRect="0,66,94,22" />
+                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_94_wood_night_5f.png" SourceRect="0,88,94,22" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
 
-        <DataTemplate x:Key="LeftTag" x:DataType="vm:PartTagViewModel">
-            <Panel>
-                <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" />
-                <Image Source="{DynamicResource MenuPartTagOn}" IsVisible="{Binding IsSelected}" />
-                <TextBlock Classes="part"
-                           Classes.selected="{Binding IsSelected}"
-                           Margin="10,4,0,0"
-                           Text="{Binding Name}" />
-                <TextBlock Classes="wears"
-                           Classes.selected="{Binding IsSelected}"
-                           Margin="10,21,0,0"
-                           Text="{Binding Wears}" />
-            </Panel>
-        </DataTemplate>
+            <CroppedBitmap x:Key="TrunkShut" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="0,0,28,22" />
+            <CroppedBitmap x:Key="TrunkOpen" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="28,0,28,22" />
+            <CroppedBitmap x:Key="BasketEmpty" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="56,0,28,22" />
+            <CroppedBitmap x:Key="BasketFull" Source="avares://Ronda/Assets/Menu/wardrobe_icons.png" SourceRect="84,0,28,22" />
 
-        <DataTemplate x:Key="RightTag" x:DataType="vm:PartTagViewModel">
-            <Panel>
-                <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" RenderTransform="scaleX(-1)" />
-                <Image Source="{DynamicResource MenuPartTagOn}" IsVisible="{Binding IsSelected}" RenderTransform="scaleX(-1)" />
-                <TextBlock Classes="part"
-                           Classes.selected="{Binding IsSelected}"
-                           Margin="22,4,0,0"
-                           Text="{Binding Name}" />
-                <TextBlock Classes="wears"
-                           Classes.selected="{Binding IsSelected}"
-                           Margin="22,21,0,0"
-                           Text="{Binding Wears}" />
-            </Panel>
-        </DataTemplate>
+            <DataTemplate x:Key="LeftTag" x:DataType="vm:PartTagViewModel">
+                <Panel>
+                    <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" />
+                    <Image Source="{DynamicResource MenuPartTagOn}" IsVisible="{Binding IsSelected}" />
+                    <TextBlock Classes="part"
+                               Classes.selected="{Binding IsSelected}"
+                               Margin="10,2,0,0"
+                               Text="{Binding Name}" />
+                    <TextBlock Classes="wears"
+                               Classes.selected="{Binding IsSelected}"
+                               Margin="10,19,0,0"
+                               Text="{Binding Wears}" />
+                </Panel>
+            </DataTemplate>
+
+            <DataTemplate x:Key="RightTag" x:DataType="vm:PartTagViewModel">
+                <Panel>
+                    <Image Source="{DynamicResource MenuPartTag}" IsVisible="{Binding !IsSelected}" RenderTransform="scaleX(-1)" />
+                    <Image Source="{DynamicResource MenuPartTagOn}" IsVisible="{Binding IsSelected}" RenderTransform="scaleX(-1)" />
+                    <TextBlock Classes="part"
+                               Classes.selected="{Binding IsSelected}"
+                               Margin="20,2,0,0"
+                               Text="{Binding Name}" />
+                    <TextBlock Classes="wears"
+                               Classes.selected="{Binding IsSelected}"
+                               Margin="20,19,0,0"
+                               Text="{Binding Wears}" />
+                </Panel>
+            </DataTemplate>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <UserControl.Styles>
         <Style Selector="TextBlock.part">
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Foreground" Value="{DynamicResource MenuTagInk}" />
         </Style>
         <Style Selector="TextBlock.wears">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{DynamicResource MenuTagSmall}" />
         </Style>
         <Style Selector="TextBlock.selected">
@@ -93,7 +108,7 @@
             <Setter Property="Margin" Value="8,-4,0,-4" />
         </Style>
         <Style Selector="TextBlock.wardrobe">
-            <Setter Property="Margin" Value="70,0,0,0" />
+            <Setter Property="Margin" Value="68,0,0,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
     </UserControl.Styles>
@@ -196,12 +211,12 @@
                IsHitTestVisible="False"
                Source="{DynamicResource MenuBeam}" />
 
-        <Panel Canvas.Left="20"
-               Canvas.Top="452"
-               Width="{Binding Row.ViewWidth}"
-               Height="114"
-               ClipToBounds="{Binding Row.IsPaged}">
-            <Canvas>
+        <Border Canvas.Left="16"
+                Canvas.Top="458"
+                Padding="4"
+                ClipToBounds="{Binding Row.IsPaged}">
+            <Canvas Width="{Binding Row.ViewWidth}"
+                    Height="102">
                 <ItemsControl Canvas.Left="{Binding Row.Left}"
                               ClipToBounds="False"
                               Transitions="{Binding Row.Slide}"
@@ -214,32 +229,24 @@
                     <ItemsControl.DataTemplates>
                         <DataTemplate DataType="vm:PieceViewModel">
                             <Canvas>
-                                <Button Theme="{StaticResource MenuTile}"
-                                        Classes.selected="{Binding IsWorn}"
-                                        Command="{Binding PutOnOrTakeOffCommand}"
-                                        IsTabStop="{Binding IsInView}"
-                                        AutomationProperties.Name="{Binding ScreenReaderName}"
-                                        Canvas.Left="{Binding Left}"
-                                        Canvas.Top="10"
-                                        Width="{Binding Width}"
-                                        Height="102">
-                                    <Panel>
-                                        <Image Source="{Binding Picture}"
-                                               Width="112"
-                                               Height="102"
-                                               Margin="-20,0"
-                                               HorizontalAlignment="Center" />
-                                        <Border Classes="strip" IsVisible="{Binding HasColours}" />
-                                    </Panel>
-                                </Button>
+                                <controls:TileButton Theme="{StaticResource MenuTile}"
+                                                     Classes.selected="{Binding IsWorn}"
+                                                     Command="{Binding PutOnOrTakeOffCommand}"
+                                                     IsTabStop="{Binding IsInView}"
+                                                     AutomationProperties.Name="{Binding ScreenReaderName}"
+                                                     Canvas.Left="{Binding Left}"
+                                                     Width="{Binding Width}"
+                                                     Height="102"
+                                                     Picture="{Binding Picture}"
+                                                     HasStrip="{Binding HasColours}" />
                                 <ItemsControl Canvas.Left="{Binding Left}"
+                                              Canvas.Top="74"
                                               ClipToBounds="False"
-                                              Canvas.Top="85"
                                               Width="{Binding Width}"
                                               ItemsSource="{Binding Dots}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+                                            <StackPanel Margin="-10,0" Orientation="Horizontal" HorizontalAlignment="Center" />
                                         </ItemsPanelTemplate>
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
@@ -257,37 +264,26 @@
                         </DataTemplate>
                         <DataTemplate DataType="vm:CostumeViewModel">
                             <Canvas>
-                                <Button Theme="{StaticResource MenuTile}"
-                                        Classes.selected="{Binding IsWorn}"
-                                        Command="{Binding PutOnCommand}"
-                                        IsTabStop="{Binding IsInView}"
-                                        AutomationProperties.Name="{Binding ScreenReaderName}"
-                                        Canvas.Left="{Binding Left}"
-                                        Canvas.Top="10"
-                                        Width="{Binding Width}"
-                                        Height="102">
-                                    <Panel>
-                                        <Image Source="{Binding Picture}"
-                                               Width="112"
-                                               Height="102" />
-                                        <Border Classes="strip"
-                                                Classes.selected="{Binding IsWorn}">
-                                            <TextBlock Text="{Binding Name}"
-                                                       FontSize="13"
-                                                       FontWeight="Bold"
-                                                       HorizontalAlignment="Center"
-                                                       VerticalAlignment="Center" />
-                                        </Border>
-                                    </Panel>
-                                </Button>
+                                <controls:TileButton Theme="{StaticResource MenuTile}"
+                                                     Classes.selected="{Binding IsWorn}"
+                                                     Command="{Binding PutOnCommand}"
+                                                     IsTabStop="{Binding IsInView}"
+                                                     AutomationProperties.Name="{Binding ScreenReaderName}"
+                                                     Canvas.Left="{Binding Left}"
+                                                     Width="{Binding Width}"
+                                                     Height="102"
+                                                     Picture="{Binding Picture}">
+                                    <TextBlock Text="{Binding Name}" />
+                                </controls:TileButton>
                             </Canvas>
                         </DataTemplate>
                     </ItemsControl.DataTemplates>
                 </ItemsControl>
             </Canvas>
-        </Panel>
+        </Border>
 
         <Button Theme="{StaticResource MenuPlateButton}"
+                Classes="wooden"
                 Command="{Binding LookInTheShopCommand}"
                 IsVisible="{Binding IsEmpty}"
                 AutomationProperties.Name="Look in the shop"
@@ -299,7 +295,7 @@
         <pages:RowArrows DataContext="{Binding Row}" Canvas.Left="370" Canvas.Top="472" />
 
         <Button Theme="{StaticResource MenuPlateButton}"
-                Classes="trunk"
+                Classes="wooden trunk"
                 Classes.selected="{Binding ShowsCostumes}"
                 Command="{Binding ShowCostumesCommand}"
                 AutomationProperties.Name="Full costumes"
@@ -312,7 +308,7 @@
             </Panel>
         </Button>
         <Button Theme="{StaticResource MenuPlateButton}"
-                Classes="basket"
+                Classes="wooden basket"
                 Command="{Binding TakeAllOffCommand}"
                 AutomationProperties.Name="Take it all off"
                 Canvas.Left="220"

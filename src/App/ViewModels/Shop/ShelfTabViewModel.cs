@@ -8,16 +8,17 @@ using Core.Shop;
 
 namespace App.ViewModels.Shop;
 
-public partial class ShelfTabViewModel(ClothesPart? shelf, ShopStall stall) : ObservableObject
+public partial class ShelfTabViewModel(ClothesPart? shelf, ShopStall stall, int index) : ObservableObject
 {
+    private const double ShelfWidth = 62;
+    private const double CostumesWidth = 80;
+    private const double Gap = 4;
+
     public string Name { get; } = shelf?.ToText() ?? "Costumes";
 
-    public double Width { get; } = shelf switch
-    {
-        null => 95,
-        ClothesPart.Body => 61,
-        _ => 62,
-    };
+    public double Width { get; } = shelf is null ? CostumesWidth : ShelfWidth;
+
+    public double PictureLeft { get; } = -index * (ShelfWidth + Gap);
 
     public bool IsSelected => stall.Shelf == shelf;
 

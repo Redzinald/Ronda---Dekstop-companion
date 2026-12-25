@@ -94,7 +94,6 @@ public class StallPiecesTests
 
         _navigation.Show(MenuTab.Shop);
         _navigation.Show(MenuTab.Shop);
-        _navigation.Show(OptionsPage.Skin);
         Assert.Equal(1, changes);
 
         _navigation.Show(ShopPage.Clothing);
@@ -122,7 +121,7 @@ public class StallPiecesTests
 
     private void ComeBack()
     {
-        _navigation.Show(MenuTab.Interactives);
+        _navigation.Show(MenuTab.Care);
         _navigation.Show(MenuTab.Shop);
     }
 

@@ -231,7 +231,7 @@ public class BoneTripTests
         Assert.Equal(takenClip, scene.Player.CurrentClip);
         Assert.False(scene.Menu.IsOpen);
         Assert.Equal(1, scene.Bones.Count);
-        Assert.Equal(bone, scene.Show.Now!.BoneCenter);
+        Assert.Equal(bone, scene.Show.Step()!.BoneCenter);
 
         scene.RunUntil(PetState.Idle);
         Assert.Equal(takenClip, scene.Player.CurrentClip);
@@ -501,5 +501,28 @@ public class BoneTripTests
         TimeSpan waited = scene.RunUntil(ClipNames.BoneIdea);
 
         Assert.InRange(waited, TimeSpan.FromSeconds(seconds), TimeSpan.FromSeconds(seconds + 3));
+    }
+
+    [Fact]
+    public void WaitsQuietlyFromTheEndOfHisFirstTossOrLyingLoopUntilTheBoneIsTaken()
+    {
+        BoneScene scene = WithTheBone();
+        scene.RunUntil(() => scene.Player.CurrentClip is ClipNames.BoneToss or ClipNames.BoneChewLoop or ClipNames.BonePlayLoop);
+        string first = scene.Player.CurrentClip;
+        Assert.False(scene.Trip.WaitsQuietly);
+        scene.RunUntil(() => scene.Player.CurrentFrame == Play.FetchScene.Clips.FramesOf(first) - 2);
+        Assert.False(scene.Trip.WaitsQuietly);
+
+        scene.RunUntil(() => scene.Player.CurrentFrame == 0);
+        Assert.True(scene.Trip.WaitsQuietly);
+        scene.PickUpAndDrop();
+        scene.RunUntil(ClipNames.BoneHoldLoop);
+        Assert.True(scene.Trip.WaitsQuietly);
+
+        scene.ClickOnTheBone();
+        Assert.False(scene.Trip.WaitsQuietly);
+        Assert.False(scene.Trip.GivesPresent);
+        scene.RunUntil(PetState.WithBone);
+        Assert.False(scene.Trip.WaitsQuietly);
     }
 }

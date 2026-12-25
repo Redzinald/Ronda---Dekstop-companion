@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels"
+             x:Class="App.Views.MenuPages.CarePage"
+             x:DataType="vm:CareViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.care">
+            <Setter Property="Height" Value="146" />
+        </Style>
+        <Style Selector="Button.care > Panel">
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+        <Style Selector="Button.care > Panel > Image">
+            <Setter Property="Width" Value="176" />
+            <Setter Property="Height" Value="100" />
+            <Setter Property="Margin" Value="0,12,0,0" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="Button.care:pointerover > Panel > Image">
+            <Setter Property="RenderTransform" Value="translateY(-6px)" />
+        </Style>
+        <Style Selector="Button.care:pressed > Panel > Image">
+            <Setter Property="RenderTransform" Value="translateY(2px)" />
+        </Style>
+        <Style Selector="Button.care > Panel > TextBlock">
+            <Setter Property="Margin" Value="0,113,0,0" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+    </UserControl.Styles>
+
+    <Canvas Width="428"
+            Height="634">
+        <Button Classes="care"
+                Command="{Binding FeedCommand}"
+                AutomationProperties.Name="{Binding FeedText}"
+                Canvas.Left="20"
+                Canvas.Top="298"
+                Width="190">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_feed.png" IsVisible="{Binding CanFeed}" />
+                <Image Source="{Binding Icons.GreyFeed}" IsVisible="{Binding !CanFeed}" />
+                <TextBlock Text="{Binding FeedText}" />
+            </Panel>
+        </Button>
+        <Button Classes="care"
+                Command="{Binding SnacksCommand}"
+                ToolTip.Tip="{Binding SnacksTip}"
+                ToolTip.ShowOnDisabled="True"
+                AutomationProperties.Name="Snacks"
+                Canvas.Left="218"
+                Canvas.Top="298"
+                Width="190">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_snacks.png" IsVisible="{Binding CanSnack}" />
+                <Image Source="{Binding Icons.GreySnacks}" IsVisible="{Binding !CanSnack}" />
+                <TextBlock Text="Snacks" />
+            </Panel>
+        </Button>
+        <Button Classes="care"
+                Command="{Binding PlayBallCommand}"
+                ToolTip.Tip="{Binding PlayTip}"
+                ToolTip.ShowOnDisabled="True"
+                AutomationProperties.Name="Play ball"
+                Canvas.Left="20"
+                Canvas.Top="454"
+                Width="124">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_play.png" IsVisible="{Binding CanPlay}" />
+                <Image Source="{Binding Icons.GreyPlay}" IsVisible="{Binding !CanPlay}" />
+                <TextBlock Text="Play ball" />
+            </Panel>
+        </Button>
+        <Button Classes="care"
+                Command="{Binding PetCommand}"
+                AutomationProperties.Name="Pet"
+                Canvas.Left="152"
+                Canvas.Top="454"
+                Width="124">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_pet.png" IsVisible="{Binding IsUp}" />
+                <Image Source="{Binding Icons.GreyPet}" IsVisible="{Binding !IsUp}" />
+                <TextBlock Text="Pet" />
+            </Panel>
+        </Button>
+        <Button Classes="care"
+                Command="{Binding RestCommand}"
+                AutomationProperties.Name="Rest"
+                Canvas.Left="284"
+                Canvas.Top="454"
+                Width="124">
+            <Panel>
+                <Image Source="/Assets/Menu/icon_rest.png" IsVisible="{Binding IsUp}" />
+                <Image Source="{Binding Icons.GreyRest}" IsVisible="{Binding !IsUp}" />
+                <TextBlock Text="Rest" />
+            </Panel>
+        </Button>
+    </Canvas>
+
+</UserControl>

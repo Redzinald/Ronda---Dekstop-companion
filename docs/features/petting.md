@@ -36,7 +36,7 @@ Every kind is `<kind>_start` → `<kind>_loop` (repeated) → `<kind>_end`, 16 f
 
 ### Sounds (`sounds.json`, `sound.md`)
 
-- hm (half the time) on `pet_start` 4, `pat_start` 4, `pet_cursor_start` 2, `belly_start` 18; sigh on `pet_end`, `pat_end` and `pet_cursor_end` 6; belly: land on `belly_start` 10 (the roll), ear_flap on `belly_end` 14 (the head shake).
+- grumble on frame 20 of `pet_loop`, `pat_loop`, `belly_loop` and `pet_cursor_loop`, at most every 10 s; sigh on `pet_end`, `pat_end` and `pet_cursor_end` 6; belly: land on `belly_start` 10 (the roll), ear_flap on `belly_end` 14 (the head shake).
 
 - **His meters:** a finished petting of any kind cheers him up (`stats.md`); one cut short by a grab doesn't.
 

@@ -52,15 +52,16 @@ internal sealed class BallFlight(RondaSettings settings)
         return (BallFlight)MemberwiseClone();
     }
 
-    public void Simulate(double seconds, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)
+    public double? Simulate(double seconds, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas)
     {
+        double? landingSpeed = null;
         if (_rolling)
         {
             Roll(seconds);
         }
         else
         {
-            Fly(seconds);
+            landingSpeed = Fly(seconds);
         }
 
         if (Y < WorkArea.Y && _speedY < 0)
@@ -72,35 +73,38 @@ internal sealed class BallFlight(RondaSettings settings)
         Facing? edge = (X < WorkArea.X && _speedX < 0) ? Facing.Left : (X > RightWall && _speedX > 0) ? Facing.Right : null;
         if (edge is null)
         {
-            return;
+            return landingSpeed;
         }
 
         if (MonitorBeyond.Edge(WorkArea, edge.Value, workAreas, Y, Y + Size) is { } next)
         {
             WorkArea = next;
             _rolling = _rolling && Y >= Floor;
-            return;
+            return landingSpeed;
         }
 
         X = Math.Clamp(X, WorkArea.X, RightWall);
         _speedX = -_speedX * settings.BallWallBounce;
+        return landingSpeed;
     }
 
-    private void Fly(double seconds)
+    private double? Fly(double seconds)
     {
         _speedY += Gravity * seconds;
         X += _speedX * seconds;
         Y += _speedY * seconds;
         if (Y < Floor)
         {
-            return;
+            return null;
         }
 
+        double landingSpeed = _speedY / Scale;
         Y = Floor;
         _speedX *= settings.BallSpeedKeptOnBounce;
         double bounce = _speedY * settings.BallBounce;
         _rolling = bounce < settings.BallRollsBelowSpeed * Scale;
         _speedY = _rolling ? 0 : -bounce;
+        return landingSpeed;
     }
 
     private void Roll(double seconds)

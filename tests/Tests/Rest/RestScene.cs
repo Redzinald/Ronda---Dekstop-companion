@@ -4,9 +4,11 @@ using Core.Pet;
 using Core.Rest;
 using Core.Settings;
 using Core.Stats;
+using Core.Tricks;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Pet;
 using Tests.Play;
 
 namespace Tests.Rest;
@@ -15,13 +17,15 @@ public class RestScene
 {
     private readonly FetchScene _scene = new(ClipNames.CatchLow);
     private readonly Tiredness _tiredness;
+    private readonly Performing _performing;
 
     public RestScene(double dreamChance = 0, bool zzz = true)
     {
         Settings = _scene.Settings with { DreamChance = dreamChance, SleepWithZzz = zzz };
         Idle = new FakeIdleMonitor(Time);
         LookAtYou = new LookAtYou(Menu, Pet, Player);
-        Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Idle, Meters, Time, Settings, new Random(1));
+        _performing = new Performing(Pet, Player, FetchScene.Clips, new KnownTricks(new FakePetMemoryStore()));
+        Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, _performing, Idle, Meters, Time, Settings, new Random(1));
         _tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
     }
 
@@ -79,6 +83,7 @@ public class RestScene
             Meters.Step();
             if (Player.Tick())
             {
+                _performing.Step();
                 Resting.Step();
                 _tiredness.Step();
             }

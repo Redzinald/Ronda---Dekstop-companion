@@ -71,7 +71,7 @@ public class RestingTests
 
         scene.Idle.Input();
         scene.RunUntil(PetState.Idle);
-        Assert.Equal(ClipNames.WakeUp, scene.RestClips.Last());
+        Assert.Equal([ClipNames.WakeUp, ClipNames.HappyBarkOnce], scene.RestClips.TakeLast(2));
     }
 
     [Fact]
@@ -222,5 +222,35 @@ public class RestingTests
         double loops = scene.RestClips.Count(clip => clip == ClipNames.SleepLoopZzz);
         double dreams = scene.RestClips.Count(clip => clip == ClipNames.SleepDreamZzz);
         Assert.InRange(dreams / loops, 0.11, 0.19);
+    }
+
+    [Theory]
+    [InlineData(14.5, false)]
+    [InlineData(15, true)]
+    public void BarksToWelcomeYouAfterSleepingLongWhileYouWereAway(double minutes, bool barks)
+    {
+        RestScene scene = new();
+        scene.RunUntil(PetState.Sleeping);
+        scene.Run(TimeSpan.FromMinutes(minutes));
+
+        scene.RunUntil(PetState.Idle, userIsActive: true);
+        scene.Run(TimeSpan.FromSeconds(5), userIsActive: true);
+
+        Assert.Equal(barks ? 1 : 0, scene.RestClips.Count(clip => clip == ClipNames.HappyBarkOnce));
+        Assert.Equal(PetState.Idle, scene.Pet.State);
+    }
+
+    [Fact]
+    public void DoesNotBarkAfterALongNap()
+    {
+        RestScene scene = new();
+        scene.Meters.SetForDebugging(energy: 25, mood: 50);
+        scene.Resting.Request();
+        scene.RunUntil(PetState.Sleeping, userIsActive: true);
+
+        Assert.True(scene.RunUntil(PetState.Idle, userIsActive: true) > TimeSpan.FromMinutes(15));
+        scene.Run(TimeSpan.FromSeconds(5), userIsActive: true);
+
+        Assert.DoesNotContain(ClipNames.HappyBarkOnce, scene.RestClips);
     }
 }

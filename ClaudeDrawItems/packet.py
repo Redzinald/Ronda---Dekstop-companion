@@ -138,8 +138,11 @@ def render_one(kind, f):
     return HP.render_one(kind, f)
 
 
-SEQ = {'happy_turn': TURN, 'happy_bark': BARK, 'happy_spin': SPIN, 'happy_spin_bark': SPIN_BARK, 'happy_feet': FEET}
-SOUNDS = {'happy_bark': BARK_SOUNDS, 'happy_spin_bark': SPIN_BARK_SOUNDS, 'happy_feet': FEET_SOUNDS}
+BARK_ONCE = BARK[:8] + BARK[24:]                # the first bark, then straight to the last one's settling (poses 7 and 23 match)
+SEQ = {'happy_turn': TURN, 'happy_bark': BARK, 'happy_bark_once': BARK_ONCE, 'happy_spin': SPIN, 'happy_spin_bark': SPIN_BARK,
+       'happy_feet': FEET}
+SOUNDS = {'happy_bark': BARK_SOUNDS, 'happy_bark_once': [{'frame': 2, 'sound': 'happy_bark', 'loudness': 0.7}],
+          'happy_spin_bark': SPIN_BARK_SOUNDS, 'happy_feet': FEET_SOUNDS}
 
 
 def render(name):

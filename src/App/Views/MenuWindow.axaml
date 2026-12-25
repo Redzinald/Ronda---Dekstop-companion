@@ -17,140 +17,99 @@
         WindowStartupLocation="Manual"
         ShowActivated="False"
         RequestedThemeVariant="{Binding Theme}"
-        FontFamily="{DynamicResource Figtree}"
+        FontFamily="{DynamicResource Jersey10}"
+        TextOptions.TextRenderingMode="Alias"
         Foreground="{DynamicResource MenuInk}">
 
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Styles/MenuColors.axaml" />
+                <ResourceInclude Source="/Styles/MenuPictures.axaml" />
                 <ResourceInclude Source="/Styles/MenuControls.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
 
     <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="FontSize" Value="18.667" />
+            <Setter Property="LineHeight" Value="20" />
+        </Style>
+        <Style Selector="TextBlock.big">
+            <Setter Property="FontFamily" Value="{DynamicResource Jersey15}" />
+            <Setter Property="FontSize" Value="27" />
+            <Setter Property="LineHeight" Value="28" />
+        </Style>
+        <Style Selector="ToolTip">
+            <Setter Property="FontFamily" Value="{DynamicResource Jersey10}" />
+            <Setter Property="FontSize" Value="18.667" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
         <Style Selector="Button">
             <Setter Property="Theme" Value="{StaticResource MenuButton}" />
         </Style>
         <Style Selector="ToggleButton">
             <Setter Property="Theme" Value="{StaticResource MenuSwitch}" />
-            <Setter Property="HorizontalAlignment" Value="Right" />
-            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style Selector="Slider">
             <Setter Property="Theme" Value="{StaticResource MenuSlider}" />
         </Style>
-        <Style Selector="Path.icon">
-            <Setter Property="Fill" Value="{Binding $parent[Button].Foreground}" />
-        </Style>
-        <Style Selector="Path.line">
-            <Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}" />
-            <Setter Property="StrokeLineCap" Value="Round" />
-            <Setter Property="StrokeJoin" Value="Round" />
-        </Style>
-        <Style Selector="Path.lock">
-            <Setter Property="Stroke" Value="{DynamicResource MenuOff}" />
-            <Setter Property="StrokeThickness" Value="2.5" />
-            <Setter Property="StrokeLineCap" Value="Round" />
-            <Setter Property="StrokeJoin" Value="Round" />
-        </Style>
-        <Style Selector="Rectangle.locked">
-            <Setter Property="Width" Value="121.33" />
-            <Setter Property="Height" Value="154" />
-            <Setter Property="RadiusX" Value="16" />
-            <Setter Property="RadiusY" Value="16" />
-            <Setter Property="Stroke" Value="{DynamicResource MenuLine}" />
-            <Setter Property="StrokeThickness" Value="2" />
-            <Setter Property="StrokeDashArray" Value="3,2" />
-        </Style>
-        <Style Selector="Border.row">
-            <Setter Property="Height" Value="68" />
-            <Setter Property="BorderThickness" Value="0,0,0,1" />
-            <Setter Property="Padding" Value="0,0,0,-1" />
-            <Setter Property="BorderBrush" Value="{DynamicResource MenuLine}" />
-        </Style>
-        <Style Selector="Border.row:nth-last-child(1)">
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="TextBlock.note">
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuOff}" />
-        </Style>
-        <Style Selector="TextBlock.label">
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
+        <Style Selector="Image.bone">
+            <Setter Property="Source" Value="/Assets/Menu/bone.png" />
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="14" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="0,0,0,1" />
         </Style>
-        <Style Selector="TextBlock.label:disabled">
-            <Setter Property="Opacity" Value="0.5" />
+        <Style Selector="Image.ground.care">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundCare}" />
+        </Style>
+        <Style Selector="Image.ground.tricks">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundTricks}" />
+        </Style>
+        <Style Selector="Image.ground.shop">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundShop}" />
+        </Style>
+        <Style Selector="Image.ground.clothing">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundClothing}" />
+        </Style>
+        <Style Selector="Image.ground.clothes">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundClothes}" />
+        </Style>
+        <Style Selector="Image.ground.stats">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundStats}" />
+        </Style>
+        <Style Selector="Image.ground.options">
+            <Setter Property="Source" Value="{DynamicResource MenuGroundOptions}" />
+        </Style>
+        <Style Selector="Image.tabs">
+            <Setter Property="Source" Value="{DynamicResource MenuTabs}" />
+        </Style>
+        <Style Selector="Image.tabs.care">
+            <Setter Property="Source" Value="{DynamicResource MenuTabsCare}" />
+        </Style>
+        <Style Selector="Image.tabs.tricks">
+            <Setter Property="Source" Value="{DynamicResource MenuTabsTricks}" />
+        </Style>
+        <Style Selector="Image.tabs.shop">
+            <Setter Property="Source" Value="{DynamicResource MenuTabsShop}" />
+        </Style>
+        <Style Selector="Image.tabs.clothes">
+            <Setter Property="Source" Value="{DynamicResource MenuTabsClothes}" />
+        </Style>
+        <Style Selector="Image.tabs.stats">
+            <Setter Property="Source" Value="{DynamicResource MenuTabsStats}" />
         </Style>
         <Style Selector="Button.tab">
-            <Setter Property="Height" Value="44" />
+            <Setter Property="Height" Value="60" />
         </Style>
-        <Style Selector="Button.tab > StackPanel">
-            <Setter Property="Spacing" Value="3" />
+        <Style Selector="Button.tab > TextBlock">
+            <Setter Property="Margin" Value="0,37,0,0" />
             <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-        <Style Selector="Button.tab > StackPanel > Canvas">
-            <Setter Property="Width" Value="20" />
-            <Setter Property="Height" Value="18" />
-        </Style>
-        <Style Selector="Button.tab > StackPanel > Canvas > Path.line">
-            <Setter Property="StrokeThickness" Value="2" />
-        </Style>
-        <Style Selector="Button.tab > StackPanel > TextBlock">
-            <Setter Property="LineHeight" Value="16" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-        </Style>
-        <Style Selector="Button.tile">
-            <Setter Property="Width" Value="188" />
-            <Setter Property="Height" Value="128" />
-        </Style>
-        <Style Selector="Button.tile > Panel">
-            <Setter Property="ClipToBounds" Value="True" />
-        </Style>
-        <Style Selector="Button.tile > Panel > Image">
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="Width" Value="176" />
-            <Setter Property="Height" Value="100" />
             <Setter Property="VerticalAlignment" Value="Top" />
         </Style>
-        <Style Selector="Button.tile > Panel > TextBlock">
-            <Setter Property="Margin" Value="0,0,0,11" />
-            <Setter Property="VerticalAlignment" Value="Bottom" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-        </Style>
-        <Style Selector="Button.page">
-            <Setter Property="Height" Value="42" />
-        </Style>
-        <Style Selector="Button.page > Panel > TextBlock">
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="0,0,0,6" />
-        </Style>
-        <Style Selector="Button.page Border.underline">
-            <Setter Property="IsVisible" Value="False" />
-            <Setter Property="Height" Value="3" />
-            <Setter Property="VerticalAlignment" Value="Bottom" />
-            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
-        </Style>
-        <Style Selector="Button.page.selected Border.underline">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
-        <Style Selector="Border.strip">
-            <Setter Property="Height" Value="28" />
-            <Setter Property="VerticalAlignment" Value="Bottom" />
-            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
-        </Style>
-        <Style Selector="Border.strip.selected">
-            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
-        </Style>
-        <Style Selector="Border.strip.selected TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        <Style Selector="Button.tab.selected > TextBlock">
+            <Setter Property="Margin" Value="0,41,0,-1" />
         </Style>
         <Style Selector="Canvas.tail.mirrored">
             <Setter Property="RenderTransform" Value="scaleX(-1)" />
@@ -164,33 +123,33 @@
                 RenderTransform="{Binding PopTransform}"
                 RenderTransformOrigin="{Binding PopOrigin}"
                 Opacity="{Binding PopOpacity}"
-                RenderOptions.BitmapInterpolationMode="None"
-                TextOptions.TextRenderingMode="Antialias">
+                RenderOptions.BitmapInterpolationMode="None">
 
-            <Border Canvas.Left="-2"
-                    Canvas.Top="-2"
-                    Width="432"
-                    Height="638"
-                    CornerRadius="24"
-                    BorderThickness="2"
-                    BorderBrush="{DynamicResource MenuEdge}"
-                    Background="{DynamicResource MenuBg}"
-                    BoxShadow="{DynamicResource MenuShadow}" />
-
-            <Canvas Classes="tail"
-                    Classes.mirrored="{Binding IsRightOfPet}"
-                    Canvas.Top="{Binding TailShift}"
-                    Width="428"
-                    Height="634">
-                <Path Data="M429,529 L457,550 L429,571 Z"
-                      Fill="{DynamicResource MenuEdge}" />
-                <Path Data="M427,532 L453,550 L427,568 Z"
-                      Fill="{DynamicResource MenuBg}" />
-            </Canvas>
+            <Image Classes="ground"
+                   Classes.care="{Binding ShowsCare}"
+                   Classes.tricks="{Binding ShowsTricks}"
+                   Classes.shop="{Binding ShowsShopFront}"
+                   Classes.clothing="{Binding ShowsShopClothing}"
+                   Classes.clothes="{Binding ShowsClothes}"
+                   Classes.stats="{Binding ShowsStats}"
+                   Classes.options="{Binding ShowsOptions}"
+                   Canvas.Top="280"
+                   Width="428"
+                   Height="354" />
+            <Image Classes="tabs"
+                   Classes.care="{Binding ShowsCare}"
+                   Classes.tricks="{Binding ShowsTricks}"
+                   Classes.shop="{Binding ShowsShop}"
+                   Classes.clothes="{Binding ShowsClothes}"
+                   Classes.stats="{Binding ShowsStats}"
+                   Canvas.Top="216"
+                   Width="428"
+                   Height="82" />
 
             <controls:SceneView Width="428"
                                 Height="236"
-                                Clip="M0,22 A22,22 0 0 1 22,0 L406,0 A22,22 0 0 1 428,22 L428,236 L0,236 Z"
+                                IsHitTestVisible="False"
+                                Clip="M418,0 418,2 422,2 422,4 424,4 424,6 426,6 426,10 428,10 428,236 0,236 0,10 2,10 2,6 4,6 4,4 6,4 6,2 10,2 10,0 Z"
                                 Draws="{Binding Scene.Draws}"
                                 Pictures="{Binding Scene.Pictures}" />
             <Border Canvas.Left="20"
@@ -212,9 +171,7 @@
                          HorizontalAlignment="Center"
                          VerticalAlignment="Center"
                          StretchDirection="DownOnly">
-                    <TextBlock FontSize="16"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource MenuBonesInk}"
+                    <TextBlock Foreground="{DynamicResource MenuBonesInk}"
                                Text="{Binding Scene.BonesCount}" />
                 </Viewbox>
             </Panel>
@@ -231,166 +188,108 @@
                          HorizontalAlignment="Center"
                          VerticalAlignment="Center"
                          StretchDirection="DownOnly">
-                    <TextBlock FontSize="16"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource MenuBonesInk}"
+                    <TextBlock Foreground="{DynamicResource MenuBonesInk}"
                                Text="{Binding Scene.SnacksCount}" />
                 </Viewbox>
             </Panel>
 
-            <Button Classes="small"
-                    Canvas.Left="378"
-                    Canvas.Top="12"
-                    Width="38"
-                    Height="38"
-                    Command="{Binding CloseCommand}"
-                    AutomationProperties.Name="Close">
-                <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Path Classes="line" StrokeThickness="2.5" Data="{StaticResource CloseIcon}" />
-                </Canvas>
-            </Button>
-
-            <Border Canvas.Left="20"
-                    Canvas.Top="236"
-                    Width="388"
-                    Height="52"
-                    CornerRadius="16"
-                    Background="{DynamicResource MenuSoft}" />
-
-            <Button Classes="tab"
-                    Classes.selected="{Binding ShowsInteractives}"
-                    Command="{Binding ShowTabCommand}"
-                    CommandParameter="{x:Static menu:MenuTab.Interactives}"
-                    AutomationProperties.Name="Interactives"
-                    Canvas.Left="24"
-                    Canvas.Top="240"
-                    Width="98">
-                <StackPanel>
-                    <Canvas>
-                        <Path Classes="icon" Data="{StaticResource PawIcon}" />
-                    </Canvas>
-                    <TextBlock Text="Interactives" />
-                </StackPanel>
-            </Button>
-
-            <Button Classes="tab"
-                    Classes.selected="{Binding ShowsStats}"
-                    Command="{Binding ShowTabCommand}"
-                    CommandParameter="{x:Static menu:MenuTab.Stats}"
-                    AutomationProperties.Name="Stats"
-                    Canvas.Left="126"
-                    Canvas.Top="240"
-                    Width="59">
-                <StackPanel>
-                    <Canvas>
-                        <Path Classes="line" Data="{StaticResource RulerIcon}" />
-                    </Canvas>
-                    <TextBlock Text="Stats" />
-                </StackPanel>
-            </Button>
-
-            <Button Classes="tab"
-                    Classes.selected="{Binding ShowsShop}"
-                    Command="{Binding ShowTabCommand}"
-                    CommandParameter="{x:Static menu:MenuTab.Shop}"
-                    AutomationProperties.Name="Shop"
-                    Canvas.Left="189"
-                    Canvas.Top="240"
-                    Width="58">
-                <StackPanel>
-                    <Canvas>
-                        <Path Classes="line" Data="{StaticResource StallIcon}" />
-                    </Canvas>
-                    <TextBlock Text="Shop" />
-                </StackPanel>
-            </Button>
-
-            <Button Classes="tab"
-                    Classes.selected="{Binding ShowsClothes}"
-                    Command="{Binding ShowTabCommand}"
-                    CommandParameter="{x:Static menu:MenuTab.Clothes}"
-                    AutomationProperties.Name="Clothes"
-                    Canvas.Left="251"
-                    Canvas.Top="240"
-                    Width="74">
-                <StackPanel>
-                    <Canvas>
-                        <Path Classes="line" Data="{StaticResource ShirtIcon}" />
-                    </Canvas>
-                    <TextBlock Text="Clothes" />
-                </StackPanel>
-            </Button>
-
-            <Button Classes="tab"
+            <Button Theme="{StaticResource MenuIconButton}"
+                    Classes="gear"
                     Classes.selected="{Binding ShowsOptions}"
                     Command="{Binding ShowTabCommand}"
                     CommandParameter="{x:Static menu:MenuTab.Options}"
                     AutomationProperties.Name="Options"
-                    Canvas.Left="329"
-                    Canvas.Top="240"
-                    Width="75">
-                <StackPanel>
-                    <Canvas>
-                        <Path Classes="line" Data="{StaticResource SlidersIcon}" />
-                    </Canvas>
-                    <TextBlock Text="Options" />
-                </StackPanel>
+                    Canvas.Left="342"
+                    Canvas.Top="12"
+                    Width="36" />
+            <Button Theme="{StaticResource MenuIconButton}"
+                    Classes="close"
+                    Command="{Binding CloseCommand}"
+                    AutomationProperties.Name="Close"
+                    Canvas.Left="384"
+                    Canvas.Top="12"
+                    Width="36" />
+
+            <Button Classes="tab wooden"
+                    Classes.selected="{Binding ShowsCare}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Care}"
+                    AutomationProperties.Name="Care"
+                    Canvas.Left="0"
+                    Canvas.Top="222"
+                    Width="86">
+                <TextBlock Text="Care" />
             </Button>
 
-            <pages:InteractivesPage DataContext="{Binding Interactives}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsInteractives}" />
-            <pages:StatsPage DataContext="{Binding Stats}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsStats}" />
+            <Button Classes="tab wooden"
+                    Classes.selected="{Binding ShowsTricks}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Tricks}"
+                    AutomationProperties.Name="Tricks"
+                    Canvas.Left="86"
+                    Canvas.Top="222"
+                    Width="86">
+                <TextBlock Text="Tricks" />
+            </Button>
+
+            <Button Classes="tab wooden"
+                    Classes.selected="{Binding ShowsShop}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Shop}"
+                    AutomationProperties.Name="Shop"
+                    Canvas.Left="172"
+                    Canvas.Top="222"
+                    Width="84">
+                <TextBlock Text="Shop" />
+            </Button>
+
+            <Button Classes="tab wooden"
+                    Classes.selected="{Binding ShowsClothes}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Clothes}"
+                    AutomationProperties.Name="Clothes"
+                    Canvas.Left="256"
+                    Canvas.Top="222"
+                    Width="86">
+                <TextBlock Text="Clothes" />
+            </Button>
+
+            <Button Classes="tab wooden"
+                    Classes.selected="{Binding ShowsStats}"
+                    Command="{Binding ShowTabCommand}"
+                    CommandParameter="{x:Static menu:MenuTab.Stats}"
+                    AutomationProperties.Name="Stats"
+                    Canvas.Left="342"
+                    Canvas.Top="222"
+                    Width="86">
+                <TextBlock Text="Stats" />
+            </Button>
+
+            <pages:CarePage DataContext="{Binding Care}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsCare}" />
+            <pages:TricksPage DataContext="{Binding Tricks}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsTricks}" />
             <pages:ShopFrontPage DataContext="{Binding ShopFront}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopFront}" />
             <pages:ShopPage DataContext="{Binding Shop}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsShopClothing}" />
             <pages:ClothesPage DataContext="{Binding Clothes}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsClothes}" />
+            <pages:StatsPage DataContext="{Binding Stats}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsStats}" />
+            <pages:OptionsPage DataContext="{Binding Options}" IsVisible="{Binding $parent[Window].((vm:MenuViewModel)DataContext).ShowsOptions}" />
 
-            <Canvas Width="428"
+            <Image Canvas.Left="-2"
+                   Canvas.Top="-2"
+                   Width="432"
+                   Height="638"
+                   IsHitTestVisible="False"
+                   Source="{DynamicResource MenuFrame}" />
+            <Canvas Classes="tail"
+                    Classes.mirrored="{Binding IsRightOfPet}"
+                    Canvas.Top="{Binding TailShift}"
+                    Width="428"
                     Height="634"
-                    IsVisible="{Binding ShowsOptions}">
-                <Button Classes="page"
-                        Classes.selected="{Binding ShowsSound}"
-                        Command="{Binding ShowOptionsPageCommand}"
-                        CommandParameter="{x:Static menu:OptionsPage.Sound}"
-                        Canvas.Left="20"
-                        Canvas.Top="292"
-                        Width="129">
-                    <Panel>
-                        <TextBlock Text="Sound" />
-                        <Border Classes="underline" />
-                    </Panel>
-                </Button>
-                <Button Classes="page"
-                        Classes.selected="{Binding ShowsBehaviour}"
-                        Command="{Binding ShowOptionsPageCommand}"
-                        CommandParameter="{x:Static menu:OptionsPage.Behaviour}"
-                        Canvas.Left="149"
-                        Canvas.Top="292"
-                        Width="130">
-                    <Panel>
-                        <TextBlock Text="Behaviour" />
-                        <Border Classes="underline" />
-                    </Panel>
-                </Button>
-                <Button Classes="page"
-                        Classes.selected="{Binding ShowsSkin}"
-                        Command="{Binding ShowOptionsPageCommand}"
-                        CommandParameter="{x:Static menu:OptionsPage.Skin}"
-                        Canvas.Left="279"
-                        Canvas.Top="292"
-                        Width="129">
-                    <Panel>
-                        <TextBlock Text="Skin" />
-                        <Border Classes="underline" />
-                    </Panel>
-                </Button>
-                <Border Canvas.Left="20"
-                        Canvas.Top="334"
-                        Width="388"
-                        Height="1"
-                        Background="{DynamicResource MenuLine}" />
-
-                <pages:SoundPage IsVisible="{Binding ShowsSound}" />
-                <pages:BehaviourPage IsVisible="{Binding ShowsBehaviour}" />
-                <pages:SkinPage IsVisible="{Binding ShowsSkin}" />
+                    IsHitTestVisible="False">
+                <Image Canvas.Left="426"
+                       Canvas.Top="528"
+                       Width="30"
+                       Height="44"
+                       Source="{DynamicResource MenuTail}" />
             </Canvas>
         </Canvas>
     </Canvas>

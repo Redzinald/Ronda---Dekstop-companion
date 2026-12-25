@@ -6,10 +6,14 @@ namespace Core.Sound;
 
 public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUserSettings user, QuietTimes quiet, IIdleMonitor idle, TimeProvider time, Random random)
 {
+    private const int SadWhineFrame = 3;
+    private const int PaperFrame = 1;
+
     private static readonly string[] WaitingForYouPrefixes = [ClipNames.BoneClipPrefix, ClipNames.BowlClipPrefix, ClipNames.CarryClipPrefix, ClipNames.OfferClipPrefix];
 
     private readonly Dictionary<string, int> _lastVersion = [];
     private readonly Dictionary<string, long> _lastPlayedAt = [];
+    private readonly Dictionary<(string Clip, int Frame), long> _cueLastPlayedAt = [];
     private long _heldSince;
     private bool _whinedThisHold;
 
@@ -17,21 +21,33 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
 
     private double Volume => Math.Clamp(user.Value.Volume, 0, 100) / 100.0;
 
-    public SoundToPlay? ForFrame(string clip, int frame)
+    public SoundToPlay? ForFrame(string clip, int frame, SoundMoment now)
     {
-        string? sound = SoundFor(clip, frame);
-        if (sound is null || !CanPlay || IsCoolingDown(sound) || IsPlayingAlone(clip) || quiet.IsQuiet)
+        SoundCue? cue = CueFor(clip, frame, now);
+        if (cue is null || !CanPlay || IsCoolingDown(cue.Sound) || !IsDue(clip, cue, now) || IsPlayingAlone(clip) || quiet.IsQuiet)
         {
             return null;
         }
 
-        if (sound == SoundNames.Whine)
+        if (cue.Sound == SoundNames.Whine)
         {
             _whinedThisHold = true;
         }
 
-        _lastPlayedAt[sound] = time.GetTimestamp();
-        return new SoundToPlay(PickVersion(sound), Volume * settings.SoundLoudness.GetValueOrDefault(sound, 1), PickPitch());
+        _cueLastPlayedAt[(clip, cue.Frame)] = time.GetTimestamp();
+        return Play(cue.Sound, clip == ClipNames.EatLoop ? cue.Loudness * now.BiteLoudness : cue.Loudness);
+    }
+
+    public SoundToPlay? ForBounce(double landingSpeed)
+    {
+        return landingSpeed >= settings.BallHeardFromSpeed && CanPlay && !IsCoolingDown(SoundNames.Bounce) && !quiet.IsQuiet
+            ? Play(SoundNames.Bounce, Math.Min(landingSpeed / settings.BallLoudestAtSpeed, 1))
+            : null;
+    }
+
+    public SoundToPlay? ForCollect(string sound, bool isShowHidden)
+    {
+        return !isShowHidden && CanPlay && !IsCoolingDown(sound) && !quiet.IsQuiet ? Play(sound, 1) : null;
     }
 
     public SoundToPlay? TestBark()
@@ -39,7 +55,24 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
         return CanPlay ? new SoundToPlay(PickVersion(SoundNames.Bark), Volume, PickPitch()) : null;
     }
 
-    private string? SoundFor(string clip, int frame)
+    private static bool IsQuiet(string clip, SoundMoment now)
+    {
+        return clip is ClipNames.WalkLoop or ClipNames.StopWalk ? !now.StepsAreHeard : now.WaitsQuietly && IsWaitingForYou(clip);
+    }
+
+    private static bool IsWaitingForYou(string clip)
+    {
+        return WaitingForYouPrefixes.Any(prefix => clip.StartsWith(prefix, StringComparison.Ordinal));
+    }
+
+    private SoundToPlay Play(string sound, double loudness)
+    {
+        _lastPlayedAt[sound] = time.GetTimestamp();
+        double pitch = sound == SoundNames.CollectFly ? 1 : PickPitch();
+        return new SoundToPlay(PickVersion(sound), Volume * settings.SoundLoudness.GetValueOrDefault(sound, 1) * loudness, pitch);
+    }
+
+    private SoundCue? CueFor(string clip, int frame, SoundMoment now)
     {
         if ((clip is ClipNames.PickUp or ClipNames.Regrab) && frame == 0)
         {
@@ -49,16 +82,38 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
 
         if ((clip is ClipNames.DraggedLoop or ClipNames.DraggedBlink) && !_whinedThisHold && time.GetElapsedTime(_heldSince) >= settings.WhineAfterHeld)
         {
-            return SoundNames.Whine;
+            return new SoundCue(frame, SoundNames.Whine);
+        }
+
+        if (clip == ClipNames.LookTurn && frame == SadWhineFrame && now.HasReachedYou)
+        {
+            return new SoundCue(frame, SoundNames.SadWhine, EverySec: settings.SadWhineEvery.TotalSeconds);
+        }
+
+        if (clip == ClipNames.BallGive && frame == PaperFrame && now.GivesPresent)
+        {
+            return new SoundCue(frame, SoundNames.Paper);
         }
 
         SoundCue? cue = sounds.CueAt(clip, frame);
-        return cue is not null && random.NextDouble() < cue.Chance ? cue.Sound : null;
+        return cue is not null && random.NextDouble() < cue.Chance ? cue : null;
     }
 
     private bool IsPlayingAlone(string clip)
     {
-        return WaitingForYouPrefixes.Any(prefix => clip.StartsWith(prefix, StringComparison.Ordinal)) && idle.IdleFor >= settings.BoredAfter;
+        return IsWaitingForYou(clip) && idle.IdleFor >= settings.BoredAfter;
+    }
+
+    private bool IsDue(string clip, SoundCue cue, SoundMoment now)
+    {
+        bool isQuiet = IsQuiet(clip, now);
+        if (isQuiet && cue.QuietEverySec is null)
+        {
+            return false;
+        }
+
+        double every = Math.Max(cue.EverySec ?? 0, isQuiet ? cue.QuietEverySec ?? 0 : 0);
+        return !_cueLastPlayedAt.TryGetValue((clip, cue.Frame), out long playedAt) || time.GetElapsedTime(playedAt).TotalSeconds >= every;
     }
 
     private bool IsCoolingDown(string sound)

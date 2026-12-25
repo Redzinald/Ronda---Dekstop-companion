@@ -12,7 +12,8 @@ You buy clothes in the Shop: each new piece floats from the Buy button to the mi
 - **Clicks go through it**, and it never takes the focus.
 - **Under a fullscreen app** it isn't shown, but its time runs on.
 - **Windows animations off** (`ISystemAnimations`): no flight; frame 70 stands in the middle for 3 s (`BoneStillShown`), each piece in turn.
-- No sound.
+- **Sound** (`sound.md`): collect_fly as the flight starts, collect_clothes as it lands. Every piece of a costume plays both. Animations off: only the landing sound, at once. Hidden under a fullscreen app: silent.
+- **He barks happily** 1 s (`HappyBarkAfterLanding`) after the first piece lands. Held, falling or resting by then: no bark.
 
 ## The art
 
@@ -32,7 +33,7 @@ You buy clothes in the Shop: each new piece floats from the Buy button to the mi
 ## How it's built
 
 - `ShopStall.Bought` tells the new `ClothesItem`s. `ShopPage` adds the button's place, the monitor and the scale, because only the view knows them; `ShopViewModel` passes it all to `ClothesShow`.
-- `ClothesShow`: the queue (`WaitingPiece`). `Step` answers which piece, which frame and where, starts the next piece when one is over, and answers null when all are.
+- `ClothesShow`: the queue (`WaitingPiece`). `Step` answers which piece, which frame and where, starts the next piece when one is over, and answers null when all are. `TookOff` and `Landed` (once per piece) start the sounds.
 - `CollectFlight` (`Core/BoneCollect/`): the path and timing of one flight, shared with `BoneShow`.
 - `ClothesCollectWindow`, made like `BoneWindow`: 384 x 280 DIP, its own `RefreshLoop`, never catches the mouse, rendered once off the screen at launch with the light and text loaded. A piece's picture is loaded when it's first shown.
 - `WindowLayer.Clothes` is the last value, so it's above everything, the bone too.

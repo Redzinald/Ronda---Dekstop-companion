@@ -41,6 +41,8 @@ public class Feeding
 
     public int Bites { get; private set; }
 
+    public double BiteLoudness => Bites <= 1 ? 1 : 1 - ((1 - _settings.LastBiteLoudness) * (Bites - 1) / (_settings.FeedBites - 1));
+
     public bool IsAsked { get; private set; }
 
     public bool HasHisBowl { get; set; }

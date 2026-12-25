@@ -43,8 +43,8 @@ The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), an
 
 - `MenuNavigation.ShopPage` says which page shows. `Show(MenuTab.Shop)` means the front page, `Show(ShopPage.Clothing)` opens the Shop on the clothes stall from any tab.
 - `SnackOrder`: the amount, its limits, buying. `StallPieces`: the three pieces, told from back to front, so the page only draws them in that order.
-- **Pictures (`Assets/Menu/`, shown 2x, drawn by `ClaudeDrawItems/clothes/shop.py`):** `stall_snacks`, `stall_clothing` and `stall_toys_off` (day and night); `StallPictures` cuts `snack_amounts.png` (1 to 9 bones) and `stall_pieces.png` (the order of `ClothesCatalog.Pieces`).
-- `snack_button_day_5f.png` / `snack_button_night_5f.png` is a narrower Buy plate: `ShopFrontPage` gives it the resource names `MenuPlateButton` looks up, like the Tricks page.
+- **Pictures (`Assets/Menu/`, shown 2x, drawn by `ClaudeDrawItems/clothes/shop.py`):** `stall_snacks`, `stall_clothing` and `stall_toys_off`, which `menu_look.py` puts in the ground picture; `StallPictures` cuts `snack_amounts.png` (1 to 9 bones) and `stall_pieces.png` (the order of `ClothesCatalog.Pieces`).
+- The snacks' Buy plate is the narrower `plate_64_*`: `ShopFrontPage` gives it the resource names `MenuPlateButton` looks up, like the Tricks page.
 - `ShopStall`: the open shelf, the picked piece or costume, what he tries on, the offer (`Offer`: buy, can't afford, yours), buying. `ShopShelves`: which piece is on which shelf. `Bones`: how many, adding and spending.
 - `ShopStall.Pieces` and `Costumes` leave out what the `Wardrobe` owns. On `Wardrobe.Changed` a shorter row goes in with `RowPager.KeepPlaceIn`, so the row doesn't jump back to its start.
 - `ShopStall.Shelf` is null while the costumes show, like `ClothesBrowser.Part`. Why: `ClothesPart` is a body part, so it has no value for costumes.

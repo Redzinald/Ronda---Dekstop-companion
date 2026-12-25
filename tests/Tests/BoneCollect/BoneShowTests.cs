@@ -24,16 +24,28 @@ public class BoneShowTests
     private readonly FakeTimeProvider _time = new();
     private readonly FakeSystemAnimations _animations = new();
     private readonly BoneShow _show;
+    private readonly List<(string What, Coordinates At)> _heard = [];
 
     public BoneShowTests()
     {
         _show = new BoneShow(_animations, _time, new RondaSettings());
+        _show.TookOff += at => _heard.Add(("took off", at));
+        _show.Landed += at => _heard.Add(("landed", at));
+    }
+
+    private void StepFor(double seconds)
+    {
+        for (int i = 0; i < seconds * 16; i++)
+        {
+            _time.Advance(TimeSpan.FromSeconds(1 / 16.0));
+            _ = _show.Step();
+        }
     }
 
     private BoneShowLook After(double seconds)
     {
         _time.Advance(TimeSpan.FromSeconds(seconds));
-        BoneShowLook? look = _show.Now;
+        BoneShowLook? look = _show.Step();
         Assert.NotNull(look);
         return look;
     }
@@ -41,7 +53,7 @@ public class BoneShowTests
     [Fact]
     public void ShowsNothingUntilABoneIsTaken()
     {
-        Assert.Null(_show.Now);
+        Assert.Null(_show.Step());
     }
 
     [Fact]
@@ -49,7 +61,7 @@ public class BoneShowTests
     {
         _show.Start(Mouth, Main, Scale);
 
-        Assert.Equal(new BoneShowLook("bone_fly", 0, Mouth, Mouth - BoneInFrame), _show.Now);
+        Assert.Equal(new BoneShowLook("bone_fly", 0, Mouth, Mouth - BoneInFrame), _show.Step());
     }
 
     [Fact]
@@ -83,7 +95,7 @@ public class BoneShowTests
         _time.Advance(TimeSpan.FromSeconds(2));
 
         List<int> frames = [];
-        while (_show.Now is { } look)
+        while (_show.Step() is { } look)
         {
             Assert.Equal("bone_shine", look.Strip);
             frames.Add(look.Frame);
@@ -104,7 +116,7 @@ public class BoneShowTests
         Coordinates second = new(1500, 900);
         _show.Start(second, Main, Scale);
 
-        Assert.Equal(new BoneShowLook("bone_fly", 0, second, second - BoneInFrame), _show.Now);
+        Assert.Equal(new BoneShowLook("bone_fly", 0, second, second - BoneInFrame), _show.Step());
         Assert.Equal(2, started);
     }
 
@@ -121,7 +133,7 @@ public class BoneShowTests
     {
         _show.Start(Mouth, Main, scale: 3);
 
-        Assert.Equal(Mouth - new Coordinates(252, 192), _show.Now!.Position);
+        Assert.Equal(Mouth - new Coordinates(252, 192), _show.Step()!.Position);
         Assert.Equal(new Coordinates(960, 516 - 18), After(2).BoneCenter);
     }
 
@@ -132,11 +144,49 @@ public class BoneShowTests
         _show.Start(Mouth, Main, Scale);
 
         BoneShowLook still = new("bone_shine", 22, Middle, Middle - BoneInFrame);
-        Assert.Equal(still, _show.Now);
+        Assert.Equal(still, _show.Step());
         Assert.Equal(still, After(2.999));
 
         _time.Advance(TimeSpan.FromMilliseconds(1));
-        Assert.Null(_show.Now);
+        Assert.Null(_show.Step());
+    }
+
+    [Fact]
+    public void TakesOffAtTheStartAndLandsOnceAfter2Seconds()
+    {
+        _show.Start(Mouth, Main, Scale);
+        StepFor(1.9);
+        Assert.Equal([("took off", Mouth)], _heard);
+
+        StepFor(5);
+        Assert.Equal([("took off", Mouth), ("landed", Middle)], _heard);
+    }
+
+    [Fact]
+    public void OnlyLandsAndAtOnceWithWindowsAnimationsOff()
+    {
+        _animations.AreOn = false;
+        _show.Start(Mouth, Main, Scale);
+        _ = _show.Step();
+        Assert.Equal([("landed", Middle)], _heard);
+
+        StepFor(5);
+        Assert.Single(_heard);
+    }
+
+    [Fact]
+    public void ABoneTakenMidFlightTakesOffAgainAndOnlyTheNewOneLands()
+    {
+        Coordinates second = new(1500, 900);
+        _show.Start(Mouth, Main, Scale);
+        StepFor(1);
+
+        _show.Start(second, Main, Scale);
+        StepFor(1.9);
+        Assert.Equal([("took off", Mouth), ("took off", second)], _heard);
+
+        StepFor(5);
+        Assert.Equal([("took off", Mouth), ("took off", second), ("landed", Middle)], _heard);
     }
 
     [Fact]
@@ -150,6 +200,6 @@ public class BoneShowTests
 
         collecting.Collect(Mouth, Main, Scale);
         Assert.Equal(2, store.Saved.Bones);
-        Assert.Equal(0, _show.Now!.Frame);
+        Assert.Equal(0, _show.Step()!.Frame);
     }
 }

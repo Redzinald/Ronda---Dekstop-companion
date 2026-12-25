@@ -1,9 +1,11 @@
 using Core.Clothes;
+using Core.Menu;
 using Core.Settings;
 using Core.Shop;
 
 using Tests.Menu.Scene;
 using Tests.Pet;
+using Tests.Tricks;
 
 namespace Tests.Shop;
 
@@ -125,6 +127,24 @@ public class ShopStallTests
         Assert.Equal(ClothesPart.Head, _stall.Shelf);
         Assert.Equal(ClothesPiece.Visor, _stall.Picked?.Piece);
         Assert.True(_stall.Pager.IsInView(3));
+    }
+
+    [Theory]
+    [InlineData(ClothesPart.Head, ClothesPart.Head)]
+    [InlineData(ClothesPart.Face, ClothesPart.Head)]
+    [InlineData(ClothesPart.Neck, ClothesPart.Neck)]
+    [InlineData(ClothesPart.Body, ClothesPart.Body)]
+    [InlineData(ClothesPart.Paws, ClothesPart.Paws)]
+    public void LookInTheShopOpensTheClothesStallOnThatPartsShelf(ClothesPart part, ClothesPart shelf)
+    {
+        MenuNavigation navigation = new(new TrickScene().Menu);
+        navigation.Show(MenuTab.Clothes);
+
+        _stall.Show(part);
+        navigation.Show(ShopPage.Clothing);
+
+        Assert.True(navigation.ShowsShopClothing);
+        Assert.Equal(shelf, _stall.Shelf);
     }
 
     [Fact]

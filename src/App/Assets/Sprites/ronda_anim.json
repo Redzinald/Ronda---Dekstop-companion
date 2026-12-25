@@ -750,6 +750,30 @@
         0
       ]
     },
+    "happy_bark_once": {
+      "file": "strips/happy_bark_once.png",
+      "frames": 16,
+      "fps": 16,
+      "loop": false,
+      "movePxPerFrame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
     "happy_spin": {
       "file": "strips/happy_spin.png",
       "frames": 33,

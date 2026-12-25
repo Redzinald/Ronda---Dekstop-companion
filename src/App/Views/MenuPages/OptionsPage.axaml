@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:App.ViewModels"
+             x:Class="App.Views.MenuPages.OptionsPage"
+             x:DataType="vm:OptionsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MenuWoodInk}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Canvas Width="428"
+            Height="634">
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="304" Text="Volume" />
+        <Slider Canvas.Left="132"
+                Canvas.Top="308"
+                Width="168"
+                Value="{Binding Volume}"
+                AutomationProperties.Name="Volume" />
+        <Panel Canvas.Left="306"
+               Canvas.Top="308"
+               Width="46">
+            <TextBlock HorizontalAlignment="Center" Text="{Binding VolumeText}" />
+        </Panel>
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="play"
+                Canvas.Left="356"
+                Canvas.Top="302"
+                Width="40"
+                Command="{Binding PlayTestBarkCommand}"
+                AutomationProperties.Name="Play a test bark" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="354" Text="Mute" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="349" IsChecked="{Binding IsMuted}" AutomationProperties.Name="Mute" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="402" Text="Quiet in fullscreen games" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="397" IsChecked="{Binding QuietInFullscreen}" AutomationProperties.Name="Quiet in fullscreen games" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="450" Text="Quiet during calls" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="445" IsChecked="{Binding QuietDuringCalls}" AutomationProperties.Name="Quiet during calls" />
+
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="514" Text="Walks around" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="509" IsChecked="{Binding WalksAround}" AutomationProperties.Name="Walks around" />
+        <TextBlock Classes="big" Canvas.Left="34" Canvas.Top="562" Text="Start with Windows" />
+        <ToggleButton Canvas.Left="332" Canvas.Top="557" IsChecked="{Binding StartsWithWindows}" AutomationProperties.Name="Start with Windows" />
+    </Canvas>
+
+</UserControl>

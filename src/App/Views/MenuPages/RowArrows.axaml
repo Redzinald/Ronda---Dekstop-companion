@@ -6,28 +6,18 @@
 
     <Canvas Width="38"
             Height="84">
-        <Button Classes="small framed"
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="earlier"
                 Canvas.Top="0"
-                Width="38"
-                Height="38"
                 Command="{Binding ShowEarlierCommand}"
                 IsVisible="{Binding IsPaged}"
-                AutomationProperties.Name="Show earlier">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource EarlierIcon}" />
-            </Canvas>
-        </Button>
-        <Button Classes="small framed"
+                AutomationProperties.Name="Show earlier" />
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="more"
                 Canvas.Top="46"
-                Width="38"
-                Height="38"
                 Command="{Binding ShowMoreCommand}"
                 IsVisible="{Binding IsPaged}"
-                AutomationProperties.Name="Show more">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="{DynamicResource MoreIcon}" />
-            </Canvas>
-        </Button>
+                AutomationProperties.Name="Show more" />
     </Canvas>
 
 </UserControl>

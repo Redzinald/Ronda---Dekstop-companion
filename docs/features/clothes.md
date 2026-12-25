@@ -36,8 +36,9 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 - `Wardrobe`: what he owns and wears. When loading, it leaves out saved clothes he doesn't own.
 - `PetMemory` is shared with `Hunger`, `Bones` and `Meters`, so each changes only its own part, through `IPetMemoryStore.Change` (`Core/Pet/PetMemoryStoreExtensions`), which loads it again right before saving. Otherwise a meal would undo his clothes, or the other way round.
 - `ClothesBrowser`: which part or the costumes; it shows a newly bought piece at once. `RowPager`: how far the row has moved. `ClothesRow`: where each tile is, when there are arrows.
-- A tile is a button with the `MenuTile` theme: the picture fills it, cut off by its round corners, with the acc frame on top. The strip along its bottom (`Border.strip`) holds the colour dots or the costume's name; a piece with one colour has no strip.
-- The two buttons use the `MenuPlateButton` theme (the plates of `buy_button_*_5f.png`, `MenuPlate…` in `MenuColors.axaml`); the Shop's button uses it too. Their pictures come from `wardrobe_icons.png`: `Image.before` and `Image.after` swap by style, no view model code.
+- A tile is a `TileButton` with the `MenuTile` theme, in layers: plate, picture, strip, dots or name, ring (`docs/menu/LOOK_SPEC.md`). A piece with one colour has no strip (`HasStrip`).
+- "Puffer", "Camo" and "Combat" on the tags (`ToTagText`), because the full names don't fit.
+- The two buttons use the `MenuPlateButton` theme (here with the wooden `plate_94_wood_*`); the Shop's button uses it too. Their pictures come from `wardrobe_icons.png`: `Image.before` and `Image.after` swap by style, no view model code.
 - He plays `idle_loop` from the menu's `SceneClock` (`MenuDogViewModel`, `ClipCatalog.FrameAt`), only while the tab shows.
 - Pieces outside the visible part of the row are skipped by Tab.
 - Not yet: the puppy's text ("His clothes are still too big"), as there is no puppy yet.

@@ -13,10 +13,10 @@ public class SoundCatalogTests
 
     private static readonly SoundCatalog Small = SoundCatalog.Parse("""
         {
-          "files": { "yip": ["yip_1.wav", "yip_2.wav"], "hm": ["hm_1.wav"] },
+          "files": { "yip": ["yip_1.wav", "yip_2.wav"], "sniff": ["sniff_1.wav"] },
           "clipEvents": {
             "pick_up": [{ "frame": 0, "sound": "yip" }],
-            "head_tilt": [{ "frame": 1, "sound": "hm", "chance": 0.5 }]
+            "sniff": [{ "frame": 1, "sound": "sniff", "chance": 0.5, "loudness": 0.7, "everySec": 60, "quietEverySec": 20 }]
           }
         }
         """);
@@ -32,7 +32,7 @@ public class SoundCatalogTests
     public void ReadsTheCueOnAClipsFrame()
     {
         Assert.Equal(new SoundCue(0, "yip", 1), Small.CueAt("pick_up", 0));
-        Assert.Equal(new SoundCue(1, "hm", 0.5), Small.CueAt("head_tilt", 1));
+        Assert.Equal(new SoundCue(1, "sniff", 0.5, 0.7, 60, 20), Small.CueAt("sniff", 1));
     }
 
     [Fact]
@@ -60,11 +60,11 @@ public class SoundCatalogTests
     }
 
     [Fact]
-    public void CrunchesOnEveryBite()
+    public void ChewsOnEveryBite()
     {
         SoundCatalog sounds = SoundCatalog.Parse(File.ReadAllText(RealFile));
 
-        Assert.Equal(new SoundCue(2, "crunch"), sounds.CueAt(ClipNames.EatLoop, 2));
+        Assert.Equal(new SoundCue(2, "chew"), sounds.CueAt(ClipNames.EatLoop, 2));
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class SoundCatalogTests
         SoundCatalog sounds = SoundCatalog.Parse(File.ReadAllText(RealFile));
 
         RondaSettings settings = new();
-        foreach (string sound in settings.SoundCooldowns.Keys.Concat(settings.SoundLoudness.Keys).Append(SoundNames.Whine))
+        foreach (string sound in settings.SoundCooldowns.Keys.Concat(settings.SoundLoudness.Keys).Concat([SoundNames.Whine, SoundNames.SadWhine, SoundNames.Paper, SoundNames.Bounce, SoundNames.CollectFly, SoundNames.CollectBone, SoundNames.CollectClothes]))
         {
             Assert.NotEmpty(sounds.FilesOf(sound));
         }

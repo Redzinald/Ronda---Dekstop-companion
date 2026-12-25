@@ -49,6 +49,10 @@ public class ComingScene
 
     public Core.Play.Ball Ball => _scene.Ball;
 
+    public bool StepsAreHeard => _coming.StepsAreHeard;
+
+    public bool HasReachedYou => _coming.HasReachedYou;
+
     public int CenterX => FetchScene.Window.CenterOf(_scene.Position).X;
 
     public int LeftX => _scene.Position.X;

@@ -17,54 +17,52 @@
             <Setter Property="BorderBrush" Value="{DynamicResource MenuWoodEdge}" />
             <Setter Property="Background" Value="{DynamicResource MenuWood}" />
         </Style>
-        <Style Selector="Image.bone">
-            <Setter Property="Source" Value="/Assets/Menu/bone.png" />
-            <Setter Property="Width" Value="22" />
-            <Setter Property="Height" Value="14" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-        <Style Selector="Button.buy">
-            <Setter Property="FontSize" Value="17" />
-        </Style>
-        <Style Selector="Button.buy:disabled">
-            <Setter Property="FontSize" Value="15" />
-        </Style>
     </UserControl.Styles>
 
     <Canvas Width="428"
             Height="634">
-        <Button Classes="small"
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="earlier"
                 Canvas.Left="20"
                 Canvas.Top="294"
-                Width="38"
-                Height="38"
                 Command="{Binding $parent[Window].((app:MenuViewModel)DataContext).ShowTabCommand}"
                 CommandParameter="{x:Static menu:MenuTab.Shop}"
                 ToolTip.Tip="Back to the shop"
-                AutomationProperties.Name="Back to the shop">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="M14,8 H2.5 M7,3.5 L2.5,8 L7,12.5" />
-            </Canvas>
-        </Button>
-        <ItemsControl Canvas.Left="66"
-                      Canvas.Top="292"
+                AutomationProperties.Name="Back to the shop" />
+        <ItemsControl Canvas.Left="64"
+                      Canvas.Top="294"
                       ClipToBounds="False"
                       ItemsSource="{Binding Shelves}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <StackPanel Orientation="Horizontal" />
+                    <StackPanel Orientation="Horizontal" Spacing="4" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:ShelfTabViewModel">
-                    <Button Classes="page"
+                    <Button Classes="wooden"
                             Classes.selected="{Binding IsSelected}"
                             Command="{Binding ShowCommand}"
                             AutomationProperties.Name="{Binding Name}"
-                            Width="{Binding Width}">
+                            Width="{Binding Width}"
+                            Height="38">
                         <Panel>
-                            <TextBlock Text="{Binding Name}" />
-                            <Border Classes="underline" />
+                            <Canvas ClipToBounds="True">
+                                <Image Canvas.Left="{Binding PictureLeft}"
+                                       Width="344"
+                                       Height="38"
+                                       IsVisible="{Binding !IsSelected}"
+                                       Source="{DynamicResource MenuShelfTabs}" />
+                                <Image Canvas.Left="{Binding PictureLeft}"
+                                       Width="344"
+                                       Height="38"
+                                       IsVisible="{Binding IsSelected}"
+                                       Source="{DynamicResource MenuShelfTabsPicked}" />
+                            </Canvas>
+                            <TextBlock Margin="0,8,0,0"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Top"
+                                       Text="{Binding Name}" />
                         </Panel>
                     </Button>
                 </DataTemplate>
@@ -93,23 +91,19 @@
                                  RenderTransform="scaleX(-1)"
                                  Look="{Binding Dog.Look}" />
 
-        <TextBlock Canvas.Left="204"
-                   Canvas.Top="378"
-                   Height="22"
-                   FontSize="17"
-                   FontWeight="Bold"
+        <TextBlock Classes="big"
+                   Canvas.Left="204"
+                   Canvas.Top="374"
+                   Foreground="{DynamicResource MenuWallInk}"
                    Text="{Binding PickedName}" />
 
         <TextBlock Canvas.Left="204"
-                   Canvas.Top="400"
-                   Height="20"
-                   FontSize="14"
-                   FontWeight="SemiBold"
-                   Foreground="{DynamicResource MenuDim}"
+                   Canvas.Top="404"
+                   Foreground="{DynamicResource MenuWallInk}"
                    Text="{Binding PiecesText}" />
 
         <ItemsControl Canvas.Left="200"
-                      Canvas.Top="398"
+                      Canvas.Top="402"
                       ClipToBounds="False"
                       ItemsSource="{Binding Dots}">
             <ItemsControl.ItemsPanel>
@@ -130,7 +124,6 @@
 
         <Button x:Name="BuyButton"
                 Theme="{StaticResource MenuPlateButton}"
-                Classes="buy"
                 Classes.selected="{Binding CanBuy}"
                 Command="{Binding BuyOrWearCommand}"
                 IsVisible="{Binding HasPicked}"
@@ -143,17 +136,17 @@
                         Spacing="5"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
-                <TextBlock Text="{Binding ButtonText}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ButtonText}" />
                 <Image Classes="bone" IsVisible="{Binding !IsYours}" />
             </StackPanel>
         </Button>
 
-        <Panel Canvas.Left="20"
-               Canvas.Top="500"
-               Width="{Binding Row.ViewWidth}"
-               Height="114"
-               ClipToBounds="{Binding Row.IsPaged}">
-            <Canvas>
+        <Border Canvas.Left="16"
+                Canvas.Top="510"
+                Padding="4"
+                ClipToBounds="{Binding Row.IsPaged}">
+            <Canvas Width="{Binding Row.ViewWidth}"
+                    Height="102">
                 <ItemsControl Canvas.Left="{Binding Row.Left}"
                               ClipToBounds="False"
                               Transitions="{Binding Row.Slide}"
@@ -166,55 +159,38 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:GoodsViewModel">
                             <Canvas>
-                                <Button Theme="{StaticResource MenuTile}"
-                                        Classes.selected="{Binding IsPicked}"
-                                        Command="{Binding PickCommand}"
-                                        IsTabStop="{Binding IsInView}"
-                                        AutomationProperties.Name="{Binding ScreenReaderName}"
-                                        Canvas.Left="{Binding Left}"
-                                        Canvas.Top="10"
-                                        Width="{Binding Width}"
-                                        Height="102">
-                                    <Panel>
-                                        <Image Source="{Binding Picture}"
-                                               Width="112"
-                                               Height="102"
-                                               Margin="-20,0"
-                                               HorizontalAlignment="Center" />
-                                        <Border Classes="strip"
-                                                Classes.selected="{Binding IsPicked}">
-                                            <StackPanel Orientation="Horizontal"
-                                                        Spacing="5"
-                                                        HorizontalAlignment="Center"
-                                                        VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Price}"
-                                                           FontSize="15"
-                                                           FontWeight="Bold"
-                                                           VerticalAlignment="Center" />
-                                                <Image Classes="bone" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Panel>
-                                </Button>
+                                <controls:TileButton Theme="{StaticResource MenuTile}"
+                                                     Classes.selected="{Binding IsPicked}"
+                                                     Command="{Binding PickCommand}"
+                                                     IsTabStop="{Binding IsInView}"
+                                                     AutomationProperties.Name="{Binding ScreenReaderName}"
+                                                     Canvas.Left="{Binding Left}"
+                                                     Width="{Binding Width}"
+                                                     Height="102"
+                                                     Picture="{Binding Picture}">
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="5">
+                                        <TextBlock Text="{Binding Price}" />
+                                        <Image Classes="bone" />
+                                    </StackPanel>
+                                </controls:TileButton>
                             </Canvas>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </Canvas>
+        </Border>
+
+        <Panel Canvas.Left="20"
+               Canvas.Top="554"
+               Width="388"
+               IsVisible="{Binding IsSoldOut}">
+            <TextBlock HorizontalAlignment="Center"
+                       Foreground="{DynamicResource MenuDim}"
+                       Text="You have everything here" />
         </Panel>
 
-        <TextBlock Canvas.Left="20"
-                   Canvas.Top="550"
-                   Width="388"
-                   Height="22"
-                   FontSize="15"
-                   FontWeight="SemiBold"
-                   Foreground="{DynamicResource MenuDim}"
-                   TextAlignment="Center"
-                   IsVisible="{Binding IsSoldOut}"
-                   Text="You have everything here" />
-
-        <pages:RowArrows DataContext="{Binding Row}" Canvas.Left="370" Canvas.Top="520" />
+        <pages:RowArrows DataContext="{Binding Row}" Canvas.Left="370" Canvas.Top="522" />
     </Canvas>
 
 </UserControl>

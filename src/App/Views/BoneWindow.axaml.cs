@@ -34,7 +34,7 @@ public partial class BoneWindow : Window
 
     public void RenderOnceOffScreen()
     {
-        this.RenderOffScreenThenHide(() => _show.Now is null);
+        this.RenderOffScreenThenHide(() => _show.Step() is null);
     }
 
     private void Play()
@@ -45,7 +45,7 @@ public partial class BoneWindow : Window
 
     private bool ShowFrame()
     {
-        BoneShowLook? look = _show.Now;
+        BoneShowLook? look = _show.Step();
         if (look is not null)
         {
             BoneImage.Source = PictureOf(look.Strip, look.Frame);

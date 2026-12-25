@@ -11,6 +11,8 @@ public class Performing
     private readonly KnownTricks _known;
     private Trick? _asked;
     private Trick? _doing;
+    private bool _wantsToBark;
+    private bool _isBarking;
 
     public Performing(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, KnownTricks known)
     {
@@ -46,15 +48,36 @@ public class Performing
         }
     }
 
+    public void BarkHappily()
+    {
+        _wantsToBark = _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Resting or PetState.Sleeping);
+    }
+
     public void Step()
     {
-        if (_asked is { } trick && _pet.State == PetState.Idle)
+        if (_pet.State != PetState.Idle)
+        {
+            return;
+        }
+
+        if (_wantsToBark)
+        {
+            _wantsToBark = false;
+            _isBarking = true;
+            Start(ClipNames.HappyBarkOnce);
+        }
+        else if (_asked is { } trick)
         {
             _asked = null;
             _doing = trick;
-            _player.ReplaceNext([.. _player.LookBackFirst, TrickClips.Of(trick)], ClipNames.IdleLoop);
-            _pet.Handle(PetEvent.TrickStarted);
+            Start(TrickClips.Of(trick));
         }
+    }
+
+    private void Start(string clip)
+    {
+        _player.ReplaceNext([.. _player.LookBackFirst, clip], ClipNames.IdleLoop);
+        _pet.Handle(PetEvent.TrickStarted);
     }
 
     private void FinishOnTheLastFrame(string clip, int frame)
@@ -66,10 +89,17 @@ public class Performing
             Finished?.Invoke(trick);
             Changed?.Invoke();
         }
+        else if (_isBarking && clip == ClipNames.HappyBarkOnce && _clips.IsLastFrame(clip, frame))
+        {
+            _isBarking = false;
+            _pet.Handle(PetEvent.TrickDone);
+        }
     }
 
     private void Forget()
     {
+        _wantsToBark = false;
+        _isBarking = false;
         if (IsBusy)
         {
             _asked = null;

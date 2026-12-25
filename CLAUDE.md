@@ -37,7 +37,8 @@ Desktop companion app (a desktop pet) with an optional LLM "brain". C# / .NET 11
   - `sound.md`: cues, cooldowns, quiet times (`Core/Sound`)
 - `docs/sprite-spec.md`: sprite format, art rules, every clip.
 - `docs/tech-decisions.md`: stack, versions, what all features share (windows, click-through, tick, DI, settings), open questions.
-- `docs/menu/MENU_SPEC.md`: the menu's design, step by step; approved pictures in `docs/menu/preview/`.
+- `docs/menu/LOOK_SPEC.md`: how the menu looks now ("under the grass"): places, colours, fonts, pictures, tabs. Wins over the two below for looks.
+- `docs/menu/MENU_SPEC.md`: the menu's design, step by step; older pictures in `docs/menu/preview/`.
 - `docs/menu/PAGES_SPEC.md`: the design of three more menu pages (Stats, Shop, Clothes), all built; pictures in the same `preview/`.
 
 Write docs as short bullets with each number's `RondaSettings` name; keep a one-line "why" for choices that aren't obvious, no history.

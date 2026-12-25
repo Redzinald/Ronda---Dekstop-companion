@@ -23,11 +23,12 @@ SOUNDS = os.path.join(ASSETS, 'Sounds', 'sounds.json')
 STRIPS = os.path.join(ASSETS, 'Sprites', 'strips')
 PREVIEWS = os.path.join(HERE, 'previews')
 
-ORDER = ['bark_start', 'bark_loop', 'bark_end', 'happy_turn', 'happy_bark', 'happy_spin', 'happy_spin_bark',
-         'happy_spin_hop', 'happy_bow', 'happy_feet', 'jump_forward']
+ORDER = ['bark_start', 'bark_loop', 'bark_end', 'happy_turn', 'happy_bark', 'happy_bark_once', 'happy_spin',
+         'happy_spin_bark', 'happy_spin_hop', 'happy_bow', 'happy_feet', 'jump_forward']
 CUES = {'bark_loop': [{'frame': 0, 'sound': 'bark'}],                    # the double woof: mouth open on frames 1 and 3
         'happy_spin_hop': HP.sound_frames('happy_spin_hop'),
         'happy_bark': PK.SOUNDS['happy_bark'],
+        'happy_bark_once': PK.SOUNDS['happy_bark_once'],
         'happy_spin_bark': PK.SOUNDS['happy_spin_bark'],
         'happy_feet': [dict(c, chance=0.6) for c in PK.SOUNDS['happy_feet']],
         'jump_forward': JP.SOUNDS['jump_forward']}

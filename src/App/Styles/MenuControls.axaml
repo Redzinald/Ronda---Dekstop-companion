@@ -1,26 +1,14 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:App.Controls">
 
-    <FontFamily x:Key="Figtree">avares://Ronda/Assets/Fonts#Figtree</FontFamily>
-
-    <StreamGeometry x:Key="CloseIcon">M3 3L13 13M13 3L3 13</StreamGeometry>
-    <StreamGeometry x:Key="PawIcon">M4.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM10.9 3.7a2.1 2.9 0 1 0 4.2 0a2.1 2.9 0 1 0 -4.2 -0zM.79 8.79a1.9 2.5 -18 1 0 3.61 -1.17a1.9 2.5 -18 1 0 -3.61 1.17zM15.59 7.61a1.9 2.5 18 1 0 3.61 1.17a1.9 2.5 18 1 0 -3.61 -1.17zM10 8.4c-2.6 0-5.4 3.2-5.4 5.9 0 1.7 1.1 2.8 2.6 2.8 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.5 0 2.6-1.1 2.6-2.8 0-2.7-2.8-5.9-5.4-5.9z</StreamGeometry>
-    <StreamGeometry x:Key="RulerIcon">M6 1.5H14V16.5H6ZM10.5 5.25H14M10.5 9H14M10.5 12.75H14</StreamGeometry>
-    <StreamGeometry x:Key="StallIcon">M2.5 7L4 1.5H16L17.5 7M2.5 7a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0M4 11V16.5H16V11</StreamGeometry>
-    <StreamGeometry x:Key="ShirtIcon">M7 1.5Q10 4.5 13 1.5L18.5 4.5L16.5 8.5L14.5 7.5V16.5H5.5V7.5L3.5 8.5L1.5 4.5Z</StreamGeometry>
-    <StreamGeometry x:Key="SlidersIcon">M1.5 5h3M10 5h8.5M1.5 13h8.5M15.5 13h3M4.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0zM10.4 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 -0z</StreamGeometry>
-    <StreamGeometry x:Key="PlayIcon">M4 3.2v9.6c0 .9 1 1.5 1.8 1l7.6-4.8c.7-.5.7-1.5 0-2l-7.6-4.8c-.8-.5-1.8.1-1.8 1z</StreamGeometry>
-    <StreamGeometry x:Key="LockIcon">M7.5 12V8.5a5.5 5.5 0 0 1 11 0V12M6.5 12h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM13 17v3</StreamGeometry>
-
-    <StreamGeometry x:Key="EarlierIcon">M10 3L5 8L10 13</StreamGeometry>
-    <StreamGeometry x:Key="MoreIcon">M6 3L11 8L6 13</StreamGeometry>
+    <FontFamily x:Key="Jersey10">avares://Ronda/Assets/Fonts#Jersey 10</FontFamily>
+    <FontFamily x:Key="Jersey15">avares://Ronda/Assets/Fonts#Jersey 15</FontFamily>
 
     <ControlTheme x:Key="MenuButton"
                   TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource MenuSoft}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource MenuInk}" />
-        <Setter Property="FontSize" Value="15" />
-        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Stretch" />
@@ -30,110 +18,150 @@
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel>
-                    <Border Name="PART_FocusRing"
-                            Margin="-5"
-                            BorderThickness="3"
-                            BorderBrush="{DynamicResource MenuVol}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            IsVisible="False" />
                     <ContentPresenter Name="PART_ContentPresenter"
                                       Background="{TemplateBinding Background}"
-                                      BorderBrush="{TemplateBinding BorderBrush}"
-                                      BorderThickness="{TemplateBinding BorderThickness}"
-                                      CornerRadius="{TemplateBinding CornerRadius}"
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                       Foreground="{TemplateBinding Foreground}"
                                       Padding="{TemplateBinding Padding}"
                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    <Border Name="PART_Tint"
+                            Margin="2"
+                            IsHitTestVisible="False" />
+                    <Border Name="PART_FocusRing"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            IsHitTestVisible="False"
+                            IsVisible="False" />
                 </Panel>
             </ControlTemplate>
         </Setter>
-
-        <Style Selector="^:pointerover">
-            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
-        </Style>
-
-        <Style Selector="^:pressed">
-            <Setter Property="RenderTransform" Value="translateY(2px)" />
-        </Style>
 
         <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
             <Setter Property="IsVisible" Value="True" />
         </Style>
 
+        <Style Selector="^.wooden:pointerover /template/ Border#PART_Tint">
+            <Setter Property="Background" Value="{DynamicResource MenuHover}" />
+        </Style>
+
+        <Style Selector="^.wooden:pressed /template/ Border#PART_Tint">
+            <Setter Property="Background" Value="{DynamicResource MenuPressed}" />
+        </Style>
+
+        <Style Selector="^.wooden">
+            <Setter Property="Foreground" Value="{DynamicResource MenuWoodInk}" />
+        </Style>
+
+        <Style Selector="^.wooden.selected">
+            <Setter Property="Foreground" Value="{DynamicResource MenuCreamInk}" />
+        </Style>
+
+        <Style Selector="^.tab /template/ Border#PART_Tint">
+            <Setter Property="Margin" Value="2,14,2,2" />
+        </Style>
+
+        <Style Selector="^.tab.selected /template/ Border#PART_Tint">
+            <Setter Property="Margin" Value="2,14,2,-6" />
+        </Style>
+
+        <Style Selector="^.picture /template/ Border#PART_FocusRing">
+            <Setter Property="Margin" Value="-4" />
+        </Style>
+
         <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.5" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuOff}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuIconButton"
+                  TargetType="Button">
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="Transparent">
+                    <Image Name="PART_Picture"
+                           Stretch="Fill" />
+                    <Border Name="PART_Tint"
+                            Margin="2"
+                            IsHitTestVisible="False" />
+                    <Border Name="PART_FocusRing"
+                            Margin="-4"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            IsHitTestVisible="False"
+                            IsVisible="False" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^.gear /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuGear}" />
         </Style>
 
-        <Style Selector="^.tab">
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="CornerRadius" Value="12" />
+        <Style Selector="^.gear.selected /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuGearOpen}" />
         </Style>
 
-        <Style Selector="^.tab:pointerover">
-            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
+        <Style Selector="^.close /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuClose}" />
         </Style>
 
-        <Style Selector="^.tab:pressed">
-            <Setter Property="RenderTransform" Value="{x:Null}" />
+        <Style Selector="^.earlier /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuEarlier}" />
         </Style>
 
-        <Style Selector="^.tab.selected">
-            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        <Style Selector="^.earlier:disabled /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuEarlierOff}" />
         </Style>
 
-        <Style Selector="^.page">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="CornerRadius" Value="12" />
+        <Style Selector="^.more /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuMore}" />
         </Style>
 
-        <Style Selector="^.page:pointerover">
-            <Setter Property="Background" Value="Transparent" />
+        <Style Selector="^.more:disabled /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuMoreOff}" />
         </Style>
 
-        <Style Selector="^.page:pressed">
-            <Setter Property="RenderTransform" Value="{x:Null}" />
+        <Style Selector="^.minus /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuMinus}" />
         </Style>
 
-        <Style Selector="^.page.selected">
-            <Setter Property="FontWeight" Value="Bold" />
+        <Style Selector="^.minus:disabled /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuMinusOff}" />
         </Style>
 
-        <Style Selector="^.tile">
-            <Setter Property="CornerRadius" Value="16" />
+        <Style Selector="^.plus /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuPlus}" />
         </Style>
 
-        <Style Selector="^.small">
-            <Setter Property="CornerRadius" Value="11" />
+        <Style Selector="^.plus:disabled /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuPlusOff}" />
         </Style>
 
-        <Style Selector="^.small.text">
-            <Setter Property="FontSize" Value="17" />
-            <Setter Property="FontWeight" Value="Bold" />
+        <Style Selector="^.play /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuPlay}" />
         </Style>
 
-        <Style Selector="^.framed:disabled">
-            <Setter Property="Opacity" Value="1" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuDim}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource MenuLine}" />
-            <Setter Property="BorderThickness" Value="2" />
+        <Style Selector="^.play:disabled /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuPlayOff}" />
         </Style>
 
-        <Style Selector="^.small.framed:disabled">
-            <Setter Property="Foreground" Value="{DynamicResource MenuLine}" />
+        <Style Selector="^:pointerover /template/ Border#PART_Tint">
+            <Setter Property="Background" Value="{DynamicResource MenuHover}" />
         </Style>
 
-        <Style Selector="^.picture">
-            <Setter Property="Background" Value="Transparent" />
+        <Style Selector="^:pressed /template/ Border#PART_Tint">
+            <Setter Property="Background" Value="{DynamicResource MenuPressed}" />
         </Style>
 
-        <Style Selector="^.picture:pressed">
-            <Setter Property="RenderTransform" Value="{x:Null}" />
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
     </ControlTheme>
 
@@ -141,9 +169,7 @@
                   TargetType="Button">
         <Setter Property="Width" Value="188" />
         <Setter Property="Height" Value="44" />
-        <Setter Property="Foreground" Value="{DynamicResource MenuInk}" />
-        <Setter Property="FontSize" Value="15" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource MenuCreamInk}" />
         <Setter Property="Padding" Value="0,0,0,6" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -154,26 +180,30 @@
                     <Image Name="PART_Plate"
                            Source="{DynamicResource MenuPlate}"
                            Stretch="Fill" />
-                    <Border Name="PART_Hover"
+                    <Border Name="PART_Tint"
                             Margin="2"
-                            Background="White"
-                            Opacity="0.12"
+                            Background="{DynamicResource MenuHover}"
                             IsVisible="False" />
                     <ContentPresenter Name="PART_ContentPresenter"
                                       Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}"
                                       Padding="{TemplateBinding Padding}" />
                     <Border Name="PART_FocusRing"
                             Margin="-4"
                             BorderThickness="3"
                             BorderBrush="{DynamicResource MenuVol}"
-                            CornerRadius="8"
+                            IsHitTestVisible="False"
                             IsVisible="False" />
                 </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover /template/ Border#PART_Hover">
+        <Style Selector="^:pointerover /template/ Border#PART_Tint">
             <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#PART_Tint">
+            <Setter Property="IsVisible" Value="False" />
         </Style>
 
         <Style Selector="^:pressed">
@@ -188,6 +218,14 @@
             <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
         </Style>
 
+        <Style Selector="^.wooden">
+            <Setter Property="Foreground" Value="{DynamicResource MenuWoodInk}" />
+        </Style>
+
+        <Style Selector="^.wooden.selected">
+            <Setter Property="Foreground" Value="{DynamicResource MenuCreamInk}" />
+        </Style>
+
         <Style Selector="^.selected /template/ Image#PART_Plate">
             <Setter Property="Source" Value="{DynamicResource MenuPlateAcc}" />
         </Style>
@@ -197,7 +235,7 @@
         </Style>
 
         <Style Selector="^:disabled">
-            <Setter Property="Foreground" Value="{DynamicResource MenuDim}" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuFlatInk}" />
             <Setter Property="Padding" Value="0" />
         </Style>
 
@@ -211,47 +249,143 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MenuTile"
-                  TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource MenuSoft}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="CornerRadius" Value="12" />
+                  TargetType="controls:TileButton">
+        <Setter Property="Foreground" Value="{DynamicResource MenuWoodInk}" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel>
-                    <Border Background="{TemplateBinding Background}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            ClipToBounds="True">
-                        <Panel>
-                            <ContentPresenter Name="PART_ContentPresenter"
-                                              Content="{TemplateBinding Content}" />
-                            <Border Name="PART_Hover"
-                                    Background="{DynamicResource MenuInk}"
-                                    Opacity="0.05"
-                                    IsVisible="False" />
-                        </Panel>
-                    </Border>
-                    <Border BorderThickness="3"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            CornerRadius="{TemplateBinding CornerRadius}" />
+                    <Image Name="PART_Plate"
+                           Classes="layer" />
+                    <Panel Margin="2"
+                           ClipToBounds="True">
+                        <Image Width="112"
+                               Height="102"
+                               Margin="-30,-2"
+                               HorizontalAlignment="Center"
+                               Source="{TemplateBinding Picture}" />
+                    </Panel>
+                    <Panel IsVisible="{TemplateBinding HasStrip}">
+                        <Image Name="PART_Strip"
+                               Classes="layer" />
+                        <Image Name="PART_StripPicked"
+                               Classes="layer picked" />
+                    </Panel>
+                    <Border Name="PART_Tint"
+                            Margin="2"
+                            IsHitTestVisible="False" />
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Margin="0,76,0,0"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Top"
+                                      Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}" />
+                    <Image Name="PART_Ring"
+                           Classes="layer picked" />
                     <Border Name="PART_FocusRing"
                             Margin="5"
                             BorderThickness="3"
                             BorderBrush="{DynamicResource MenuVol}"
-                            CornerRadius="7"
+                            IsHitTestVisible="False"
                             IsVisible="False" />
                 </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover /template/ Border#PART_Hover">
-            <Setter Property="IsVisible" Value="True" />
+        <Style Selector="^ /template/ Image.layer">
+            <Setter Property="Margin" Value="-2,-2,-2,-4" />
+            <Setter Property="Stretch" Value="Fill" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^ /template/ Image.picked">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^[Width=72]">
+            <Style Selector="^ /template/ Image#PART_Plate">
+                <Setter Property="Source" Value="{DynamicResource MenuTile36Plate}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Strip">
+                <Setter Property="Source" Value="{DynamicResource MenuTile36Strip}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_StripPicked">
+                <Setter Property="Source" Value="{DynamicResource MenuTile36StripPicked}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Ring">
+                <Setter Property="Source" Value="{DynamicResource MenuTile36Ring}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Width=80]">
+            <Style Selector="^ /template/ Image#PART_Plate">
+                <Setter Property="Source" Value="{DynamicResource MenuTile40Plate}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Strip">
+                <Setter Property="Source" Value="{DynamicResource MenuTile40Strip}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_StripPicked">
+                <Setter Property="Source" Value="{DynamicResource MenuTile40StripPicked}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Ring">
+                <Setter Property="Source" Value="{DynamicResource MenuTile40Ring}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Width=90]">
+            <Style Selector="^ /template/ Image#PART_Plate">
+                <Setter Property="Source" Value="{DynamicResource MenuTile45Plate}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Strip">
+                <Setter Property="Source" Value="{DynamicResource MenuTile45Strip}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_StripPicked">
+                <Setter Property="Source" Value="{DynamicResource MenuTile45StripPicked}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Ring">
+                <Setter Property="Source" Value="{DynamicResource MenuTile45Ring}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Width=112]">
+            <Style Selector="^ /template/ Image#PART_Plate">
+                <Setter Property="Source" Value="{DynamicResource MenuTile56Plate}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Strip">
+                <Setter Property="Source" Value="{DynamicResource MenuTile56Strip}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_StripPicked">
+                <Setter Property="Source" Value="{DynamicResource MenuTile56StripPicked}" />
+            </Style>
+            <Style Selector="^ /template/ Image#PART_Ring">
+                <Setter Property="Source" Value="{DynamicResource MenuTile56Ring}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border#PART_Tint">
+            <Setter Property="Background" Value="{DynamicResource MenuHover}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#PART_Tint">
+            <Setter Property="Background" Value="{DynamicResource MenuPressed}" />
         </Style>
 
         <Style Selector="^.selected">
-            <Setter Property="BorderBrush" Value="{DynamicResource MenuAcc}" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
+        </Style>
+
+        <Style Selector="^.selected /template/ Image#PART_Strip">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^.selected /template/ Image#PART_StripPicked">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^.selected /template/ Image#PART_Ring">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
 
         <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
@@ -262,33 +396,33 @@
     <ControlTheme x:Key="MenuDot"
                   TargetType="Button">
         <Setter Property="Width" Value="24" />
-        <Setter Property="Height" Value="24" />
+        <Setter Property="Height" Value="22" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel Background="Transparent">
+                    <Path Margin="6,6,0,0"
+                          Data="M2 0h6v2h2v6h-2v2h-6v-2h-2v-6h2z"
+                          Fill="{TemplateBinding Background}" />
+                    <Image Name="PART_Edge"
+                           Width="22"
+                           Height="22"
+                           HorizontalAlignment="Left"
+                           Source="{DynamicResource MenuDotEdge}" />
                     <Border Name="PART_FocusRing"
-                            Margin="-5"
+                            Margin="-4"
                             BorderThickness="3"
                             BorderBrush="{DynamicResource MenuVol}"
-                            CornerRadius="17"
+                            IsHitTestVisible="False"
                             IsVisible="False" />
-                    <Ellipse Name="PART_ChosenRing"
-                             Fill="{DynamicResource MenuBg}"
-                             Stroke="{DynamicResource MenuInk}"
-                             StrokeThickness="2"
-                             IsVisible="False" />
-                    <Ellipse Width="16"
-                             Height="16"
-                             Fill="{TemplateBinding Background}" />
                 </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^.selected /template/ Ellipse#PART_ChosenRing">
-            <Setter Property="IsVisible" Value="True" />
+        <Style Selector="^.selected /template/ Image#PART_Edge">
+            <Setter Property="Source" Value="{DynamicResource MenuDotEdgeChosen}" />
         </Style>
 
         <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
@@ -298,63 +432,60 @@
 
     <ControlTheme x:Key="MenuSwitch"
                   TargetType="ToggleButton">
-        <Setter Property="Width" Value="50" />
-        <Setter Property="Height" Value="28" />
-        <Setter Property="Background" Value="{DynamicResource MenuOff}" />
-        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Width" Value="68" />
+        <Setter Property="Height" Value="40" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel>
+                <Panel Background="Transparent">
+                    <Image Name="PART_Picture"
+                           Width="60"
+                           Height="26"
+                           Source="{DynamicResource MenuSwitchOff}" />
                     <Border Name="PART_FocusRing"
-                            Margin="-5"
                             BorderThickness="3"
                             BorderBrush="{DynamicResource MenuVol}"
-                            CornerRadius="19"
+                            IsHitTestVisible="False"
                             IsVisible="False" />
-                    <Border Background="{TemplateBinding Background}"
-                            CornerRadius="14"
-                            Padding="4">
-                        <Ellipse Name="PART_Knob"
-                                 Width="20"
-                                 Height="20"
-                                 HorizontalAlignment="Left"
-                                 Fill="{TemplateBinding Foreground}" />
-                    </Border>
                 </Panel>
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^:checked /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuSwitchOn}" />
+        </Style>
+
         <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
             <Setter Property="IsVisible" Value="True" />
         </Style>
-
-        <Style Selector="^:checked">
-            <Setter Property="Background" Value="{DynamicResource MenuAcc}" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuOn}" />
-        </Style>
-
-        <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.5" />
-        </Style>
-
-        <Style Selector="^:checked /template/ Ellipse#PART_Knob">
-            <Setter Property="HorizontalAlignment" Value="Right" />
-        </Style>
     </ControlTheme>
 
-    <ControlTheme x:Key="MenuSliderBar"
+    <ControlTheme x:Key="MenuSliderFilled"
+                  TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="Transparent">
+                    <Border Margin="2,10,-13,8"
+                            Background="{DynamicResource MenuGrooveFill}">
+                        <Border Height="2"
+                                VerticalAlignment="Top"
+                                Background="{DynamicResource MenuGrooveFillLight}" />
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MenuSliderEmpty"
                   TargetType="RepeatButton">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel Background="Transparent">
-                    <Border Height="8"
-                            VerticalAlignment="Center"
-                            Background="{TemplateBinding Background}" />
-                </Panel>
+                <Panel Background="Transparent" />
             </ControlTemplate>
         </Setter>
     </ControlTheme>
@@ -363,11 +494,9 @@
                   TargetType="Thumb">
         <Setter Property="Template">
             <ControlTemplate>
-                <Ellipse Width="24"
-                         Height="24"
-                         Fill="{DynamicResource MenuBg}"
-                         Stroke="{DynamicResource MenuVol}"
-                         StrokeThickness="4" />
+                <Image Width="26"
+                       Height="26"
+                       Source="{DynamicResource MenuSliderBall}" />
             </ControlTemplate>
         </Setter>
     </ControlTheme>
@@ -385,13 +514,17 @@
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel Height="28">
-                    <Border Name="PART_FocusRing"
-                            Margin="-5"
-                            BorderThickness="3"
-                            BorderBrush="{DynamicResource MenuVol}"
-                            CornerRadius="19"
-                            IsVisible="False" />
+                <Panel Height="26">
+                    <Border Height="12"
+                            Margin="0,8,0,0"
+                            VerticalAlignment="Top"
+                            BorderThickness="2"
+                            BorderBrush="{DynamicResource MenuWoodEdge}"
+                            Background="{DynamicResource MenuGroove}">
+                        <Border Height="2"
+                                VerticalAlignment="Top"
+                                Background="{DynamicResource MenuGrooveTop}" />
+                    </Border>
                     <Track Name="PART_Track"
                            Orientation="Horizontal"
                            Minimum="{TemplateBinding Minimum}"
@@ -399,17 +532,21 @@
                            Value="{TemplateBinding Value, Mode=TwoWay}">
                         <Track.DecreaseButton>
                             <RepeatButton Name="PART_DecreaseButton"
-                                          Theme="{StaticResource MenuSliderBar}"
-                                          Background="{DynamicResource MenuVol}" />
+                                          Theme="{StaticResource MenuSliderFilled}" />
                         </Track.DecreaseButton>
                         <Track.IncreaseButton>
                             <RepeatButton Name="PART_IncreaseButton"
-                                          Theme="{StaticResource MenuSliderBar}"
-                                          Background="{DynamicResource MenuTrack}" />
+                                          Theme="{StaticResource MenuSliderEmpty}" />
                         </Track.IncreaseButton>
                         <Thumb Name="thumb"
                                Theme="{StaticResource MenuSliderKnob}" />
                     </Track>
+                    <Border Name="PART_FocusRing"
+                            Margin="-4"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource MenuVol}"
+                            IsHitTestVisible="False"
+                            IsVisible="False" />
                 </Panel>
             </ControlTemplate>
         </Setter>

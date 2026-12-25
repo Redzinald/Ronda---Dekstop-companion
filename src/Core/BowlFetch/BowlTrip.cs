@@ -45,6 +45,7 @@ public class BowlTrip
     private TimeSpan _goneFor;
     private int _walkInLoopsLeft;
     private bool _wasGrabbed;
+    private bool _hasPutItDown;
     private Coordinates _dog = new(0, 0);
     private SpaceWithoutTaskbar _home = new(0, 0, 0, 0);
     private DogWindowDimensions _window = new(0, 0);
@@ -77,6 +78,8 @@ public class BowlTrip
         _menu.Opened += StopWalkingSoon;
         _pet.Entered += state => _wasGrabbed |= state == PetState.Dragged && _feeding.HasHisBowl;
     }
+
+    public bool WaitsQuietly => _feeding.HasHisBowl && _hasPutItDown;
 
     private bool WantsFood => _hunger.IsHungry && _hunger.IsMealDue && !_meters.IsTired;
 
@@ -170,6 +173,7 @@ public class BowlTrip
     {
         Facing inward = _stride.Direction == Facing.Left ? Facing.Right : Facing.Left;
         _feeding.HasHisBowl = true;
+        _hasPutItDown = false;
         _wasGrabbed = false;
         _walkInLoopsLeft = _settings.BowlWalkInLoopsMin;
         _turning.Face(inward);
@@ -284,6 +288,7 @@ public class BowlTrip
             return;
         }
 
+        _hasPutItDown |= clip == ClipNames.BowlPutDown;
         bool isStanding = clip is ClipNames.BowlPutDown or ClipNames.BowlAskLook or ClipNames.BowlAskPaw;
         bool makesWay = isStanding && IsAskedForSomething;
         bool isOver = !WantsFood && (isStanding || clip is ClipNames.BowlWalkStop or ClipNames.BowlPickUp);

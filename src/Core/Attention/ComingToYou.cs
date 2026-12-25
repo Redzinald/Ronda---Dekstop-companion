@@ -15,6 +15,11 @@ public class ComingToYou(PetStateMachine pet, ClipPlayer player, WalkToSpot walk
 {
     private bool _isFollowing;
     private bool _isLooking;
+    private bool _hasWalkedThisLowMood;
+
+    public bool HasReachedYou => _isFollowing && _isLooking;
+
+    public bool StepsAreHeard { get; private set; }
 
     private bool WantsYou => meters.IsSad && !meters.IsTired && idle.IdleFor < settings.PcInUseWithin;
 
@@ -22,6 +27,8 @@ public class ComingToYou(PetStateMachine pet, ClipPlayer player, WalkToSpot walk
 
     public void Step(Coordinates position, SpaceWithoutTaskbar workArea, DogWindowDimensions window)
     {
+        _hasWalkedThisLowMood &= meters.IsSad;
+        StepsAreHeard &= pet.State == PetState.Walk;
         bool follows = WantsYou && !SomethingElseIsOn;
         if (!_isFollowing && follows && pet.State == PetState.Idle)
         {
@@ -56,6 +63,8 @@ public class ComingToYou(PetStateMachine pet, ClipPlayer player, WalkToSpot walk
             _isLooking = false;
             look.TurnBack();
             wandering.WalkAlong(plan, position, workArea);
+            StepsAreHeard = !_hasWalkedThisLowMood;
+            _hasWalkedThisLowMood = true;
             return;
         }
 

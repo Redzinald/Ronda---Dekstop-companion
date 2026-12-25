@@ -38,8 +38,8 @@ public partial class ShopViewModel : ObservableObject
         Row = new RowViewModel(stall.Pager);
         Shelves =
         [
-            .. ShopShelves.All.Select(shelf => new ShelfTabViewModel(shelf, stall)),
-            new ShelfTabViewModel(null, stall),
+            .. ShopShelves.All.Select((shelf, index) => new ShelfTabViewModel(shelf, stall, index)),
+            new ShelfTabViewModel(null, stall, ShopShelves.All.Count),
         ];
 
         stall.ShelfChanged += ShowShelf;

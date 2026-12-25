@@ -56,7 +56,7 @@
 
 ### Not yet
 
-- He doesn't bring it back (`carry_*` and `offer_*` are only used for presents, `presents.md`). The ball has no sounds of its own; the clips' cues play (steps, whoosh, squeak on the catch, bounce in `ball_drop`).
+- He doesn't bring it back (`carry_*` and `offer_*` are only used for presents, `presents.md`). The ball sounds each time it lands (`sound.md`), and the clips' cues play (steps, whoosh, squeak on the catch, bounce in `ball_drop`).
 
 ## How it's built
 

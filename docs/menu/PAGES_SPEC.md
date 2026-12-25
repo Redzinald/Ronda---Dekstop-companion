@@ -1,5 +1,7 @@
 # Stats, Shop and Clothes: what to build
 
+**For looks, places and tabs, `LOOK_SPEC.md` wins** (2026-12-25): the colours, fonts, sizes and pictures below are the older design. What the pages do still counts.
+
 Three more pages for the menu in `MENU_SPEC.md`. Its window, colours, scene, small-icon rules, keyboard rules and pixel art rule apply here too. Designed 2026-12-23. Built so far: the Stats page (`docs/features/stats.md`; always grown for now, 2026-12-24), the Clothes page (`docs/features/clothes.md`) and the Shop page (`docs/features/shop.md`), both without the puppy text; the Shop also without him fetching the parcel.
 
 The pictures in `docs/menu/preview/` named `*-stats-*`, `*-shop*` and `*-clothes*` are the approved design. Match them. Their names, dates and numbers are examples.

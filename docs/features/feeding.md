@@ -17,7 +17,7 @@
 - **Catches and tricks make him hungry a little sooner** (`FoodUsedByCare`, amounts in `stats.md`, saved as `PetMemory.HungryAt`), but the next meal stays 6 h after the last. So he can be hungry while Feed is still greyed out; snacks are for that.
 - **The Feed tile** is greyed out until then (disabled, grey icon) and says "Feed in 5 h 42 min" (rounded up to the minute; "Feed in 42 min" under an hour), refreshed every **1 s** (`MetersCheckInterval`). Also greyed out while he sleeps off a crash (`rest.md`).
 - **His meters:** the last bite counts as a finished meal for energy, mood and bond (`stats.md`).
-- **Sounds:** bowl on `bowl_lands` frame 3; crunch on every bite (`eat_loop` frame 2) at **0.35** loudness (`sound.md`).
+- **Sounds:** clunk on `bowl_lands` frame 3; chew on every bite (`eat_loop` frame 2), quieter with each one, down to **0.45** (`LastBiteLoudness`, `sound.md`).
 - **A snack** (`snacks.md`) makes him hungry 36 min later (`Hunger.AddFood`), also when he has never eaten; the next meal stays where it was.
 
 ## How it's built

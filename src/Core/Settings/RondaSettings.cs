@@ -248,6 +248,8 @@ public record RondaSettings
 
     public int FeedBites { get; init; } = 40;
 
+    public double LastBiteLoudness { get; init; } = 0.45;
+
     public TimeSpan MealEvery { get; init; } = TimeSpan.FromHours(6);
 
     public double PushEndWithin { get; init; } = 15;
@@ -263,6 +265,10 @@ public record RondaSettings
     public double BallWallBounce { get; init; } = 0.6;
 
     public double BallRollsBelowSpeed { get; init; } = 60;
+
+    public double BallHeardFromSpeed { get; init; } = 60;
+
+    public double BallLoudestAtSpeed { get; init; } = 405;
 
     public double BallRollFriction { get; init; } = 400;
 
@@ -365,6 +371,8 @@ public record RondaSettings
 
     public TimeSpan NapAtLeast { get; init; } = TimeSpan.FromMinutes(5);
 
+    public TimeSpan WelcomeBarkAfterAsleep { get; init; } = TimeSpan.FromMinutes(15);
+
     public bool SleepWithZzz { get; init; } = true;
 
     public double DreamChance { get; init; } = 0.15;
@@ -425,6 +433,8 @@ public record RondaSettings
 
     public TimeSpan BoneStillShown { get; init; } = TimeSpan.FromSeconds(3);
 
+    public TimeSpan HappyBarkAfterLanding { get; init; } = TimeSpan.FromSeconds(1);
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);
@@ -443,6 +453,8 @@ public record RondaSettings
 
     public TimeSpan WhineAfterHeld { get; init; } = TimeSpan.FromSeconds(6);
 
+    public TimeSpan SadWhineEvery { get; init; } = TimeSpan.FromMinutes(10);
+
     public IReadOnlyDictionary<string, double> SoundLoudness { get; init; } = new Dictionary<string, double>
     {
         ["crunch"] = 0.35,
@@ -455,7 +467,6 @@ public record RondaSettings
         ["happy_bark"] = TimeSpan.FromSeconds(1.5),
         ["boof"] = TimeSpan.FromSeconds(3),
         ["whine"] = TimeSpan.FromSeconds(10),
-        ["hm"] = TimeSpan.FromSeconds(6),
         ["sniff"] = TimeSpan.FromSeconds(3),
         ["yawn"] = TimeSpan.FromSeconds(8),
         ["sigh"] = TimeSpan.FromSeconds(8),
@@ -463,5 +474,7 @@ public record RondaSettings
         ["squeak"] = TimeSpan.FromSeconds(0.4),
         ["whoosh"] = TimeSpan.FromSeconds(0.5),
         ["land"] = TimeSpan.FromSeconds(0.5),
+        ["grumble"] = TimeSpan.FromSeconds(10),
+        ["scrape"] = TimeSpan.FromSeconds(60),
     };
 }

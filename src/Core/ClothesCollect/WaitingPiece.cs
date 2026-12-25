@@ -4,4 +4,4 @@ using Core.Pet;
 
 namespace Core.ClothesCollect;
 
-public record WaitingPiece(ClothesItem Item, Coordinates From, SpaceWithoutTaskbar WorkArea, double Scale);
+public record WaitingPiece(ClothesItem Item, Coordinates From, SpaceWithoutTaskbar WorkArea, double Scale, bool MakesHimBark);

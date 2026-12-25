@@ -376,4 +376,21 @@ public class BallTests
 
         return heights;
     }
+
+    [Fact]
+    public void TellsHowHardItLandsInSpritePixelsEachTimeSofterThanBefore()
+    {
+        Ball ball = new(_time, _settings);
+        List<double> landings = [];
+        ball.Landed += landings.Add;
+        ball.Throw(new Coordinates(900, Floor), Facing.Right, WorkArea, Scale);
+        _ = ball.Predict([WorkArea], Frame, 100);
+        Assert.Empty(landings);
+
+        _ = Fly(ball, TimeSpan.FromSeconds(5), Frame);
+
+        double[] expected = [406, 244, 146, 88];
+        Assert.Equal(expected.Length, landings.Count);
+        Assert.All(landings.Zip(expected), pair => Assert.Equal(pair.Second, pair.First, 3.0));
+    }
 }

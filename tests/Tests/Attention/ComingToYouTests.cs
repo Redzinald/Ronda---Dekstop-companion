@@ -201,4 +201,43 @@ public class ComingToYouTests
 
         Assert.InRange(scene.CenterX, 1160, 1240);
     }
+
+    [Fact]
+    public void HisStepsAreHeardOnlyOnTheFirstWalkOfALowMood()
+    {
+        ComingScene scene = new(cursorX: 1500);
+        Assert.True(IsHeardOnTheWalkTo(1500));
+        Assert.False(IsHeardOnTheWalkTo(300));
+
+        scene.Meters.SetForDebugging(energy: 100, mood: 80);
+        scene.Run(TimeSpan.FromSeconds(3));
+        scene.Meters.SetForDebugging(energy: 100, mood: 10);
+
+        Assert.True(IsHeardOnTheWalkTo(1500));
+
+        bool IsHeardOnTheWalkTo(int x)
+        {
+            scene.Cursor.X = x;
+            scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.StopWalk);
+            bool isHeard = scene.StepsAreHeard;
+            scene.RunUntil(() => scene.IsLooking);
+            Assert.False(scene.StepsAreHeard);
+            return isHeard;
+        }
+    }
+
+    [Fact]
+    public void HasReachedYouOnceHeTurnsToYouButNotWhenTheMenuOpens()
+    {
+        ComingScene scene = new(cursorX: 1500);
+        scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.WalkLoop);
+        Assert.False(scene.HasReachedYou);
+        scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.LookTurn);
+        Assert.True(scene.HasReachedYou);
+
+        scene.Menu.Open();
+        scene.Run(TimeSpan.FromSeconds(1));
+
+        Assert.False(scene.HasReachedYou);
+    }
 }

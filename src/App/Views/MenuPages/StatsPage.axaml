@@ -7,37 +7,16 @@
 
     <UserControl.Styles>
         <Style Selector="TextBlock.date">
-            <Setter Property="Height" Value="14" />
-            <Setter Property="LineHeight" Value="14" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuDim}" />
-        </Style>
-        <Style Selector="TextBlock.date.now">
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="{DynamicResource MenuInk}" />
+            <Setter Property="Margin" Value="0,-3,0,0" />
+            <Setter Property="Foreground" Value="{DynamicResource MenuWallInk}" />
         </Style>
         <Style Selector="Border.tick">
             <Setter Property="Width" Value="8" />
             <Setter Property="Height" Value="2" />
             <Setter Property="Margin" Value="0,6,0,0" />
-            <Setter Property="Background" Value="{DynamicResource MenuDim}" />
-        </Style>
-        <Style Selector="Border.tick.now">
-            <Setter Property="Background" Value="{DynamicResource MenuInk}" />
-        </Style>
-        <Style Selector="TextBlock.name">
-            <Setter Property="Height" Value="34" />
-            <Setter Property="LineHeight" Value="34" />
-            <Setter Property="Margin" Value="0,-1,0,0" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Background" Value="{DynamicResource MenuWallInk}" />
         </Style>
         <Style Selector="TextBlock.says">
-            <Setter Property="Height" Value="34" />
-            <Setter Property="LineHeight" Value="34" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{DynamicResource MenuDim}" />
         </Style>
         <Style Selector="Image.sign">
@@ -48,10 +27,10 @@
 
     <Canvas Width="428"
             Height="634">
-        <TextBlock Classes="date" Classes.now="{Binding IsGrown}" Canvas.Left="20" Canvas.Top="{Binding GrownOnTop}" Text="{Binding GrownOnText}" />
-        <Border Classes="tick" Classes.now="{Binding IsGrown}" Canvas.Left="66" Canvas.Top="{Binding GrownOnTop}" />
-        <TextBlock Classes="date" Classes.now="{Binding !IsGrown}" IsVisible="{Binding ShowsPuppyDate}" Canvas.Left="20" Canvas.Top="{Binding CameOnTop}" Text="{Binding CameOnText}" />
-        <Border Classes="tick" Classes.now="{Binding !IsGrown}" IsVisible="{Binding ShowsPuppyDate}" Canvas.Left="66" Canvas.Top="{Binding CameOnTop}" />
+        <TextBlock Classes="date" Canvas.Left="22" Canvas.Top="{Binding GrownOnTop}" Text="{Binding GrownOnText}" />
+        <Border Classes="tick" Canvas.Left="66" Canvas.Top="{Binding GrownOnTop}" />
+        <TextBlock Classes="date" IsVisible="{Binding ShowsPuppyDate}" Canvas.Left="22" Canvas.Top="{Binding CameOnTop}" Text="{Binding CameOnText}" />
+        <Border Classes="tick" IsVisible="{Binding ShowsPuppyDate}" Canvas.Left="66" Canvas.Top="{Binding CameOnTop}" />
 
         <Image Canvas.Left="74"
                Canvas.Top="318"
@@ -89,24 +68,21 @@
                                  RenderTransform="scaleX(-1)"
                                  Look="{Binding Dog.Look}" />
 
-        <StackPanel Canvas.Left="284"
-                    Canvas.Top="340"
-                    Width="124">
-            <TextBlock Margin="0,-1,0,1"
-                       FontSize="24"
-                       FontWeight="Bold"
-                       LineHeight="30"
-                       Text="{Binding AgeText}" />
-            <TextBlock FontSize="14"
-                       FontWeight="SemiBold"
-                       LineHeight="18"
-                       Foreground="{DynamicResource MenuDim}"
-                       TextWrapping="Wrap"
-                       Text="{Binding GrowingText}" />
-        </StackPanel>
+        <TextBlock Classes="big"
+                   Canvas.Left="294"
+                   Canvas.Top="340"
+                   Foreground="{DynamicResource MenuWallInk}"
+                   Text="{Binding AgeText}" />
+        <TextBlock Canvas.Left="294"
+                   Canvas.Top="370"
+                   Width="110"
+                   LineHeight="18"
+                   Foreground="{DynamicResource MenuWallInk}"
+                   TextWrapping="Wrap"
+                   Text="{Binding GrowingText}" />
 
-        <TextBlock Classes="name" Canvas.Left="20" Canvas.Top="454" Text="Food" />
-        <TextBlock Classes="says" Canvas.Left="86" Canvas.Top="454" Text="{Binding FoodText}" />
+        <TextBlock Classes="big" Canvas.Left="22" Canvas.Top="456" Text="Food" />
+        <TextBlock Classes="says" Canvas.Left="108" Canvas.Top="462" Text="{Binding FoodText}" />
         <Image Classes="sign"
                Canvas.Left="284"
                Canvas.Top="446"
@@ -114,8 +90,8 @@
                ToolTip.Tip="{Binding FoodTip}"
                AutomationProperties.Name="{Binding FoodTip}" />
 
-        <TextBlock Classes="name" Canvas.Left="20" Canvas.Top="496" Text="Energy" />
-        <TextBlock Classes="says" Canvas.Left="86" Canvas.Top="496" Text="{Binding EnergyText}" />
+        <TextBlock Classes="big" Canvas.Left="22" Canvas.Top="498" Text="Energy" />
+        <TextBlock Classes="says" Canvas.Left="108" Canvas.Top="504" Text="{Binding EnergyText}" />
         <Image Classes="sign"
                Canvas.Left="284"
                Canvas.Top="488"
@@ -123,8 +99,8 @@
                ToolTip.Tip="{Binding EnergyTip}"
                AutomationProperties.Name="{Binding EnergyTip}" />
 
-        <TextBlock Classes="name" Canvas.Left="20" Canvas.Top="538" Text="Mood" />
-        <TextBlock Classes="says" Canvas.Left="86" Canvas.Top="538" Text="{Binding MoodText}" />
+        <TextBlock Classes="big" Canvas.Left="22" Canvas.Top="540" Text="Mood" />
+        <TextBlock Classes="says" Canvas.Left="108" Canvas.Top="546" Text="{Binding MoodText}" />
         <Image Classes="sign"
                Canvas.Left="284"
                Canvas.Top="530"
@@ -132,8 +108,8 @@
                ToolTip.Tip="{Binding MoodTip}"
                AutomationProperties.Name="{Binding MoodTip}" />
 
-        <TextBlock Classes="name" Canvas.Left="20" Canvas.Top="580" Text="Bond" />
-        <TextBlock Classes="says" Canvas.Left="86" Canvas.Top="580" Text="{Binding BondText}" />
+        <TextBlock Classes="big" Canvas.Left="22" Canvas.Top="582" Text="Bond" />
+        <TextBlock Classes="says" Canvas.Left="108" Canvas.Top="588" Text="{Binding BondText}" />
         <Image Classes="sign"
                Canvas.Left="284"
                Canvas.Top="572"

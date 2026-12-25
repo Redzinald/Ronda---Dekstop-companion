@@ -51,6 +51,14 @@ public static class ClothesTextExtensions
         _ => throw new ArgumentOutOfRangeException(nameof(piece), piece, null),
     };
 
+    public static string ToTagText(this ClothesPiece piece) => piece switch
+    {
+        ClothesPiece.PufferVest => "Puffer",
+        ClothesPiece.CamoJacket => "Camo",
+        ClothesPiece.CombatBoots => "Combat",
+        _ => piece.ToText(),
+    };
+
     public static string ToFullText(this ClothesPiece piece) => piece switch
     {
         ClothesPiece.Beanie => "Knit beanie",

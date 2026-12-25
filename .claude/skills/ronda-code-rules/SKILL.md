@@ -47,7 +47,7 @@ Ronda/
 │  │  ├─ Presents/                # PresentSchedule (when he brings a parcel), PresentOpening (what is in it)
 │  │  ├─ ClothesCollect/          # ClothesShow: new clothes fly to the middle, one after another
 │  │  ├─ Play/                    # Ball (thrown, gravity, bounces, rolls to a stop, grabbed and flung, predicted), Fling, BallPlay (throws it from his paws), CatchPlanner + Fetch (runs after it and catches it), ThrowWait (waits for your throw while you hold the ball), EdgeRunPlanner (runs to the edge to jump to its monitor), BallPutAway (gone after 15 s left alone)
-│  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and page), MenuTiles (which Interactives tiles are on), MenuPlacement, DayNightClock
+│  │  ├─ Menu/                    # PetMenu (open/closed, pop), MenuNavigation (tab and shop page), MenuTiles (which Care buttons are on), MenuPlacement, DayNightClock
 │  │  │  └─ Scene/                # LivingScene (what the living background draws at second t), SceneClock, EnergyBar
 │  │  ├─ Animation/               # ClipPlayer: which clip and frame, not the pictures; Stride: how far a clip's moves have taken him
 │  │  ├─ Chance/                  # RandomExtensions: a weighted pick, a time between two
@@ -62,11 +62,11 @@ Ronda/
 │  └─ App/                        # namespace App, builds Ronda.exe
 │     ├─ Assets/Sprites/          # ronda_anim.json + strips/<clip>.png, emotes/, props/ (AvaloniaResource)
 │     ├─ Assets/Sounds/           # sounds.json + <sound>_<n>.wav (AvaloniaResource)
-│     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Figtree font
-│     ├─ Styles/                  # menu colours (day/night theme dictionaries), button and switch themes
+│     ├─ Assets/Menu/, Assets/Fonts/ # menu pictures, Jersey fonts
+│     ├─ Styles/                  # menu colours and pictures (day/night theme dictionaries), button and switch themes
 │     ├─ Views/                   # PetWindow, MenuWindow, BallWindow, SettingsWindow (.axaml + .cs)
-│     │  └─ MenuPages/            # the menu's pages: Interactives, Tricks, Stats, Shop, Clothes, Sound, Behaviour, Skin; RowArrows: the ‹ › beside a row of tiles
-│     ├─ Controls/                # SceneView: the menu's living background; DressedDogView: him in his clothes (each its own Render)
+│     │  └─ MenuPages/            # the menu's pages: Care, Tricks, ShopFront, Shop, Clothes, Stats, Options; RowArrows: the ‹ › beside a row of tiles
+│     ├─ Controls/                # SceneView: the menu's living background; DressedDogView: him in his clothes (each its own Render); TileButton: a tile with a piece of clothes
 │     ├─ ViewModels/              # PetViewModel, SettingsViewModel
 │     ├─ Services/                # AssetFiles, SpriteLoader, SoundLoader
 │     ├─ App.axaml(.cs)           # tray icon, startup

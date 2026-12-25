@@ -2,9 +2,10 @@ namespace Core.Menu;
 
 public enum MenuTab
 {
-    Interactives,
-    Stats,
+    Care,
+    Tricks,
     Shop,
     Clothes,
+    Stats,
     Options,
 }

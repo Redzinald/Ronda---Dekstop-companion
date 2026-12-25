@@ -1,5 +1,7 @@
 # Ronda's menu: what to build
 
+**For looks, places and tabs, `LOOK_SPEC.md` wins** (2026-12-25): the colours, fonts, sizes and pictures below are the older design. What things do still counts.
+
 A small pop-out window that opens when you click Ronda. It has a dog house scene on top, then three tabs: **Interactives** (Feed, Snacks, Play ball, Pet, Rest), **Clothes** (empty for now; added 2026-12-22, after the pictures in `preview`, which show two tabs) and **Options** (Sound, Behaviour, Skin).
 
 The pictures in `docs/menu/preview/` are the approved design. Match them. The hills and sky behind the window are only a fake desktop: don't build them.

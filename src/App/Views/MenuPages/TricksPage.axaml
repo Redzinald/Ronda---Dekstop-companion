@@ -9,109 +9,70 @@
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
                     <SolidColorBrush x:Key="PhotoShade" Color="Transparent" />
-                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/trick_button_day_5f.png" SourceRect="0,0,70,22" />
-                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/trick_button_day_5f.png" SourceRect="0,22,70,22" />
-                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/trick_button_day_5f.png" SourceRect="0,44,70,22" />
-                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/trick_button_day_5f.png" SourceRect="0,66,70,22" />
-                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/trick_button_day_5f.png" SourceRect="0,88,70,22" />
+                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_70_day_5f.png" SourceRect="0,0,70,22" />
+                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_70_day_5f.png" SourceRect="0,22,70,22" />
+                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_70_day_5f.png" SourceRect="0,44,70,22" />
+                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_70_day_5f.png" SourceRect="0,66,70,22" />
+                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_70_day_5f.png" SourceRect="0,88,70,22" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="PhotoShade" Color="Black" Opacity="0.14" />
-                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/trick_button_night_5f.png" SourceRect="0,0,70,22" />
-                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/trick_button_night_5f.png" SourceRect="0,22,70,22" />
-                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/trick_button_night_5f.png" SourceRect="0,44,70,22" />
-                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/trick_button_night_5f.png" SourceRect="0,66,70,22" />
-                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/trick_button_night_5f.png" SourceRect="0,88,70,22" />
+                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_70_night_5f.png" SourceRect="0,0,70,22" />
+                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_70_night_5f.png" SourceRect="0,22,70,22" />
+                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_70_night_5f.png" SourceRect="0,44,70,22" />
+                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_70_night_5f.png" SourceRect="0,66,70,22" />
+                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_70_night_5f.png" SourceRect="0,88,70,22" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <UserControl.Styles>
-        <Style Selector="Button.trick">
-            <Setter Property="FontSize" Value="16" />
-        </Style>
-        <Style Selector="Button.trick:disabled">
-            <Setter Property="FontSize" Value="14" />
-        </Style>
-    </UserControl.Styles>
-
     <Canvas Width="428"
             Height="634">
-        <StackPanel Canvas.Left="20"
-                    Canvas.Top="335"
-                    Width="388">
-            <ItemsControl ClipToBounds="False"
-                          ItemsSource="{Binding Tricks}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:TrickViewModel">
-                        <Border Classes="row"
-                                BorderThickness="0,0,0,1">
+        <ItemsControl Canvas.Top="300"
+                      ClipToBounds="False"
+                      ItemsSource="{Binding Tricks}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TrickViewModel">
+                    <Canvas Width="428"
+                            Height="86">
+                        <Border Canvas.Left="28"
+                                Canvas.Top="6"
+                                Width="88"
+                                Height="60"
+                                BorderThickness="2"
+                                BorderBrush="{DynamicResource MenuWoodEdge}">
                             <Panel>
-                                <Border Width="84"
-                                        Height="56"
-                                        CornerRadius="8"
-                                        ClipToBounds="True"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center">
-                                    <Panel>
-                                        <Image Source="{Binding Photo}" />
-                                        <Border Background="{DynamicResource PhotoShade}" />
-                                    </Panel>
-                                </Border>
-                                <TextBlock Classes="label" Margin="98,0,0,1" Text="{Binding Name}" />
-                                <Button Theme="{StaticResource MenuPlateButton}"
-                                        Classes="trick"
-                                        Classes.selected="{Binding CanTeach}"
-                                        Command="{Binding PressCommand}"
-                                        ToolTip.Tip="{Binding ButtonTip}"
-                                        ToolTip.ShowOnDisabled="True"
-                                        AutomationProperties.Name="{Binding ScreenReaderName}"
-                                        Width="140"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal"
-                                                Spacing="5"
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding ButtonText}" VerticalAlignment="Center" />
-                                        <Image Source="/Assets/Menu/bone.png"
-                                               Width="22"
-                                               Height="14"
-                                               VerticalAlignment="Center"
-                                               IsVisible="{Binding HasPrice}" />
-                                    </StackPanel>
-                                </Button>
+                                <Image Source="{Binding Photo}" />
+                                <Border Background="{DynamicResource PhotoShade}" />
                             </Panel>
                         </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <Border Classes="row">
-                <Panel>
-                    <Rectangle Classes="locked"
-                               Width="84"
-                               Height="56"
-                               RadiusX="8"
-                               RadiusY="8"
-                               HorizontalAlignment="Left"
-                               VerticalAlignment="Center" />
-                    <Canvas Width="26"
-                            Height="28"
-                            Margin="29,0,0,0"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center">
-                        <Path Classes="lock" Data="{DynamicResource LockIcon}" />
+                        <TextBlock Classes="big"
+                                   Canvas.Left="128"
+                                   Canvas.Top="21"
+                                   Foreground="{DynamicResource MenuWoodInk}"
+                                   Text="{Binding Name}" />
+                        <Button Theme="{StaticResource MenuPlateButton}"
+                                Classes.selected="{Binding CanTeach}"
+                                Command="{Binding PressCommand}"
+                                ToolTip.Tip="{Binding ButtonTip}"
+                                ToolTip.ShowOnDisabled="True"
+                                AutomationProperties.Name="{Binding ScreenReaderName}"
+                                Canvas.Left="258"
+                                Canvas.Top="14"
+                                Width="140">
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="5"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ButtonText}" />
+                                <Image Classes="bone" IsVisible="{Binding HasPrice}" />
+                            </StackPanel>
+                        </Button>
                     </Canvas>
-                    <TextBlock Margin="98,0,0,0"
-                               FontSize="14"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource MenuDim}"
-                               VerticalAlignment="Center"
-                               Text="More tricks are coming later" />
-                </Panel>
-            </Border>
-        </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </Canvas>
 
 </UserControl>

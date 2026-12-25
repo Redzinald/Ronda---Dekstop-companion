@@ -1,0 +1,146 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <CroppedBitmap x:Key="MenuDotEdge" Source="avares://Ronda/Assets/Menu/colour_dot_2f.png" SourceRect="0,0,11,11" />
+    <CroppedBitmap x:Key="MenuDotEdgeChosen" Source="avares://Ronda/Assets/Menu/colour_dot_2f.png" SourceRect="0,11,11,11" />
+    <CroppedBitmap x:Key="MenuSliderBall" Source="avares://Ronda/Assets/Menu/slider_ball.png" SourceRect="0,0,13,13" />
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <CroppedBitmap x:Key="MenuGroundCare" Source="avares://Ronda/Assets/Menu/ground_care_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundTricks" Source="avares://Ronda/Assets/Menu/ground_tricks_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundShop" Source="avares://Ronda/Assets/Menu/ground_shop_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundClothing" Source="avares://Ronda/Assets/Menu/ground_clothing_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundClothes" Source="avares://Ronda/Assets/Menu/ground_clothes_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundStats" Source="avares://Ronda/Assets/Menu/ground_stats_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundOptions" Source="avares://Ronda/Assets/Menu/ground_options_day.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuTabs" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,0,214,41" />
+            <CroppedBitmap x:Key="MenuTabsCare" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,41,214,41" />
+            <CroppedBitmap x:Key="MenuTabsTricks" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,82,214,41" />
+            <CroppedBitmap x:Key="MenuTabsShop" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,123,214,41" />
+            <CroppedBitmap x:Key="MenuTabsClothes" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,164,214,41" />
+            <CroppedBitmap x:Key="MenuTabsStats" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,205,214,41" />
+            <CroppedBitmap x:Key="MenuFrame" Source="avares://Ronda/Assets/Menu/frame_day.png" SourceRect="0,0,216,319" />
+            <CroppedBitmap x:Key="MenuTail" Source="avares://Ronda/Assets/Menu/tail_day.png" SourceRect="0,0,15,22" />
+            <CroppedBitmap x:Key="MenuGear" Source="avares://Ronda/Assets/Menu/corner_buttons_day_3f.png" SourceRect="0,0,18,19" />
+            <CroppedBitmap x:Key="MenuGearOpen" Source="avares://Ronda/Assets/Menu/corner_buttons_day_3f.png" SourceRect="0,19,18,19" />
+            <CroppedBitmap x:Key="MenuClose" Source="avares://Ronda/Assets/Menu/corner_buttons_day_3f.png" SourceRect="0,38,18,19" />
+            <CroppedBitmap x:Key="MenuEarlier" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,0,19,19" />
+            <CroppedBitmap x:Key="MenuMore" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,19,19,19" />
+            <CroppedBitmap x:Key="MenuMinus" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,38,19,19" />
+            <CroppedBitmap x:Key="MenuPlus" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,57,19,19" />
+            <CroppedBitmap x:Key="MenuEarlierOff" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,76,19,19" />
+            <CroppedBitmap x:Key="MenuMoreOff" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,95,19,19" />
+            <CroppedBitmap x:Key="MenuMinusOff" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,114,19,19" />
+            <CroppedBitmap x:Key="MenuPlusOff" Source="avares://Ronda/Assets/Menu/wood_buttons_day_8f.png" SourceRect="0,133,19,19" />
+            <CroppedBitmap x:Key="MenuPlay" Source="avares://Ronda/Assets/Menu/play_button_day_2f.png" SourceRect="0,0,20,19" />
+            <CroppedBitmap x:Key="MenuPlayOff" Source="avares://Ronda/Assets/Menu/play_button_day_2f.png" SourceRect="0,19,20,19" />
+            <CroppedBitmap x:Key="MenuSwitchOff" Source="avares://Ronda/Assets/Menu/switch_day_2f.png" SourceRect="0,0,30,13" />
+            <CroppedBitmap x:Key="MenuSwitchOn" Source="avares://Ronda/Assets/Menu/switch_day_2f.png" SourceRect="0,13,30,13" />
+            <CroppedBitmap x:Key="MenuShelfTabs" Source="avares://Ronda/Assets/Menu/shelf_tabs_day_2f.png" SourceRect="0,0,172,19" />
+            <CroppedBitmap x:Key="MenuShelfTabsPicked" Source="avares://Ronda/Assets/Menu/shelf_tabs_day_2f.png" SourceRect="0,19,172,19" />
+            <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_94_day_5f.png" SourceRect="0,0,94,22" />
+            <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_94_day_5f.png" SourceRect="0,22,94,22" />
+            <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_94_day_5f.png" SourceRect="0,44,94,22" />
+            <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_94_day_5f.png" SourceRect="0,66,94,22" />
+            <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_94_day_5f.png" SourceRect="0,88,94,22" />
+            <CroppedBitmap x:Key="MenuTile36Plate" Source="avares://Ronda/Assets/Menu/tile_36_day_4f.png" SourceRect="0,0,38,54" />
+            <CroppedBitmap x:Key="MenuTile36Strip" Source="avares://Ronda/Assets/Menu/tile_36_day_4f.png" SourceRect="0,54,38,54" />
+            <CroppedBitmap x:Key="MenuTile36StripPicked" Source="avares://Ronda/Assets/Menu/tile_36_day_4f.png" SourceRect="0,108,38,54" />
+            <CroppedBitmap x:Key="MenuTile36Ring" Source="avares://Ronda/Assets/Menu/tile_36_day_4f.png" SourceRect="0,162,38,54" />
+            <CroppedBitmap x:Key="MenuTile40Plate" Source="avares://Ronda/Assets/Menu/tile_40_day_4f.png" SourceRect="0,0,42,54" />
+            <CroppedBitmap x:Key="MenuTile40Strip" Source="avares://Ronda/Assets/Menu/tile_40_day_4f.png" SourceRect="0,54,42,54" />
+            <CroppedBitmap x:Key="MenuTile40StripPicked" Source="avares://Ronda/Assets/Menu/tile_40_day_4f.png" SourceRect="0,108,42,54" />
+            <CroppedBitmap x:Key="MenuTile40Ring" Source="avares://Ronda/Assets/Menu/tile_40_day_4f.png" SourceRect="0,162,42,54" />
+            <CroppedBitmap x:Key="MenuTile45Plate" Source="avares://Ronda/Assets/Menu/tile_45_day_4f.png" SourceRect="0,0,47,54" />
+            <CroppedBitmap x:Key="MenuTile45Strip" Source="avares://Ronda/Assets/Menu/tile_45_day_4f.png" SourceRect="0,54,47,54" />
+            <CroppedBitmap x:Key="MenuTile45StripPicked" Source="avares://Ronda/Assets/Menu/tile_45_day_4f.png" SourceRect="0,108,47,54" />
+            <CroppedBitmap x:Key="MenuTile45Ring" Source="avares://Ronda/Assets/Menu/tile_45_day_4f.png" SourceRect="0,162,47,54" />
+            <CroppedBitmap x:Key="MenuTile56Plate" Source="avares://Ronda/Assets/Menu/tile_56_day_4f.png" SourceRect="0,0,58,54" />
+            <CroppedBitmap x:Key="MenuTile56Strip" Source="avares://Ronda/Assets/Menu/tile_56_day_4f.png" SourceRect="0,54,58,54" />
+            <CroppedBitmap x:Key="MenuTile56StripPicked" Source="avares://Ronda/Assets/Menu/tile_56_day_4f.png" SourceRect="0,108,58,54" />
+            <CroppedBitmap x:Key="MenuTile56Ring" Source="avares://Ronda/Assets/Menu/tile_56_day_4f.png" SourceRect="0,162,58,54" />
+            <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_day.png" SourceRect="0,0,194,13" />
+            <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_day.png" SourceRect="0,0,194,6" />
+            <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_tag_day.png" SourceRect="0,0,34,19" />
+            <CroppedBitmap x:Key="MenuSnacksSign" Source="avares://Ronda/Assets/Menu/snacks_tag_day.png" SourceRect="0,0,34,19" />
+            <CroppedBitmap x:Key="MenuMeasuringPost" Source="avares://Ronda/Assets/Menu/measuring_post_day.png" SourceRect="0,0,18,58" />
+            <CroppedBitmap x:Key="MenuGrownShape" Source="avares://Ronda/Assets/Menu/grown_shape_day.png" SourceRect="0,0,96,96" />
+            <CroppedBitmap x:Key="MenuFoodSign" Source="avares://Ronda/Assets/Menu/stat_food_day.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuEnergySign" Source="avares://Ronda/Assets/Menu/stat_energy_day.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuMoodSign" Source="avares://Ronda/Assets/Menu/stat_mood_day.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuBondSign" Source="avares://Ronda/Assets/Menu/stat_bond_day.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuPartTag" Source="avares://Ronda/Assets/Menu/part_tag_day.png" SourceRect="0,0,48,21" />
+            <CroppedBitmap x:Key="MenuPartTagOn" Source="avares://Ronda/Assets/Menu/part_tag_day_on.png" SourceRect="0,0,48,21" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <CroppedBitmap x:Key="MenuGroundCare" Source="avares://Ronda/Assets/Menu/ground_care_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundTricks" Source="avares://Ronda/Assets/Menu/ground_tricks_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundShop" Source="avares://Ronda/Assets/Menu/ground_shop_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundClothing" Source="avares://Ronda/Assets/Menu/ground_clothing_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundClothes" Source="avares://Ronda/Assets/Menu/ground_clothes_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundStats" Source="avares://Ronda/Assets/Menu/ground_stats_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuGroundOptions" Source="avares://Ronda/Assets/Menu/ground_options_night.png" SourceRect="0,0,214,177" />
+            <CroppedBitmap x:Key="MenuTabs" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,0,214,41" />
+            <CroppedBitmap x:Key="MenuTabsCare" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,41,214,41" />
+            <CroppedBitmap x:Key="MenuTabsTricks" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,82,214,41" />
+            <CroppedBitmap x:Key="MenuTabsShop" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,123,214,41" />
+            <CroppedBitmap x:Key="MenuTabsClothes" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,164,214,41" />
+            <CroppedBitmap x:Key="MenuTabsStats" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,205,214,41" />
+            <CroppedBitmap x:Key="MenuFrame" Source="avares://Ronda/Assets/Menu/frame_night.png" SourceRect="0,0,216,319" />
+            <CroppedBitmap x:Key="MenuTail" Source="avares://Ronda/Assets/Menu/tail_night.png" SourceRect="0,0,15,22" />
+            <CroppedBitmap x:Key="MenuGear" Source="avares://Ronda/Assets/Menu/corner_buttons_night_3f.png" SourceRect="0,0,18,19" />
+            <CroppedBitmap x:Key="MenuGearOpen" Source="avares://Ronda/Assets/Menu/corner_buttons_night_3f.png" SourceRect="0,19,18,19" />
+            <CroppedBitmap x:Key="MenuClose" Source="avares://Ronda/Assets/Menu/corner_buttons_night_3f.png" SourceRect="0,38,18,19" />
+            <CroppedBitmap x:Key="MenuEarlier" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,0,19,19" />
+            <CroppedBitmap x:Key="MenuMore" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,19,19,19" />
+            <CroppedBitmap x:Key="MenuMinus" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,38,19,19" />
+            <CroppedBitmap x:Key="MenuPlus" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,57,19,19" />
+            <CroppedBitmap x:Key="MenuEarlierOff" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,76,19,19" />
+            <CroppedBitmap x:Key="MenuMoreOff" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,95,19,19" />
+            <CroppedBitmap x:Key="MenuMinusOff" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,114,19,19" />
+            <CroppedBitmap x:Key="MenuPlusOff" Source="avares://Ronda/Assets/Menu/wood_buttons_night_8f.png" SourceRect="0,133,19,19" />
+            <CroppedBitmap x:Key="MenuPlay" Source="avares://Ronda/Assets/Menu/play_button_night_2f.png" SourceRect="0,0,20,19" />
+            <CroppedBitmap x:Key="MenuPlayOff" Source="avares://Ronda/Assets/Menu/play_button_night_2f.png" SourceRect="0,19,20,19" />
+            <CroppedBitmap x:Key="MenuSwitchOff" Source="avares://Ronda/Assets/Menu/switch_night_2f.png" SourceRect="0,0,30,13" />
+            <CroppedBitmap x:Key="MenuSwitchOn" Source="avares://Ronda/Assets/Menu/switch_night_2f.png" SourceRect="0,13,30,13" />
+            <CroppedBitmap x:Key="MenuShelfTabs" Source="avares://Ronda/Assets/Menu/shelf_tabs_night_2f.png" SourceRect="0,0,172,19" />
+            <CroppedBitmap x:Key="MenuShelfTabsPicked" Source="avares://Ronda/Assets/Menu/shelf_tabs_night_2f.png" SourceRect="0,19,172,19" />
+            <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_94_night_5f.png" SourceRect="0,0,94,22" />
+            <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_94_night_5f.png" SourceRect="0,22,94,22" />
+            <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_94_night_5f.png" SourceRect="0,44,94,22" />
+            <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_94_night_5f.png" SourceRect="0,66,94,22" />
+            <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_94_night_5f.png" SourceRect="0,88,94,22" />
+            <CroppedBitmap x:Key="MenuTile36Plate" Source="avares://Ronda/Assets/Menu/tile_36_night_4f.png" SourceRect="0,0,38,54" />
+            <CroppedBitmap x:Key="MenuTile36Strip" Source="avares://Ronda/Assets/Menu/tile_36_night_4f.png" SourceRect="0,54,38,54" />
+            <CroppedBitmap x:Key="MenuTile36StripPicked" Source="avares://Ronda/Assets/Menu/tile_36_night_4f.png" SourceRect="0,108,38,54" />
+            <CroppedBitmap x:Key="MenuTile36Ring" Source="avares://Ronda/Assets/Menu/tile_36_night_4f.png" SourceRect="0,162,38,54" />
+            <CroppedBitmap x:Key="MenuTile40Plate" Source="avares://Ronda/Assets/Menu/tile_40_night_4f.png" SourceRect="0,0,42,54" />
+            <CroppedBitmap x:Key="MenuTile40Strip" Source="avares://Ronda/Assets/Menu/tile_40_night_4f.png" SourceRect="0,54,42,54" />
+            <CroppedBitmap x:Key="MenuTile40StripPicked" Source="avares://Ronda/Assets/Menu/tile_40_night_4f.png" SourceRect="0,108,42,54" />
+            <CroppedBitmap x:Key="MenuTile40Ring" Source="avares://Ronda/Assets/Menu/tile_40_night_4f.png" SourceRect="0,162,42,54" />
+            <CroppedBitmap x:Key="MenuTile45Plate" Source="avares://Ronda/Assets/Menu/tile_45_night_4f.png" SourceRect="0,0,47,54" />
+            <CroppedBitmap x:Key="MenuTile45Strip" Source="avares://Ronda/Assets/Menu/tile_45_night_4f.png" SourceRect="0,54,47,54" />
+            <CroppedBitmap x:Key="MenuTile45StripPicked" Source="avares://Ronda/Assets/Menu/tile_45_night_4f.png" SourceRect="0,108,47,54" />
+            <CroppedBitmap x:Key="MenuTile45Ring" Source="avares://Ronda/Assets/Menu/tile_45_night_4f.png" SourceRect="0,162,47,54" />
+            <CroppedBitmap x:Key="MenuTile56Plate" Source="avares://Ronda/Assets/Menu/tile_56_night_4f.png" SourceRect="0,0,58,54" />
+            <CroppedBitmap x:Key="MenuTile56Strip" Source="avares://Ronda/Assets/Menu/tile_56_night_4f.png" SourceRect="0,54,58,54" />
+            <CroppedBitmap x:Key="MenuTile56StripPicked" Source="avares://Ronda/Assets/Menu/tile_56_night_4f.png" SourceRect="0,108,58,54" />
+            <CroppedBitmap x:Key="MenuTile56Ring" Source="avares://Ronda/Assets/Menu/tile_56_night_4f.png" SourceRect="0,162,58,54" />
+            <CroppedBitmap x:Key="MenuAwning" Source="avares://Ronda/Assets/Menu/awning_night.png" SourceRect="0,0,194,13" />
+            <CroppedBitmap x:Key="MenuBeam" Source="avares://Ronda/Assets/Menu/beam_night.png" SourceRect="0,0,194,6" />
+            <CroppedBitmap x:Key="MenuBonesSign" Source="avares://Ronda/Assets/Menu/bones_tag_night.png" SourceRect="0,0,34,19" />
+            <CroppedBitmap x:Key="MenuSnacksSign" Source="avares://Ronda/Assets/Menu/snacks_tag_night.png" SourceRect="0,0,34,19" />
+            <CroppedBitmap x:Key="MenuMeasuringPost" Source="avares://Ronda/Assets/Menu/measuring_post_night.png" SourceRect="0,0,18,58" />
+            <CroppedBitmap x:Key="MenuGrownShape" Source="avares://Ronda/Assets/Menu/grown_shape_night.png" SourceRect="0,0,96,96" />
+            <CroppedBitmap x:Key="MenuFoodSign" Source="avares://Ronda/Assets/Menu/stat_food_night.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuEnergySign" Source="avares://Ronda/Assets/Menu/stat_energy_night.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuMoodSign" Source="avares://Ronda/Assets/Menu/stat_mood_night.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuBondSign" Source="avares://Ronda/Assets/Menu/stat_bond_night.png" SourceRect="0,0,62,21" />
+            <CroppedBitmap x:Key="MenuPartTag" Source="avares://Ronda/Assets/Menu/part_tag_night.png" SourceRect="0,0,48,21" />
+            <CroppedBitmap x:Key="MenuPartTagOn" Source="avares://Ronda/Assets/Menu/part_tag_night_on.png" SourceRect="0,0,48,21" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

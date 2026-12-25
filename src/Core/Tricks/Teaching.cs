@@ -65,6 +65,7 @@ public class Teaching
             Praised = Learning;
             Learning = null;
             _praisedUntil = _time.GetUtcNow() + _settings.TrickPraiseFor;
+            _performing.BarkHappily();
             Changed?.Invoke();
         }
     }

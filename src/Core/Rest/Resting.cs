@@ -5,6 +5,7 @@ using Core.Menu;
 using Core.Pet;
 using Core.Settings;
 using Core.Stats;
+using Core.Tricks;
 
 namespace Core.Rest;
 
@@ -14,6 +15,7 @@ public class Resting
     private readonly ClipPlayer _player;
     private readonly ClipCatalog _clips;
     private readonly PetMenu _menu;
+    private readonly Performing _performing;
     private readonly IIdleMonitor _idle;
     private readonly Meters _meters;
     private readonly TimeProvider _time;
@@ -21,17 +23,19 @@ public class Resting
     private readonly Random _random;
     private RestKind _kind;
     private bool _gettingUp;
+    private bool _welcomesYou;
     private long _lyingSince;
     private long _asleepSince;
     private long? _breakSince;
     private TimeSpan _breakFor;
 
-    public Resting(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, PetMenu menu, IIdleMonitor idle, Meters meters, TimeProvider time, RondaSettings settings, Random random)
+    public Resting(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, PetMenu menu, Performing performing, IIdleMonitor idle, Meters meters, TimeProvider time, RondaSettings settings, Random random)
     {
         _pet = pet;
         _player = player;
         _clips = clips;
         _menu = menu;
+        _performing = performing;
         _idle = idle;
         _meters = meters;
         _time = time;
@@ -170,6 +174,7 @@ public class Resting
         if (UserIsAway)
         {
             _kind = RestKind.UntilInput;
+            _asleepSince = _time.GetTimestamp();
         }
         else
         {
@@ -187,6 +192,7 @@ public class Resting
         if (_pet.State == PetState.Sleeping)
         {
             _gettingUp = true;
+            _welcomesYou = _kind == RestKind.UntilInput && _time.GetElapsedTime(_asleepSince) >= _settings.WelcomeBarkAfterAsleep;
             _player.ReplaceNext([ClipNames.WakeUp], ClipNames.IdleLoop);
         }
         else if (_player.CurrentClip is ClipNames.LieDown or ClipNames.RestLoop)
@@ -230,6 +236,10 @@ public class Resting
         if (clip is ClipNames.GetUp or ClipNames.WakeUp)
         {
             _pet.Handle(PetEvent.RestDone);
+            if (clip == ClipNames.WakeUp && _welcomesYou)
+            {
+                _performing.BarkHappily();
+            }
         }
         else if (_gettingUp)
         {

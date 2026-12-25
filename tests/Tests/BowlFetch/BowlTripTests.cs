@@ -431,4 +431,22 @@ public class BowlTripTests
         scene.RunUntil(() => scene.Player.CurrentClip is ClipNames.BowlAskLook or ClipNames.BowlAskPaw && scene.Pet.State == PetState.WithBowl);
         return scene;
     }
+
+    [Fact]
+    public void WaitsQuietlyFromTheEndOfTheFirstPutDownUntilHeIsFed()
+    {
+        BoneScene scene = Hungry();
+        scene.RunUntil(ClipNames.BowlPutDown);
+        Assert.False(scene.BowlTrip.WaitsQuietly);
+
+        scene.RunUntil(() => scene.Player.CurrentClip is ClipNames.BowlAskLook or ClipNames.BowlAskPaw);
+        Assert.True(scene.BowlTrip.WaitsQuietly);
+        scene.PickUpAndDrop();
+        scene.RunUntil(PetState.WithBowl);
+        Assert.True(scene.BowlTrip.WaitsQuietly);
+
+        scene.Feeding.Serve();
+        scene.RunUntil(ClipNames.BowlFill);
+        Assert.False(scene.BowlTrip.WaitsQuietly);
+    }
 }

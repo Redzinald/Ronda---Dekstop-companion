@@ -2,6 +2,8 @@ using Core.Animation;
 using Core.Pet;
 using Core.Tricks;
 
+using Tests.BoneFetch;
+
 namespace Tests.Tricks;
 
 public class TeachingTests
@@ -77,5 +79,43 @@ public class TeachingTests
 
         Assert.Equal(10, scene.Bones.Count);
         Assert.False(scene.Known.Knows(Trick.GivePaw));
+    }
+
+    [Fact]
+    public void BarksHappilyOnceAfterANewTrick()
+    {
+        TrickScene scene = new(bones: 10);
+        _ = scene.Teaching.TryTeach(Trick.GivePaw);
+
+        scene.RunUntil(() => scene.Finished == 1);
+        Assert.DoesNotContain(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce);
+        scene.Run(200);
+
+        Assert.Single(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce && each.Frame == 0);
+        Assert.Equal(PetState.Idle, scene.Pet.State);
+    }
+
+    [Fact]
+    public void DoesNotBarkAfterATrickHeAlreadyKnew()
+    {
+        TrickScene scene = new(knows: Trick.GivePaw);
+        scene.Performing.Request(Trick.GivePaw);
+
+        scene.RunUntil(() => scene.Finished == 1);
+        scene.Run(200);
+
+        Assert.DoesNotContain(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce);
+    }
+
+    [Fact]
+    public void BarksBeforeTheTreatForANewTrick()
+    {
+        BoneScene scene = new();
+        scene.Bones.Add(3);
+        Assert.True(scene.Teaching.TryTeach(Trick.GivePaw));
+
+        scene.RunUntil(ClipNames.SnackSit);
+
+        Assert.Equal([ClipNames.TrickPaw, ClipNames.HappyBarkOnce, ClipNames.SnackSit], scene.Started.TakeLast(3));
     }
 }

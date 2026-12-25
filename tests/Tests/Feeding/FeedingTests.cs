@@ -186,6 +186,19 @@ public class FeedingTests
         Assert.Equal(40, _feeding.Bowl!.FoodState);
     }
 
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(14, 1 - (0.55 / 3))]
+    [InlineData(27, 1 - (0.55 * 2 / 3))]
+    [InlineData(40, 0.45)]
+    public void EachBiteIsALittleQuieterThanTheOneBefore(int bite, double loudness)
+    {
+        ServeAndStart();
+        Until(() => _feeding.Bites == bite);
+
+        Assert.Equal(loudness, _feeding.BiteLoudness, 6);
+    }
+
     [Fact]
     public void ShowsTheBowlOnlyDuringTheMeal()
     {

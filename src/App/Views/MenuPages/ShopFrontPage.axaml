@@ -8,145 +8,82 @@
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <CroppedBitmap x:Key="StallSnacks" Source="avares://Ronda/Assets/Menu/stall_snacks_day.png" SourceRect="0,0,184,56" />
-                    <CroppedBitmap x:Key="StallClothing" Source="avares://Ronda/Assets/Menu/stall_clothing_day.png" SourceRect="0,0,84,56" />
-                    <CroppedBitmap x:Key="StallToysOff" Source="avares://Ronda/Assets/Menu/stall_toys_off_day.png" SourceRect="0,0,84,56" />
-                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/snack_button_day_5f.png" SourceRect="0,0,64,22" />
-                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/snack_button_day_5f.png" SourceRect="0,22,64,22" />
-                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/snack_button_day_5f.png" SourceRect="0,44,64,22" />
-                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/snack_button_day_5f.png" SourceRect="0,66,64,22" />
-                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/snack_button_day_5f.png" SourceRect="0,88,64,22" />
+                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_64_day_5f.png" SourceRect="0,0,64,22" />
+                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_64_day_5f.png" SourceRect="0,22,64,22" />
+                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_64_day_5f.png" SourceRect="0,44,64,22" />
+                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_64_day_5f.png" SourceRect="0,66,64,22" />
+                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_64_day_5f.png" SourceRect="0,88,64,22" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <CroppedBitmap x:Key="StallSnacks" Source="avares://Ronda/Assets/Menu/stall_snacks_night.png" SourceRect="0,0,184,56" />
-                    <CroppedBitmap x:Key="StallClothing" Source="avares://Ronda/Assets/Menu/stall_clothing_night.png" SourceRect="0,0,84,56" />
-                    <CroppedBitmap x:Key="StallToysOff" Source="avares://Ronda/Assets/Menu/stall_toys_off_night.png" SourceRect="0,0,84,56" />
-                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/snack_button_night_5f.png" SourceRect="0,0,64,22" />
-                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/snack_button_night_5f.png" SourceRect="0,22,64,22" />
-                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/snack_button_night_5f.png" SourceRect="0,44,64,22" />
-                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/snack_button_night_5f.png" SourceRect="0,66,64,22" />
-                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/snack_button_night_5f.png" SourceRect="0,88,64,22" />
+                    <CroppedBitmap x:Key="MenuPlateAcc" Source="avares://Ronda/Assets/Menu/plate_64_night_5f.png" SourceRect="0,0,64,22" />
+                    <CroppedBitmap x:Key="MenuPlateAccPressed" Source="avares://Ronda/Assets/Menu/plate_64_night_5f.png" SourceRect="0,22,64,22" />
+                    <CroppedBitmap x:Key="MenuPlate" Source="avares://Ronda/Assets/Menu/plate_64_night_5f.png" SourceRect="0,44,64,22" />
+                    <CroppedBitmap x:Key="MenuPlatePressed" Source="avares://Ronda/Assets/Menu/plate_64_night_5f.png" SourceRect="0,66,64,22" />
+                    <CroppedBitmap x:Key="MenuPlateFlat" Source="avares://Ronda/Assets/Menu/plate_64_night_5f.png" SourceRect="0,88,64,22" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <UserControl.Styles>
-        <Style Selector="Image.stall">
-            <Setter Property="Height" Value="112" />
-            <Setter Property="Margin" Value="10,8,0,0" />
-            <Setter Property="HorizontalAlignment" Value="Left" />
-            <Setter Property="VerticalAlignment" Value="Top" />
-        </Style>
-        <Style Selector="TextBlock.name">
-            <Setter Property="Margin" Value="0,0,0,10" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="VerticalAlignment" Value="Bottom" />
-        </Style>
-        <Style Selector="Button.stall">
-            <Setter Property="Width" Value="188" />
-            <Setter Property="Height" Value="150" />
-            <Setter Property="CornerRadius" Value="16" />
-        </Style>
-        <Style Selector="Button.stall:disabled">
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-        <Style Selector="Button.amount">
-            <Setter Property="Background" Value="{DynamicResource MenuBg}" />
-        </Style>
-        <Style Selector="Button.amount:pointerover">
-            <Setter Property="Background" Value="{DynamicResource MenuSoft2}" />
-        </Style>
-        <Style Selector="Button.buy">
-            <Setter Property="FontSize" Value="16" />
-        </Style>
-        <Style Selector="Button.buy:disabled">
-            <Setter Property="FontSize" Value="13" />
-        </Style>
-    </UserControl.Styles>
-
     <Canvas Width="428"
             Height="634">
-        <Border Canvas.Left="20"
-                Canvas.Top="302"
-                Width="388"
-                Height="150"
-                CornerRadius="16"
-                Background="{DynamicResource MenuSoft}">
-            <Panel>
-                <Image Classes="stall" Width="368" Source="{DynamicResource StallSnacks}" />
-                <TextBlock Classes="name" Text="Snacks" />
-            </Panel>
-        </Border>
         <Image Canvas.Left="42"
-               Canvas.Top="338"
+               Canvas.Top="330"
                Width="88"
                Height="74"
                Source="{Binding SnacksPicture}" />
-        <Button Classes="small framed amount"
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="minus"
                 Canvas.Left="136"
-                Canvas.Top="356"
-                Width="38"
-                Height="38"
+                Canvas.Top="348"
                 Command="{Binding LessCommand}"
-                AutomationProperties.Name="Fewer snacks">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="M3,8 H13" />
-            </Canvas>
-        </Button>
+                AutomationProperties.Name="Fewer snacks" />
         <Panel Canvas.Left="174"
-               Canvas.Top="356"
-               Width="36"
-               Height="38">
-            <TextBlock FontSize="20"
-                       FontWeight="Bold"
+               Canvas.Top="353"
+               Width="36">
+            <TextBlock Classes="big"
                        HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource MenuWallInk}"
                        AutomationProperties.Name="{Binding SnacksText}"
                        Text="{Binding Snacks}" />
         </Panel>
-        <Button Classes="small framed amount"
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="plus"
                 Canvas.Left="210"
-                Canvas.Top="356"
-                Width="38"
-                Height="38"
+                Canvas.Top="348"
                 Command="{Binding MoreCommand}"
-                AutomationProperties.Name="More snacks">
-            <Canvas Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Path Classes="line" StrokeThickness="2.5" Data="M3,8 H13 M8,3 V13" />
-            </Canvas>
-        </Button>
+                AutomationProperties.Name="More snacks" />
         <Button Theme="{StaticResource MenuPlateButton}"
-                Classes="buy"
                 Classes.selected="{Binding CanBuy}"
                 Command="{Binding BuyCommand}"
                 ToolTip.Tip="{Binding ButtonTip}"
                 ToolTip.ShowOnDisabled="True"
                 AutomationProperties.Name="{Binding ButtonTip}"
                 Canvas.Left="256"
-                Canvas.Top="353"
+                Canvas.Top="346"
                 Width="128">
             <StackPanel Orientation="Horizontal"
                         Spacing="5"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
-                <TextBlock Text="{Binding ButtonText}" VerticalAlignment="Center" />
-                <Image Source="/Assets/Menu/bone.png"
-                       Width="22"
-                       Height="14"
-                       VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ButtonText}" />
+                <Image Classes="bone" />
             </StackPanel>
         </Button>
+        <Panel Canvas.Left="20"
+               Canvas.Top="417"
+               Width="388">
+            <TextBlock HorizontalAlignment="Center" Text="Snacks" />
+        </Panel>
 
-        <Button Classes="stall"
+        <Button Classes="wooden"
                 Canvas.Left="20"
-                Canvas.Top="464"
+                Canvas.Top="454"
+                Width="190"
+                Height="146"
                 Command="{Binding ShowClothingCommand}"
                 AutomationProperties.Name="Clothing">
             <Panel>
-                <Image Classes="stall" Width="168" Source="{DynamicResource StallClothing}" />
                 <ItemsControl ClipToBounds="False"
                               ItemsSource="{Binding Pieces}">
                     <ItemsControl.ItemsPanel>
@@ -158,7 +95,7 @@
                         <DataTemplate x:DataType="vm:StallPieceViewModel">
                             <Canvas>
                                 <Image Canvas.Left="{Binding Left}"
-                                       Canvas.Top="36"
+                                       Canvas.Top="32"
                                        Width="72"
                                        Height="74"
                                        Source="{Binding Picture}" />
@@ -166,22 +103,21 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Classes="name" Text="Clothing" />
+                <TextBlock Margin="0,120,0,0"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource MenuInk}"
+                           Text="Clothing" />
             </Panel>
         </Button>
 
-        <Button Classes="stall"
-                Canvas.Left="220"
-                Canvas.Top="464"
-                IsEnabled="False"
-                AutomationProperties.Name="Toys, not available yet">
-            <Panel>
-                <Image Classes="stall" Width="168" Source="{DynamicResource StallToysOff}" />
-                <TextBlock Classes="name"
-                           Foreground="{DynamicResource MenuDim}"
-                           Text="Not available yet..." />
-            </Panel>
-        </Button>
+        <Panel Canvas.Left="218"
+               Canvas.Top="574"
+               Width="190">
+            <TextBlock HorizontalAlignment="Center"
+                       Foreground="{DynamicResource MenuOff}"
+                       AutomationProperties.Name="Toys, not available yet"
+                       Text="Not available yet..." />
+        </Panel>
     </Canvas>
 
 </UserControl>

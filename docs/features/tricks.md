@@ -23,11 +23,11 @@ All 16 fps, played once, no movement, ending on the idle rest frame.
 
 ## Sounds (`sounds.json`, `sound.md`)
 
-- hm (half the time) on `trick_paw` 5; land on `trick_roll` 9 (the roll), ear_flap on `trick_roll` 24. `happy_spin` is silent.
+- pat on `trick_paw` 11; land on `trick_roll` 9 (the roll), ear_flap on `trick_roll` 24. `happy_spin` has steps. A trick he just learned ends with one happy bark before the treat (`sound.md`).
 
 ## The Tricks page
 
-The second sub-tab of Interactives, beside Care (`menu.md`). Three rows with a photo, the name and a button; the fourth says "More tricks are coming later". Asking for a trick he knows closes the menu, so it's out of the way for the trick and its treat. Teaching keeps it open, so you see "Learning..." and "Good boy!"; so does a press while he's still busy with a trick, or held or falling.
+Its own tab (`menu.md`). Three planks with a photo, the name and a button. Asking for a trick he knows closes the menu, so it's out of the way for the trick and its treat. Teaching keeps it open, so you see "Learning..." and "Good boy!"; so does a press while he's still busy with a trick, or held or falling.
 
 | the button (`TrickOffer`) | when | look |
 |---|---|---|
@@ -43,5 +43,5 @@ The second sub-tab of Interactives, beside Care (`menu.md`). Three rows with a p
 
 - `TrickBoard` decides what each button says and whether it works, and does what a press asks for; `TrickViewModel` only turns that into text.
 - `Teaching.Step` ends the praise, on his frame steps (`FrameSteps`).
-- **Layout (card px):** a line at y 334, four rows of 68 from y 335. Photo 84 x 56 at x 20, radius 8, 14% black over it at night; name at x 118 (16 / 700); button 140 x 44 at x 268, 16 px text, 14 when off.
-- **Pictures (`Assets/Menu/`):** `trick_photos.png`, three 84 x 56 photos side by side (paw, spin, roll), shown 1:1 (`TrickPhotos`). `trick_button_day_5f.png` / `trick_button_night_5f.png`, five looks of 70 x 22, shown 2x: `TricksPage` gives them the resource names `MenuPlateButton` looks up, so the theme is shared with the Shop's button.
+- **Layout:** `docs/menu/LOOK_SPEC.md`. The planks are in the ground picture, so a fourth trick needs a new one. At night 14% black over the photo.
+- **Pictures (`Assets/Menu/`):** `trick_photos.png`, three 84 x 56 photos side by side (paw, spin, roll), shown 1:1 (`TrickPhotos`). The button is `plate_70_*`: `TricksPage` gives it the resource names `MenuPlateButton` looks up, so the theme is shared with the Shop's button.

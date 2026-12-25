@@ -39,6 +39,7 @@ public class BoneTrip
     private long? _goneSince;
     private TimeSpan _goneFor;
     private bool _hasBone;
+    private bool _hasShownIt;
     private bool _takeOnceHeStops;
     private Coordinates _dog = new(0, 0);
     private SpaceWithoutTaskbar _home = new(0, 0, 0, 0);
@@ -77,6 +78,10 @@ public class BoneTrip
     public event Action? SetOut;
 
     public event Action? Taken;
+
+    public bool WaitsQuietly => _hasBone && _hasShownIt;
+
+    public bool GivesPresent => _pet.State == PetState.WithBone && _player.CurrentClip == ClipNames.BallGive;
 
     private bool IsDue => _isSent || _clock.IsDue;
 
@@ -188,6 +193,7 @@ public class BoneTrip
 
         _tripIsOn = false;
         _hasBone = true;
+        _hasShownIt = false;
         _turning.Face(inward);
         _stride.Begin(_dog.X, inward);
         _player.Play(Carrying.TrotLoop, Carrying.HoldLoop);
@@ -210,10 +216,13 @@ public class BoneTrip
         }
 
         string clip = _player.CurrentClip;
+        _hasShownIt |= clip == ClipNames.OfferWaitLoop;
         if (!_clips.IsLastFrame(clip, _player.CurrentFrame))
         {
             return;
         }
+
+        _hasShownIt |= clip is ClipNames.BoneToss or ClipNames.BoneChewLoop or ClipNames.BonePlayLoop;
 
         if (_spot.HoldsPresent)
         {

@@ -15,6 +15,8 @@ public class Ball(TimeProvider time, RondaSettings settings)
 
     public event Action? Launched;
 
+    public event Action<double>? Landed;
+
     public event Action? Carried;
 
     public event Action? Gone;
@@ -185,7 +187,10 @@ public class Ball(TimeProvider time, RondaSettings settings)
         while (IsMoving && _notSimulated >= settings.BallSimulationStep)
         {
             _notSimulated -= settings.BallSimulationStep;
-            _flight.Simulate(settings.BallSimulationStep.TotalSeconds, workAreas);
+            if (_flight.Simulate(settings.BallSimulationStep.TotalSeconds, workAreas) is { } landingSpeed)
+            {
+                Landed?.Invoke(landingSpeed);
+            }
         }
 
         return Position;

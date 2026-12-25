@@ -12,7 +12,7 @@ Ronda has a bone in his mouth. You click it, it's yours: it floats up to the mid
 - **Another bone taken meanwhile** starts the show again from the new bone. Both count.
 - **Under a fullscreen app** it isn't shown, like the ball. The bone still counts.
 - **Windows animations off** (`ISystemAnimations`): no flight; `bone_shine` frame 22 stands in the middle for 3 s (`BoneStillShown`).
-- No sound.
+- **Sound** (`sound.md`): collect_fly as the flight starts, collect_bone as it lands. Another bone taken mid-flight plays its own two; the old one never lands. Animations off: only the landing sound, at once. Hidden under a fullscreen app: silent.
 
 ## The art
 
@@ -39,7 +39,7 @@ Two strips in `Sprites/props/`, frames of **168 x 140** side by side, shown at 2
 ## How it's built
 
 - `BoneCollecting.Collect` adds the bone (`Bones.Add`) and starts the show. Both the click and the debug key use it.
-- `BoneShow`: started with S, the usable area and the screen px per sprite px. `Now` answers which strip, which frame and where, or null when it's over. Time from `TimeProvider`.
+- `BoneShow`: started with S, the usable area and the screen px per sprite px. `Step` answers which strip, which frame and where, or null when it's over. `TookOff` and `Landed` (once per flight) start the sounds. Time from `TimeProvider`.
 - `CollectFlight`: the path and timing of one flight, made new for each bone. Shared with bought clothes (`clothes-collect.md`), so changing it or its settings changes both.
 - `BoneWindow`, made like `BallWindow`: one 336 x 280 DIP image, moved by its own `RefreshLoop` once per screen refresh. Why: at 16 fps the flight would stutter. Its `ClickThroughWatcher` never catches the mouse. It's rendered once off the screen at launch, with both strips loaded.
 - `WindowLayer.Bone` is above him, the ball and the menu; only bought clothes are higher.

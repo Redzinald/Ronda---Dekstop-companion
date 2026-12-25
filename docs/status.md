@@ -6,7 +6,10 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - Idle with blinks and fidgets.
 - Grab and drop: `pick_up`, `dragged_loop`/`dragged_blink`, `regrab`, `fall_start`, `fall_loop`, `land`.
-- Sounds on clip frames (assets v0.8, imported 2026-12-06). Volume and mute in the menu; mute also in the tray.
+- Sounds on clip frames (`docs/features/sound.md`). Volume and mute in the menu; mute also in the tray.
+- 12 new sounds and calmer rules (2026-12-25): quiet while he waits with a bone, his bowl or a present, silent walks, a sad whine when he comes to you with a low mood, a meal that gets quieter, bounces as loud as the ball lands.
+- "Bone collected!" and "Clothing collected!" have sounds: one for the flight, one for each landing (2026-12-25).
+- One happy bark (`happy_bark_once`) after a new trick, 1 s after new clothes land, and when you come back after he slept 15 min or longer.
 - The other states (gaming bark…) still need clips.
 
 ## Wandering
@@ -16,11 +19,12 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 ## Menu (`docs/menu/MENU_SPEC.md`)
 
-- A click on him pops it in and out (step 1, 2026-12-17). Tabs: Interactives, Stats, Shop, Clothes, Options. Options pages: Sound, Behaviour, Skin.
+- A click on him pops it in and out (step 1, 2026-12-17). Tabs: Care, Tricks, Shop, Clothes, Stats, and Options behind the gear.
+- The "under the grass" look (2026-12-25, `docs/menu/LOOK_SPEC.md`): earth, planks and holes under the lawn, pixel fonts, pixel buttons.
 - Living scene on top (step 2): sun, clouds, stars, falling stars, fireflies, swaying grass, butterflies. `Core/Menu/Scene/LivingScene` decides, `App/Controls/SceneView` draws. The energy sign shows his real energy. Small signs under the Ronda sign show how many snacks and bones you have, on every tab (2026-12-24). Debug builds: T switches day and night.
-- Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Gaming bark: "Coming later".
+- Every Options setting works and is saved (step 3, 2026-12-19): Volume with a test bark, Mute (shared with the tray), Quiet in fullscreen games, Quiet during calls (an app using the microphone), Walks around, Start with Windows. Not yet, and not shown: gaming bark, skins.
 - While it's open he looks at you: `look_turn` → `look_loop` / `look_blink` → `look_back` (`Core/Menu/LookAtYou`).
-- Pictures in `src/App/Assets/Menu/`, Figtree font in `src/App/Assets/Fonts/`.
+- Pictures in `src/App/Assets/Menu/`, Jersey fonts in `src/App/Assets/Fonts/`.
 
 ## Clothes (2026-12-23, `Core/Clothes/`)
 
@@ -62,18 +66,19 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - A ball on another monitor: he runs to the edge and jumps across, then fetches it there (`EdgeRunPlanner`).
 - A ball left alone for 15 s disappears (`BallPutAway`).
 - Hold the ball and he waits for your throw: excited feet, then a play bow. After 10 s he gives up and walks away (`ThrowWait`, 2026-12-23).
-- Not yet: bringing it back, ball sounds (the clips' squeak and step cues play).
+- The ball sounds each time it lands, louder the harder (2026-12-25).
+- Not yet: bringing it back.
 
 ## Pet (2026-12-22, `Core/Petting/`)
 
 - "Pet" in the menu closes it and a drawn hand pets him, a random kind each time: strokes, head pats or a belly rub (`pet_`, `pat_`, `belly_` clips, start → loop × 3 → end). No belly rub while a ball needs him.
 - Rubbing the cursor back and forth over his head pets him too (`pet_cursor_` clips, no hand drawn); he goes on while you rub (`CursorPetting`, `CursorRub`, `App/Services/PettingWatcher`).
-- Hearts, hm and sigh cues; a grab stops any kind; if he's busy, a menu Pet waits until he's idle.
+- Hearts, grumble and sigh cues; a grab stops any kind; if he's busy, a menu Pet waits until he's idle.
 
 ## Tricks (2026-12-24, `Core/Tricks/`)
 
 - Give paw, Spin and Roll over: taught for bones, saved in `pet.json`, done once he's idle; a finished one changes his meters.
-- The Tricks page, beside Care on the Interactives tab: teach him a trick, then ask for it (`TrickBoard`, `TricksPage`).
+- The Tricks tab: teach him a trick, then ask for it (`TrickBoard`, `TricksPage`).
 
 ## Snacks (2026-12-24, `Core/Snacks/`)
 

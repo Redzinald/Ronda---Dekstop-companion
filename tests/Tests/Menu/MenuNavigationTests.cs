@@ -28,89 +28,39 @@ public class MenuNavigationTests
     }
 
     [Fact]
-    public void StartsOnInteractivesWithTheSoundPageReady()
+    public void StartsOnCare()
     {
-        Assert.Equal(MenuTab.Interactives, _navigation.Tab);
-        Assert.Equal(OptionsPage.Sound, _navigation.OptionsPage);
+        Assert.Equal(MenuTab.Care, _navigation.Tab);
     }
 
     [Theory]
-    [InlineData(MenuTab.Stats)]
+    [InlineData(MenuTab.Tricks)]
     [InlineData(MenuTab.Shop)]
     [InlineData(MenuTab.Clothes)]
+    [InlineData(MenuTab.Stats)]
     [InlineData(MenuTab.Options)]
-    public void SwitchesBetweenTheTabs(MenuTab tab)
+    public void EveryTabAndTheGearShowTheirPage(MenuTab tab)
     {
         _navigation.Show(tab);
         Assert.Equal(tab, _navigation.Tab);
 
-        _navigation.Show(MenuTab.Interactives);
-        Assert.Equal(MenuTab.Interactives, _navigation.Tab);
+        _navigation.Show(MenuTab.Care);
+        Assert.Equal(MenuTab.Care, _navigation.Tab);
     }
 
     [Theory]
-    [InlineData(OptionsPage.Behaviour)]
-    [InlineData(OptionsPage.Skin)]
-    [InlineData(OptionsPage.Sound)]
-    public void ShowsTheOptionsPageThatWasPicked(OptionsPage page)
-    {
-        _navigation.Show(MenuTab.Options);
-        _navigation.Show(page);
-
-        Assert.Equal(page, _navigation.OptionsPage);
-    }
-
-    [Fact]
-    public void BackOnOptionsShowsTheLastPageThatWasOpen()
-    {
-        _navigation.Show(MenuTab.Options);
-        _navigation.Show(OptionsPage.Skin);
-        _navigation.Show(MenuTab.Interactives);
-        _navigation.Show(MenuTab.Options);
-
-        Assert.Equal(OptionsPage.Skin, _navigation.OptionsPage);
-    }
-
-    [Fact]
-    public void AlwaysOpensOnInteractives()
+    [InlineData(MenuTab.Tricks)]
+    [InlineData(MenuTab.Shop)]
+    [InlineData(MenuTab.Options)]
+    public void AlwaysOpensOnCare(MenuTab lastOpen)
     {
         _menu.Open();
-        _navigation.Show(MenuTab.Options);
+        _navigation.Show(lastOpen);
         _menu.Close();
 
         _menu.Open();
 
-        Assert.Equal(MenuTab.Interactives, _navigation.Tab);
-    }
-
-    [Fact]
-    public void KeepsTheTricksPageWhileTheMenuIsOpenAndOpensOnCare()
-    {
-        _menu.Open();
-        Assert.Equal(InteractivesPage.Care, _navigation.InteractivesPage);
-        _navigation.Show(InteractivesPage.Tricks);
-        _navigation.Show(MenuTab.Shop);
-        _navigation.Show(MenuTab.Interactives);
-        Assert.Equal(InteractivesPage.Tricks, _navigation.InteractivesPage);
-
-        _menu.Close();
-        _menu.Open();
-
-        Assert.Equal(InteractivesPage.Care, _navigation.InteractivesPage);
-    }
-
-    [Fact]
-    public void KeepsTheLastOptionsPageForWhenOptionsIsPickedAgain()
-    {
-        _menu.Open();
-        _navigation.Show(MenuTab.Options);
-        _navigation.Show(OptionsPage.Behaviour);
-        _menu.Close();
-
-        _menu.Open();
-        _navigation.Show(MenuTab.Options);
-
-        Assert.Equal(OptionsPage.Behaviour, _navigation.OptionsPage);
+        Assert.Equal(MenuTab.Care, _navigation.Tab);
     }
 
     [Fact]
@@ -119,14 +69,12 @@ public class MenuNavigationTests
         int changes = 0;
         _navigation.Changed += () => changes++;
 
-        _navigation.Show(MenuTab.Interactives);
-        _navigation.Show(OptionsPage.Sound);
+        _navigation.Show(MenuTab.Care);
         Assert.Equal(0, changes);
 
         _navigation.Show(MenuTab.Options);
-        _navigation.Show(OptionsPage.Behaviour);
-        _navigation.Show(OptionsPage.Behaviour);
-        Assert.Equal(2, changes);
+        _navigation.Show(MenuTab.Options);
+        Assert.Equal(1, changes);
     }
 
     [Fact]

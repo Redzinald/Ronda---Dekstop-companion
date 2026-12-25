@@ -10,6 +10,7 @@ using App.Extensions;
 using App.ViewModels.Clothes;
 using App.ViewModels.Shop;
 using App.ViewModels.Stats;
+using App.ViewModels.Tricks;
 
 using Core.BoneCollect;
 using Core.BoneFetch;
@@ -32,11 +33,12 @@ public partial class MenuViewModel : ObservableObject
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, InteractivesViewModel interactives, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, CareViewModel care, TricksViewModel tricks, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ClothesViewModel clothes, RondaSettings settings)
     {
         _boneSpot = boneSpot;
         _boneCollecting = boneCollecting;
-        Interactives = interactives;
+        Care = care;
+        Tricks = tricks;
         Options = options;
         Stats = stats;
         ShopFront = shopFront;
@@ -59,7 +61,9 @@ public partial class MenuViewModel : ObservableObject
 
     public SceneViewModel Scene { get; }
 
-    public InteractivesViewModel Interactives { get; }
+    public CareViewModel Care { get; }
+
+    public TricksViewModel Tricks { get; }
 
     public OptionsViewModel Options { get; }
 
@@ -95,9 +99,9 @@ public partial class MenuViewModel : ObservableObject
 
     public bool IsRightOfPet => _spot?.Side == MenuSide.RightOfPet;
 
-    public bool ShowsInteractives => _navigation.Tab == MenuTab.Interactives;
+    public bool ShowsCare => _navigation.Tab == MenuTab.Care;
 
-    public bool ShowsStats => _navigation.Tab == MenuTab.Stats;
+    public bool ShowsTricks => _navigation.Tab == MenuTab.Tricks;
 
     public bool ShowsShop => _navigation.Tab == MenuTab.Shop;
 
@@ -107,13 +111,9 @@ public partial class MenuViewModel : ObservableObject
 
     public bool ShowsClothes => _navigation.Tab == MenuTab.Clothes;
 
+    public bool ShowsStats => _navigation.Tab == MenuTab.Stats;
+
     public bool ShowsOptions => _navigation.Tab == MenuTab.Options;
-
-    public bool ShowsSound => _navigation.OptionsPage == OptionsPage.Sound;
-
-    public bool ShowsBehaviour => _navigation.OptionsPage == OptionsPage.Behaviour;
-
-    public bool ShowsSkin => _navigation.OptionsPage == OptionsPage.Skin;
 
     public Coordinates Place(Coordinates petPosition, DogWindowDimensions pet, SpaceWithoutTaskbar workArea, double scaling)
     {
@@ -167,24 +167,16 @@ public partial class MenuViewModel : ObservableObject
         _navigation.Show(tab);
     }
 
-    [RelayCommand]
-    private void ShowOptionsPage(OptionsPage page)
-    {
-        _navigation.Show(page);
-    }
-
     private void ShowPage()
     {
-        OnPropertyChanged(nameof(ShowsInteractives));
-        OnPropertyChanged(nameof(ShowsStats));
+        OnPropertyChanged(nameof(ShowsCare));
+        OnPropertyChanged(nameof(ShowsTricks));
         OnPropertyChanged(nameof(ShowsShop));
         OnPropertyChanged(nameof(ShowsShopFront));
         OnPropertyChanged(nameof(ShowsShopClothing));
         OnPropertyChanged(nameof(ShowsClothes));
+        OnPropertyChanged(nameof(ShowsStats));
         OnPropertyChanged(nameof(ShowsOptions));
-        OnPropertyChanged(nameof(ShowsSound));
-        OnPropertyChanged(nameof(ShowsBehaviour));
-        OnPropertyChanged(nameof(ShowsSkin));
     }
 
     private void CheckDayOrNight()

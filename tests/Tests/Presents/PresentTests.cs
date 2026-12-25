@@ -75,7 +75,7 @@ public class PresentTests
         TakeAPresent(scene);
 
         Assert.Equal(15, scene.Bones.Count);
-        Assert.NotNull(scene.Show.Now);
+        Assert.NotNull(scene.Show.Step());
         Assert.False(scene.Menu.IsOpen);
     }
 
@@ -196,5 +196,25 @@ public class PresentTests
         scene.RunUntil(ClipNames.BallHoldLoop);
         scene.ClickOnTheBone();
         scene.RunUntil(PetState.Idle);
+    }
+
+    [Fact]
+    public void WaitsQuietlyFromTheFirstOfferWaitLoopUntilThePresentIsOpened()
+    {
+        BoneScene scene = WithThePresent();
+        scene.RunUntil(ClipNames.OfferLoop);
+        Assert.False(scene.Trip.WaitsQuietly);
+
+        scene.RunUntil(ClipNames.OfferWaitLoop);
+        scene.RunUntil(ClipNames.OfferLoop);
+        Assert.True(scene.Trip.WaitsQuietly);
+        Assert.False(scene.Trip.GivesPresent);
+
+        scene.ClickOnTheBone();
+        Assert.False(scene.Trip.WaitsQuietly);
+        Assert.True(scene.Trip.GivesPresent);
+
+        scene.RunUntil(PetState.Idle);
+        Assert.False(scene.Trip.GivesPresent);
     }
 }

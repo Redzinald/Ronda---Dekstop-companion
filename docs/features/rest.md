@@ -30,7 +30,7 @@ The menu's Rest button, lying down and falling asleep by himself when nobody use
 
 - He finishes what he's doing (a walk, a meal, a fetch; with a bone, once you take it), also with the menu open. Then `lie_down` → `doze_off`, with no lying awake between. Already lying awake: `doze_off` as soon as the clip ends.
 - He sleeps until his energy is **50** (`CrashSleepsUntil`): 15 min at +3.3 a minute (longer if a fullscreen app hides him, that gives only 0.5).
-- **Nothing wakes him:** no input, click, cursor or button. A click still opens the menu; all four Interactives tiles are greyed out and Stats says "Asleep until 14:32".
+- **Nothing wakes him:** no input, click, cursor or button. A click still opens the menu; all the Care buttons are greyed out and Stats says "Asleep until 14:32".
 - **Dragged:** he hangs and falls as usual, then lies down and sleeps on.
 - **App closed:** the crash is saved. Started again before he's at 50, he lands, lies down and sleeps on.
 - At 50 with nobody at the PC he sleeps on until there's input, like after a nap.
