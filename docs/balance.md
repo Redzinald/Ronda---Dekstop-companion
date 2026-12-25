@@ -57,7 +57,7 @@ The user's decisions of 2026-12-24 on food, energy, mood, bond, bones, prices, t
 
 ### Shop and tricks (`shop.md`, `tricks.md`)
 
-- Prices by piece, 2 to 15 bones, 168 for everything (was 133 by body part). A costume with two or more missing pieces: 20% off.
+- Prices by piece, 2 to 18 bones, 221 for everything (was 133 by body part). A costume with two or more missing pieces: 20% off.
 - Tricks: 3, 8 and 15 bones (were 2, 3 and 5).
 - Clothes have no effect on his meters.
 

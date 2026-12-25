@@ -33,6 +33,9 @@ public static class ClothesColourExtensions
         ClothesColour.Cyan => 0xFF2FDCF5,
         ClothesColour.Blue => 0xFF2F7BF0,
         ClothesColour.Pink => 0xFFFF62B8,
+        ClothesColour.White => 0xFFF6F8FB,
+        ClothesColour.Orange => 0xFFF07D1C,
+        ClothesColour.Beige => 0xFFDCC59A,
         _ => 0x00000000,
     }));
 }

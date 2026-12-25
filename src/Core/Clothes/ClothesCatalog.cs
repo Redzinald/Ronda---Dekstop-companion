@@ -36,6 +36,11 @@ public static class ClothesCatalog
         new(ClothesPiece.CombatBoots, ClothesPart.Paws, [ClothesColour.Black, ClothesColour.Tan]),
         new(ClothesPiece.TwoToneShoes, ClothesPart.Paws, [ClothesColour.Black, ClothesColour.Brown]),
         new(ClothesPiece.SocksAndSlides, ClothesPart.Paws, [ClothesColour.Blue, ClothesColour.Pink]),
+        new(ClothesPiece.MoonHelmet, ClothesPart.Head, [ClothesColour.Only]),
+        new(ClothesPiece.MoonSuit, ClothesPart.Body, [ClothesColour.White, ClothesColour.Orange, ClothesColour.Navy]),
+        new(ClothesPiece.ClassicSuit, ClothesPart.Body, [ClothesColour.Navy, ClothesColour.Charcoal, ClothesColour.Beige]),
+        new(ClothesPiece.Tracksuit, ClothesPart.Body, [ClothesColour.Blue, ClothesColour.Black, ClothesColour.Red]),
+        new(ClothesPiece.MoonBoots, ClothesPart.Paws, [ClothesColour.White, ClothesColour.Orange, ClothesColour.Navy]),
     ];
 
     public static IReadOnlyList<Costume> Costumes { get; } =
@@ -49,6 +54,7 @@ public static class ClothesCatalog
         new(CostumeName.Military, [new(ClothesPiece.CamoHelmet, ClothesColour.Woodland), new(ClothesPiece.DogTags, ClothesColour.Steel), new(ClothesPiece.CamoJacket, ClothesColour.Woodland), new(ClothesPiece.CombatBoots, ClothesColour.Black)]),
         new(CostumeName.Mafia, [new(ClothesPiece.Fedora, ClothesColour.Black), new(ClothesPiece.SilkTie, ClothesColour.Red), new(ClothesPiece.PinstripeSuit, ClothesColour.Black), new(ClothesPiece.TwoToneShoes, ClothesColour.Black)]),
         new(CostumeName.Brainrot, [new(ClothesPiece.Plunger), new(ClothesPiece.SixSevenGlasses, ClothesColour.Lime), new(ClothesPiece.BananaPeel), new(ClothesPiece.SocksAndSlides, ClothesColour.Blue)]),
+        new(CostumeName.Astronaut, [new(ClothesPiece.MoonHelmet), new(ClothesPiece.MoonSuit, ClothesColour.White), new(ClothesPiece.MoonBoots, ClothesColour.White)]),
     ];
 
     public static ClothesInfo Of(ClothesPiece piece)

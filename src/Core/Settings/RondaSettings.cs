@@ -74,13 +74,18 @@ public record RondaSettings
         [ClothesPiece.TwoToneShoes] = 6,
         [ClothesPiece.SixSevenGlasses] = 6,
         [ClothesPiece.Plunger] = 6,
+        [ClothesPiece.MoonBoots] = 6,
         [ClothesPiece.Fedora] = 7,
         [ClothesPiece.CamoHelmet] = 7,
+        [ClothesPiece.MoonHelmet] = 8,
         [ClothesPiece.BomberJacket] = 9,
+        [ClothesPiece.Tracksuit] = 9,
         [ClothesPiece.HotDog] = 12,
         [ClothesPiece.CamoJacket] = 12,
+        [ClothesPiece.ClassicSuit] = 12,
         [ClothesPiece.BananaPeel] = 13,
         [ClothesPiece.PinstripeSuit] = 15,
+        [ClothesPiece.MoonSuit] = 18,
     };
 
     public double CostumeDiscount { get; init; } = 0.2;

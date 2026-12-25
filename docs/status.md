@@ -30,13 +30,13 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 
 - Pick pieces per part, colours and full costumes; saved in `pet.json`. He starts with the collar, the trail boots and the beanie; the rest is bought in the Shop.
 - He wears them in every clip, on the desktop and on the page (`Outfit`, `DressedDogView`, `Sprites/wear.json`). Clicks on his clothes count as on him.
-- 32 pieces and 9 costumes; the newest are the 12 military, mafia and brainrot pieces (2026-12-24).
+- 37 pieces and 10 costumes; the newest are the full-body suits (2026-12-25): moon suit with helmet and boots (the Astronaut costume), classic suit, tracksuit.
 - `wear.json` also has a Santa hat, coat and boots that aren't in the catalog.
 
 ## Shop (2026-12-23, `Core/Shop/`)
 
 - A front page with three stalls (2026-12-25, `ShopFrontPage`): snacks for bones, 3 for each (`SnackOrder`), Clothing with three random pieces on its counter (`StallPieces`), and Toys, not available yet.
-- Clothing: all 32 pieces on four shelves, and a Costumes shelf with 9 costumes to buy a whole one at once; he tries the picked one on. Only what he doesn't own shows (2026-12-24). Prices, buying with bones, "Put it on" / "Take it off" for what you just bought. Bones and bought pieces are saved in `pet.json`.
+- Clothing: all 37 pieces on four shelves, and a Costumes shelf with 10 costumes to buy a whole one at once; he tries the picked one on. Only what he doesn't own shows (2026-12-24). Prices, buying with bones, "Put it on" / "Take it off" for what you just bought. Bones and bought pieces are saved in `pet.json`.
 - Each piece you buy flies from the Buy button to the middle of the screen: "Clothing collected!" (2026-12-24, `Core/ClothesCollect/`, `ClothesCollectWindow`).
 - Bones come from the ones he fetches (below); debug builds: B adds 10. Not yet: earning them with the focus timer, and running off to fetch the parcel.
 

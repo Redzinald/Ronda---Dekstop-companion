@@ -27,4 +27,7 @@ public enum ClothesColour
     Cyan,
     Blue,
     Pink,
+    White,
+    Orange,
+    Beige,
 }

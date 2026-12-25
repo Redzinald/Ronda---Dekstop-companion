@@ -48,6 +48,11 @@ public static class ClothesTextExtensions
         ClothesPiece.CombatBoots => "Combat boots",
         ClothesPiece.TwoToneShoes => "Two-tone",
         ClothesPiece.SocksAndSlides => "Slides",
+        ClothesPiece.MoonHelmet => "Moon helmet",
+        ClothesPiece.MoonSuit => "Moon suit",
+        ClothesPiece.ClassicSuit => "Classic suit",
+        ClothesPiece.Tracksuit => "Tracksuit",
+        ClothesPiece.MoonBoots => "Moon boots",
         _ => throw new ArgumentOutOfRangeException(nameof(piece), piece, null),
     };
 
@@ -56,6 +61,8 @@ public static class ClothesTextExtensions
         ClothesPiece.PufferVest => "Puffer",
         ClothesPiece.CamoJacket => "Camo",
         ClothesPiece.CombatBoots => "Combat",
+        ClothesPiece.MoonHelmet => "Helmet",
+        ClothesPiece.ClassicSuit => "Classic",
         _ => piece.ToText(),
     };
 
@@ -95,6 +102,7 @@ public static class ClothesTextExtensions
         CostumeName.Military => "Military",
         CostumeName.Mafia => "Mafia",
         CostumeName.Brainrot => "Brainrot",
+        CostumeName.Astronaut => "Astronaut",
         _ => throw new ArgumentOutOfRangeException(nameof(costume), costume, null),
     };
 

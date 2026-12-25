@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 import dress as DR, allclips
 G = allclips.clip_groups(); DR.hook_modules()
-import pet as P, pet2 as Q, sleep as S, items as I, items2 as I2, items3
+import pet as P, pet2 as Q, sleep as S, items as I, items2 as I2, items3, items4
 for n, f in dict(pet_start=P.start_frames, pet_loop=P.loop_frames, pet_end=P.end_frames, pet_cursor_start=P.cursor_start,
                  pet_cursor_loop=P.cursor_loop, pet_cursor_end=P.cursor_end, pat_start=Q.pat_start, pat_loop=Q.pat_loop, pat_end=Q.pat_end,
                  belly_start=Q.belly_start, belly_loop=Q.belly_loop, belly_end=Q.belly_end, lie_down=S.lie_down, rest_loop=S.rest_loop,
@@ -89,7 +89,7 @@ def main(which, names):
             assert not (m & (d[..., 3] == 0)).any(), (n, k)
             ov = np.where(m[..., None], d, 0).astype(np.uint8)
             pal = {tuple(v) for a in ('pal', 'brass', 'vel') for v in getattr(it, a, {}).values()}
-            cols = {tuple(c) for c in ov[m][:, :3]}
+            cols = {tuple(int(v) for v in c) for c in ov[m][:, :3]}
             if cols - pal: rep[f'{k}/{n}'] = [int(sum(((ov[..., :3] == c).all(-1) & m).sum() for c in cols - pal)), sorted(cols - pal)[:4]]
             big = np.zeros((len(ov), 96 + 2 * P, 96 + 2 * P, 4), np.uint8); lost = 0
             for i in range(len(ov)):

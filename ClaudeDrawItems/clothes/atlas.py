@@ -8,7 +8,7 @@ writes <out>/clothes/<item>.png (+ <item>_right.png for the 2027 glasses) and <o
 piece and colour are the app's ClothesPiece and ClothesColour names (Core/Clothes); no colours = one look (ClothesColour.Only),
 the first colour is the picture as drawn (empty swap). x, y = where the picture's top-left goes in his 96 px frame (can be
 negative: hats stick out); picture -1 = nothing on that frame."""
-import json, io, os, sys, numpy as np, items as I, items2 as I2, items3, dress as DR
+import json, io, os, sys, numpy as np, items as I, items2 as I2, items3, items4, dress as DR
 from PIL import Image
 A = os.path.join(os.path.dirname(DR.GEN), 'src', 'App', 'Assets', 'Sprites') + '/'
 J = json.load(open(A + 'ronda_anim.json'))['clips']
@@ -19,7 +19,8 @@ PIECE = dict(collar='Collar', hivis='HiVisVest', raincoat='Raincoat', puffer='Pu
              bomber='BomberJacket', tactical='Harness', scarf='Scarf', beanie='Beanie', visor='Visor', partyhat='PartyHat',
              tuxbow='TuxedoBowTie', glasses='NewYearGlasses', santahat='SantaHat', santacoat='SantaCoat', santaboots='SantaBoots',
              fieldjacket='CamoJacket', helmet='CamoHelmet', dogtags='DogTags', combatboots='CombatBoots', suit='PinstripeSuit', fedora='Fedora',
-             tie='SilkTie', twotone='TwoToneShoes', banana='BananaPeel', plunger='Plunger', sixseven='SixSevenGlasses', slides='SocksAndSlides')
+             tie='SilkTie', twotone='TwoToneShoes', banana='BananaPeel', plunger='Plunger', sixseven='SixSevenGlasses', slides='SocksAndSlides',
+             moonsuit='MoonSuit', moonhelmet='MoonHelmet', moonboots='MoonBoots', classicsuit='ClassicSuit', tracksuit='Tracksuit')
 COLOUR = {('hivis', 'yellow'): 'NeonYellow', ('hivis', 'orange'): 'NeonOrange', ('puffer', 'forest'): 'Green'}
 
 def frames(k, n):

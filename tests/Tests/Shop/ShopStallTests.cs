@@ -35,7 +35,7 @@ public class ShopStallTests
     [Fact]
     public void KeepsTheVisorAndTheGlassesUnderHead()
     {
-        Assert.Equal([5, 4, 2, 2, 5, 7, 7, 6, 6], _stall.Pieces.Select(_stall.PriceOf));
+        Assert.Equal([5, 4, 2, 2, 5, 7, 7, 6, 6, 8], _stall.Pieces.Select(_stall.PriceOf));
         Assert.Equal([ClothesPiece.Visor, ClothesPiece.NewYearGlasses, ClothesPiece.SixSevenGlasses], _stall.Pieces.Where(info => info.Part == ClothesPart.Face).Select(info => info.Piece));
     }
 

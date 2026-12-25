@@ -48,7 +48,7 @@ static float fur(V p) { return .034f * (noise(mul(p, 15)) - .5f); }
 
 enum { COLLAR, HIVIS, RAINCOAT, PUFFER, BOOTS, BOWTIE, RAINBOOTS, BOX, CONE, HOTDOG, PROPELLER, BANDANA, BOMBER, TACTICAL, SCARF, BEANIE, VISOR,
        PARTYHAT, TUXBOW, GLASSES, SANTAHAT, SANTACOAT, SANTABOOTS, FIELDJACKET, HELMET, DOGTAGS, COMBATBOOTS, SUIT, FEDORA, TIE, TWOTONE, BANANA,
-       PLUNGER, SIXSEVEN, SLIDES,
+       PLUNGER, SIXSEVEN, SLIDES, MOONSUIT, MOONHELMET, MOONBOOTS, CLASSICSUIT, TRACKSUIT,
        TENNIS, DISC, ROPE, DUCK, BISCUIT, BUCKET };          /* the shop's goods, for shop.py */
 
 typedef struct { float d; int m; } H;
@@ -74,6 +74,13 @@ static float arms(V p) { return ell(v3(ab(p.x), p.y, p.z), v3(.33f, .075f, 0), v
 /* a layer on the shape S, inside the cuts */
 static inline float shell(float S, float th, float cut) { return mx(ab(S) - th, cut); }
 static inline float band(float S, float th, float c, float half) { float a = ab(S) - th + .012f, b = ab(c) - half + .012f; return mn(mx(a, b), 0) + hypotf(mx(a, 0), mx(b, 0)) - .012f; }
+
+/* ---- full suits: the jacket with trouser legs under it, in a space of their own (sq) so they fit ---- */
+#define SK .70f
+static inline V sq(V p) { return v3(p.x / SK, p.y / SK - .22f, p.z / SK); }
+static float leg_(V p, float r0, float r1) { return rcone(v3(ab(p.x), p.y, p.z), v3(.135f, -.26f, 0), v3(.175f, -.84f, 0), r0, r1); }
+#define PATCH_X .150f
+#define PATCH_Y .125f
 
 /* ---- boots: a pair ---- */
 static V boot_at(V p, int far) { V q = far ? sub(p, v3(.27f, .03f, -.09f)) : sub(p, v3(-.14f, -.03f, .09f)); return q; }
@@ -385,6 +392,52 @@ static H map(int item, V p) {
             ADD((hypotf(e, mx(ab(U - sag + .6f * W * W) - .018f, 0)) - .012f) * .6f, U - sag + .6f * W * W > 0 ? 4 : 5);
         }
         break; }
+    case MOONHELMET: {  /* only what isn't see-through: the bubble itself is drawn by clear_() */
+        V c = v3(0, .05f, 0), q = sub(p, c); float r = len(q), el = q.y * .92f + q.z * .39f;                      /* the visor, pushed up over the front */
+        ADD(mx(mx(ab(r - .418f) - .014f, .275f - el), ab(q.x) - .34f) * .8f, 1);
+        for (int i = -1; i <= 1; i += 2) ADD(ell(p, v3(i * .405f, .09f, .02f), v3(.035f, .062f, .062f)) * .8f, 2);
+        ADD(hoop(p, v3(0, -.345f, 0), .285f, .062f, .045f, .030f), 2);
+        ADD(hoop(p, v3(0, -.292f, 0), .275f, .022f, .040f, .018f), 4);
+        { V k = ry(p, .55f); ADD(box(k, v3(0, -.345f, .325f), v3(.052f, .040f, .022f), .012f), 3); }
+        break; }
+    case MOONSUIT: case CLASSICSUIT: case TRACKSUIT: {
+        V q = sq(p); int moon = item == MOONSUIT; FLARE = moon ? 0 : item == CLASSICSUIT ? .05f : -.02f;
+        float B = chest(q), A = sleeve(q), su = down(q), LS = .30f, N = neck(q), yc = q.y - .30f + .42f * mx(q.z, 0);
+        float HEM = moon ? -.30f : item == CLASSICSUIT ? -.36f : -.30f, L = leg_(q, moon ? .158f : .138f, moon ? .150f : .118f), foot = -.82f - q.y;
+        float hole = mx(N, .12f - q.y), fat = moon ? .014f : 0;
+        float legs = mx(L, foot); if (moon) legs -= .010f * cosf((q.y + .56f) * 62) * cl(1 - ab(q.y + .56f) / .15f, 0, 1);
+        float hips = mx(B + (moon ? 0 : .018f), mx(q.y - HEM - .10f, -.40f - q.y));
+        float low = smin(legs, hips, .05f);
+        float arm = mx(A, su - LS); if (moon) arm -= .010f * cosf((su - .15f) * 62) * cl(1 - ab(su - .15f) / .12f, 0, 1);
+        float top = mx(B - fat, HEM - q.y);
+        if (moon) ADD(mx(smin(smin(top, arm - .008f, .05f), low, .06f), -hole) * .75f, 1);
+        else { ADD(low * .85f, 1); ADD(mx(mx(ab(B) - .024f, HEM - q.y), -hole) * .85f, 1); ADD(mx(mx(arm, -hole), -9) * .9f, 1); }
+        if (moon) {
+            ADD(mx(ab(N - .030f) - .048f, ab(yc - .030f) - .046f) * .7f, 3);                                       /* the neck ring */
+            ADD(mx(band(A - .012f, .030f, su - LS + .022f, .026f), -B), 3); ADD(band(L - .008f, .030f, q.y + .785f, .028f), 3);
+            ADD(mx(band(A - .010f, .022f, su - .015f, .026f), -B), 2); ADD(mx(band(L - .006f, .020f, q.y + .37f, .024f), -9), 2);
+            ADD(band(mn(B, 9) - .012f, .022f, q.y + .235f, .022f), 12);                                             /* the belt */
+            ADD(box(q, v3(0, -.045f, .205f), v3(.115f, .088f, .050f), .018f), 4);
+            for (int i = -1; i <= 1; i++) ADD(ell(q, v3(i * .062f, -.018f, .256f), v3(.021f, .021f, .014f)) * .8f, i < 0 ? 5 : i ? 7 : 6);
+            ADD(box(q, v3(0, -.085f, .254f), v3(.078f, .014f, .010f), .006f), 13);
+            for (int i = -1; i <= 1; i += 2) { V a = v3(i * .105f, -.05f, .215f), b = v3(i * .185f, -.10f, .185f), c = v3(i * .245f, -.03f, .12f); ADD(mn(caps(q, a, b, .020f), caps(q, b, c, .020f)), 7); }
+            ADD(box(q, v3(0, .13f, -.265f), v3(.245f, .31f, .115f), .05f), 8); ADD(box(q, v3(0, .39f, -.265f), v3(.225f, .055f, .100f), .03f), 14);
+        } else if (item == CLASSICSUIT) {
+            float e = vee(q, -.10f, .30f);
+            ADD(mx(mx(band(B - .022f, .024f, e - .045f, .052f + .10f * mx(q.y + .05f, 0)), -.10f - q.y), hole * -1), 3);
+            float cy = q.y - .325f + .50f * mx(q.z, 0); ADD(mx(ab(N - .01f) - .024f, mx(ab(cy) - .06f, q.z > 0 ? .012f + .6f * mx(cy, 0) - ab(q.x) : -9)) * .7f, 2);
+            ADD(mx(band(A - .010f, .020f, su - LS - .018f, .026f), -B), 2);
+            ADD(mx(mx(band(B - .012f, .022f, q.y - .055f, .014f), ab(q.x - .165f) - .05f), -q.z), 6);
+            for (int i = 0; i < 2; i++) ADD(ball(q, v3(0, -.15f - i * .11f, .215f), .026f), 8);
+            for (int i = -1; i <= 1; i += 2) ADD(mx(mx(band(B - .010f, .022f, q.y + .215f, .016f), ab(q.x - i * .175f) - .062f), -q.z), 3);
+        } else {
+            float cy = q.y - .335f + .45f * mx(q.z, 0); ADD(mx(ab(N - .012f) - .026f, mx(ab(cy) - .075f, q.z > 0 ? .010f + .35f * mx(cy, 0) - ab(q.x) : -9)) * .6f, 5);
+            ADD(mx(mx(band(B - .010f, .022f, q.x, .015f), -q.z), mx(HEM - q.y, q.y - .30f)), 4);
+            ADD(band(B - .004f, .030f, q.y - HEM + .010f, .034f), 3);
+            ADD(mx(band(A - .002f, .024f, su - LS + .024f, .032f), -B), 3); ADD(band(L - .002f, .022f, q.y + .785f, .036f), 3);
+        }
+        h.d *= SK;
+        break; }
     default: {   /* the paws */
         for (int far = 0; far < 2; far++) {
             V q = boot_at(p, far); float top = .27f, r = .15f, toe = .22f, low = 0;
@@ -393,11 +446,12 @@ static H map(int item, V p) {
             if (item == SANTABOOTS) { top = .26f; r = .155f; }
             if (item == TWOTONE) { top = -.02f; r = .15f; toe = .30f; low = 1; }
             if (item == SLIDES) { top = .36f; r = .125f; toe = .2f; }
+            if (item == MOONBOOTS) { top = .27f; r = .182f; toe = .27f; }
             float sh = cone(q, -.34f, r * .95f, top, r * (item == RAINBOOTS ? 1.12f : 1.02f)) - .012f;
             float ft = mx(ell(q, v3(-.115f, -.31f, 0), v3(toe, .19f, .175f)), -.40f - q.y);
             float up = smin(sh, ft, low ? .12f : .10f), hollow = cyl(q, r * .84f, top - .3f, top + .1f, .02f);
             float solex = ell(v3(q.x, 0, q.z), v3(-.085f, 0, 0), v3(toe + .045f, .5f, .195f));
-            float sole = plate(solex, q.y + .385f, item == SLIDES || item == RAINBOOTS ? .05f : .042f, .02f) * .8f;
+            float sole = plate(solex, q.y + .385f, item == MOONBOOTS ? .066f : item == SLIDES || item == RAINBOOTS ? .05f : .042f, .02f) * .8f;
             if (item == SLIDES) {
                 ADD(mx(up, -hollow), 1);
                 ADD(sole, 2);
@@ -409,6 +463,7 @@ static H map(int item, V p) {
             if (item == BOOTS) { ADD(mx(mx(band(up, .03f, q.y - .02f, .05f), -1), -hollow), 3); ADD(mx(band(up, .022f, q.y - .235f, .035f), -hollow), 4); }
             if (item == RAINBOOTS) { ADD(mx(band(up, .024f, q.y - .31f, .03f), -hollow), 3); ADD(band(up, .02f, q.y + .31f, .03f), 3); }
             if (item == COMBATBOOTS) { ADD(mx(band(up, .022f, q.y - .33f, .035f), -hollow), 4); }
+            if (item == MOONBOOTS) { ADD(mx(band(up, .030f, q.y - .235f, .042f), -hollow), 4); ADD(mx(band(up, .026f, q.y + .06f, .036f), -hollow), 3); ADD(box(q, v3(-.185f, -.06f, .0f), v3(.030f, .050f, .062f), .012f), 5); }
             if (item == SANTABOOTS) ADD(hoop(q, v3(0, .25f, 0), r + .015f, .085f, .07f, .06f) + fur(p), 3);
             if (item == TWOTONE) { ADD(mx(mx(band(up, .02f, q.y + .03f, .03f), -1), -hollow), 4); }
         }
@@ -416,8 +471,8 @@ static H map(int item, V p) {
     return h;
 }
 
-/* what the see-through cone's plastic is hit by: the distance to its wall */
-static float clear_(V p) { V q = v3(p.y, p.x, p.z); float t = cl((p.x + .40f) / .76f, 0, 1); return mx(ab(hypotf(q.x, q.z) - mix(.43f, .19f, t)) * .95f - .006f, mx(-.40f - p.x, p.x - .36f)); }
+/* what the see-through plastic is hit by, the cone's or the moon helmet's bubble: the distance to its wall */
+static float clear_(int item, V p) { if (item == MOONHELMET) return mx(ab(ball(p, v3(0, .05f, 0), .425f)) - .006f, -.31f - p.y); V q = v3(p.y, p.x, p.z); float t = cl((p.x + .40f) / .76f, 0, 1); return mx(ab(hypotf(q.x, q.z) - mix(.43f, .19f, t)) * .95f - .006f, mx(-.40f - p.x, p.x - .36f)); }
 
 /* ---- patterns: another material on the same shape ---- */
 static int camo(V p) { float a = noise(v3(p.x * 6.5f + 3, p.y * 7.5f, p.z * 6.5f)), b = noise(v3(p.x * 6 + 20, p.y * 8 + 7, p.z * 6 + 3)); return a > .60f ? 8 : b > .58f ? 9 : a < .30f ? 10 : 7; }
@@ -487,6 +542,35 @@ static int paint(int item, int m, V p, V n) {
     case BUCKET: if (m == 1) { if (dot(v3(p.x, 0, p.z), n) < 0) { dv = -.5f; return 1; }
             V q = v3(p.x, p.y + .10f, 0); if (p.z > 0 && hypotf(q.x / .19f, q.y / .165f) < 1) { flat_ = 1; V b = v3(ab(q.x), ab(q.y), 0); return mn(hypotf(b.x - .088f, b.y - .040f) - .050f, mx(b.x - .09f, b.y - .032f)) < 0 ? 3 : 4; }
             if (fr(a / TAU * 12 + .25f) < .5f) return 2; } break;
+    case MOONHELMET: if (m == 1 && dot(sub(p, v3(0, .05f, 0)), n) < 0) dv = -.35f; else if (m == 1) { V q = sub(p, v3(0, .05f, 0)); float el = q.y * .92f + q.z * .39f; dv = el < .300f ? -.45f : ON(el, .352f, .014f) && q.x < .10f && q.x > -.20f && q.z > 0 ? .5f : -.12f; } if (m == 2 && p.y < -.2f && dot(v3(p.x, 0, p.z), n) < 0) dv = -.35f; break;
+    case MOONSUIT: case CLASSICSUIT: case TRACKSUIT: {
+        V q = sq(p); FLARE = item == MOONSUIT ? 0 : item == CLASSICSUIT ? .05f : -.02f; int fr_ = q.z > .02f; float A = sleeve(q), B = chest(q), su = down(q), L = leg_(q, .138f, .118f), HEM = item == CLASSICSUIT ? -.36f : -.30f;
+        int in = neck(q) < .02f && q.y > .08f && dot(v3(q.x, 0, q.z - .015f), n) < 0, onleg = q.y < HEM - .01f, onarm = !onleg && A < B;
+        if (m == 1 && in) return 11;
+        if (item == MOONSUIT) {
+            if (m == 1 && onleg && ON(q.y, -.56f, .14f) && cosf((q.y + .56f) * 62) < -.55f) dv = -.22f;
+            if (m == 1 && onarm && ON(su, .15f, .11f) && cosf((su - .15f) * 62) < -.55f) dv = -.22f;
+            if (m == 1 && fr_ && !onarm && !onleg) { float x = q.x - PATCH_X, y = q.y - PATCH_Y; if (hypotf(x, y) < .068f) { flat_ = 1; return hypotf(x + .006f, y) < .047f && hypotf(x - .020f, y - .010f) > .040f ? 10 : 9; } }
+            if (m == 3 && in) dv = -.35f;
+            if (m == 8 && n.z < -.7f) { if (ON(q.y, .16f, .014f)) { dv = -.4f; } if (ON(q.x, .115f, .032f) && q.y < .09f && q.y > -.10f) { flat_ = 1; return 2; } if (q.x < .04f && q.x > -.16f && q.y < .08f && q.y > -.10f && fr((q.y + .1f) * 15) < .4f) dv = -.4f; }
+            if (m == 5) dv = fr(T / 16.f) < .5f ? .2f : -.45f; if (m == 6) dv = fr(T / 32.f + .3f) < .5f ? .2f : -.45f;
+        } else if (item == CLASSICSUIT) {
+            if (m == 2 && in) { dv = -.32f; }
+            if (m == 1 && fr_ && !onarm && vee(q, -.10f, .30f) < 0) { if (ab(q.x) < .017f && fr(q.y * 9) < .38f) return 10; return 2; }
+            if (m == 1 && fr_ && !onarm && !onleg && q.y < -.10f && ON(q.x, .03f - .5f * mx(-.28f - q.y, 0), .010f)) { dv = -.5f; return 11; }
+            if (m == 1 && onleg && fr_ && ON(ab(q.x), .135f + (-.26f - q.y) * .069f, .010f)) dv = .22f;             /* the crease */
+            if (m == 3 && q.y > -.12f) { float e = vee(q, -.10f, .30f) - .045f - .052f - .10f * mx(q.y + .05f, 0); if (e > -.022f) { dv = -.3f; return 11; } }
+            if (m == 3 && q.y < -.12f) { dv = -.1f; return 7; }
+        } else {
+            if (m == 5 && in) { dv = -.3f; return 1; }
+            if (m == 5 && q.y - .335f + .45f * mx(q.z, 0) > .042f) return 2;
+            if (m == 3 && fr((onleg ? atan2f(ab(q.x) - .17f, q.z) * .13f : ab(q.x) > .22f ? q.z : q.x) * 21) < .4f) dv = -.25f;
+            if (m == 4 && fr(q.y * 16) < .45f) dv = -.5f;
+            if (m == 1 && onarm) { V d = v3(.815f, .579f, 0); float off = q.z; if (ON(off, .012f, .036f) && (ab(n.x) * d.x + n.y * d.y) > .1f) return 2; }                /* the stripe, down the outside */
+            if (m == 1 && onleg && ab(q.x) > .15f && ON(q.z, .040f, .036f)) return 2;
+            if (m == 1 && fr_ && !onarm && !onleg) { float x = q.x - .150f, y = q.y - .10f; if (mn(hypotf(ab(x) - .044f, ab(y) - .018f) - .024f, box(v3(x, y, 0), v3(0, 0, 0), v3(.044f, .015f, 1), 0)) < 0) { flat_ = 1; return 2; } }
+        }
+        (void)L; break; }
     default: for (int far = 0; far < 2; far++) {
         V q = boot_at(p, far), o = boot_at(p, !far); if (hypotf(q.x + .06f, q.z) > hypotf(o.x + .06f, o.z)) continue;
         if (m == 1 && dot(v3(q.x, 0, q.z), n) < 0 && q.y > -.1f && hypotf(q.x, q.z) < .16f) { dv = -.6f; return item == TWOTONE ? 2 : 1; }
@@ -494,6 +578,7 @@ static int paint(int item, int m, V p, V n) {
         if (item == COMBATBOOTS) { if (m == 1 && n.x < -.25f && ab(q.z) < .075f && q.y > -.17f) { float y = fr((q.y + .17f) * 8.5f); if (ab(y - .5f - q.z * 2.2f * (((int)floorf((q.y + .17f) * 8.5f) & 1) ? 1 : -1)) < .19f) { flat_ = 1; return 3; } dv = -.25f; } if (m == 1 && ON(q.x + .14f, 0, .01f) && q.y < -.2f) dv = -.3f; if (m == 2 && fr(q.x * 12) < .3f) dv = -.3f; }
         if (item == TWOTONE) { if (m == 1) { if (q.x > .07f) return 3; if (q.x < -.21f) return 3; if (ON(q.x, -.205f, .012f) || ON(q.x, .06f, .01f)) dv = -.3f; if (n.y > .1f && ab(q.z) < .07f && q.x < -.08f && fr(q.x * 17) < .45f) { flat_ = 1; return 5; } } }
         if (item == SLIDES) { if (m == 1) { if (ON(q.y, .29f, .028f)) return 4; if (ON(q.y, .19f, .028f)) return 5; if (q.y > -.2f && q.y < .13f && fr(atan2f(q.x, q.z) * 3.2f) < .25f) dv = -.12f; } if (m == 3) { if (ON(q.x, -.20f, .032f) && q.y > -.36f && ab(q.z) < .10f) { flat_ = 1; return 6; } } if (m == 2 && q.y < -.395f) dv = -.25f; }
+        if (item == MOONBOOTS) { if (m == 2 && fr(q.x * 11) < .34f) dv = -.35f; if (m == 1 && ON(q.y, .10f, .012f)) dv = -.25f; if (m == 1 && q.x < -.20f && q.y < -.2f) dv = -.1f; }
         if (item == SANTABOOTS && m == 2 && fr(q.x * 12) < .3f) dv = -.2f;
         break; }
     }
@@ -515,9 +600,11 @@ void render(int item, int w, int hh, float cx, float cy, float size, float yaw, 
         for (int s = 0; s < aa * aa; s++) {
             float px = px0 + ((s % aa + .5f) / aa - .5f) / size, py = py0 + ((s / aa + .5f) / aa - .5f) / size;
             V o = to_obj(v3(px, py, .85f), yaw, pitch, roll); float d = 0; H h = {9, 0}; int ok = 0;
-            for (int k = 0; k < 130 && d < 1.75f; k++) { V p = add(o, mul(dir, d)); if (see) { h.d = clear_(p); h.m = 1; } else h = map(item, p); if (h.d < .0018f) { ok = 1; break; } d += mx(h.d * .8f, .0015f); }
+            for (int k = 0; k < 130 && d < 1.75f; k++) { V p = add(o, mul(dir, d)); if (see) { h.d = clear_(item, p); h.m = 1; } else h = map(item, p); if (h.d < .0018f) { ok = 1; break; } d += mx(h.d * .8f, .0015f); }
             if (!ok) continue;
             V p = add(o, mul(dir, d)); const float e = .006f;
+            if (see && item == MOONHELMET) { hits++; cnt[1]++; V u = from_obj(sub(p, v3(0, .05f, 0)), yaw, pitch, roll); float R = hypotf(u.x, u.y) / .425f, g = atan2f(u.y, u.x);       /* the shine stays where the light is */
+                sv[1] += (ON(R, .80f, .060f) && g > 2.55f) || (ON(R, .80f, .055f) && g < -2.85f) || (ON(R, .84f, .035f) && g > -.75f && g < -.20f) ? 1 : 0; continue; }
             if (see) { hits++; cnt[1]++; float g = atan2f(p.y, p.z); sv[1] += ON(g, .95f, .07f) || ON(g, .74f, .025f) ? 1 : 0; continue; }
             V n = v3(map(item, v3(p.x + e, p.y, p.z)).d - map(item, v3(p.x - e, p.y, p.z)).d, map(item, v3(p.x, p.y + e, p.z)).d - map(item, v3(p.x, p.y - e, p.z)).d, map(item, v3(p.x, p.y, p.z + e)).d - map(item, v3(p.x, p.y, p.z - e)).d);
             n = mul(n, 1 / mx(len(n), 1e-6f));

@@ -34,4 +34,9 @@ public enum ClothesPiece
     CombatBoots,
     TwoToneShoes,
     SocksAndSlides,
+    MoonHelmet,
+    MoonSuit,
+    ClassicSuit,
+    Tracksuit,
+    MoonBoots,
 }

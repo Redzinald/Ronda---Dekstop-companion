@@ -58,9 +58,10 @@ _Layer = D.Layer
 class Layer(_Layer):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self.kind = np.zeros((H, W), np.uint8); self.pts = None; self.pastes = []; self.uvw = None; self.headp = None
+        self.kind = np.zeros((H, W), np.uint8); self.pts = None; self.pastes = []; self.uvw = None; self.headp = None; self.segs = []
     def shape(self, poly, tex, salt=0, at=(0, 0)):
         m = D.rasterize(poly); super().fill(m, tex, salt, at)
+        if salt in (1, 2, 3, 4, 5) and self.pts is None: self.segs.append((salt, tuple(np.mean(poly, 0))))       # the legs' bones: 1 forearm, 2 pastern, 3 upper arm, 4 thigh, 5 shin
         if tex == 'coat' and salt == 7:
             self.pts = [tuple(p) for p in poly[::8]]; self.kind[m] = K_BODY
         elif self.pts is not None: self.kind[m] = K_BODY
@@ -69,7 +70,9 @@ class Layer(_Layer):
             if salt == 2: self.shin = np.mean(poly, 0)
         elif salt == 3: self.kind[m] = K_UP
         elif salt == 4: self.kind[m] = K_THIGH
-        else: self.kind[m] = K_OTHER
+        else:
+            self.kind[m] = K_OTHER
+            if salt in (13, 14): self.haunch = self.mask.copy()                 # his folded hind leg when he sits: its own layer
     def _which(self, img):
         for name in ('FPAW_BIG', 'FPAW_SM', 'HLOW', 'HPAW'):
             if img is getattr(D, name): return name

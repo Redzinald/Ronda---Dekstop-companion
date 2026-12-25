@@ -11,4 +11,5 @@ public enum CostumeName
     Military,
     Mafia,
     Brainrot,
+    Astronaut,
 }

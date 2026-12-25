@@ -10,10 +10,12 @@ W, H, ROOM = 56, 51, 48; ORDER = ['paws', 'body', 'neck', 'face', 'head']
 OLD_PIECES, OLD_COSTUMES = 30, 6
 # piece: where its tile's corner lies in his 96 x 96 frame
 PIECES = [('CamoHelmet', (-4, 11)), ('Fedora', (-4, 11)), ('Plunger', (-4, 4)), ('SixSevenGlasses', (-5, 20)), ('DogTags', (5, 33)), ('SilkTie', (5, 35)), ('CamoJacket', (18, 39)),
-          ('PinstripeSuit', (18, 39)), ('BananaPeel', (20, 32)), ('CombatBoots', (23, 57)), ('TwoToneShoes', (23, 57)), ('SocksAndSlides', (23, 57))]
+          ('PinstripeSuit', (18, 39)), ('BananaPeel', (20, 32)), ('CombatBoots', (23, 57)), ('TwoToneShoes', (23, 57)), ('SocksAndSlides', (23, 57)),
+          ('MoonHelmet', (-2, 8)), ('MoonSuit', (20, 34)), ('ClassicSuit', (20, 39)), ('Tracksuit', (20, 39)), ('MoonBoots', (23, 57))]
 COSTUMES = [('Military', (0, 15), [('CamoHelmet', 'Woodland'), ('DogTags', 'Steel'), ('CamoJacket', 'Woodland'), ('CombatBoots', 'Black')]),
             ('Mafia', (0, 18), [('Fedora', 'Black'), ('SilkTie', 'Red'), ('PinstripeSuit', 'Black'), ('TwoToneShoes', 'Black')]),
-            ('Brainrot', (6, 9), [('Plunger', None), ('SixSevenGlasses', 'Lime'), ('BananaPeel', None), ('SocksAndSlides', 'Blue')])]
+            ('Brainrot', (6, 9), [('Plunger', None), ('SixSevenGlasses', 'Lime'), ('BananaPeel', None), ('SocksAndSlides', 'Blue')]),
+            ('Astronaut', (4, 9), [('MoonHelmet', None), ('MoonSuit', 'White'), ('MoonBoots', 'White')])]
 items = {i['piece']: i for i in json.load(open(ASSETS + 'Sprites/wear.json', encoding='utf-8'))['items']}
 
 def worn(name, colour=None):

@@ -13,7 +13,7 @@ public class ClothesCatalogTests
     [Fact]
     public void HasOneLookForEachPictureInTheStrip()
     {
-        Assert.Equal(59, ClothesCatalog.Pieces.Sum(info => info.Colours.Count));
+        Assert.Equal(72, ClothesCatalog.Pieces.Sum(info => info.Colours.Count));
     }
 
     [Fact]

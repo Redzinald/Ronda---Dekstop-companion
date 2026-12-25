@@ -5,13 +5,13 @@ These scripts make the clothes the app draws over Ronda, in every clip. The outp
 - `src/App/Assets/Sprites/clothes/<item>.png`: one picture per item, holding every frame of that item. Each frame is cropped, and repeated frames are stored once.
 - `src/App/Assets/Sprites/wear.json`: which part of the picture goes where, for every clip and frame.
 
-The app reads them with `Core/Clothes/ClothesOverlays`. There are 35 items: the 32 pieces of `ClothesCatalog`, plus a Santa hat, coat and boots that aren't in the catalog yet (`ClothesOverlays` skips them).
+The app reads them with `Core/Clothes/ClothesOverlays`. There are 40 items: the 37 pieces of `ClothesCatalog`, plus a Santa hat, coat and boots that aren't in the catalog yet (`ClothesOverlays` skips them).
 
 ## How it works
 
 `dress.py` hooks into the repo's own renderer (`dog.Layer` and `dog.compose` in `ClaudeDrawItems`). For every pixel of every drawn frame, it knows the matching spot on the standing dog, whatever his pose: bent, lying, on his back, hanging, or turned in the 3D spins. It also knows where his head is and which way he looks.
 
-`items.py` (collar, hi-vis vest, raincoat, puffer vest, trail boots, bow tie), `items2.py` (the second set and the Santa clothes) and `items3.py` (the military, mafia and brainrot pieces) paint each item once in those coordinates.
+`items.py` (collar, hi-vis vest, raincoat, puffer vest, trail boots, bow tie), `items2.py` (the second set and the Santa clothes), `items3.py` (the military, mafia and brainrot pieces) and `items4.py` (the full-body suits: moon suit, helmet and boots, classic suit, tracksuit) paint each item once in those coordinates.
 
 For each clip and item, `build.py` draws the clip twice, with the item and without it, and keeps only the pixels that differ. Drawn over the plain dog, those pixels give exactly the dressed dog. That includes where the item goes behind his legs or head, and it keeps the petting hand, the hearts and the Z's in front of the clothes.
 

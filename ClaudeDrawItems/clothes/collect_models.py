@@ -7,7 +7,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 KEYS = ('collar hivis raincoat puffer boots bowtie rainboots box cone hotdog propeller bandana bomber tactical scarf beanie visor '
         'partyhat tuxbow glasses santahat santacoat santaboots fieldjacket helmet dogtags combatboots suit fedora tie twotone banana '
-        'plunger sixseven slides').split()
+        'plunger sixseven slides moonsuit moonhelmet moonboots classicsuit tracksuit').split()
 GOODS = 'tennis disc rope duck biscuit bucket'.split()           # not clothes: what else the shop shows, for shop.py
 
 FUR = 'b0b4c4 dfe0e8 fdfaf4'
@@ -53,6 +53,11 @@ M = {
  'plunger': (72, -.20, .20, -.26, 3, '2c0a05', {1: '77190d ad2f1a dd4a2c dd4a2c ff8d6b*', 2: 'ab7a37 dcae66 dcae66 f4d49a'}),
  'sixseven': (74, -.28, .10, -.10, 0, '1b0a26', {1: '6cc410 6cc410 a6f52c e9ff9a e9ff9a', 2: 'c81f8e c81f8e ff4fc0 ffb3e6 ffb3e6', 3: '4a2a63'}),
  'slides': (68, +.34, .32, 0, 1, '17131f', {1: 'a9afc0 dcdfe8 fdfdfb fdfdfb', 2: '1c50b0 1c50b0 2f7bf0 2f7bf0 7db4ff', 3: '1c50b0 2f7bf0 2f7bf0 7db4ff', 4: 'b01f33 f03a4e f03a4e', 5: '147a4c 22b573 22b573', 6: 'fdfdfb'}),
+ 'moonsuit': (90, -.34, .14, -.05, 0, '1c212b', {1: '97a1b1 c0c8d4 dfe4ec f6f8fb', 2: 'a52a23 e5483b e5483b', 3: '7c8697 a9b1bf d3d8e0 f2f6f9*', 4: '535c6b 7c8697 a9b1bf', 5: '3c4452 ff4a3d', 6: '3c4452 3fe07a', 7: '1d3f8c 35b6ff 35b6ff', 8: '535c6b 7c8697 a9b1bf d3d8e0', 9: '1d3f8c', 10: 'ffe9a3', 11: '1c212b 4b5463', 12: '4b5463 97a1b1', 13: 'd3d8e0', 14: '7c8697 a9b1bf d3d8e0'}),
+ 'moonhelmet': (82, -.42, .16, -.06, 2, '3e546c', {1: 'a4660a de8816 ffbe3a ffeca0', 2: '79839a b4bcc9 b4bcc9 eef1f6', 3: 'eb5140', 4: '232936 79839a'}),
+ 'moonboots': (68, +.34, .32, 0, 3, '1c212b', {1: '97a1b1 c0c8d4 dfe4ec f6f8fb', 2: '274c86 3f73bd 3f73bd 6fa4e6', 3: '4a5262 6a7384 6a7384', 4: 'c0c8d4 dfe4ec f6f8fb ffffff', 5: '6a7384 c0c8d4 f6f8fb'}),
+ 'classicsuit': (90, -.32, .14, -.05, 0, '081026', {1: '17284d 253c6c 33508a 33508a 4b6cac', 2: 'a8acba dadde6 fcfcf9 fcfcf9', 3: '253c6c 4b6cac 4b6cac 6585c8', 6: 'dadde6 fcfcf9', 7: '17284d 192a50', 8: '0f1118', 10: 'a8acba', 11: '081026 081026 17284d'}),
+ 'tracksuit': (90, -.36, .14, -.05, 0, '081c42', {1: '133c86 1c55b8 2b74e8 2b74e8 5aa0ff', 2: 'ccd2e2 fdfdff fdfdff', 3: '0e2c66 133c86 1c55b8', 4: '9199b0 dfe3ea', 5: '133c86 1c55b8 2b74e8 5aa0ff', 11: '081c42 081c42 0e2c66'}),
 }
 FLASH = (255, 250, 226)
 M.update({
@@ -63,6 +68,7 @@ M.update({
  'biscuit': (76, -.25, .15, .5, 0, '2f1a0a', {1: 'a4682c c98a45 dda75c dda75c efc685', 2: 'c25a18 e07a2a e07a2a'}),
  'bucket': (76, 0, .32, 0, 0, '3a1410', {1: 'cdb88e efe0bd fdf4dc fdf4dc', 2: '9c2a26 c33a34 d84a42 d84a42', 3: 'a8652f', 4: 'fdf4dc', 5: 'cdb88e efe0bd fdf4dc fffdf3'}),
 })
+SEE_THROUGH = {'cone': (('fafdff', 70), ('fafdff', 170)), 'moonhelmet': (('c4e2f6', 80), ('ffffff', 215))}      # colour and alpha: the plastic, its shine
 STEPS = {1: [], 2: [.46], 3: [.34, .66], 4: [.31, .52, .84], 5: [.27, .45, .66, .88]}
 
 _lib = None
@@ -101,11 +107,11 @@ def draw(key, w, h, cx, cy, k=1.0, dyaw=0.0, dpitch=0.0, droll=0.0, t=0.0, white
         out[q, :3] = np.array(c, np.uint8)[band[q]]; out[q, 3] = 255
     assert set(np.unique(m)) <= {0, *parts}, (key, set(np.unique(m)) - {0, *parts})
     body = solid
-    if key == 'cone':                                  # the see-through plastic, under the rims
+    if key in SEE_THROUGH:                             # the plastic, under the rims
         cm, cv, _, _ = raw(*a, see=1); s = (cm > 0) & ~solid; streak = s & (cv > .5)
-        out[s] = (*rgb('fafdff'), 70); out[streak] = (*rgb('fafdff'), 170); body = solid | s
+        plain, shine = SEE_THROUGH[key]; out[s] = (*rgb(plain[0]), plain[1]); out[streak] = (*rgb(shine[0]), shine[1]); body = solid | s
     q = np.pad(body, 1); ring = (q[:-2, 1:-1] | q[2:, 1:-1] | q[1:-1, :-2] | q[1:-1, 2:]) & ~body
-    out[ring] = (*rgb(ink), 255 if key != 'cone' else 200)
+    out[ring] = (*rgb(ink), 255 if key not in SEE_THROUGH else 200)
     if key == 'visor' and size > 34:                   # it glows, like on his face
         full = body | ring; r = full
         for alpha in (110, 60):

@@ -31,13 +31,13 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 
 ## How the page is built
 
-- `ClothesCatalog`: the 32 pieces with their part and colours, and the 9 costumes. New ones go at the end. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
+- `ClothesCatalog`: the 37 pieces with their part and colours, and the 10 costumes. New ones go at the end. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
 - The cone is on his Head and the visor on his Face, so he can wear both.
 - `Wardrobe`: what he owns and wears. When loading, it leaves out saved clothes he doesn't own.
 - `PetMemory` is shared with `Hunger`, `Bones` and `Meters`, so each changes only its own part, through `IPetMemoryStore.Change` (`Core/Pet/PetMemoryStoreExtensions`), which loads it again right before saving. Otherwise a meal would undo his clothes, or the other way round.
 - `ClothesBrowser`: which part or the costumes; it shows a newly bought piece at once. `RowPager`: how far the row has moved. `ClothesRow`: where each tile is, when there are arrows.
 - A tile is a `TileButton` with the `MenuTile` theme, in layers: plate, picture, strip, dots or name, ring (`docs/menu/LOOK_SPEC.md`). A piece with one colour has no strip (`HasStrip`).
-- "Puffer", "Camo" and "Combat" on the tags (`ToTagText`), because the full names don't fit.
+- "Puffer", "Camo", "Combat", "Classic" and "Helmet" (the moon one) on the tags (`ToTagText`), because the full names don't fit.
 - The two buttons use the `MenuPlateButton` theme (here with the wooden `plate_94_wood_*`); the Shop's button uses it too. Their pictures come from `wardrobe_icons.png`: `Image.before` and `Image.after` swap by style, no view model code.
 - He plays `idle_loop` from the menu's `SceneClock` (`MenuDogViewModel`, `ClipCatalog.FrameAt`), only while the tab shows.
 - Pieces outside the visible part of the row are skipped by Tab.

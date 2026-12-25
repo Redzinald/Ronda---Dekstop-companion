@@ -6,7 +6,7 @@ Writes to src/App/Assets/Menu, all shown at 2x:
 stall_snacks_<day|night>.png     184 x 56   empty, the snacks go on the counter
 stall_clothing_<day|night>.png    84 x 56   empty, three pieces go on the counter
 stall_toys_off_<day|night>.png    84 x 56   the toys, greyed out: not available yet
-stall_pieces.png                 32 of 36 x 37, in the order of ClothesCatalog.Pieces, standing on the bottom row
+stall_pieces.png                 37 of 36 x 37, in the order of ClothesCatalog.Pieces, standing on the bottom row
 snack_amounts.png                 9 of 44 x 37, for 1 to 9 bones: 3 snacks a bone, a bucket holds 9
 snack_button_<day|night>_5f.png   the Buy plate (buy_button) 64 wide instead of 94
 
