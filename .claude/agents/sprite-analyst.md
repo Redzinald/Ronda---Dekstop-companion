@@ -1,6 +1,6 @@
 ---
 name: sprite-analyst
-description: Answers pixel-level questions about Ronda's art with Python (Pillow and numpy). Covers where a paw, the mouth or the ball sits in each frame of a clip, frame-to-frame jitter, anchors and lowest rows checked against ronda_anim.json, renders or screenshots diffed against the approved menu previews, and contact sheets or upscaled crops. It only measures and reports numbers; it doesn't change art or code. Give it the question and the files.
+description: Measures Ronda's pixel art with Python (where a paw, the mouth or the ball is per frame, jitter, anchors against ronda_anim.json, diffs). Changes nothing. Give it the question and the files.
 tools: Bash, Read, Glob, Grep
 model: sonnet
 ---
@@ -12,7 +12,7 @@ You measure Ronda's pixel art and answer one question with numbers. The main ses
 - `src/App/Assets/Sprites/ronda_anim.json`: `fps` (8), `frameSize` (96x96), `facing` (left), `groundY`, and `clips`. Each clip has `file`, `frames`, `loop` and `movePxPerFrame`; some frames carry a scruff `anchor` and a `lowestRow`. Also `ball`, `bowl`, `behavior`.
 - `src/App/Assets/Sprites/strips/`: one PNG per clip, frames side by side left to right, each 96x96 (frame `i` is `x = 96*i`). `emotes/` holds 20x20 icons, `props/` the ball (9x9) and bowl (24x10).
 - `docs/sprite-spec.md`: format, proportions and art rules (paw rows, walk leg order, poses). Check answers against it.
-- `docs/menu/preview/`: the approved menu pictures, for diffs against renders or screenshots.
+- `docs/clips/<group>.md`: every clip's frames, moves and props. `docs/menu/LOOK_SPEC.md`: the menu's pictures and places.
 - `ClaudeDrawItems/`: the Python generator (`export_v08.py` and its modules). Read it to learn how a pose is built; don't run an export into the repo.
 
 ## How

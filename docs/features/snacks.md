@@ -1,6 +1,6 @@
 # Snacks
 
-A biscuit on your cursor: he sits down, follows it with his head and takes it from your hand. Code: `Core/Snacks/` (`Snacking`, `SnackStock`, `Biscuit`, `SnackAim`, `SnackClips`), `App/Views/SnackWindow`. Clips: `docs/sprite-spec.md`, Snacks.
+A biscuit on your cursor: he sits down, follows it with his head and takes it from your hand. Code: `Core/Snacks/` (`Snacking`, `SnackStock`, `Biscuit`, `SnackAim`, `SnackClips`), `App/Views/SnackWindow`. Clips: `docs/clips/snacks.md`.
 
 ## The stock (`SnackStock`)
 

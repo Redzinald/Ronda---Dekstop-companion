@@ -126,7 +126,7 @@ print('walk demo distance', dist, 'px; frames', len(seq))
 
 for f in ('dog.py', 'poses3.py', 'poses5.py', 'front_head.py', 'front_head2.py', 'props.py', 'anim.py', 'walk.py', 'fall.py',
           'grab.py', 'sim.py', 'make_grab_gifs.py', 'build_player.py', 'player_template.html', 'sfx2.py', 'sfx_map.py',
-          'make_sound_video.py', 'export_v08.py', 'README_v08.md'):
+          'make_sound_video.py', 'export_v08.py'):
     shutil.copy(f'{HERE}/{f}', f'{OUT}/src/{f}')
 for f in ('parts.py', 'rig.py', 'heads.py', 'emotes.py', 'pix_emote.py', 'nat.png', 'pal30.npy'):
     shutil.copy(f'{HERE}/{f}', f'{OUT}/src/{f}')
@@ -152,4 +152,3 @@ for i, n in enumerate(names):
     d.text((cx + 4, cy + cw + 6), n, font=f_name, fill=(235, 238, 240))
     d.text((cx + 4, cy + cw + 28), STATES[n][3], font=f_trig, fill=(160, 168, 176))
 board.save(HERE + '/out/ronda_states_v0.8.png'); print('board', board.size)
-shutil.copy(HERE + '/README_v08.md', f'{OUT}/README.md')

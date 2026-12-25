@@ -1,6 +1,6 @@
 ---
 name: ronda-visual-check
-description: Looks at Ronda on screen and answers a specific visual question in text, with measurements. Runs the user's Ronda or a test build of the current code, captures one shot or a burst with the ronda-screenshot script, measures and looks. Use it for checks like where he or the ball ends up, whether an animation plays right, or how the menu looks, instead of reading screenshots in the main conversation. Give it the question, what changed and what right looks like, and whether to test a new build.
+description: Looks at Ronda on screen (the user's or a test build) and answers one visual question in text, with measurements. Give it the question, what changed, what right looks like, whether to build.
 tools: Bash, PowerShell, Read, Glob, Grep
 model: sonnet
 ---
@@ -20,7 +20,7 @@ You check Ronda (a desktop pet dog, C#/Avalonia app) visually and answer one que
 2. Save everything outside the repo: your scratchpad if you have one, otherwise `$env:TEMP\ronda-check\`.
 3. Motion: a burst (`-Frames 16 -Every 62.5`, or `-Every 125` for 8 fps clips), then read the `-sheet.png` contact sheet, not each frame.
 4. Questions about positions (ball in his mouth, paws on the taskbar, a gap, a jump): measure instead of eyeballing. Use `python -I` with Pillow and numpy (both installed) on the PNGs: bounding boxes from alpha or a background diff, the ball's centre (red pixels), distances in px, per frame.
-5. Look at an image yourself when the question is about how something looks (a pose, the menu, a glitch), and compare with the approved pictures in `docs/menu/preview/` for the menu, `docs/sprite-spec.md` for the art.
+5. Look at an image yourself when the question is about how something looks (a pose, the menu, a glitch), and compare with `docs/menu/LOOK_SPEC.md` for the menu (its places, colours and pictures), `docs/clips/` and `docs/sprite-spec.md` for the art.
 
 ## Rules
 

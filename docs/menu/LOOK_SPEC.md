@@ -2,7 +2,7 @@
 
 How the menu looks: under the lawn is earth, planks hold the lawn up, things lie in holes he dug. Picked by the user on 2026-12-25.
 
-- What the pages do stays as in `MENU_SPEC.md`, `PAGES_SPEC.md` and `docs/features/`. For looks, places and tabs, this file wins.
+- What the pages do: `docs/features/` (`menu`, `tricks`, `shop`, `clothes`, `stats`). This file is only looks and places.
 - All places are card px (428 x 634, from the card's top left), all pictures are shown at 2x with no smoothing.
 - The pictures are drawn by `ClaudeDrawItems/menu_look.py`. Change them there.
 
@@ -129,3 +129,16 @@ The three stalls, the grey one too, are in the ground picture, so `stall_snacks`
 - Switches (60 x 26) at x 336, y 356, 404, 452, 516, 564; clickable 68 x 40 around them.
 - Volume: groove 132, 316 (168 x 12), 2 px `MenuWoodEdge` line, square; empty 4A2E1B with a 2 px 2D1A0E top; filled 4D9A4A with a 7DBB68 top (night E0A23C, FFD98A). The knob is `slider_ball` (26 x 26, centre y 321). Percent centred in x 306 to 352, y 308. Test bark 356, 302 (40 x 38, `play_button`).
 - Skin and Gaming bark aren't shown until they do something. Their saved settings, if any, stay.
+
+## Places older than this look
+
+"As now" and "stay where they are" above mean these (x, y, width, height).
+
+- **Card:** `Core/Menu/MenuLayout`. **Scene:** 0, 0, 428, 236; every layer, path and time is in `Core/Menu/Scene/SceneSettings`, checked by `LivingSceneTests`.
+- **Signs:** Ronda 12, 0, 208, 84. Energy 20, 152, 124, 34, behind the grass. Snacks 66, 78, 68, 38, its number centred in 100, 82, 30, 34. Bones 140, 78, 68, 38, its number centred in 174, 82, 30, 34; four digits shrink to fit.
+- **Shop, Clothing:** awning 20, 336, 388, 26, in front of the posts and behind him; posts at x 24 and 398, y 358, 6 x 138; him 20, 308, 192, 192, facing right; beam 20, 494, 388, 12.
+- **Clothes:** him 116, 260, 192, 192, facing left; beam 20, 446, 388, 12; tags 96 x 42: Head 20, 298, Face 20, 348, Neck 20, 398, Body 312, 298, Paws 312, 398. The strings and rings are paths in `ClothesPage.axaml`.
+- **Stats:** post 74, 318, 36, 116; him 100, 248, 192, 192, facing right; the arm on his back at y 434 - 2 x cm - 8; beam 20, 434, 388, 12; signs 284, 446 / 488 / 530 / 572, 124 x 42, the first of ten slots 34 px right and 18 px below a sign's corner.
+- **Pictures of clothes** (`clothes_tiles.png` 56 x 51 each, `costume_tiles.png`, `stall_pieces.png`): in the order of `ClothesCatalog`.
+- **Buttons with a price:** text, number and bone in one line, same size, 5 px apart.
+- **Keyboard:** Tab reaches everything, Space or Enter presses. Icon-only buttons have names for screen readers.

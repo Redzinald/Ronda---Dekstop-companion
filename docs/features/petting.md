@@ -1,6 +1,6 @@
 # Petting
 
-Four kinds: three from the menu's "Pet" (a drawn hand), one from rubbing the real cursor over his head. Code: `Core/Petting/` (`Stroking`, `CursorPetting`, `CursorRub`, `PetKind`, `PetClips`, `RubArea`), `App/Services/PettingWatcher`. Clips: `docs/sprite-spec.md`, Petting.
+Four kinds: three from the menu's "Pet" (a drawn hand), one from rubbing the real cursor over his head. Code: `Core/Petting/` (`Stroking`, `CursorPetting`, `CursorRub`, `PetKind`, `PetClips`, `RubArea`), `App/Services/PettingWatcher`. Clips: `docs/clips/petting.md`.
 
 ## The kinds
 

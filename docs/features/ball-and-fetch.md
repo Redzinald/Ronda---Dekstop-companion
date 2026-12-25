@@ -1,6 +1,6 @@
 # Ball and fetch
 
-"Play ball" in his menu: he throws a ball, you can grab and fling it, and he fetches every throw, on another monitor too. Code: `Core/Play/` (`Ball`, `BallFlight`, `Fling`, `BallPlay`, `CatchPlanner`, `Fetch`, `ThrowWait`, `EdgeRunPlanner`, `BallPutAway`), `App/Views/BallWindow`. Clip details (frames, moves, `catchFrame`, ball points): `docs/sprite-spec.md`, Run and ball play.
+"Play ball" in his menu: he throws a ball, you can grab and fling it, and he fetches every throw, on another monitor too. Code: `Core/Play/` (`Ball`, `BallFlight`, `Fling`, `BallPlay`, `CatchPlanner`, `Fetch`, `ThrowWait`, `EdgeRunPlanner`, `BallPutAway`), `App/Views/BallWindow`. Clip details (frames, moves, `catchFrame`, ball points): `docs/clips/ball-and-fetch.md`.
 
 ## The ball
 
@@ -74,5 +74,5 @@
 - **`ThrowWait`** has its own state, `WaitingForThrow` (events `ThrowWaitStarted`, `ThrowWaitDone`), until the end clip's last frame starts. `Fetch` sets off only from idle, so it predicts the ball's path when `start_run` starts, not at the throw. `Ball.Grabs` tells one hold from the next; `Wandering.WalkAwayFrom` does the walk.
 - **Putting it away:** `BallPutAway.Step` runs on the 62.5 ms tick (the ball window's refresh loop stops while it rests) and calls `Ball.PutAway`; its `Gone` event hides the ball window.
 - **Noticing throws:** `Ball.Throws` counts throws and flings (not his drop). `Ball.Launched` fires on every launch, the let-go included; the ball window starts its refresh loop from it.
-- **In his mouth** the ball doesn't move by itself: `Fetch` sets it on his mouth every frame (`Ball.CarryAt`; the `Carried` event moves the ball window), and the ball window always stays above his (the window order in `tech-decisions.md`), so his head never covers it.
+- **In his mouth** the ball doesn't move by itself: `Fetch` sets it on his mouth every frame (`Ball.CarryAt`; the `Carried` event moves the ball window), and the ball window always stays above his (the window order in `docs/tech-decisions.md`), so his head never covers it.
 - **Another monitor:** `EdgeRunPlanner` tries each stride count toward the edge and solves the stretch that leaves his leading paw at it after `stop_run` (fewest sprite px left for the leap first, then the stretch nearest 1). `Fetch` commits only if the predicted path is still beyond that edge on his landing frame. `Fetch` gets the work areas without fullscreen monitors.

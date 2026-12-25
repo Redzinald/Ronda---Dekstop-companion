@@ -1,6 +1,6 @@
 # Stats
 
-His four meters (Food, Energy, Mood, Bond) and the menu's Stats tab that shows them. The page's design: `docs/menu/PAGES_SPEC.md`, step 1. Code: `Core/Stats/`, `App/ViewModels/Stats/`, `App/Views/MenuPages/StatsPage`. All numbers: the user, 2026-12-24.
+His four meters (Food, Energy, Mood, Bond) and the menu's Stats tab that shows them. How it looks: `docs/menu/LOOK_SPEC.md`. Code: `Core/Stats/`, `App/ViewModels/Stats/`, `App/Views/MenuPages/StatsPage`. All numbers: the user, 2026-12-24.
 
 ## The meters
 

@@ -1,6 +1,6 @@
 ---
 name: git-shipper
-description: Commits every change in the Ronda repo, pushes it straight to main, waits for the GitHub Actions build and reports whether it passed. Use when the user says "handle git" (the handle-git skill starts it). Stops and returns a question instead of committing anything that looks like it shouldn't go in.
+description: Commits everything, pushes to main, waits for the GitHub build and reports. Started by the handle-git skill.
 tools: Bash, Read, Grep, Glob
 model: haiku
 ---

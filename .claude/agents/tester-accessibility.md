@@ -1,6 +1,6 @@
 ---
 name: tester-accessibility
-description: Tries Ronda as users with disabilities (blind, low vision or colour-blind, limited hand movement, deaf, sensitive to motion or easily overloaded) and says which features each of them can't use and what's missing. Use when the user wants an accessibility review, or after changing the menu, a control, colours, motion or sound cues. Give it the scope, and one need to focus on if not all. It reviews only and changes nothing. Tell the user a second Ronda will appear before starting it, and run only one tester at a time.
+description: Tries a test copy of Ronda as users with disabilities and reviews what each can't do. Changes nothing. Give it the scope, and one need to focus on if not all.
 tools: Bash, PowerShell, Read, Glob, Grep
 model: claude-opus-5-6
 effort: high

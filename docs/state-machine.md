@@ -1,6 +1,6 @@
-# Ronda state machine (v1, 2026-11-30)
+# State machine
 
-Visual map: the whiteboard artifact "Ronda state map". This doc is the exact table to implement: states, transitions, priorities and the general timings. Each feature's own rules and timings are in `docs/features/` (wandering, drag and drop, feeding, ball and fetch, menu, petting, rest, fetching a bone, hiding, sound).
+This is the exact table to implement: states, transitions, priorities and the general timings. Each feature's own rules and timings are in `docs/features/` (wandering, drag and drop, feeding, ball and fetch, menu, petting, rest, fetching a bone, hiding, sound).
 
 ## States
 | posture | state | sprite / clip | emote |
@@ -9,18 +9,18 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | standing | walk | start_walk → walk_loop → stop_walk | none |
 | standing | bark | bark | alert (!) |
 | standing | happy | play bow | heart |
-| standing | eating (built 2026-12-19, `features/feeding.md`) | bowl_lands → eat_start → eat_loop × 40 → lick_bowl, where he stands | none |
+| standing | eating (`features/feeding.md`) | bowl_lands → eat_start → eat_loop × 40 → lick_bowl, where he stands | none |
 | standing | pushing the bowl (part of the meal) | push_loop … → push_end, to the nearer edge; can't be grabbed or clicked | none |
 | standing | ball_bow | play bow + ball on the floor | none |
 | standing | ball_carry (fetch) | ball in mouth | none |
-| standing (belly rub: on his back) | being petted (built 2026-12-22, `features/petting.md`) | one kind, start → loop × n → end, where he stands: strokes (pet_), head pats (pat_), belly rub (belly_), or the cursor (pet_cursor_); the hand and hearts are in the strips | hearts (in the strips) |
-| standing | fetching (built 2026-12-22, `features/ball-and-fetch.md`) | start_run → run_loop × n → catch_high / catch_mid / catch_low → ball_hold_loop × 2 → ball_drop (or ball_give, or stop_run) | none |
-| standing | waiting for your throw (built 2026-12-23, `features/ball-and-fetch.md`) | wait_feet_start → wait_feet_loop × 2 → wait_bow_start → wait_bow_loop …, then wait_feet_end / wait_bow_end; the ball is in your hand | none |
+| standing (belly rub: on his back) | being petted (`features/petting.md`) | one kind, start → loop × n → end, where he stands: strokes (pet_), head pats (pat_), belly rub (belly_), or the cursor (pet_cursor_); the hand and hearts are in the strips | hearts (in the strips) |
+| standing | fetching (`features/ball-and-fetch.md`) | start_run → run_loop × n → catch_high / catch_mid / catch_low → ball_hold_loop × 2 → ball_drop (or ball_give, or stop_run) | none |
+| standing | waiting for your throw (`features/ball-and-fetch.md`) | wait_feet_start → wait_feet_loop × 2 → wait_bow_start → wait_bow_loop …, then wait_feet_end / wait_bow_end; the ball is in your hand | none |
 | sitting | sit_focus | sit | timer |
 | sitting | think | sit, head up | think (...) |
 | sitting | look_camera | sit, face to the viewer (tongue variant too) | none |
-| lying | bored (`Resting`; built 2026-12-23, `features/rest.md`) | lie_down → rest_loop: lying awake, head up | none |
-| lying | sleep (`Sleeping`; built 2026-12-23, `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
+| lying | bored (`Resting`; `features/rest.md`) | lie_down → rest_loop: lying awake, head up | none |
+| lying | sleep (`Sleeping`; `features/rest.md`) | doze_off → sleep_loop / sleep_dream, chin on paws | zzz (in the strips) |
 | standing | fetching a bone (`FetchingBone`; `features/bone-fetch.md`) | bone_idea → start_run → run_loop off the screen, gone 1.5–3 s | none |
 | standing / lying | with the bone (`WithBone`; `features/bone-fetch.md`) | bone_trot_loop × 4–8 → bone_trot_stop → bone_hold_loop, then bone_toss, or bone_lie_down → bone_chew_loop / bone_play_loop × 3–6 → bone_get_up, over and over; the bone is in the strips. With a present (`features/presents.md`): carry_loop × 4–8 → carry_stop → ball_hold_loop, then offer_start → offer_loop × 2–5 → offer_wait_loop, over and over; the parcel is drawn over him | none |
 | standing | fetching his bowl (`FetchingBowl`; `features/bowl-fetch.md`) | bowl_hungry → start_walk → walk_loop off the screen, gone 1.5–3 s | none |
@@ -38,7 +38,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 - A bone every **40 min** (`BoneEveryWhenLowest`) to **10 min** (`BoneEveryWhenHappiest`) by his mood, half as long for the first 3 of a day, and up to half as long with a strong bond (`features/bone-fetch.md`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
 
-## Ground (decided 2026-12-01)
+## Ground
 - Ronda always stands on the ground and walks along it. The ground is the bottom edge of his monitor's usable area: the top of the taskbar when the taskbar is at the bottom. With the taskbar at the top or side, or auto-hidden, it's still the bottom edge of the usable area.
 - His near paws (sprite row 92, `docs/sprite-spec.md`) touch the ground.
 - Being dragged, falling and landing: `docs/features/drag-and-drop.md`.
@@ -58,17 +58,17 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | walk | reached an edge with a monitor beyond | idle, on the next monitor | stop_walk → jump_forward |
 | walk | reached the ball | ball_carry | stop_walk → pick_up_ball |
 | walk | a ball is thrown | idle, then fetching | stop_walk |
-| idle | a ball is thrown that he can reach (built 2026-12-22) | fetching | start_run (cuts idle_loop / idle_blink at once) |
+| idle | a ball is thrown that he can reach | fetching | start_run (cuts idle_loop / idle_blink at once) |
 | fetching | ball dropped, given to you, or the chase stopped | idle | ball_drop / ball_give / stop_run (each ends on the idle rest frame) |
-| fetching | reached the edge with the ball on the monitor beyond (2026-12-22) | idle on the next monitor, then fetching again | stop_run → jump_forward |
+| fetching | reached the edge with the ball on the monitor beyond | idle on the next monitor, then fetching again | stop_run → jump_forward |
 | idle (menu closed) | you hold the ball (longer than a click, once per hold) | waiting for your throw | wait_feet_start (cuts idle_loop / idle_blink at once) |
 | waiting for your throw | you throw | idle, then fetching | wait_feet_end / wait_bow_end at once, then start_run |
 | waiting for your throw | no throw for 10 s | walk, away from the cursor | the current clip finishes → wait_bow_end (or wait_feet_end) → start_walk |
 | idle (menu closed) | no input for 3 min | bored | lie_down |
 | idle | "Rest" in the menu | bored, then sleep after lying 1 min | lie_down → rest_loop → doze_off |
 | idle, energy below 20 | every third walk | bored, for 30–60 s | lie_down → rest_loop → get_up |
-| idle (no ball he still fetches) | energy 0 | bored, then sleep at once, until energy is 100 | lie_down → doze_off |
-| bored | energy 0 | sleep, until energy is 100 | doze_off |
+| idle (no ball he still fetches) | energy 0 | bored, then sleep at once, until energy is 50 | lie_down → doze_off |
+| bored | energy 0 | sleep, until energy is 50 | doze_off |
 | bored | any input (after "Rest" or a tired break: only a click) | idle | get_up |
 | bored | lying for 1 min | sleep | doze_off |
 | sleep | any input (after a crash: only energy 50; after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
@@ -121,29 +121,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | falling | reached the ground | idle | land |
 
 ## Transition clips
-| clip | from → to | status |
-|---|---|---|
-| start_walk (6 frames, 16 fps) | idle → walk | done (v0.5) |
-| walk_loop (16 frames at 16 fps, trot) | walking | done (v0.5) |
-| stop_walk (8 frames, 16 fps) | walk → idle | done (v0.5) |
-| jump_forward (14 frames, 16 fps) | idle → idle on the next monitor (wandering, and fetching a ball on that monitor) | done (2026-12-22) |
-| sit_down / stand_up | standing ⇄ sitting | to do |
-| lie_down / get_up | standing ⇄ lying (lie_down sniffs, turns round twice, then folds down) | done (2026-12-23) |
-| doze_off / wake_up | bored ⇄ sleep (wake_up includes a stretch; sleep_loop / sleep_dream, with Z's or without) | done (2026-12-23) |
-| bone_idea (24), bone_trot_loop (6, loop), bone_trot_stop (6), bone_toss (62), bone_lie_down (30), bone_play_loop (84, loop), bone_get_up (9), bone_taken (28), bone_taken_lying (34), all 16 fps; bone_hold_loop (12, loop), bone_chew_loop (32, loop), 8 fps | idle → fetching a bone → with the bone → idle | done (2026-12-24) |
-| bowl_hungry (40), bowl_walk_start (6), bowl_walk_loop (16, loop), bowl_walk_stop (8), bowl_put_down (46), bowl_ask_look (57), bowl_ask_paw (78), bowl_pick_up (32), bowl_fill (32), all 16 fps | idle → fetching his bowl → with his bowl → eating or idle | done (2026-12-24) |
-| look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
-| paw_up (11), paw_offer_loop (32, loop), paw_hold_0..16 (6 each, loop), paw_down (11), happy_spin (33), trick_roll (28), trick_flip (37), kiss_turn (16), kiss_wag (68), all 16 fps | idle → doing a trick → idle | done (2026-12-24) |
-| snack_sit (14), snack_turn (13), snack_take_0..8 (8 each), snack_crunch (72), snack_crumbs (37), snack_up (6), all 16 fps; snack_look_0..8 (24 each, loop), 8 fps | idle → having a snack → idle | done (2026-12-24) |
-| bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
-| bowl_lands, eat_start / lick_bowl, push_loop, push_end | idle → eating → idle (`features/feeding.md`) | done (2026-12-19) |
-| pick_up / regrab / fall_start / land | any → dragged → falling → idle | done (v0.7) |
-| jump_up, pick_up_ball, drop_ball | ball play | to do |
-| start_run (2), run_loop (8, loop), stop_run (4), all 16 fps | idle → fetching (running) → idle | done (2026-12-22) |
-| catch_high (18), catch_mid (4), catch_low (6), 16 fps | running → holding the ball; each follows a full run_loop | done (2026-12-22) |
-| ball_hold_loop (12, 8 fps, loop), ball_drop (12), ball_give (8) | holding → idle | done (2026-12-22) |
-| wait_feet_start (2) / wait_feet_loop (16, loop) / wait_feet_end (4); wait_bow_start (4) / wait_bow_loop (24, loop) / wait_bow_end (5), all 16 fps | idle → waiting for your throw → idle | done (2026-12-23) |
-| pet_start (10) / pet_loop (24, loop) / pet_end (10); pat_ (10 / 24 / 10); belly_ (24 / 24 / 18); pet_cursor_ (8 / 24 / 10), all 16 fps | idle → being petted → idle | done (2026-12-22) |
+
+The clips that exist, with their frames: `docs/clips/` and `ronda_anim.json`. Still to draw, for states that aren't built: `sit_down` / `stand_up` (standing to sitting), `bow_down` / `bow_up` (idle to happy or ball_bow), `jump_up`, `pick_up_ball`, `drop_ball` (ball play).
 
 ## Rules
 - Switch clips only at the end of a loop cycle, or at a clip's last frame (the nine snack_look loops are in step, and so are the 17 paw_hold loops, so they swap on any frame; taking his paw starts paw_hold_6 at once). Every clip starts and ends on its state's rest frame.

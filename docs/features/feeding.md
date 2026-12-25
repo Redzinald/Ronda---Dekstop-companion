@@ -1,6 +1,6 @@
 # Feeding
 
-"Feed" in his menu: a bowl drops in front of him, he eats, licks it and pushes it off the screen. One meal every 6 hours. Code: `Core/Feeding/` (`Feeding`, `Hunger`, `BowlLook`). Clips and the bowl's pictures: `docs/sprite-spec.md`, Feeding.
+"Feed" in his menu: a bowl drops in front of him, he eats, licks it and pushes it off the screen. One meal every 6 hours. Code: `Core/Feeding/` (`Feeding`, `Hunger`, `BowlLook`). Clips and the bowl's pictures: `docs/clips/feeding.md`.
 
 ## How he behaves
 

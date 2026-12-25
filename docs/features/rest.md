@@ -1,6 +1,6 @@
 # Resting and sleeping
 
-The menu's Rest button, lying down and falling asleep by himself when nobody uses the PC, and being tired and crashing when his energy runs out. Code: `Core/Rest/Resting`, `Core/Rest/Tiredness`, `Core/Interfaces/IIdleMonitor`, `Platform.Windows/WindowsIdleMonitor`. Clips: `docs/sprite-spec.md`, Resting and sleeping.
+The menu's Rest button, lying down and falling asleep by himself when nobody uses the PC, and being tired and crashing when his energy runs out. Code: `Core/Rest/Resting`, `Core/Rest/Tiredness`, `Core/Interfaces/IIdleMonitor`, `Platform.Windows/WindowsIdleMonitor`. Clips: `docs/clips/rest.md`.
 
 ## How he behaves
 

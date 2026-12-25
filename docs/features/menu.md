@@ -1,6 +1,6 @@
 # Menu
 
-A click on him pops his menu in and out; while it's open he looks at you. How it looks (colours, fonts, places, pictures, tabs): `docs/menu/LOOK_SPEC.md`; the older design: `docs/menu/MENU_SPEC.md`. Code: `Core/Menu/` (`PetMenu`, `MenuNavigation`, `MenuPlacement`, `MenuSpot`, `DayNightClock`, `LookAtYou`, `Scene/`), `App/Views/MenuWindow` and `MenuPages/`, `App/Controls/SceneView`, `App/ViewModels/OptionsViewModel`.
+A click on him pops his menu in and out; while it's open he looks at you. How it looks (colours, fonts, places, pictures, tabs): `docs/menu/LOOK_SPEC.md`. Code: `Core/Menu/` (`PetMenu`, `MenuNavigation`, `MenuPlacement`, `MenuSpot`, `DayNightClock`, `LookAtYou`, `Scene/`), `App/Views/MenuWindow` and `MenuPages/`, `App/Controls/SceneView`, `App/ViewModels/OptionsViewModel`.
 
 ## How it behaves
 
@@ -25,13 +25,13 @@ A click on him pops his menu in and out; while it's open he looks at you. How it
 - **First show:** a transparent window shows nothing for about 200 ms the first time, which swallowed the first pop-in. So at startup it's shown once at (−32000, −32000) without taking focus and hidden two frames later (`RenderOnceOffScreen`).
 - **Day and night:** two theme dictionaries (`Styles/MenuColors.axaml`, keyed Light and Dark) switched by the window's `RequestedThemeVariant`; `DayNightClock` decides (`SwitchLook` for the debug switch).
 - **Card:** pictures on top of each other, back to front: the open page's ground, the tabs' planks, the scene, the signs, the page, the card's edge and the tail. Which ground and planks show is picked by style classes in `MenuWindow`.
-- **Pages:** `MenuNavigation` switches them; each page is its own view in `Views/MenuPages/`, laid out in card coordinates like the spec. Options go through `OptionsViewModel`; Volume is a `Slider` with the `MenuSlider` theme; Mute here and in the tray both follow `CurrentUserSettings.Changed`.
+- **Pages:** `MenuNavigation` switches them; each page is its own view in `Views/MenuPages/`, laid out in card coordinates like `LOOK_SPEC.md`. Options go through `OptionsViewModel`; Volume is a `Slider` with the `MenuSlider` theme; Mute here and in the tray both follow `CurrentUserSettings.Changed`.
 - **Styles (`App/Styles/`):** `MenuColors` (colours), `MenuPictures` (each frame of each picture, day and night) and `MenuControls` (fonts and themes):
   - `MenuButton`: see-through; `wooden` adds the hover and pressed tint. `MenuIconButton`: the gear, close, arrows, plus, minus and play, picked by class. `MenuPlateButton`: raised plates.
   - A page with narrower or wooden plates gives its own pictures the names `MenuPlateButton` looks up (`MenuPlate...`).
   - `MenuTile` draws a `Controls/TileButton` in layers; its width picks the pictures, so a new tile width needs a new `tile_*` picture.
 - **Care:** `CarePage`, `CareViewModel`. Pet and Rest are off only while he has crashed; Snacks also with none left (tooltip "No snacks left"). `Core/Menu/MenuTiles` says which are greyed out, from his meters and hunger; `CareViewModel` asks it on each open, `Meters.Changed` and `SnackStock.Changed`, asks the feature and closes the menu.
-- **Living scene:** `Scene/LivingScene.At(t, look, energy)` returns the ordered list of what to draw at second `t` (sun path and frame, star flicker, falling stars, fireflies, grass and butterfly sway, energy bar), with every number in `RondaSettings.Scene`; tests check it against the spec's table.
+- **Living scene:** `Scene/LivingScene.At(t, look, energy)` returns the ordered list of what to draw at second `t` (sun path and frame, star flicker, falling stars, fireflies, grass and butterfly sway, energy bar), with every number in `RondaSettings.Scene`; tests check it at given seconds.
   - `t` comes from one clock, `Scene/SceneClock`: the time since the menu opened, read from `TimeProvider`, never added up frame by frame. It restarts at 0 on each open and stops when the pop-out starts.
   - `SceneViewModel` asks for a new list about 30 times a second (`DispatcherTimer`, `RedrawInterval`), only while the menu is open, so a closed menu costs nothing.
   - `SceneView` draws the list in its own `Render` with `DrawImage(picture, sourceRect, destRect)` from strips loaded once (`ScenePictures`), at 2x, nearest neighbour, whole pixels (rounding half to even: the falling star's −7.5 becomes −8, like the motion picture), clipped to the card's stepped top corners.

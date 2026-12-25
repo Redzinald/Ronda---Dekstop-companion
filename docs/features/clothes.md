@@ -1,6 +1,6 @@
 # Clothes
 
-What he wears, on the desktop and on the menu's Clothes tab, where you pick it part by part or as a full costume. The page's design: `docs/menu/PAGES_SPEC.md`, step 2. The pictures and how to rebuild them: `ClaudeDrawItems/clothes/README.md`. Code: `Core/Clothes/`, `App/Controls/DressedDogView`, `App/Services/DogDresser` and `ClothesLoader`, `App/Views/MenuPages/ClothesPage`, `App/ViewModels/Clothes/`.
+What he wears, on the desktop and on the menu's Clothes tab, where you pick it part by part or as a full costume. How it looks: `docs/menu/LOOK_SPEC.md`. The pictures and how to rebuild them: `ClaudeDrawItems/clothes/README.md`. Code: `Core/Clothes/`, `App/Controls/DressedDogView`, `App/Services/DogDresser` and `ClothesLoader`, `App/Views/MenuPages/ClothesPage`, `App/ViewModels/Clothes/`.
 
 ## How it behaves
 

@@ -1,6 +1,6 @@
 # Fetching his empty bowl
 
-Hungry and Feed is unlocked: he walks off the screen, comes back with his empty bowl, puts it down under your cursor and asks until he's fed. Code: `Core/BowlFetch/BowlTrip`. Clips and the bowl's pictures: `docs/sprite-spec.md`, The empty bowl. The meal itself: `feeding.md`.
+Hungry and Feed is unlocked: he walks off the screen, comes back with his empty bowl, puts it down under your cursor and asks until he's fed. Code: `Core/BowlFetch/BowlTrip`. Clips and the bowl's pictures: `docs/clips/bowl-fetch.md`. The meal itself: `feeding.md`.
 
 ## How he behaves
 

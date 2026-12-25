@@ -1,6 +1,6 @@
 # Fetching a bone
 
-Now and then he has an idea, runs off the screen, comes back with a bone and plays with it until you take it. Code: `Core/BoneFetch/` (`BoneTrip`, `BoneSpot`). What happens once you take it: `bone-collect.md`. Clips: `docs/sprite-spec.md`, Fetching a bone. Sometimes he brings a present instead: `presents.md`.
+Now and then he has an idea, runs off the screen, comes back with a bone and plays with it until you take it. Code: `Core/BoneFetch/` (`BoneTrip`, `BoneSpot`). What happens once you take it: `bone-collect.md`. Clips: `docs/clips/bone-fetch.md`. Sometimes he brings a present instead: `presents.md`.
 
 ## How he behaves
 

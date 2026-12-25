@@ -1,6 +1,6 @@
 ---
 name: bug-fixer
-description: Finds the root cause of a bug in Ronda, proves it with a failing test, fixes it and reports what was wrong. Use when the user reports something that behaves wrong (he gets stuck, lands in the wrong place, plays the wrong clip, a timer or setting misbehaves, a crash, a failing test or build). Give it the symptom in the user's words, how to reproduce it, what should happen instead, and anything already ruled out. Not for new features, changes to intended behaviour, or an obvious one-line fix.
+description: Finds the root cause of a Ronda bug, proves it with a failing test and fixes it. For wrong behaviour, crashes and failing tests or builds whose cause isn't obvious. Not for new features. Give it the symptom, how to reproduce it, what should happen, what is ruled out.
 tools: Bash, PowerShell, Read, Edit, Write, Glob, Grep
 model: claude-opus-5-6
 effort: xhigh

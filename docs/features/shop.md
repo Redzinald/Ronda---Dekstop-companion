@@ -1,6 +1,6 @@
 # Shop
 
-The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), and behind Clothing the stall where he tries clothes on for free. You pay with bones. The design: `docs/menu/PAGES_SPEC.md`, step 3. Code: `Core/Shop/`, `App/ViewModels/Shop/`, `App/Views/MenuPages/ShopFrontPage` and `ShopPage`.
+The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), and behind Clothing the stall where he tries clothes on for free. You pay with bones. How it looks: `docs/menu/LOOK_SPEC.md`. Code: `Core/Shop/`, `App/ViewModels/Shop/`, `App/Views/MenuPages/ShopFrontPage` and `ShopPage`.
 
 ## The front page
 
@@ -52,7 +52,7 @@ The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), an
 - `Wardrobe.Receive` makes pieces his (`PetMemory.Bought`), all in one save and one `Changed`; the bones are saved just before, by `Bones`. A piece is his if bought or in `StartingClothes`.
 - Shared with the Clothes page: `RowPager` (the row and its arrows; each page has its own), `RowViewModel`, `MenuDogViewModel` (him idling, only while his tab shows), `ColourDotViewModel`, the `MenuTile`, `MenuDot` and `MenuPlateButton` themes.
 - One tile template for all shelves: `GoodsViewModel`, with `PieceGoodsViewModel` and `CostumeGoodsViewModel`.
-- Head tiles are 80 wide with 8 px gaps, not the spec's 72 with 7: they don't all fit in a row, and this way a page holds exactly four.
+- Head tiles are 80 wide with 8 px gaps, not 72 with 7 like the others: they don't all fit in a row, and this way a page holds exactly four.
 - He faces right, so the whole dog view is mirrored (`clothes.md`).
 
 ## Not yet

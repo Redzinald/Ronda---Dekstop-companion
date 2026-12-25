@@ -1,6 +1,6 @@
 ---
 name: code-cleaner
-description: Cleans up Ronda's code without changing what it does. Finds duplicated code, unused members, overlong classes and wasteful work on the tick, fixes the safe ones and returns the bigger ones as suggestions. Use when the user asks to clean up, tidy, refactor, deduplicate, remove unused code or look for code improvements. Give it the scope (a feature, files, "recent changes" or everything) and say "suggest only" if nothing should be changed. Not for bugs (bug-fixer), new features, or art and sounds.
+description: Cleans up Ronda's code without changing behaviour (duplicates, unused code, overlong classes, wasteful ticks). Fixes the safe ones, returns the rest as numbered suggestions. Give it the scope, and "suggest only" if it shouldn't edit.
 tools: Bash, PowerShell, Read, Edit, Write, Glob, Grep
 model: claude-opus-5-6
 effort: high
