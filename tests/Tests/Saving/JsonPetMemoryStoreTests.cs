@@ -48,6 +48,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
               "bought": [
                 "Scarf"
               ],
+              "coat": "Silver",
               "tricks": [
                 "RollOver"
               ],
@@ -96,6 +97,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
 
         Assert.Equal([new ClothesItem(ClothesPiece.Beanie, ClothesColour.Mustard)], memory.Wears);
         Assert.Equal([ClothesPiece.Scarf], memory.Bought);
+        Assert.Equal(Coat.Silver, memory.Coat);
         Assert.Equal([Trick.RollOver], memory.Tricks);
         Assert.Equal(Care.Meal, memory.Meters?.LastCare);
         Assert.Equal(Saved.ReplaceLineEndings(), _folder.Read(PetFile).ReplaceLineEndings());

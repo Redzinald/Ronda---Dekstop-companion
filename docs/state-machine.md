@@ -25,7 +25,7 @@ Visual map: the whiteboard artifact "Ronda state map". This doc is the exact tab
 | standing / lying | with the bone (`WithBone`; `features/bone-fetch.md`) | bone_trot_loop × 4–8 → bone_trot_stop → bone_hold_loop, then bone_toss, or bone_lie_down → bone_chew_loop / bone_play_loop × 3–6 → bone_get_up, over and over; the bone is in the strips. With a present (`features/presents.md`): carry_loop × 4–8 → carry_stop → ball_hold_loop, then offer_start → offer_loop × 2–5 → offer_wait_loop, over and over; the parcel is drawn over him | none |
 | standing | fetching his bowl (`FetchingBowl`; `features/bowl-fetch.md`) | bowl_hungry → start_walk → walk_loop off the screen, gone 1.5–3 s | none |
 | standing | with his bowl (`WithBowl`; `features/bowl-fetch.md`) | bowl_walk_loop × 3 or more → bowl_walk_stop → bowl_put_down, then bowl_ask_look / bowl_ask_paw, over and over; after the cursor: bowl_pick_up → bowl_walk_start → bowl_walk_loop × n → bowl_walk_stop | none |
-| standing (roll over: on his back) | doing a trick (`DoingTrick`; `features/tricks.md`) | trick_paw, happy_spin or trick_roll, once, where he stands | none |
+| standing (roll over: on his back) | doing a trick (`DoingTrick`; `features/tricks.md`) | happy_spin or trick_roll, once; paw_up → paw_offer_loop → paw_hold_0..16 while you hold his paw → paw_down; where he stands. Backflip: start_run → run_loop × n → trick_flip off the side of the screen (too close: start_run → run_loop → stop_run away from it first). Kiss: start_run → run_loop × n → stop_run to the middle (not if he's near it) → kiss_turn → kiss_show (full screen) → kiss_wag | none |
 | sitting | having a snack (`Snacking`; `features/snacks.md`) | snack_sit → snack_look_0..8 (follows the biscuit on your cursor; snack_turn when it is behind him) → snack_take_0..8 → snack_crunch → snack_crumbs, or snack_up when you put it back | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
@@ -100,7 +100,9 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle (menu closed) | the cursor rubs his head | being petted | pet_cursor_start |
 | being petted | a loop ends, more loops due ("Pet" again, or still rubbed for the cursor kind) | being petted | the same kind's loop |
 | being petted | the end clip's last frame starts | idle | pet_end / pat_end / belly_end / pet_cursor_end (each ends on the idle rest frame) |
-| idle | asked for a trick he knows, or just taught one | doing a trick | trick_paw, happy_spin or trick_roll; look_back first if he's looking at you |
+| idle | asked for a trick he knows, or just taught one | doing a trick | paw_up, happy_spin, trick_roll, high_five_start or start_run (backflip, kiss; kiss_turn near the middle); look_back first if he's looking at you |
+| doing a trick (backflip) | no side of his monitor is free any more as he sets off | idle, not counted | the current clip finishes |
+| doing a trick (kiss) | Esc, or a fullscreen app on his monitor | idle, not counted | idle_loop at once |
 | doing a trick | the clip's last frame starts | idle, then having a snack if there's one left | the same clip (ends on the idle rest frame) |
 | idle (no fullscreen app, a snack left) | "Snacks" in the menu, or a trick finished | having a snack | snack_sit; look_back first if he's looking at you |
 | having a snack, waiting | the biscuit is at his mouth | having a snack, eating | snack_take_N at once → snack_crunch → snack_crumbs |
@@ -131,7 +133,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | bone_idea (24), bone_trot_loop (6, loop), bone_trot_stop (6), bone_toss (62), bone_lie_down (30), bone_play_loop (84, loop), bone_get_up (9), bone_taken (28), bone_taken_lying (34), all 16 fps; bone_hold_loop (12, loop), bone_chew_loop (32, loop), 8 fps | idle → fetching a bone → with the bone → idle | done (2026-12-24) |
 | bowl_hungry (40), bowl_walk_start (6), bowl_walk_loop (16, loop), bowl_walk_stop (8), bowl_put_down (46), bowl_ask_look (57), bowl_ask_paw (78), bowl_pick_up (32), bowl_fill (32), all 16 fps | idle → fetching his bowl → with his bowl → eating or idle | done (2026-12-24) |
 | look_turn (6 frames) / look_loop + look_blink (12 each, loop) / look_back (6) | idle ⇄ looking at you while the menu is open: the head eases round to face you, he watches you (a blink every 3–6 s), and turns back when it closes. look_turn may start at once from idle_loop/idle_blink, look_back at once from look_loop/look_blink (both start on the matching pose) | done (2026-12-17) |
-| trick_paw (40), happy_spin (33), trick_roll (28), all 16 fps | idle → doing a trick → idle | done (2026-12-24) |
+| paw_up (11), paw_offer_loop (32, loop), paw_hold_0..16 (6 each, loop), paw_down (11), happy_spin (33), trick_roll (28), trick_flip (37), kiss_turn (16), kiss_wag (68), all 16 fps | idle → doing a trick → idle | done (2026-12-24) |
 | snack_sit (14), snack_turn (13), snack_take_0..8 (8 each), snack_crunch (72), snack_crumbs (37), snack_up (6), all 16 fps; snack_look_0..8 (24 each, loop), 8 fps | idle → having a snack → idle | done (2026-12-24) |
 | bow_down / bow_up | idle ⇄ happy / ball_bow | to do |
 | bowl_lands, eat_start / lick_bowl, push_loop, push_end | idle → eating → idle (`features/feeding.md`) | done (2026-12-19) |
@@ -144,7 +146,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | pet_start (10) / pet_loop (24, loop) / pet_end (10); pat_ (10 / 24 / 10); belly_ (24 / 24 / 18); pet_cursor_ (8 / 24 / 10), all 16 fps | idle → being petted → idle | done (2026-12-22) |
 
 ## Rules
-- Switch clips only at the end of a loop cycle, or at a clip's last frame (the nine snack_look loops are in step, so they swap on any frame). Every clip starts and ends on its state's rest frame.
+- Switch clips only at the end of a loop cycle, or at a clip's last frame (the nine snack_look loops are in step, and so are the 17 paw_hold loops, so they swap on any frame; taking his paw starts paw_hold_6 at once). Every clip starts and ends on its state's rest frame.
 - start_walk → walk_loop (repeat) → stop_walk → idle_loop is one fixed chain; stop only at the end of a trot cycle.
 - One-shot states (bark, happy, eating) return to the state they came from by themselves.
 - Facing: walking right mirrors the sprites. He turns only at idle, never mid-stride; waiting for your throw he also turns with the ball, and with a snack by snack_turn.

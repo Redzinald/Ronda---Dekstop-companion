@@ -97,7 +97,8 @@ sealed class Program
         services.AddSingleton<SpriteLoader>();
         services.AddSingleton<ClothesLoader>();
         services.AddSingleton<DogDresser>();
-        services.AddSingleton(_ => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")).With(PuppyClips.All));
+        services.AddSingleton(_ => KissShow.Parse(AssetFiles.ReadText("Sprites/kiss/kiss.json")));
+        services.AddSingleton(each => ClipCatalog.Parse(AssetFiles.ReadText("Sprites/ronda_anim.json")).With(PuppyClips.All).With(each.GetRequiredService<KissShow>().Clips));
         services.AddSingleton<ClipPlayer>();
         services.AddSingleton<TickSchedule>();
         services.AddSingleton<WalkPlanner>();
@@ -105,6 +106,7 @@ sealed class Program
         services.AddSingleton<Hunger>();
         services.AddSingleton(_ => ClothesOverlays.Parse(AssetFiles.ReadText("Sprites/wear.json")));
         services.AddSingleton<Wardrobe>();
+        services.AddSingleton(each => new CoatChoice(each.GetRequiredService<IPetMemoryStore>(), AssetFiles.Exists("Sprites/strips_silver/idle_loop.png")));
         services.AddTransient<RowPager>();
         services.AddSingleton<ClothesBrowser>();
         services.AddSingleton<Bones>();
@@ -125,8 +127,14 @@ sealed class Program
         services.AddSingleton<PettingWatcher>();
         services.AddSingleton<KnownTricks>();
         services.AddSingleton<Performing>();
+        services.AddSingleton<Kissing>();
+        services.AddSingleton<PawShaking>();
+        services.AddSingleton<HighFive>();
+        services.AddSingleton<WallFlipPlanner>();
+        services.AddSingleton<WallFlip>();
         services.AddSingleton<Teaching>();
         services.AddSingleton<TrickBoard>();
+        services.AddSingleton<TrickPager>();
         services.AddSingleton<SnackAim>();
         services.AddSingleton<Biscuit>();
         services.AddSingleton<Snacking>();
@@ -156,7 +164,7 @@ sealed class Program
         services.AddSingleton<FullscreenHiding>();
         services.AddSingleton<FullscreenWatcher>();
         services.AddSingleton<SoundLoader>();
-        services.AddSingleton(_ => SoundCatalog.Parse(AssetFiles.ReadText("Sounds/sounds.json")));
+        services.AddSingleton(each => SoundCatalog.Parse(AssetFiles.ReadText("Sounds/sounds.json")).With(each.GetRequiredService<KissShow>().Cues));
         services.AddSingleton<QuietTimes>();
         services.AddSingleton<SoundChooser>();
         services.AddSingleton<SoundPlayer>();
@@ -174,6 +182,9 @@ sealed class Program
         services.AddSingleton<BoneWindow>();
         services.AddSingleton<ClothesCollectWindow>();
         services.AddSingleton<SnackWindow>();
+        services.AddSingleton<KissPictures>();
+        services.AddSingleton<KissWindow>();
+        services.AddSingleton<HandWindow>();
         services.AddSingleton<MenuIcons>();
         services.AddSingleton<TrickPhotos>();
         services.AddSingleton<TricksViewModel>();
@@ -189,6 +200,7 @@ sealed class Program
             services.AddSingleton<IScreenRefresh, DwmScreenRefresh>();
             services.AddSingleton<IPreciseTimer, WindowsPreciseTimer>();
             services.AddSingleton<IMouseCursor, WindowsMouseCursor>();
+            services.AddSingleton<IEscapeKey, WindowsEscapeKey>();
             services.AddSingleton<IIdleMonitor, WindowsIdleMonitor>();
             services.AddSingleton<IClickThrough, WindowsClickThrough>();
             services.AddSingleton<IAlwaysOnTop, WindowsAlwaysOnTop>();

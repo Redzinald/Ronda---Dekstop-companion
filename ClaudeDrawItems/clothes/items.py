@@ -328,7 +328,7 @@ class Boots(Item):
             shaft_ok = ~leg | (al < 5.01)
         full = L.mask | (c.ring & (c.own == i))
         area = (rows >= -3) & (rows <= 9) & (x > toe - 3) & (x < heel + 2.6)
-        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - 2.6)
+        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - 2.6) | bool(L.elbow)
         else: area &= rows <= 3
         if shaft_ok is not True: area = np.where(leg, shaft_ok & (np.abs((DR.XX + .5 - a0[0]) * d[1] - (DR.YY + .5 - a0[1]) * d[0]) < 5.5), area)
         m = area & full & (c.own == i)

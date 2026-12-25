@@ -19,6 +19,7 @@ using Tests.Hiding;
 using Tests.Pet;
 using Tests.Rest;
 using Tests.Settings;
+using Tests.Tricks;
 
 namespace Tests.Play;
 
@@ -29,7 +30,7 @@ public class FetchScene
 
     public static readonly SpaceWithoutTaskbar WorkArea = FullHdMonitor.WorkArea;
     public static readonly DogWindowDimensions Window = DogAtTwoTimes.Window;
-    public static readonly ClipCatalog Clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json")));
+    public static readonly ClipCatalog Clips = ClipCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Animation", "ronda_anim.json"))).With(KissFile.Show.Clips);
 
     public FetchScene(string throwFor, int dogX = 500, bool walksAround = false, IReadOnlyList<SpaceWithoutTaskbar>? workAreas = null)
     {

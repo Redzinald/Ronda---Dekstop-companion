@@ -17,7 +17,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - the flying ball: bounce at every landing (below);
   - petting: grumble (`pet_loop`, `pat_loop`, `belly_loop`, `pet_cursor_loop`, 20), sigh (`pet_end`, `pat_end`, `pet_cursor_end`, 6), land (`belly_start` 10, the roll), ear_flap (`belly_end` 14, the shake);
   - snacks: sniff (`snack_sit`, 2; `snack_crumbs`, 5), steps (`snack_turn`), biscuit, chew twice and gulp (`snack_crunch`, 10, 20, 32, 48);
-  - tricks: pat (`trick_paw` 11), land and ear_flap (`trick_roll` 9 and 24);
+  - tricks: pat (as you take his paw, `PawShaking.Taken`), land and ear_flap (`trick_roll` 9 and 24), the kiss's own cues (`kiss.json`);
   - resting: sniff (`lie_down`, 1, 60%), steps while he turns (`lie_down`), sigh (`lie_down` 68, half the time; `doze_off` 10), yawn (`wake_up`, 5); asleep he's silent;
   - fetching a bone: sniff (`bone_idea`, 4), steps (`bone_trot_loop`, `bone_trot_stop`), growl (`bone_toss` 7, `bone_play_loop` 48, 40%), whoosh, steps and land while he tosses it, crunch (`bone_chew_loop`, `bone_play_loop`), tooth (`bone_taken` and `bone_taken_lying`, 0);
   - a present: paper (`ball_give`, 1), only when he gives a parcel; giving the ball is silent;

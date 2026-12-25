@@ -20,6 +20,7 @@ internal static class NativeMethods
     internal const uint SwpNoSize = 0x1;
     internal const uint SwpNoMove = 0x2;
     internal const uint SwpNoActivate = 0x10;
+    internal const int VkEscape = 0x1B;
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmFlush();
@@ -37,6 +38,9 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetCursorPos(out NativePoint point);
+
+    [DllImport("user32.dll")]
+    internal static extern short GetAsyncKeyState(int key);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

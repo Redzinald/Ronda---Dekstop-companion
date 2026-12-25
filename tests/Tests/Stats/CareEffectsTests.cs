@@ -31,6 +31,7 @@ public class CareEffectsTests
     private readonly Core.Feeding.Feeding _feeding;
     private readonly BoneTrip _boneTrip;
     private readonly Performing _performing;
+    private readonly PawShaking _pawShaking;
     private readonly FakeMouseCursor _cursor = new(400);
     private readonly Biscuit _biscuit;
     private readonly Snacking _snacking;
@@ -49,6 +50,7 @@ public class CareEffectsTests
         KnownTricks known = new(store);
         known.Learn(Trick.GivePaw);
         _performing = new Performing(_scene.Pet, _scene.Player, FetchScene.Clips, known);
+        _pawShaking = new PawShaking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _cursor, hiding, _scene.Time, settings);
         PresentOpening opening = new(presents, wardrobe, new ClothesShow(new FakeSystemAnimations(), _performing, _scene.Time, settings), collecting, settings, new Random(1));
         _idle = new FakeIdleMonitor(_scene.Time);
         _stroking = new Stroking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Fetch, _scene.Ball, _scene.Time, settings, new Random(1));
@@ -92,7 +94,7 @@ public class CareEffectsTests
     {
         _meters.SetForDebugging(energy: 80, mood: 40);
         _performing.Request(Trick.GivePaw);
-        RunUntil(() => _scene.Player.CurrentClip == ClipNames.TrickPaw);
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.PawUp);
         Assert.Null(_meters.LastCare);
 
         RunUntil(() => _scene.Pet.State == PetState.Idle);
@@ -121,7 +123,7 @@ public class CareEffectsTests
     public void ATrickCutShortByAGrabDoesNotCount()
     {
         _performing.Request(Trick.GivePaw);
-        RunUntil(() => _scene.Player.CurrentClip == ClipNames.TrickPaw);
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.PawUp);
 
         _scene.Pet.Handle(PetEvent.DragStarted);
         Run(200);
@@ -194,6 +196,7 @@ public class CareEffectsTests
                 _position = _feeding.Step(_position, FetchScene.WorkArea, FetchScene.Window);
                 _stroking.Step();
                 _performing.Step();
+                _pawShaking.Step(_position, FetchScene.Window);
                 _snacking.Step(_position, FetchScene.Window);
                 _position = _boneTrip.Step(_position, FetchScene.WorkArea, [FetchScene.WorkArea], FetchScene.Window);
             }

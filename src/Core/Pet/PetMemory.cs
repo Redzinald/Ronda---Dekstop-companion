@@ -14,6 +14,8 @@ public record PetMemory
 
     public IReadOnlyList<ClothesPiece> Bought { get; init; } = [];
 
+    public Coat Coat { get; init; }
+
     public IReadOnlyList<Trick> Tricks { get; init; } = [];
 
     public int Bones { get; init; }

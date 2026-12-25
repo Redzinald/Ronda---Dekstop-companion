@@ -27,7 +27,7 @@ The user's decisions of 2026-12-24 on food, energy, mood, bond, bones, prices, t
 | you use the PC | -0.3 a minute | -0.2 a minute (tired after about 6.5 h) |
 | hidden by a fullscreen app | 0 | +0.5 a minute |
 | a catch | -5 | -3 (about 27 from full) |
-| a trick | -50 | Give paw -1, Spin -2, Roll over -5 |
+| a trick | -50 | Give paw -1, Spin -2, Roll over -5, High five -1, Backflip -5, Kiss -5 |
 | a crash ends at | 100 | 50, about 15 min |
 | the Rest nap | 10 min | until 100, at least 5 min |
 | walks around | your setting | from 50 down one level calmer |
@@ -58,7 +58,7 @@ The user's decisions of 2026-12-24 on food, energy, mood, bond, bones, prices, t
 ### Shop and tricks (`shop.md`, `tricks.md`)
 
 - Prices by piece, 2 to 18 bones, 221 for everything (was 133 by body part). A costume with two or more missing pieces: 20% off.
-- Tricks: 3, 8 and 15 bones (were 2, 3 and 5).
+- Tricks: 3, 8 and 15 bones (were 2, 3 and 5); High five 5, Backflip 25 and Kiss 15 came later.
 - Clothes have no effect on his meters.
 
 ### Snacks (`snacks.md`)

@@ -30,6 +30,7 @@ using Tests.Pet;
 using Tests.Play;
 using Tests.Rest;
 using Tests.Settings;
+using Tests.Tricks;
 
 namespace Tests.BoneFetch;
 
@@ -59,6 +60,9 @@ public class BoneScene
         Wardrobe = new Wardrobe(Store, Settings);
         KnownTricks known = new(Store);
         Performing = new Performing(Pet, Player, FetchScene.Clips, known);
+        PawShaking = new PawShaking(Pet, Player, FetchScene.Clips, Turning, Cursor, Hiding, Time, Settings);
+        HighFive = new HighFive(Player, Turning, Cursor, Time, Settings);
+        WallFlip = new WallFlip(Pet, Performing, new WallFlipPlanner(FetchScene.Clips, Settings), Player, FetchScene.Clips, Turning);
         ClothesShow = new ClothesShow(new FakeSystemAnimations(), Performing, Time, Settings);
         Presents = new PresentSchedule(Meters, Store, Time, Settings, new Random(seed));
         Show = new BoneShow(new FakeSystemAnimations(), Time, Settings);
@@ -83,7 +87,7 @@ public class BoneScene
         WalkToSpot walks = new(FetchScene.Clips, Turning);
         BowlTrip = new BowlTrip(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
         ComingToYou coming = new(Pet, Player, walks, _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, User, Settings);
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, BowlTrip, Tiredness, coming, Hiding);
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, Trip, BowlTrip, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
@@ -91,6 +95,12 @@ public class BoneScene
     public CurrentUserSettings User { get; }
 
     public Performing Performing { get; }
+
+    public PawShaking PawShaking { get; }
+
+    public HighFive HighFive { get; }
+
+    public WallFlip WallFlip { get; }
 
     public Teaching Teaching { get; }
 
@@ -133,6 +143,8 @@ public class BoneScene
     public Stroking Stroking { get; }
 
     public FakeMouseCursor Cursor { get; } = new(500);
+
+    public FakeEscapeKey Escape { get; } = new();
 
     public FrameSteps Steps { get; }
 

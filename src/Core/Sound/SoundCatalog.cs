@@ -16,6 +16,11 @@ public class SoundCatalog(IReadOnlyDictionary<string, IReadOnlyList<string>> fil
         return clipCues.TryGetValue(clip, out IReadOnlyList<SoundCue>? cues) ? cues.FirstOrDefault(cue => cue.Frame == frame) : null;
     }
 
+    public SoundCatalog With(IReadOnlyDictionary<string, IReadOnlyList<SoundCue>> moreCues)
+    {
+        return new SoundCatalog(files, clipCues.Concat(moreCues).ToDictionary());
+    }
+
     public static SoundCatalog Parse(string json)
     {
         SoundsFile file = JsonSerializer.Deserialize<SoundsFile>(json, JsonOptions)!;

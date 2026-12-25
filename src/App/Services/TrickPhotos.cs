@@ -12,7 +12,7 @@ public class TrickPhotos
     private const int PhotoWidth = 84;
     private const int PhotoHeight = 56;
 
-    private readonly Dictionary<Trick, IImage> _photos = Cut([Trick.GivePaw, Trick.Spin, Trick.RollOver]);
+    private readonly Dictionary<Trick, IImage> _photos = Cut([Trick.GivePaw, Trick.Spin, Trick.RollOver, Trick.HighFive, Trick.Backflip, Trick.Kiss]);
 
     public IImage Of(Trick trick)
     {
@@ -26,6 +26,6 @@ public class TrickPhotos
             .Select((trick, index) => (trick, index))
             .ToDictionary(
                 entry => entry.trick,
-                entry => (IImage)strip.FrameInRows(entry.index, inStripOrder.Length, PhotoWidth, PhotoHeight));
+                entry => (IImage)strip.FrameInRows(entry.index, strip.PixelSize.Width / PhotoWidth, PhotoWidth, PhotoHeight));
     }
 }

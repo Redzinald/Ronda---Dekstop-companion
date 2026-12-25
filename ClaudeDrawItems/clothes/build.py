@@ -18,7 +18,7 @@ APP = os.path.join(os.path.dirname(DR.GEN), 'src', 'App', 'Assets', 'Sprites') +
 J = json.load(open(APP + 'ronda_anim.json')); FPS = J['fps']
 
 def run(name, item):
-    DR.ITEM = item; DR.CALL = 0; DR.HAND_I = 0; DR.EXTRA.clear(); cl = J['clips'][name]; DR.CLIP = (name, cl['frames'], cl.get('fps', FPS))
+    DR.ITEM = item; DR.CALL = 0; DR.HAND_I = 0; DR.EXTRA.clear(); cl = J['clips'][name]; up = cl.get('moveUpPxPerFrame'); DR.LIFT = [0, *np.cumsum(up)[:-1].tolist()] if up else []; DR.CLIP = (name, cl['frames'], cl.get('fps', FPS))
     try: return np.stack(G[name]())
     finally: DR.ITEM = None
 
@@ -33,6 +33,7 @@ def swing(name, log, n):
     m = ids[-1] + 1; D = np.zeros((m, 4))
     for i, r in zip(ids, log): D[i] = r[1], r[2], r[4], r[5]
     D[:, 0] -= np.array([0, *np.cumsum((list(mv) + [0] * m)[:m])[:-1]])      # where the app has carried him
+    if DR.LIFT: D[:, 1] -= np.array((DR.LIFT + [0] * m)[:m])
     loop, dt, L, grav = cl.get('loop'), 1 / fps, 5.0, 1000.0 if fps > 8 else 520.0
     gain = .3 if name in CALM else .75 if name == 'walk_loop' else 1.0 if fps > 8 else .8
     step = np.zeros((m, 4)); step[1:] = D[1:] - D[:-1]                         # how far collar and head moved into each frame
@@ -94,7 +95,7 @@ def main(which, names):
             big = np.zeros((len(ov), 96 + 2 * P, 96 + 2 * P, 4), np.uint8); lost = 0
             for i in range(len(ov)):
                 j, h = how[i]; e = ex[j][0] if j is not None else None; lost += j is None
-                if e is not None: big[i] = moved(e, h, P); big[i, 93 + P:] = 0
+                if e is not None: big[i] = moved(e, h, P); big[i, 93 + (DR.LIFT[i] if DR.LIFT else 0) + P:] = 0
                 mid = big[i, P:-P, P:-P]; mid[(plain[i][..., 3] > 0) | m[i]] = 0; mid[m[i]] = ov[i][m[i]]
             if lost and any(e[0] is not None for e in ex): print('not placed', k, n, lost)
             os.makedirs(f'ov/{k}', exist_ok=True); Image.fromarray(I2.real(np.concatenate(big, 1))).save(f'ov/{k}/{n}.png')

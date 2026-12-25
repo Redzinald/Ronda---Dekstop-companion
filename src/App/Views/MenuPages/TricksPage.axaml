@@ -31,7 +31,7 @@
             Height="634">
         <ItemsControl Canvas.Top="300"
                       ClipToBounds="False"
-                      ItemsSource="{Binding Tricks}">
+                      ItemsSource="{Binding Shown}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TrickViewModel">
                     <Canvas Width="428"
@@ -73,6 +73,18 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="earlier"
+                Canvas.Left="168"
+                Canvas.Top="560"
+                Command="{Binding ShowEarlierCommand}"
+                AutomationProperties.Name="Show earlier tricks" />
+        <Button Theme="{StaticResource MenuIconButton}"
+                Classes="more"
+                Canvas.Left="222"
+                Canvas.Top="560"
+                Command="{Binding ShowMoreCommand}"
+                AutomationProperties.Name="Show more tricks" />
     </Canvas>
 
 </UserControl>

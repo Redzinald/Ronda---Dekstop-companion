@@ -19,7 +19,7 @@ public partial class ClothesViewModel : ObservableObject
     private readonly MenuNavigation _navigation;
     private IReadOnlyList<PlaceViewModel> _places = [];
 
-    public ClothesViewModel(Wardrobe wardrobe, ClothesBrowser browser, ClothesPictures pictures, ShopStall stall, MenuNavigation navigation, MenuDogFactory dogs)
+    public ClothesViewModel(Wardrobe wardrobe, CoatChoice coat, ClothesBrowser browser, ClothesPictures pictures, ShopStall stall, MenuNavigation navigation, MenuDogFactory dogs)
     {
         _wardrobe = wardrobe;
         _browser = browser;
@@ -33,9 +33,12 @@ public partial class ClothesViewModel : ObservableObject
         Neck = new PartTagViewModel(ClothesPart.Neck, wardrobe, browser);
         Body = new PartTagViewModel(ClothesPart.Body, wardrobe, browser);
         Paws = new PartTagViewModel(ClothesPart.Paws, wardrobe, browser);
+        ShowsCoats = coat.CanChoose;
+        Coats = [.. Enum.GetValues<Coat>().Select(each => new CoatDotViewModel(each, coat))];
 
         wardrobe.Changed += Refresh;
         wardrobe.Changed += Dog.Refresh;
+        coat.Changed += RefreshCoats;
         browser.RowChanged += ShowRow;
         browser.Pager.Shifted += Refresh;
         ShowRow();
@@ -54,6 +57,10 @@ public partial class ClothesViewModel : ObservableObject
     public PartTagViewModel Body { get; }
 
     public PartTagViewModel Paws { get; }
+
+    public bool ShowsCoats { get; }
+
+    public IReadOnlyList<CoatDotViewModel> Coats { get; }
 
     public IReadOnlyList<PlaceViewModel> Places
     {
@@ -108,6 +115,14 @@ public partial class ClothesViewModel : ObservableObject
             .. _browser.Costumes.Select((costume, index) => new CostumeViewModel(costume, _wardrobe, _pictures, _browser.Pager, index)),
         ];
         Refresh();
+    }
+
+    private void RefreshCoats()
+    {
+        foreach (CoatDotViewModel coat in Coats)
+        {
+            coat.Refresh();
+        }
     }
 
     private void Refresh()

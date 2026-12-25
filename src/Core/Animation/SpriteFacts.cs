@@ -14,6 +14,7 @@ public static class SpriteFacts
     public const double JumpLeadingPawX = 34.5;
     public const int JumpFloorChangeFirstFrame = 4;
     public const int JumpFloorChangeFrames = 4;
+    public const int FlipStartsFromEdge = 126;
     public const string BoneFlyStrip = "bone_fly";
     public const int BoneFlyFrames = 48;
     public const string BoneShineStrip = "bone_shine";

@@ -5,9 +5,14 @@ namespace App.Services;
 
 public static class AssetFiles
 {
+    public static bool Exists(string path)
+    {
+        return AssetLoader.Exists(UriOf(path));
+    }
+
     public static Stream Open(string path)
     {
-        return AssetLoader.Open(new Uri($"avares://Ronda/Assets/{path}"));
+        return AssetLoader.Open(UriOf(path));
     }
 
     public static Bitmap OpenBitmap(string path)
@@ -29,5 +34,10 @@ public static class AssetFiles
         using MemoryStream copy = new();
         stream.CopyTo(copy);
         return copy.ToArray();
+    }
+
+    private static Uri UriOf(string path)
+    {
+        return new Uri($"avares://Ronda/Assets/{path}");
     }
 }

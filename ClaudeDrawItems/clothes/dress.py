@@ -58,7 +58,7 @@ _Layer = D.Layer
 class Layer(_Layer):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self.kind = np.zeros((H, W), np.uint8); self.pts = None; self.pastes = []; self.uvw = None; self.headp = None; self.segs = []
+        self.kind = np.zeros((H, W), np.uint8); self.pts = None; self.pastes = []; self.uvw = None; self.headp = None; self.segs = []; self.elbow = None
     def shape(self, poly, tex, salt=0, at=(0, 0)):
         m = D.rasterize(poly); super().fill(m, tex, salt, at)
         if salt in (1, 2, 3, 4, 5) and self.pts is None: self.segs.append((salt, tuple(np.mean(poly, 0))))       # the legs' bones: 1 forearm, 2 pastern, 3 upper arm, 4 thigh, 5 shin
@@ -98,6 +98,10 @@ class Layer(_Layer):
         ch = self.fixed & ((self.rgba != r0).any(-1) | ~before)
         self.kind[ch] = K_HIND
         if n: self.pastes.append(dict(name=n, piv=pivot, at=target, ang=ang, dark=shade != 1.0, lean=True))
+    def held_up(self, before, at, ang, elbow, wrist):
+        """high_five.py's paw, just pasted: footwear goes on it like on his own paw turned toes up, sleeves start at its elbow"""
+        self.kind[self.mask & self.fixed & ~before] = K_PAW; self.elbow = elbow; self.shin = (np.array(elbow) + wrist) / 2
+        self.pastes.append(dict(name='FPAW_BIG', piv=D.FPAW_BIG_PIV, at=at, ang=90 + ang, dark=False, lean=False))
 D.Layer = Layer
 VIEW = ('side', 0.0)     # which head drawing was made last: side / st (muzzle shortened k) / ht (turned from face-on, deg) / back / rear
 
@@ -122,6 +126,7 @@ CALL = 0               # counts dressed frames (for the tag's swing)
 HANDS, HAND_I = [], 0
 CLIP = ('idle_loop', 12, 8)      # name, frames, fps of the clip being drawn
 SWING = {}             # how a loose thing on his collar swings, per dressed frame (rad)
+LIFT = []              # how far the app has lifted his window on each frame of the clip (moveUpPxPerFrame): the floor is that much lower in it
 FRAME = {}            # drawing -> animation frame, for clips that draw in another order than they play
 MIRRORED = set()      # dressed frames that the clip mirrors afterwards (writing has to be drawn the other way)
 EXTRA = []             # pixels outside the 96 px frame, per dressed frame
@@ -197,10 +202,11 @@ def compose(layers):
     c.head = Head(layers[hi], hi) if hi is not None else None
     c.extra = np.zeros((H + 2 * PAD, W + 2 * PAD, 4), np.uint8)
     c.name, c.n, c.fps = CLIP; c.f = FRAME.get(CALL, min(CALL, c.n - 1)); c.sw = SWING.get(CALL, 0.0)
+    c.floor = 92 + (LIFT[c.f] if LIFT else 0)                 # the floor's row in this frame
     ITEM.paint(c)
     free = out[..., 3] == 0                                    # nothing sticks through the floor
     low = np.nonzero(~free)[0].max() if (~free).any() else 92
-    under = (YY > max(92, low)) if GRAV > 0 else (YY < 43)
+    under = (YY > max(c.floor, low)) if GRAV > 0 else (YY < 43)
     c.out[under & free] = 0
     full = c.extra.copy(); full[PAD:-PAD, PAD:-PAD] = np.where((c.out != out).any(-1)[..., None], c.out, 0)
     EXTRA.append((full if c.extra.any() else None, out, GRAV))

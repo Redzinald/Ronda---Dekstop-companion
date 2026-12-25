@@ -137,6 +137,9 @@ public record RondaSettings
         [Trick.GivePaw] = -1,
         [Trick.Spin] = -2,
         [Trick.RollOver] = -5,
+        [Trick.HighFive] = -1,
+        [Trick.Backflip] = -5,
+        [Trick.Kiss] = -5,
     };
 
     public IReadOnlyDictionary<Care, double> FoodUsedByCare { get; init; } = new Dictionary<Care, double>
@@ -352,9 +355,38 @@ public record RondaSettings
         [Trick.GivePaw] = 3,
         [Trick.Spin] = 8,
         [Trick.RollOver] = 15,
+        [Trick.HighFive] = 5,
+        [Trick.Backflip] = 25,
+        [Trick.Kiss] = 15,
     };
 
     public TimeSpan TrickPraiseFor { get; init; } = TimeSpan.FromSeconds(1.6);
+
+    public double PawHandNear { get; init; } = 30;
+
+    public double PawReach { get; init; } = 22;
+
+    public int PawShakeTurns { get; init; } = 2;
+
+    public double PawShakeMove { get; init; } = 3;
+
+    public double PawFollowSpeed { get; init; } = 140;
+
+    public double PawBackSpeed { get; init; } = 50;
+
+    public double PawSlipsPast { get; init; } = 30;
+
+    public TimeSpan PawWaitFor { get; init; } = TimeSpan.FromSeconds(10);
+
+    public double HighFiveReach { get; init; } = 11;
+
+    public double HighFiveAway { get; init; } = 16;
+
+    public double HighFiveHandWithin { get; init; } = 24;
+
+    public TimeSpan HighFiveWaitFor { get; init; } = TimeSpan.FromSeconds(10);
+
+    public TimeSpan HighFiveAgainFor { get; init; } = TimeSpan.FromSeconds(1.4);
 
     public int SnacksPerBone { get; init; } = 3;
 

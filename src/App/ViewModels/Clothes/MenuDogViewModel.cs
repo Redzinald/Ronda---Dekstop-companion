@@ -28,7 +28,7 @@ public class MenuDogViewModel : ObservableObject
     private DogLook _look;
     private int _frame;
 
-    public MenuDogViewModel(MenuTab tab, Facing facing, Func<IReadOnlyList<ClothesItem>> wears, Func<string> clip, SceneClock clock, ClipCatalog clips, DogDresser dresser, MenuNavigation navigation, RondaSettings settings)
+    public MenuDogViewModel(MenuTab tab, Facing facing, Func<IReadOnlyList<ClothesItem>> wears, Func<string> clip, SceneClock clock, ClipCatalog clips, DogDresser dresser, CoatChoice coat, MenuNavigation navigation, RondaSettings settings)
     {
         _tab = tab;
         _facing = facing;
@@ -44,6 +44,7 @@ public class MenuDogViewModel : ObservableObject
         _timer.Tick += (_, _) => ShowNextFrame();
         clock.Changed += AnimateWhileShown;
         navigation.Changed += AnimateWhileShown;
+        coat.Changed += Refresh;
     }
 
     public DogLook Look

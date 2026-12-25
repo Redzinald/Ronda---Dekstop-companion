@@ -39,6 +39,15 @@ public class ClipCatalogTests
     }
 
     [Fact]
+    public void ReadsHowFarEachFrameRises()
+    {
+        ClipCatalog clips = ClipCatalog.Parse("""{ "clips": { "flip": { "frames": 3, "moveUpPxPerFrame": [0, 8, -8] }, "wag": { "frames": 3 } } }""");
+
+        Assert.Equal(-8, clips.RiseOf("flip", 2));
+        Assert.Equal(0, clips.RiseOf("wag", 1));
+    }
+
+    [Fact]
     public void ReadsEachClipsOwnSpeed()
     {
         ClipCatalog clips = ClipCatalog.Parse("""{ "clips": { "trot": { "frames": 3, "fps": 16 }, "wag": { "frames": 3 } } }""");

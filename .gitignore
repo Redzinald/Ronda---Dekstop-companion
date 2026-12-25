@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# Marks the owner's PC: only builds with it contain the silver coat
+src/App/owner.txt
+
 # User-specific files
 *.rsuser
 *.suo

@@ -42,8 +42,10 @@ python ClaudeDrawItems/clothes/atlas.py          # packs ov/ into the app's clot
 - `tiles.py` makes the menu's small pictures of the `items3.py` pieces and costumes, from `wear.json` and `clothes/`, so run it after `atlas.py`. It puts them at the end of `clothes_tiles.png` and `costume_tiles.png`, in the order of `ClothesCatalog`; running it again replaces them.
 - `collect.py [items]` makes the "Clothing collected!" pictures (`Sprites/clothes_collect/`): each piece as a small 3D model (`collect3d.c`, `collect_models.py`), and the light and text. Needs gcc; all of it takes about 3 minutes. How the app shows them: `docs/features/clothes-collect.md`.
 - `shop.py` makes the pictures of the Shop's front page (`src/App/Assets/Menu/`): the stalls, `stall_pieces.png` (every piece, in the order of `ClothesCatalog.Pieces`: run it again after adding one), `snack_amounts.png` and the narrower Buy plate `snack_button`. The goods are the 3D models of `collect_models.py`, so it needs gcc. What the app does with them: `docs/features/shop.md`.
+- `unpack.py` puts the app's clothes back into `ov/`. For a new clip, run it first, then `build.py 0 1` (it draws only what's missing) and `atlas.py`.
+- `export_kiss.py` makes the kiss trick's close-up (`Sprites/kiss/`): him, his tongue, the slobber, the hearts and every piece as he comes up to the screen (`../kiss.py`, `kisswear.py`, `wearfront.py`). Needs `pip install opencv-python`. A new or changed piece needs `export_kiss.py wear 0 1` and `export_kiss.py json` too.
 - `allclips.py` lists how each clip is drawn (the same functions as the exporters). Add a new clip's group there, or in `build.py` for petting and sleeping.
-  - Building the bone or bowl clips: leave `snack` out of `allclips.py` (its import and its `G.update` line) for that run. `snack.py` reuses `bone.py`'s colour letters 1-5 and `bowl_fetch.py`'s `lick1` and `lick2`, so with it imported those clips don't match their strips and `build.py` stops.
+  - Building the bone or bowl clips: leave `snack` and `high_five` out of `allclips.py` (their imports and their `G.update` lines) for that run: `high_five.py` imports `snack.py`, and `snack.py` reuses `bone.py`'s colour letters 1-5 and `bowl_fetch.py`'s `lick1` and `lick2`, so with it imported those clips don't match their strips and `build.py` stops.
 
 ## wear.json
 

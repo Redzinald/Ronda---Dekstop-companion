@@ -51,6 +51,7 @@ def sleeves(c, item, tone, spin_tone, reach=8.2, cuff=None, lo=62, hi=76):
     for i, L in enumerate(c.layers):
         if not any(p['name'].startswith('FPAW') for p in getattr(L, 'pastes', [])): continue
         near = i > c.b; E = c.fwd([(38.6, 67.0) if near else (34.0, 67.0)])[0]; dx, dy = DR.XX + .5 - E[0], DR.YY + .5 - E[1]; d = np.hypot(dx, dy)
+        if L.elbow: dx, dy = DR.XX + .5 - L.elbow[0], DR.YY + .5 - L.elbow[1]; d = np.where(L.kind == DR.K_UP, 0, np.hypot(dx, dy))      # his arm held up
         own = c.own == i; m = own & ~c.ring & np.isin(L.kind, [DR.K_UP, DR.K_LOW]) & (d < reach)
         T = tone(dx, dy, near, ix, ~np.roll(m, -1, 1)); c.out[m] = A[T[m]]
         if cuff: cu = m & (d > reach - 2.4) & (L.kind == DR.K_LOW); put(c, cu, P[cuff[1] if near else cuff[2]]); put(c, m & n4(cu) & ~cu, P['fold'])
@@ -71,12 +72,12 @@ class Shoe(Boots):
             leg = ~(L.fixed & (L.kind == DR.K_PAW)) & (al > 0); rows = np.where(leg, np.floor(2 - al).astype(int), rows)
             off = -(DR.XX + .5 - a0[0]) * d[1] + (DR.YY + .5 - a0[1]) * d[0]; side = np.abs(off) < self.SIDE; across = np.where(leg, off + 3.2, across)
         full = L.mask | (c.ring & (c.own == i)); area = (rows >= self.TOP) & (rows <= 9) & (x > toe - 3) & (x < heel + 2.6)
-        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - self.BACK)
+        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - self.BACK) | bool(L.elbow)
         else: area &= rows <= 3
         area = np.where(leg, (rows >= self.TOP) & side, area)
         m = area & full & (c.own == i); solid = L.mask & ~(L.fixed & n4(~L.mask) & (L.rgba[..., :3].astype(int).sum(-1) < 90))
         s = type('S', (), {})(); s.c, s.m, s.ins, s.line, s.rows, s.x, s.toe, s.heel, s.near, s.hind = c, m, m & solid, m & ~solid, rows, x, toe, heel, near, nm.startswith('H')
-        s.free = (c.own < 0) | ((c.own < i) & (c.own <= c.b)) if near else (c.own < 0); s.floor = np.zeros_like(m); s.floor[93:] = True
+        s.free = (c.own < 0) | ((c.own < i) & (c.own <= c.b)) if near else (c.own < 0); s.floor = np.zeros_like(m); s.floor[c.floor + 1:] = True
         s.left = s.ins & np.roll(s.line, 1, 1); s.right = s.ins & np.roll(s.line, -1, 1); s.foot = nm != 'HMETA'
         s.k = (lambda n: self.pal[n]) if near else (lambda n: self.pal[self.FAR.get(n, n)])
         self.style(s)

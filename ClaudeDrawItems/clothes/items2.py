@@ -19,12 +19,14 @@ def hput(c, m, col):
     e = m.copy(); e[PAD:-PAD, PAD:-PAD] = False; c.extra[e] = (*col, 255)
 
 def above_floor(c, y):
-    """nothing goes through the floor (row 92; on his back the drawing is flipped, so it's row 43 from the other side)"""
-    return y < 93 if c.grav > 0 else y >= 43
+    """nothing goes through the floor (row 92, lower while the app lifts him; on his back the drawing is flipped, so it's row 43 from the other side)"""
+    return y <= c.floor if c.grav > 0 else y >= 43
 PY = np.mgrid[-PAD:H + PAD, -PAD:W + PAD][0]
 def hroom(c):
     """where something on his head may be painted: everywhere, except over his body when that hides his head"""
-    if c.head.i > c.b: return above_floor(c, PY)
+    if c.head.i > c.b:
+        held = np.isin(c.own, [i for i, L in enumerate(c.layers) if i > c.head.i and L.elbow])                  # his paw held up in front of his face
+        return above_floor(c, PY) & ~padm(held)
     return padm((c.own <= c.head.i), True) & above_floor(c, PY)
 
 EARS = {'side': [[(5, 17), (9.2, 17.2), (12.2, 20), (14.6, 22.6), (13.4, 24.6), (10.6, 26.4), (7.6, 26.4), (5.2, 21)],
@@ -66,12 +68,12 @@ class RainBoots(Boots):
             side = np.abs((DR.XX + .5 - a0[0]) * d[1] - (DR.YY + .5 - a0[1]) * d[0]) < 6.5
         full = L.mask | (c.ring & (c.own == i))
         area = (rows >= -5) & (rows <= 9) & (x > toe - 3) & (x < heel + 2.6)
-        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - 3.2)
+        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - 3.2) | bool(L.elbow)
         else: area &= rows <= 3
         if leg is not None: area = np.where(leg, (rows >= -5) & side, area)
         foot = area & full & (c.own == i)
         free = (c.own < 0) | ((c.own < i) & (c.own <= c.b)) if near else (c.own < 0)
-        floor = np.zeros_like(foot); floor[93:] = True
+        floor = np.zeros_like(foot); floor[c.floor + 1:] = True
         g1 = n4(foot) & free & ~foot & ~floor & (rows >= -5)                 # a pixel bigger all round
         toes = (x > toe - 2.6) & (x < toe + 2.5) & (rows >= 3 - (x > toe - 1.4)) & (rows <= 6) & (nm != 'HMETA') & free & ~floor     # a big round toe
         big = foot | g1 | toes
@@ -89,12 +91,12 @@ class RainBoots(Boots):
     def spin(self, c):
         v = np.nan_to_num(c.V, nan=0); m = (c.own == c.b) & (c.part >= 1) & (c.part <= 4) & (v > 80.5) & ~c.ring
         near = np.nan_to_num(c.zb, nan=0) > -3; free = c.own < 0; P = self.pal
-        g = c.ring & (c.own == c.b) & n4(m); g[93:] = False
+        g = c.ring & (c.own == c.b) & n4(m); g[c.floor + 1:] = False
         big = m | g
         put(c, big, P['r']); put(c, big & near, P['a'])
         put(c, big & near & ~np.roll(big, 1, 1), P['h']); put(c, big & ~np.roll(big, -1, 1), P['r'])
         put(c, m & (v < 82), P['h']); put(c, m & (v > 89.5), P['d']); put(c, m & (v > 91), P['s'])
-        l = n4(big) & free; l[93:] = False; put(c, l, P['k'])
+        l = n4(big) & free; l[c.floor + 1:] = False; put(c, l, P['k'])
 
 def frame_of(c, a, b, t, u):
     """a stiff frame laid on his body: local x runs from rest point a to b, local y from t (top) to u (bottom)"""
@@ -111,7 +113,7 @@ def cloud(c, pts, tone, pal, out, bias=0.0):
     yaw, curl, dy = c.yaw
     q = np.concatenate([pts, np.zeros((len(pts), 2))], 1); u, v, d = T.project(q, yaw, curl, dy)
     x, y = np.floor(np.round(u, 4)).astype(int), np.floor(np.round(v, 4)).astype(int)
-    ok = (x >= 0) & (x < W) & (y >= 0) & (y < 93); x, y, d, tone = x[ok], y[ok], d[ok], tone[ok]
+    ok = (x >= 0) & (x < W) & (y >= 0) & (y < min(H, c.floor + 1)); x, y, d, tone = x[ok], y[ok], d[ok], tone[ok]
     o = np.argsort(np.round(d, 4), kind='stable'); zb = np.full((H, W), -1e9); tn = np.full((H, W), -1)
     zb[y[o], x[o]] = d[o]; tn[y[o], x[o]] = tone[o]
     head = c.head.i if c.head else -9
@@ -261,7 +263,11 @@ class Hotdog(Item):
         cloud(c, np.concatenate(P), np.concatenate(T), self.pal, self.pal['out'], bias=3.0)
 
 HOT = {'pick_up', 'dragged_loop', 'dragged_blink', 'regrab', 'fall_start', 'fall_loop'}                                  # in the air: full speed
-QUICK = {'start_run', 'run_loop', 'stop_run', 'catch_high', 'catch_mid', 'catch_low', 'jump_forward', 'happy_spin', 'happy_spin_bark', 'happy_spin_hop', 'land'}
+QUICK = {'start_run', 'run_loop', 'stop_run', 'catch_high', 'catch_mid', 'catch_low', 'jump_forward', 'happy_spin', 'happy_spin_bark', 'happy_spin_hop', 'land', 'trick_flip'}
+# the wall backflip, frames 5-28: which way loose cloth trails (0 = down, + = toward his tail when he stands, 180 = up), from how his
+# neck moves; its further parts follow a frame later each. Frames 0-4 are the gallop's
+FLIP_WIND = [55, 35, 36, 40, 36, 18, 0, 4, -55, -65, -76, -106, 181, 113, 85, 95, 130, 155, 100, 35, -16, 12, -6, 3]
+def flip_wind(f): return [62 if f - k < 5 else FLIP_WIND[f - k - 5] for k in range(3)] if f - 5 < len(FLIP_WIND) else None
 SLOW = {'rest_loop', 'doze_off', 'sleep_loop', 'sleep_dream'}
 class Propeller(Item):
     """a many-coloured beanie with a propeller: lazy when he stands, a blur when he's dragged"""
@@ -373,6 +379,7 @@ class Bomber(Item):
         for i, L in enumerate(c.layers):
             if not any(p['name'].startswith('FPAW') for p in getattr(L, 'pastes', [])): continue
             near = i > c.b; E = c.fwd([(38.6, 67.0) if near else (34.0, 67.0)])[0]; d = np.hypot(DR.XX + .5 - E[0], DR.YY + .5 - E[1])
+            if L.elbow: d = np.where(L.kind == DR.K_UP, 0, np.hypot(DR.XX + .5 - L.elbow[0], DR.YY + .5 - L.elbow[1]))      # his arm held up
             own = (c.own == i); m = own & ~c.ring & np.isin(L.kind, [DR.K_UP, DR.K_LOW]) & (d < 8.2)
             k = (lambda n: P[n]) if near else (lambda n: P[{'a': 'b', 'hi': 'b', 'b': 'fold', 'f1': 'f2', 'f2': 'f3'}.get(n, n)])
             put(c, m, k('a')); put(c, m & ~np.roll(m, 1, 1), k('hi')); put(c, m & ~np.roll(m, -1, 1), k('b'))
@@ -425,6 +432,8 @@ class Scarf(Item):
         """angle of the loose end's three parts: 0 = hanging down, + = back toward his tail, 180 = straight up"""
         n, f = c.name, c.f; wob = lambda k, a: a * math.sin(2 * math.pi * f / c.n * max(1, round(c.n / c.fps * 3)) - k * 1.1)
         fixed = {'fall_start': [55, 110], 'land': [135, 100, 35, -16, 12, -6, 3, 0, 0], 'regrab': [105, 35], 'pick_up': [-14, 16, 8]}
+        if n == 'trick_flip' and f < 5: return [62 + 13 * math.sin(2 * math.pi * f / 8 * 1 - k * 1.1) for k in range(3)]
+        if n == 'trick_flip' and flip_wind(f): return flip_wind(f)
         if n in SLOW: return [12, 58, 84]                                     # lying: it rests on the floor
         if n == 'fall_loop': return [138 + wob(k, 15) for k in range(3)]
         if n in fixed: q = fixed[n]; return [q[max(0, min(len(q) - 1, f))]] * 2 + [q[max(0, min(len(q) - 1, f - 1))]]
@@ -569,6 +578,10 @@ class SantaHat(Item):
         fixed = {'fall_start': [(130, 95, 60), (160, 145, 135)], 'land': [(165, 150, 140), (150, 110, 70), (125, 50, 0), (120, 45, -14), (128, 72, 34), (126, 62, 10), (127, 68, 22), (127, 66, 17), (127, 66, 17)], 'regrab': [(140, 100, 70), (128, 72, 30)]}
         if n == 'fall_loop': return [world(172), world(165 + wob(1, 10)), world(160 + wob(2, 18))]
         if n in fixed: return [world(q) for q in fixed[n][min(f, len(fixed[n]) - 1)]]
+        if n == 'trick_flip' and flip_wind(f):
+            w = [world(q) for q in ((118, 98, 90) if f < 5 else flip_wind(f))]
+            if f >= 5: w[0] = up * .75 + w[0] * .5; w[0] = w[0] / np.hypot(*w[0])
+            return w
         dn = np.array([0.0, 1.0]); bx = {'front': .8, 'rear': .22}.get(h.fam, 1.0)
         d = [.55 * up + .75 * bx * back, .12 * up + .8 * bx * back + .48 * dn, .25 * bx * back + .95 * dn]
         if h.fam == 'rear': d = [.25 * up + .3 * back + .3 * dn, .1 * back + dn, .05 * back + dn]                 # seen from behind: it hangs down toward you
@@ -653,12 +666,12 @@ class SantaBoots(Boots):
             leg = ~(L.fixed & (L.kind == DR.K_PAW)) & (al > 0); rows = np.where(leg, np.floor(2 - al).astype(int), rows)
             side = np.abs((DR.XX + .5 - a0[0]) * d[1] - (DR.YY + .5 - a0[1]) * d[0]) < 6.0
         full = L.mask | (c.ring & (c.own == i)); area = (rows >= -5) & (rows <= 9) & (x > toe - 3) & (x < heel + 2.6)
-        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - 3.0)
+        if nm != 'HMETA': area &= (rows >= 2) | (x > ank - 3.0) | bool(L.elbow)
         else: area &= rows <= 3
         if leg is not None: area = np.where(leg, (rows >= -5) & side, area)
         m = area & full & (c.own == i); solid = L.mask & ~(L.fixed & n4(~L.mask) & (L.rgba[..., :3].astype(int).sum(-1) < 90))
         ins, line = m & solid, m & ~solid; k = (lambda n: self.pal[n]) if near else (lambda n: self.pal[self.FAR.get(n, n)])
-        free = (c.own < 0) | ((c.own < i) & (c.own <= c.b)) if near else (c.own < 0); fl = np.zeros_like(m); fl[93:] = True
+        free = (c.own < 0) | ((c.own < i) & (c.own <= c.b)) if near else (c.own < 0); fl = np.zeros_like(m); fl[c.floor + 1:] = True
         put(c, ins, k('a')); put(c, ins & np.roll(line, 1, 1), k('h')); put(c, ins & np.roll(line, -1, 1), k('r'))
         put(c, ins & (rows == 3) & (x < heel - 4), k('h')); put(c, ins & (rows == 3) & (x > toe + 1.6) & (x < toe + 4), k('w')); put(c, ins & (rows == 5), k('r'))      # shine on the toe
         put(c, ins & (rows >= 6), k('s')); put(c, line, k('k'))
@@ -668,7 +681,7 @@ class SantaBoots(Boots):
     def spin(self, c):
         v = np.nan_to_num(c.V, nan=0); m = (c.own == c.b) & (c.part >= 1) & (c.part <= 4) & (v > 80.0) & ~c.ring; near = np.nan_to_num(c.zb, nan=0) > -3; P = self.pal
         put(c, m, P['r']); put(c, m & near, P['a']); put(c, m & near & ~np.roll(m, 1, 1), P['h']); put(c, m & ~np.roll(m, -1, 1), P['d']); put(c, m & (v > 91), P['s'])
-        l = c.ring & (c.own == c.b) & n4(m); put(c, l, P['k']); fur = m & (v < 83.6); g = n4(fur) & (l | (c.own < 0)); g[93:] = False
+        l = c.ring & (c.own == c.b) & n4(m); put(c, l, P['k']); fur = m & (v < 83.6); g = n4(fur) & (l | (c.own < 0)); g[c.floor + 1:] = False
         put(c, fur | g, P['f2']); put(c, (fur | g) & near, P['f1']); put(c, fur & (v > 82.6), P['f3']); put(c, n4(fur | g) & ~fur & ~g & (c.own < 0), P['k'])
 
 NEW = [RainBoots(), Box(), Cone(), Hotdog(), Propeller(), Bandana(), Bomber(), Tactical(), Scarf(), Beanie(), Visor(), PartyHat(), TuxBow(), Glasses(), SantaHat(), SantaCoat(), SantaBoots()]

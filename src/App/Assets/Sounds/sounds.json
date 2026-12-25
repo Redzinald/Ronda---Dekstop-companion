@@ -138,6 +138,11 @@
     "collect_clothes": [
       "collect_clothes_1.wav",
       "collect_clothes_2.wav"
+    ],
+    "lick_big": [
+      "lick_big_1.wav",
+      "lick_big_2.wav",
+      "lick_big_3.wav"
     ]
   },
   "clipEvents": {
@@ -834,6 +839,42 @@
         "sound": "happy_bark",
         "loudness": 0.7
       }
+    ],
+    "high_five_hit": [
+      {
+        "frame": 1,
+        "sound": "pat"
+      }
+    ],
+    "trick_flip": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "step"
+      },
+      {
+        "frame": 6,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 9,
+        "sound": "step"
+      },
+      {
+        "frame": 11,
+        "sound": "step"
+      },
+      {
+        "frame": 13,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 22,
+        "sound": "land"
+      }
     ]
   },
   "stateEvents": {
@@ -1041,6 +1082,10 @@
     "collect_clothes": {
       "label": "Collect: clothes",
       "usedFor": "\"Clothing collected!\" lands"
+    },
+    "lick_big": {
+      "label": "Big lick",
+      "usedFor": "licks your screen (kiss)"
     }
   }
 }

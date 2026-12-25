@@ -31,6 +31,7 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 - Pick pieces per part, colours and full costumes; saved in `pet.json`. He starts with the collar, the trail boots and the beanie; the rest is bought in the Shop.
 - He wears them in every clip, on the desktop and on the page (`Outfit`, `DressedDogView`, `Sprites/wear.json`). Clicks on his clothes count as on him.
 - 37 pieces and 10 costumes; the newest are the full-body suits (2026-12-25): moon suit with helmet and boots (the Astronaut costume), classic suit, tracksuit.
+- Silver coat (2026-12-25, `CoatChoice`): two dots on the page switch him between blue and silver, everywhere. Only in builds with `src/App/owner.txt`.
 - `wear.json` also has a Santa hat, coat and boots that aren't in the catalog.
 
 ## Shop (2026-12-23, `Core/Shop/`)
@@ -78,7 +79,11 @@ What the app does now and where it lives. Details for each feature: `docs/featur
 ## Tricks (2026-12-24, `Core/Tricks/`)
 
 - Give paw, Spin and Roll over: taught for bones, saved in `pet.json`, done once he's idle; a finished one changes his meters.
-- The Tricks tab: teach him a trick, then ask for it (`TrickBoard`, `TricksPage`).
+- Give paw is a real handshake (2026-12-25, `PawShaking`, `HandWindow`): he holds his paw out, your cursor turns into a hand, and you take the paw and shake it up and down. He puts it down once shaken, or after 10 s with no hand near.
+- High five (2026-12-25, `HighFive`): he holds his paws up until your cursor claps them, again and again if you like; ends by itself without a clap.
+- Backflip (2026-12-25, `WallFlip`): he runs at the nearest side of the screen with no monitor beyond it, up it and over backwards. Too close, he runs away from it first; no free side, the button is off.
+- Kiss (2026-12-25, `Kissing`, `KissShow`, `KissWindow`): he runs to the middle of the screen, comes up to the glass and licks all of it, in his clothes. Esc or a grab ends it, uncounted.
+- The Tricks tab: teach him a trick, then ask for it (`TrickBoard`, `TricksPage`); two arrows show the next or previous three (`TrickPager`).
 
 ## Snacks (2026-12-24, `Core/Snacks/`)
 

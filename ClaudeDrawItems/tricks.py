@@ -66,20 +66,34 @@ def held(down):
     return elbow, (wrist[0], wrist[1] + down * 0.6), (heel[0], heel[1] + down), ang - down * 3
 
 
-def give_paw():
+def paw_up():
     frames = [Q.step(Q.UP[2], ear=0), Q.step(Q.UP[1], ear=2), Q.step(Q.UP[0], ear=4)]             # hind end down (0-2)
     frames += [sit(head=(0, 1)), sit(tail=-91), sit(eyes='up', head=(0, -1), tilt=4, tail=-90),    # sits, looks up (3-6)
                sit(eyes='up', head=(0, -1), tilt=6, tail=-88)]
     for i, k in enumerate(RAISE):                                                                 # paw up (7-10)
         frames.append(sit(eyes='up' if i < 2 else 'open', head=(0, -1), tilt=6, paw=k, tail=WAG[i % 6]))
+    return frames
+
+
+def paw_shaken():
+    frames = []
     for i, d in enumerate(SHAKE):                                                                 # held out, shaken twice (11-28)
         frames.append(sit(mouth='tongue', eyes='half' if 3 <= i <= 11 else 'open', head=(0, -1 + (d >= 3)), tilt=6,
                           paw=held(d), tail=WAG[i % 6], ear=8 if d >= 3 else 3))
+    return frames
+
+
+def paw_down():
+    frames = []
     for i, k in enumerate(RAISE[::-1]):                                                           # paw down (29-32)
         frames.append(sit(mouth='tongue', tilt=4 - i, paw=k, tail=WAG[i % 6]))
     frames += [sit(mouth='tongue', tilt=1, tail=-89), sit(tail=-91), sit(head=(0, 1))]            # (33-35)
     frames += [Q.step(d, ear=4) for d in Q.UP] + [A.idle_frame()]                                 # gets up (36-39)
     return frames
+
+
+def give_paw():
+    return paw_up() + paw_shaken() + paw_down()
 
 
 def roll_over():

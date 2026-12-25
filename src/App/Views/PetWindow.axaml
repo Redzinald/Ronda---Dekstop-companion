@@ -20,6 +20,10 @@
         <Image x:Name="BowlBack"
                IsVisible="False"
                IsHitTestVisible="False" />
+        <Ellipse x:Name="HandSpot"
+                 Fill="Transparent"
+                 Cursor="Hand"
+                 IsVisible="False" />
         <controls:DressedDogView x:Name="Dog"
                                  Canvas.Left="80"
                                  Canvas.Top="32"

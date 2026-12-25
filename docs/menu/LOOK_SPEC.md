@@ -83,7 +83,8 @@ The old border, shadow and tail paths go. `MenuLayout`'s numbers stay.
 ## Tricks
 
 - Three planks (in the ground picture), 86 px apart. For plank i, y = 300 + 86 i: photo 30, y + 8 (84 x 56, square, a 2 px `MenuWoodEdge` line around it); name x 128, y + 21, Jersey 15, `MenuWoodInk`; plate 258, y + 14 (140 x 44, `plate_70`).
-- The dashed box and "More tricks are coming later" go. A fourth trick needs a new ground picture.
+- The dashed box and "More tricks are coming later" go. The list shows three tricks at a time.
+- Arrows (`wood_buttons`, `MenuEarlier` and `MenuMore`, 38 x 38) at x 168 and 222, y 560: show the next or previous three tricks (fewer on the last page if that's all there is), the Off pictures at the ends.
 
 ## Shop, front
 
@@ -112,6 +113,7 @@ The three stalls, the grey one too, are in the ground picture, so `stall_snacks`
 - Him, the strings, rings, tags and beam stay where they are, in front of the wall in the ground picture.
 - Tag text at x 10 (left tags) or 20 (right tags): part at y 2 in `MenuTagInk`, what he wears at y 19 in `MenuTagSmall`; both `MenuOn` on the picked tag.
 - Three names are too long for a tag: use "Puffer", "Camo" and "Combat" there, and keep "Puffer vest", "Camo jacket" and "Combat boots" as full names.
+- Coat, only in the owner's builds, between the Body and Paws tags: "Coat" centred in x 312 to 408, y 346, Jersey 10, `MenuWallInk`; two colour dots centred under it, y 366: Blue 5A6470, Silver D3DAE1.
 - Tiles at y 462, arrows at 370, 472 and 518.
 - Full costumes 20, 570 and Take it all off 220, 570 (188 x 44, `plate_94_wood`), icons as now, text at x 68. "Look in the shop" uses the same wood plate.
 

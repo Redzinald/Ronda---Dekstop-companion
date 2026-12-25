@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.HandWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="240"
+        Height="240"
+        Cursor="None"
+        WindowStartupLocation="Manual"
+        PointerPressed="OnPressed"
+        PointerReleased="OnReleased"
+        PointerCaptureLost="OnCaptureLost">
+
+    <Canvas x:Name="Hand"
+            Width="240"
+            Height="240">
+        <Image x:Name="OpenHand"
+               Source="/Assets/Sprites/props/hand_open.png"
+               Width="48"
+               Height="26"
+               Canvas.Left="92"
+               Canvas.Top="106"
+               RenderOptions.BitmapInterpolationMode="None" />
+        <Image x:Name="HoldingHand"
+               Source="/Assets/Sprites/props/hand_hold.png"
+               Width="40"
+               Height="28"
+               Canvas.Left="92"
+               Canvas.Top="106"
+               RenderOptions.BitmapInterpolationMode="None" />
+    </Canvas>
+
+</Window>

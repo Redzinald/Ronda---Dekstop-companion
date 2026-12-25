@@ -8,27 +8,35 @@ public class TrickBoard
     private readonly KnownTricks _known;
     private readonly Performing _performing;
     private readonly Teaching _teaching;
+    private readonly WallFlip _wallFlip;
     private readonly Bones _bones;
     private readonly MenuTiles _tiles;
     private readonly PetMenu _menu;
 
-    public TrickBoard(KnownTricks known, Performing performing, Teaching teaching, Bones bones, MenuTiles tiles, PetMenu menu)
+    public TrickBoard(KnownTricks known, Performing performing, Teaching teaching, WallFlip wallFlip, Bones bones, MenuTiles tiles, PetMenu menu)
     {
         _known = known;
         _performing = performing;
         _teaching = teaching;
+        _wallFlip = wallFlip;
         _bones = bones;
         _tiles = tiles;
         _menu = menu;
 
         performing.Changed += () => Changed?.Invoke();
         teaching.Changed += () => Changed?.Invoke();
+        wallFlip.Changed += () => Changed?.Invoke();
         bones.Changed += () => Changed?.Invoke();
     }
 
     public event Action? Changed;
 
     public bool IsTooTired => !_tiles.CanDoTricks;
+
+    public bool HasNoWallFor(Trick trick)
+    {
+        return trick == Trick.Backflip && !_wallFlip.HasFreeWall;
+    }
 
     public TrickOffer OfferOf(Trick trick)
     {
@@ -53,7 +61,7 @@ public class TrickBoard
 
     public bool CanPress(Trick trick)
     {
-        return !IsTooTired && OfferOf(trick) switch
+        return !IsTooTired && !HasNoWallFor(trick) && OfferOf(trick) switch
         {
             TrickOffer.Known => true,
             TrickOffer.Teach => _performing.CanAsk,
@@ -71,6 +79,10 @@ public class TrickBoard
         if (!_known.Knows(trick))
         {
             _ = _teaching.TryTeach(trick);
+            if (trick is Trick.Backflip or Trick.Kiss)
+            {
+                _menu.Close();
+            }
         }
         else if (_performing.CanAsk)
         {

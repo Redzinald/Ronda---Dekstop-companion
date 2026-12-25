@@ -109,13 +109,23 @@ public static class ClipNames
     public const string BoneGetUp = "bone_get_up";
     public const string BoneTaken = "bone_taken";
     public const string BoneTakenLying = "bone_taken_lying";
-    public const string TrickPaw = "trick_paw";
+    public const string PawUp = "paw_up";
+    public const string PawOfferLoop = "paw_offer_loop";
+    public const string PawDown = "paw_down";
     public const string TrickRoll = "trick_roll";
+    public const string TrickFlip = "trick_flip";
+    public const string HighFiveStart = "high_five_start";
+    public const string HighFiveLoop = "high_five_loop";
+    public const string HighFiveHit = "high_five_hit";
+    public const string HighFiveEnd = "high_five_end";
     public const string SnackSit = "snack_sit";
     public const string SnackTurn = "snack_turn";
     public const string SnackCrunch = "snack_crunch";
     public const string SnackCrumbs = "snack_crumbs";
     public const string SnackUp = "snack_up";
+    public const string KissTurn = "kiss_turn";
+    public const string KissShow = "kiss_show";
+    public const string KissWag = "kiss_wag";
     public const string PuppyIdleLoop = "puppy_idle_loop";
     public const string PuppyTiredLoop = "puppy_tired_loop";
 }

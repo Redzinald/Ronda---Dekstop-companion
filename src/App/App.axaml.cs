@@ -51,6 +51,8 @@ public partial class App(IServiceProvider services) : Application
             services.GetRequiredService<BoneWindow>().RenderOnceOffScreen();
             services.GetRequiredService<ClothesCollectWindow>().RenderOnceOffScreen();
             services.GetRequiredService<SnackWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<KissWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<HandWindow>().RenderOnceOffScreen();
         }
 
         base.OnFrameworkInitializationCompleted();

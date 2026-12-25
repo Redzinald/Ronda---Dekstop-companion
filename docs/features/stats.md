@@ -25,7 +25,7 @@ All go from 0 to 100.
 | hidden by a fullscreen app | +0.5 a minute | `EnergyPerMinuteHidden` |
 | a ball he catches | -3 | `EnergyFromCare` |
 | a finished meal | +10 | `EnergyFromCare` |
-| a finished trick | Give paw -1, Spin -2, Roll over -5 | `EnergyFromTrick` |
+| a finished trick | Give paw -1, Spin -2, Roll over -5, High five -1, Backflip -5, Kiss -5 | `EnergyFromTrick` |
 | a bone trip, as he sets out | -0.5 | `EnergyPerBoneTrip` |
 
 - Lying awake counts as awake.

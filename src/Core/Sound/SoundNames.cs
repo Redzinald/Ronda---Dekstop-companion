@@ -12,6 +12,8 @@ public static class SoundNames
 
     public const string Bounce = "bounce";
 
+    public const string Pat = "pat";
+
     public const string CollectFly = "collect_fly";
 
     public const string CollectBone = "collect_bone";

@@ -8,6 +8,9 @@ public static class TrickTextExtensions
     {
         Trick.Spin => "Spin",
         Trick.RollOver => "Roll over",
+        Trick.HighFive => "High five",
+        Trick.Backflip => "Backflip",
+        Trick.Kiss => "Kiss",
         _ => "Give paw",
     };
 
@@ -15,6 +18,9 @@ public static class TrickTextExtensions
     {
         Trick.Spin => "Spin!",
         Trick.RollOver => "Roll over!",
+        Trick.HighFive => "High five!",
+        Trick.Backflip => "Flip!",
+        Trick.Kiss => "Kiss!",
         _ => "Paw!",
     };
 }

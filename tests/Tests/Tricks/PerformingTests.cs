@@ -7,10 +7,10 @@ namespace Tests.Tricks;
 
 public class PerformingTests
 {
-    private const int LongerThanAnyTrick = 200;
+    private const int LongerThanAnyTrick = 300;
 
     [Theory]
-    [InlineData(Trick.GivePaw, ClipNames.TrickPaw, 40)]
+    [InlineData(Trick.GivePaw, ClipNames.PawDown, 11)]
     [InlineData(Trick.Spin, ClipNames.HappySpin, 33)]
     [InlineData(Trick.RollOver, ClipNames.TrickRoll, 28)]
     public void PlaysTheTrickOnceAndStandsIdleAsItsLastFrameStarts(Trick trick, string clip, int frames)
@@ -53,9 +53,9 @@ public class PerformingTests
         scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.LookLoop);
 
         scene.Performing.Request(Trick.GivePaw);
-        scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.TrickPaw);
+        scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.PawUp);
 
-        string before = scene.Frames.Last(each => each.Clip != ClipNames.TrickPaw).Clip;
+        string before = scene.Frames.Last(each => each.Clip != ClipNames.PawUp).Clip;
         Assert.Equal(ClipNames.LookBack, before);
     }
 
@@ -66,11 +66,11 @@ public class PerformingTests
 
         scene.Performing.Request(Trick.GivePaw);
         scene.Performing.Request(Trick.Spin);
-        scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.TrickPaw);
+        scene.RunUntil(() => scene.Player.CurrentClip == ClipNames.PawUp);
         scene.Performing.Request(Trick.RollOver);
         scene.Run(LongerThanAnyTrick);
 
-        Assert.Equal([ClipNames.TrickPaw], scene.Tricks);
+        Assert.Equal([ClipNames.PawUp], scene.Tricks);
     }
 
     [Fact]

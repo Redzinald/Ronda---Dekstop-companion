@@ -35,7 +35,11 @@ public class Performing
 
     public event Action? Changed;
 
-    public bool IsBusy => _asked is not null || _doing is not null;
+    public Trick? Doing => _doing;
+
+    public Trick? Current => _doing ?? _asked;
+
+    public bool IsBusy => Current is not null;
 
     public bool CanAsk => !IsBusy && _pet.State is not (PetState.Dragged or PetState.Falling);
 
@@ -53,6 +57,29 @@ public class Performing
         _wantsToBark = _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Resting or PetState.Sleeping);
     }
 
+    public void CallOff()
+    {
+        if (_doing is not null)
+        {
+            _doing = null;
+            _player.ReplaceNext(_player.LookBackFirst, ClipNames.IdleLoop);
+            _pet.Handle(PetEvent.TrickDone);
+            Changed?.Invoke();
+        }
+    }
+
+    public void StopAtOnce()
+    {
+        bool hadStarted = _doing is not null;
+        Forget();
+        _wantsToBark = false;
+        if (hadStarted)
+        {
+            _player.Play(ClipNames.IdleLoop, ClipNames.IdleLoop);
+            _pet.Handle(PetEvent.TrickDone);
+        }
+    }
+
     public void Step()
     {
         if (_pet.State != PetState.Idle)
@@ -64,25 +91,25 @@ public class Performing
         {
             _wantsToBark = false;
             _isBarking = true;
-            Start(ClipNames.HappyBarkOnce);
+            Start(ClipNames.HappyBarkOnce, ClipNames.IdleLoop);
         }
         else if (_asked is { } trick)
         {
             _asked = null;
             _doing = trick;
-            Start(TrickClips.Of(trick));
+            Start(TrickClips.FirstOf(trick), TrickClips.LoopAfter(trick));
         }
     }
 
-    private void Start(string clip)
+    private void Start(string clip, string thenLoop)
     {
-        _player.ReplaceNext([.. _player.LookBackFirst, clip], ClipNames.IdleLoop);
+        _player.ReplaceNext([.. _player.LookBackFirst, clip], thenLoop);
         _pet.Handle(PetEvent.TrickStarted);
     }
 
     private void FinishOnTheLastFrame(string clip, int frame)
     {
-        if (_doing is { } trick && clip == TrickClips.Of(trick) && _clips.IsLastFrame(clip, frame))
+        if (_doing is { } trick && clip == TrickClips.LastOf(trick) && _clips.IsLastFrame(clip, frame))
         {
             _doing = null;
             _pet.Handle(PetEvent.TrickDone);

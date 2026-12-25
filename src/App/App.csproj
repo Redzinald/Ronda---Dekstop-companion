@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Remove="Assets\Sprites\strips_silver\**;Assets\Sprites\kiss\dog_silver.png" Condition="!Exists('owner.txt')" />
   </ItemGroup>
 
   <ItemGroup>

@@ -12,6 +12,8 @@ public class TeachingTests
     [InlineData(Trick.GivePaw, 3)]
     [InlineData(Trick.Spin, 8)]
     [InlineData(Trick.RollOver, 15)]
+    [InlineData(Trick.HighFive, 5)]
+    [InlineData(Trick.Kiss, 15)]
     public void SpendsTheBonesAndSavesTheTrickAtOnce(Trick trick, int price)
     {
         TrickScene scene = new(bones: 20);
@@ -116,6 +118,6 @@ public class TeachingTests
 
         scene.RunUntil(ClipNames.SnackSit);
 
-        Assert.Equal([ClipNames.TrickPaw, ClipNames.HappyBarkOnce, ClipNames.SnackSit], scene.Started.TakeLast(3));
+        Assert.Equal([ClipNames.PawDown, ClipNames.HappyBarkOnce, ClipNames.SnackSit], scene.Started.TakeLast(3));
     }
 }

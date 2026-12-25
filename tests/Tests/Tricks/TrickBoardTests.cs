@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.Ground;
 using Core.Pet;
 using Core.Tricks;
 
@@ -59,7 +60,7 @@ public class TrickBoardTests
         scene.Board.Press(Trick.GivePaw);
         scene.RunUntil(() => scene.Finished == 1);
 
-        Assert.Equal([ClipNames.TrickPaw], scene.Tricks);
+        Assert.Equal([ClipNames.PawUp], scene.Tricks);
         Assert.Equal(TrickOffer.Known, scene.Board.OfferOf(Trick.GivePaw));
         Assert.Equal(3, scene.Bones.Count);
     }
@@ -74,7 +75,7 @@ public class TrickBoardTests
 
         Assert.False(scene.Menu.IsOpen);
         scene.RunUntil(() => scene.Finished == 1);
-        Assert.Equal([ClipNames.TrickPaw], scene.Tricks);
+        Assert.Equal([ClipNames.PawUp], scene.Tricks);
     }
 
     [Fact]
@@ -88,6 +89,45 @@ public class TrickBoardTests
 
         Assert.True(scene.Menu.IsOpen);
         Assert.Equal(TrickOffer.Praise, scene.Board.OfferOf(Trick.Spin));
+    }
+
+    [Theory]
+    [InlineData(Trick.Backflip)]
+    [InlineData(Trick.Kiss)]
+    public void TeachingATrickHeRunsOffForClosesTheMenu(Trick trick)
+    {
+        TrickScene scene = new(bones: 25);
+        scene.Run(4);
+        scene.Menu.Open();
+
+        scene.Board.Press(trick);
+
+        Assert.False(scene.Menu.IsOpen);
+        Assert.Equal(TrickOffer.Learning, scene.Board.OfferOf(trick));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TheBackflipIsOffWithoutAFreeWall(bool knowsIt)
+    {
+        TrickScene scene = new(bones: 25, knows: knowsIt ? [Trick.Backflip] : []);
+        scene.Run(4);
+        Assert.False(scene.Board.HasNoWallFor(Trick.Backflip));
+        Assert.True(scene.Board.CanPress(Trick.Backflip));
+        int changes = 0;
+        scene.Board.Changed += () => changes++;
+
+        scene.Monitors = [new(-1920, 0, 1920, 1032), new(0, 0, 1920, 1032), new(1920, 0, 1920, 1032)];
+        scene.Run(4);
+
+        Assert.True(scene.Board.HasNoWallFor(Trick.Backflip));
+        Assert.False(scene.Board.CanPress(Trick.Backflip));
+        Assert.False(scene.Board.HasNoWallFor(Trick.Spin));
+        Assert.True(scene.Board.CanPress(Trick.Spin));
+        Assert.Equal(1, changes);
+        scene.Board.Press(Trick.Backflip);
+        Assert.Equal(25, scene.Bones.Count);
     }
 
     [Fact]

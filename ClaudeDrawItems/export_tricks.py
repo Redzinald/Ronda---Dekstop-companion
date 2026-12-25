@@ -5,7 +5,7 @@
 Writes trick_paw and trick_roll to src/App/Assets/Sprites/strips/, puts (or replaces) their entries in ronda_anim.json and
 their sound cues in sounds.json's clipEvents (both files keep their formatting and every other entry), and draws into
 src/App/Assets/Menu/:
-    trick_photos.png            252 x 56: a photo of give paw, spin and roll over, 84 x 56 each, shown 1:1 (not 2x)
+    trick_photos.png            420 x 56: a photo of give paw, spin, roll over, high five and backflip, 84 x 56 each, shown 1:1 (not 2x)
     trick_button_day_5f.png     70 x 110, shown at 2x: the Shop's buy_button 24 px narrower, the same 5 looks of 22 rows
     trick_button_night_5f.png
 Clothes on the clips: clothes/README.md, Rebuilding."""
@@ -16,6 +16,8 @@ import numpy as np
 from PIL import Image
 import anim as A
 import tricks as T
+import high_five as H
+import flip as FL
 
 ASSETS = os.path.join(HERE, '..', 'src', 'App', 'Assets')
 ANIM = os.path.join(ASSETS, 'Sprites', 'ronda_anim.json')
@@ -94,7 +96,8 @@ def main():
     open(SOUNDS, 'w', encoding='utf-8', newline='\n').write(json.dumps(sounds, indent=2) + '\n')
 
     spin = load(os.path.join(STRIPS, 'happy_spin.png'))[:, 4 * 96:5 * 96]
-    photos = [photo(clips['trick_paw'][12], 60, top=3), photo(spin, 60, top=3, spin=True), photo(clips['trick_roll'][13], 46)]
+    photos = [photo(clips['trick_paw'][12], 60, top=3), photo(spin, 60, top=3, spin=True), photo(clips['trick_roll'][13], 46),
+              photo(H.hit()[2], 60, top=3), photo(FL.flip()[15], 51, top=0)]
     Image.fromarray(np.concatenate(photos, 1)).save(os.path.join(MENU, 'trick_photos.png'))
     for look in ('day', 'night'):
         b = load(os.path.join(MENU, f'buy_button_{look}_5f.png'))

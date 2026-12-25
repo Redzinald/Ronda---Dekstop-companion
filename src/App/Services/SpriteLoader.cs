@@ -4,25 +4,26 @@ using Avalonia.Media.Imaging;
 
 using App.Extensions;
 
+using Core.Clothes;
 using Core.Pet;
 
 namespace App.Services;
 
-public class SpriteLoader
+public class SpriteLoader(CoatChoice coat)
 {
     private readonly Dictionary<string, Bitmap> _bitmaps = [];
-    private readonly Dictionary<(string Clip, int Frame), IImage> _frames = [];
+    private readonly Dictionary<(Coat Coat, string Clip, int Frame), IImage> _frames = [];
     private readonly Dictionary<string, BodyShape[]> _shapes = [];
     private readonly Dictionary<(string File, int Frame), IImage> _propFrames = [];
 
     public IImage FrameOf(string clip, int frame)
     {
-        if (!_frames.TryGetValue((clip, frame), out IImage? image))
+        if (!_frames.TryGetValue((coat.Coat, clip, frame), out IImage? image))
         {
             Bitmap strip = StripOf(clip);
             int frameSize = strip.PixelSize.Height;
             image = new CroppedBitmap { Source = strip, SourceRect = new PixelRect(frame * frameSize, 0, frameSize, frameSize) };
-            _frames[(clip, frame)] = image;
+            _frames[(coat.Coat, clip, frame)] = image;
         }
 
         return image;
@@ -53,7 +54,8 @@ public class SpriteLoader
 
     private Bitmap StripOf(string clip)
     {
-        return BitmapAt($"Sprites/strips/{clip}.png");
+        string silver = $"Sprites/strips_silver/{clip}.png";
+        return BitmapAt(coat.Coat == Coat.Silver && AssetFiles.Exists(silver) ? silver : $"Sprites/strips/{clip}.png");
     }
 
     private Bitmap BitmapAt(string path)

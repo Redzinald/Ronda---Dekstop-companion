@@ -193,6 +193,33 @@
                 Height="42"
                 Content="{Binding Body}"
                 ContentTemplate="{StaticResource RightTag}" />
+        <Canvas Canvas.Left="312"
+                Canvas.Top="346"
+                IsVisible="{Binding ShowsCoats}">
+            <TextBlock Width="96"
+                       Foreground="{DynamicResource MenuWallInk}"
+                       TextAlignment="Center"
+                       Text="Coat" />
+            <ItemsControl Canvas.Top="20"
+                          Width="96"
+                          ClipToBounds="False"
+                          ItemsSource="{Binding Coats}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CoatDotViewModel">
+                        <Button Theme="{StaticResource MenuDot}"
+                                Classes.selected="{Binding IsChosen}"
+                                Background="{Binding Brush}"
+                                Command="{Binding PickCommand}"
+                                AutomationProperties.Name="{Binding ScreenReaderName}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Canvas>
         <Button Classes="picture"
                 Command="{Binding ShowPartCommand}"
                 CommandParameter="{x:Static clothes:ClothesPart.Paws}"

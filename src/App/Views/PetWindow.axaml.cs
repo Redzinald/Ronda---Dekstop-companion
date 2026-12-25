@@ -14,6 +14,7 @@ using Core.Ground;
 using Core.Interfaces;
 using Core.Pet;
 using Core.Presents;
+using Core.Tricks;
 
 namespace App.Views;
 
@@ -32,6 +33,8 @@ public partial class PetWindow : Window
     private readonly FrameSteps _steps;
     private readonly Feeding _feeding;
     private readonly BoneSpot _boneSpot;
+    private readonly HighFive _highFive;
+    private readonly Kissing _kissing;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
@@ -43,7 +46,7 @@ public partial class PetWindow : Window
     private double _shift;
     private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, HighFive highFive, Kissing kissing, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -51,6 +54,8 @@ public partial class PetWindow : Window
         _steps = steps;
         _feeding = feeding;
         _boneSpot = boneSpot;
+        _highFive = highFive;
+        _kissing = kissing;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
@@ -64,11 +69,14 @@ public partial class PetWindow : Window
         _player.ClipReplaced += ShowFrame;
         _player.LoopSwapped += ShowFrame;
         _wardrobe.Changed += ShowDog;
+        coat.Changed += ShowDog;
         Opened += DropOnFirstOpen;
         clickThroughWatcher.Watch(this, mouse =>
-            _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
+            !_kissing.IsAtTheScreen
+            && (_sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
             || Dog.Look?.Outfit.CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, clothes.ShapeOf) == true
-            || _boneSpot.IsOnParcel(mouse, DogPosition, DogDimensions));
+            || _boneSpot.IsOnParcel(mouse, DogPosition, DogDimensions)
+            || _highFive.CatchesMouse(mouse, DogPosition, DogDimensions)));
         alwaysOnTopWatcher.Watch(this, WindowLayer.Pet);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         pettingWatcher.Watch(() => DogPosition, () => DogDimensions);
@@ -155,11 +163,18 @@ public partial class PetWindow : Window
         ShowDog();
         ShowParcel(_boneSpot.Parcel);
         ShowBowl(_feeding.Bowl);
+        ShowHandSpot(_highFive.HandSpot);
     }
 
     private void ShowDog()
     {
         _shownFacing = _turning.Facing;
+        Dog.IsVisible = !_kissing.IsAtTheScreen;
+        if (_kissing.IsAtTheScreen)
+        {
+            return;
+        }
+
         Dog.Look = _dresser.LookOf(_player.CurrentClip, _player.CurrentFrame, _shownFacing, _wardrobe.Worn);
         Dog.ShowFacing(_shownFacing);
     }
@@ -171,6 +186,18 @@ public partial class PetWindow : Window
         {
             Canvas.SetLeft(Parcel, DogLeft + (SpriteScale * parcel.LeftInFrame(_turning.Facing)));
             Canvas.SetTop(Parcel, DogTop + (SpriteScale * parcel.Y));
+        }
+    }
+
+    private void ShowHandSpot(HandSpot? spot)
+    {
+        HandSpot.IsVisible = spot is not null;
+        if (spot is not null)
+        {
+            HandSpot.Width = SpriteScale * spot.Size;
+            HandSpot.Height = SpriteScale * spot.Size;
+            Canvas.SetLeft(HandSpot, DogLeft + (SpriteScale * spot.Left));
+            Canvas.SetTop(HandSpot, DogTop + (SpriteScale * spot.Top));
         }
     }
 

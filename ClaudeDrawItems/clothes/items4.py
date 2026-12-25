@@ -44,7 +44,8 @@ class FullSuit(Item):
                     m = (c.own == i) & ~c.ring & L.haunch; G |= m; T[m] = self.haunch(c, m, U, V, ix)[m]; worn.add(i); continue
                 if not np.isin(L.kind, [DR.K_UP, DR.K_LOW, DR.K_THIGH, DR.K_HIND]).any(): continue
                 for q in self.legs(c, L, i, ix, fx):
-                    G |= q.m; worn.add(i); up = q.m & q.near & np.isin(L.kind, [DR.K_UP, DR.K_THIGH]) & self.R(U, V); self.leg(q); T[q.m] = q.T[q.m]; T[up] = B[up]
+                    G |= q.m; worn.add(i); up = q.m & q.near & np.isin(L.kind, [DR.K_UP, DR.K_THIGH]) & self.R(U, V); self.leg(q); T[q.m] = q.T[q.m]
+                    if not L.elbow: T[up] = B[up]                                  # an arm held up is all sleeve
         c.G, c.T = G, T; c.out[G] = A[T[G]]
         if c.spin: e = c.layers[c.b].edge; put(c, e & G, P['fold']); e[G] = False
         skin = (c.own == c.b) & ~c.ring & ~G & (c.out[..., 3] > 0) & ((c.part == 0) if c.spin else True); hem = G & n4(skin) & (c.own == c.b)
@@ -197,9 +198,9 @@ class MoonBoots(Shoe):
         so = big & (rows >= 5); put(c, so, k('s2')); put(c, so & (rows == 5), k('s1')); put(c, so & (rows >= 6) & (np.mod(np.floor(x + 40), 3) == 0), k('s3')); put(c, line, k('k'))
         put(c, s.m & s.line & (rows >= 8), k('k'))
     def turn(q, s):
-        c, P, v = s.c, q.pal, s.v; free = c.own < 0; m = s.m; g = c.ring & (c.own == c.b) & n4(m); g[93:] = False; big = m | g; vv = np.where(m, v, DR.YY)
+        c, P, v = s.c, q.pal, s.v; free = c.own < 0; m = s.m; g = c.ring & (c.own == c.b) & n4(m); g[c.floor + 1:] = False; big = m | g; vv = np.where(m, v, DR.YY)
         put(c, big, P['r']); put(c, big & s.near, P['a']); put(c, big & ~np.roll(big, 1, 1) & s.near, P['h']); put(c, big & ~np.roll(big, -1, 1), P['d'])
-        put(c, m & (np.floor(v) == 85), P['st']); put(c, m & (np.floor(v) == 82), P['d']); put(c, m & (v > 88.6), P['s1']); put(c, m & (v > 89.8), P['s2']); l = n4(big) & free; l[93:] = False; put(c, l, P['k'])
+        put(c, m & (np.floor(v) == 85), P['st']); put(c, m & (np.floor(v) == 82), P['d']); put(c, m & (v > 88.6), P['s1']); put(c, m & (v > 89.8), P['s2']); l = n4(big) & free; l[c.floor + 1:] = False; put(c, l, P['k'])
 
 # ================================================================ classic suit
 CLS_ROWS = [['4b6cac', '33508a', '253c6c', '17284d', '081026', '6585c8', '192a50'],
