@@ -336,7 +336,169 @@ public record RondaSettings
 
     public TimeSpan BallPutAwayAfter { get; init; } = TimeSpan.FromSeconds(15);
 
-    public TimeSpan DuckPutAwayAfter { get; init; } = TimeSpan.FromSeconds(20);
+    public TimeSpan DuckPutAwayAfter { get; init; } = TimeSpan.FromSeconds(30);
+
+    public double DuckBringChance { get; init; } = 0.5;
+
+    public double DuckThrowSideMin { get; init; } = 330;
+
+    public double DuckThrowSideMax { get; init; } = 520;
+
+    public double DuckThrowUpMin { get; init; } = 480;
+
+    public double DuckThrowUpMax { get; init; } = 640;
+
+    public double DuckBounce { get; init; } = 0.56;
+
+    public double DuckBounceVaries { get; init; } = 0.05;
+
+    public double DuckWallBounce { get; init; } = 0.62;
+
+    public double DuckWallSlowest { get; init; } = 120;
+
+    public double DuckWallSpin { get; init; } = 0.5;
+
+    public double DuckWallSpinFromFall { get; init; } = 0.8;
+
+    public double DuckCeilingBounce { get; init; } = 0.6;
+
+    public double DuckCeilingSpin { get; init; } = 0.6;
+
+    public double DuckFloorKeeps { get; init; } = 0.82;
+
+    public double DuckKickSideways { get; init; } = 0.17;
+
+    public double DuckKickSpin { get; init; } = 0.5;
+
+    public double DuckSpin { get; init; } = 1.9;
+
+    public double DuckAirDrag { get; init; } = 0.0009;
+
+    public double DuckStopsBouncingBelow { get; init; } = 75;
+
+    public double DuckRollKeepsSpin { get; init; } = 0.5;
+
+    public double DuckRollSlowsBy { get; init; } = 520;
+
+    public double DuckRightsItself { get; init; } = 170;
+
+    public double DuckRightingDrag { get; init; } = 9;
+
+    public double DuckRestsWithinAngle { get; init; } = 3;
+
+    public double DuckRestsBelowSpin { get; init; } = 25;
+
+    public double DuckEdgeMargin { get; init; } = 22;
+
+    public double DuckRollsInwardAt { get; init; } = 40;
+
+    public double DuckMaxFlingSpeed { get; init; } = 950;
+
+    public double DuckFlingSpin { get; init; } = 1.4;
+
+    public TimeSpan DuckFlingMeasuredOver { get; init; } = TimeSpan.FromMilliseconds(90);
+
+    public double DuckStepsPerSecond { get; init; } = 960;
+
+    public TimeSpan DuckLongestFrame { get; init; } = TimeSpan.FromMilliseconds(50);
+
+    public TimeSpan DuckForeseenFor { get; init; } = TimeSpan.FromSeconds(20);
+
+    public double DuckSmallSqueakUpTo { get; init; } = 210;
+
+    public double DuckLongSqueakFrom { get; init; } = 640;
+
+    public double DuckLoudestAt { get; init; } = 420;
+
+    public double DuckQuietest { get; init; } = 0.22;
+
+    public double DuckPitchSoft { get; init; } = 1.22;
+
+    public double DuckPitchDrop { get; init; } = 0.22;
+
+    public double DuckPitchMin { get; init; } = 0.95;
+
+    public double DuckPitchMax { get; init; } = 1.06;
+
+    public double DuckSquashLeast { get; init; } = 0.3;
+
+    public double DuckSquashFades { get; init; } = 7;
+
+    public double DuckNudgeSquash { get; init; } = 0.7;
+
+    public double DuckShakeSquash { get; init; } = 0.7;
+
+    public double DuckShakeLoudness { get; init; } = 0.7;
+
+    public double DuckLetGoLoudness { get; init; } = 0.8;
+
+    public double DuckClickReach { get; init; } = 26;
+
+    public double DuckDragStart { get; init; } = 10;
+
+    public double DuckShakeTurn { get; init; } = 16;
+
+    public TimeSpan DuckShakeEvery { get; init; } = TimeSpan.FromMilliseconds(187.5);
+
+    public double DuckStopsShort { get; init; } = 46;
+
+    public double DuckRunsPast { get; init; } = 74;
+
+    public double DuckRunsTo { get; init; } = 58;
+
+    public double DuckPickWithin { get; init; } = 10;
+
+    public double DuckStepsFrom { get; init; } = 3;
+
+    public double DuckSniffColumn { get; init; } = 14;
+
+    public int DuckSniffLoopsMin { get; init; } = 1;
+
+    public int DuckSniffLoopsMax { get; init; } = 2;
+
+    public double DuckDiveLeast { get; init; } = 0.3;
+
+    public double DuckDiveMost { get; init; } = 1.9;
+
+    public double DuckCatchWithin { get; init; } = 9;
+
+    public TimeSpan DuckOfferFor { get; init; } = TimeSpan.FromSeconds(5);
+
+    public double DuckUpAboveRow { get; init; } = 44;
+
+    public double DuckDigSideMin { get; init; } = 230;
+
+    public double DuckDigSideMax { get; init; } = 330;
+
+    public double DuckDigUpMin { get; init; } = 230;
+
+    public double DuckDigUpMax { get; init; } = 320;
+
+    public double DuckSitOnSideMin { get; init; } = 150;
+
+    public double DuckSitOnSideMax { get; init; } = 240;
+
+    public double DuckSitOnUpMin { get; init; } = 170;
+
+    public double DuckSitOnUpMax { get; init; } = 260;
+
+    public double DuckTurnsPast { get; init; } = 12;
+
+    public double DuckTiltAngle { get; init; } = 22;
+
+    public int DuckTiltTicks { get; init; } = 24;
+
+    public double DuckTiltStep { get; init; } = 4;
+
+    public double DuckTiltPull { get; init; } = 0.3;
+
+    public double DuckTiltKeeps { get; init; } = 0.6;
+
+    public TimeSpan DuckSitsFor { get; init; } = TimeSpan.FromSeconds(2);
+
+    public TimeSpan DuckWowFor { get; init; } = TimeSpan.FromSeconds(0.5);
+
+    public int DuckChompsMost { get; init; } = 8;
 
     public int PetLoops { get; init; } = 3;
 
@@ -403,6 +565,7 @@ public record RondaSettings
     {
         [Toy.TennisBall] = 5,
         [Toy.Rope] = 6,
+        [Toy.Duck] = 10,
     };
 
     public int SnacksPerBone { get; init; } = 3;
@@ -561,7 +724,7 @@ public record RondaSettings
 
     public TimeSpan RopeLiesFor { get; init; } = TimeSpan.FromSeconds(0.4);
 
-    public int WindowGrabEnergyFrom { get; init; } = 90;
+    public int WindowGrabEnergyFrom { get; init; } = 80;
 
     public TimeSpan WindowGrabAfter { get; init; } = TimeSpan.FromMinutes(10);
 

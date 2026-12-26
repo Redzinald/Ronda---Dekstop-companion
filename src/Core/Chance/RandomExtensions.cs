@@ -18,6 +18,11 @@ public static class RandomExtensions
         return otherwise;
     }
 
+    public static double Between(this Random random, double min, double max)
+    {
+        return min + (random.NextDouble() * (max - min));
+    }
+
     public static TimeSpan Between(this Random random, TimeSpan min, TimeSpan max)
     {
         return min + ((max - min) * random.NextDouble());

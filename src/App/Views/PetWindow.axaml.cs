@@ -10,6 +10,7 @@ using Core.Animation;
 using Core.BoneFetch;
 using Core.Clothes;
 using Core.DragAndDrop;
+using Core.Duck;
 using Core.Feeding;
 using Core.Ground;
 using Core.Interfaces;
@@ -41,6 +42,8 @@ public partial class PetWindow : Window
     private readonly BoneSpot _boneSpot;
     private readonly RopeTrip _rope;
     private readonly TugRope _tugRope;
+    private readonly DuckSpot _duckSpot;
+    private readonly SqueakyDuck _duck;
     private readonly HighFive _highFive;
     private readonly Kissing _kissing;
     private readonly SnackOffer _snackOffer;
@@ -56,7 +59,7 @@ public partial class PetWindow : Window
     private double _shift;
     private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, HighFive highFive, Kissing kissing, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, DuckSpot duckSpot, SqueakyDuck duck, HighFive highFive, Kissing kissing, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -66,6 +69,8 @@ public partial class PetWindow : Window
         _boneSpot = boneSpot;
         _rope = rope;
         _tugRope = tugRope;
+        _duckSpot = duckSpot;
+        _duck = duck;
         _highFive = highFive;
         _kissing = kissing;
         _snackOffer = snackOffer;
@@ -122,6 +127,8 @@ public partial class PetWindow : Window
         return !_kissing.IsAtTheScreen
             && (_rope.IsInHand
             || _rope.IsLyingUnder(mouse)
+            || _duck.IsPressed
+            || _duckSpot.IsOnDuck(mouse, DogPosition, DogDimensions)
             || _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
             || Dog.Look?.Outfit.CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _clothes.ShapeOf) == true
             || _boneSpot.IsOnParcel(mouse, DogPosition, DogDimensions)

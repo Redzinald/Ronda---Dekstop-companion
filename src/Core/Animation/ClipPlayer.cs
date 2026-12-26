@@ -46,10 +46,10 @@ public class ClipPlayer
 
     public event Action? Ticked;
 
-    public void Play(string clip, string thenLoop)
+    public void Play(string clip, string thenLoop, int fromFrame = 0)
     {
         CurrentClip = clip;
-        CurrentFrame = 0;
+        CurrentFrame = fromFrame;
         _ticksLeftOnFrame = TicksPerFrame(clip);
         _loopClip = thenLoop;
         _upNext.Clear();

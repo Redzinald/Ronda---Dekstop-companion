@@ -30,7 +30,7 @@ This is the exact table to implement: states, transitions, priorities and the ge
 | standing | with the rope (`WithRope`; `features/rope.md`) | rope_trot_loop × n → rope_trot_stop, to the cursor, then rope_offer_start → rope_offer_loop (rope_offer_up_ when it's above him); after a tug tug_win or tug_slip; the rope on the floor: start_run → run_loop × n → rope_pick | none |
 | standing (hind legs, or off the floor) | tugging (`Tugging`; `features/rope.md`) | tug_start, then tug_loop / tug_shake / tug_back_loop / tug_slide_loop / tug_rear_loop / tug_hang_loop by where your hand is | none |
 | standing | grabbing a window (`GrabbingWindow`; `features/window-grab.md`) | start_walk → walk_loop × n → stop_walk → window_spot → window_bite / window_rear_low / window_rear / window_jump → window_heave → window_walk_ start, loop × 2–5, stop (or window_back_ start, loop × 3–8, stop) → window_hold_loop → window_shake (half the time) → window_let_go | none |
-| standing | playing with the squeaky duck (`PlayingWithDuck`; `features/duck.md`) | not drawn yet, so nothing starts it | none |
+| standing | playing with the squeaky duck (`PlayingWithDuck`; `features/duck.md`) | start_run → run_loop × n → stop_run → duck_stalk_start, then sniffs it (first time) or stalks it → duck_wiggle → duck_dive; with it, at random: a game, or duck_trot_loop × n → duck_offer_loop and then a game; duck_sit_loop while you hold it | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
@@ -97,10 +97,10 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | with the rope | nobody took it for 3 s | with the rope, which lies on the floor | ball_drop → idle_loop (offering up: rope_offer_up_end → rope_offer_start first) |
 | with the rope, dropped | you lift it and your hand is near his mouth | tugging | tug_start (cuts in at once) |
 | with the rope, dropped | nobody took it for 10 s | idle, the rope is gone | idle_loop goes on |
-| idle (menu closed, not hidden, no ball wanted) | energy 90 or more, no attention for 10 min, 30 min since the last window, someone at the PC, not hungry, tired or sad, "Grabs windows" on, a window he can reach | grabbing a window | start_walk, or window_spot if he's there already (cuts idle_loop / idle_blink at once) |
+| idle (menu closed, not hidden, no ball wanted) | energy 80 or more, no attention for 10 min, 30 min since the last window, someone at the PC, not hungry, tired or sad, "Grabs windows" on, a window he can reach | grabbing a window | start_walk, or window_spot if he's there already (cuts idle_loop / idle_blink at once) |
 | grabbing a window | he's done, or you take the window, click him, open the menu or turn the switch off, or a fullscreen app hides him | idle | window_let_go (cuts in at once); on his way there: stop_walk, or window_spot ends |
 | idle | duck play starts (not connected yet: `features/duck.md`) | playing with the duck | not drawn yet |
-| playing with the duck | nobody touched the duck for 20 s (not counted while you hold it) | idle, the duck is gone | the current clip finishes |
+| playing with the duck | nobody touched the duck for 30 s (not counted while you hold it) | idle, the duck is gone | the current clip finishes |
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |

@@ -22,7 +22,7 @@ public class MenuNavigationTests
         PetStateMachine pet = new();
         ClipCatalog clips = new(new Dictionary<string, ClipInfo> { [ClipNames.IdleLoop] = new(4) });
         ClipPlayer player = new(clips, settings, new Random(1));
-        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, clips, new BoneSpot(player, clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, clips, new Turning(settings), settings), time, settings);
+        GrabAndDrop grabAndDrop = new(pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, clips, new BoneSpot(player, clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, clips, new Turning(settings), settings), new Core.Duck.DuckSpot(player, clips, new Turning(settings), settings), time, settings);
         _menu = new PetMenu(grabAndDrop, pet, settings);
         _navigation = new MenuNavigation(_menu);
     }

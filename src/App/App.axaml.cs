@@ -49,6 +49,7 @@ public partial class App(IServiceProvider services) : Application
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = services.GetRequiredService<PetWindow>();
             services.GetRequiredService<BallWindow>().RenderOnceOffScreen();
+            services.GetRequiredService<DuckWindow>().RenderOnceOffScreen();
             services.GetRequiredService<MenuWindow>().RenderOnceOffScreen();
             services.GetRequiredService<BoneWindow>().RenderOnceOffScreen();
             services.GetRequiredService<ClothesCollectWindow>().RenderOnceOffScreen();

@@ -15,7 +15,7 @@ public class FlingTests
 
     public FlingTests()
     {
-        _fling = new Fling(_time, new RondaSettings());
+        _fling = new Fling(_time, new RondaSettings().BallFlingMeasuredOver);
     }
 
     [Fact]

@@ -18,22 +18,19 @@ public class ToyStallTests
     }
 
     [Fact]
-    public void OffersTheTennisBallForFiveBonesAndTheRopeForSix()
+    public void OffersTheTennisBallForFiveBonesTheRopeForSixAndTheDuckForTen()
     {
         ToyStall stall = Open(bones: 5).Stall;
 
-        Assert.Equal([Toy.TennisBall, Toy.Rope], stall.Toys);
+        Assert.Equal([Toy.TennisBall, Toy.Rope, Toy.Duck], stall.Toys);
         Assert.Equal(Toy.TennisBall, stall.Picked);
         Assert.Equal((Offer.Buy, 5), (stall.Offer, stall.Price));
 
         stall.Pick(Toy.Rope);
         Assert.Equal((Offer.CantAfford, 6), (stall.Offer, stall.Price));
-    }
 
-    [Fact]
-    public void DoesNotSellTheDuckYet()
-    {
-        Assert.DoesNotContain(Toy.Duck, Open(bones: 100).Stall.Toys);
+        stall.Pick(Toy.Duck);
+        Assert.Equal((Offer.CantAfford, 10), (stall.Offer, stall.Price));
     }
 
     [Fact]
@@ -45,19 +42,19 @@ public class ToyStallTests
         stall.Buy();
 
         Assert.Equal(3, scene.Bones.Count);
-        Assert.Equal([Toy.TennisBall, Toy.Rope], stall.Toys);
+        Assert.Equal([Toy.TennisBall, Toy.Rope, Toy.Duck], stall.Toys);
     }
 
     [Fact]
     public void ABoughtToyLeavesTheShelfButStaysOnTheCounterUntilTheNextVisit()
     {
-        (TrickScene scene, MenuNavigation navigation, ToyStall stall) = Open(bones: 11);
+        (TrickScene scene, MenuNavigation navigation, ToyStall stall) = Open(bones: 21);
 
         stall.Buy();
         stall.Buy();
 
-        Assert.Equal(6, scene.Bones.Count);
-        Assert.Equal([Toy.Rope], stall.Toys);
+        Assert.Equal(16, scene.Bones.Count);
+        Assert.Equal([Toy.Rope, Toy.Duck], stall.Toys);
         Assert.Equal((Toy.TennisBall, Offer.Yours), (stall.Picked, stall.Offer));
         Assert.False(stall.IsSoldOut);
 
@@ -65,6 +62,9 @@ public class ToyStallTests
         navigation.Show(ShopPage.Toys);
         Assert.Equal((Toy.Rope, Offer.Buy), (stall.Picked, stall.Offer));
 
+        stall.Buy();
+        navigation.Show(MenuTab.Shop);
+        navigation.Show(ShopPage.Toys);
         stall.Buy();
         navigation.Show(MenuTab.Shop);
         navigation.Show(ShopPage.Toys);

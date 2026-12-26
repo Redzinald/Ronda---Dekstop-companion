@@ -21,9 +21,9 @@ public class DuckPlayTests
     }
 
     [Fact]
-    public void IsOverAfterTwentySecondsAlone()
+    public void IsOverAfterThirtySecondsAlone()
     {
-        Wait(19.5);
+        Wait(29.5);
         Assert.False(_play.IsOver);
 
         Wait(0.5);
@@ -36,7 +36,7 @@ public class DuckPlayTests
         Wait(15);
         _play.Touch();
 
-        Wait(19.5);
+        Wait(29.5);
         Assert.False(_play.IsOver);
 
         Wait(0.5);
@@ -52,7 +52,7 @@ public class DuckPlayTests
         Assert.False(_play.IsOver);
 
         _play.IsHeld = false;
-        Wait(19.5);
+        Wait(29.5);
         Assert.False(_play.IsOver);
 
         Wait(0.5);
@@ -73,7 +73,7 @@ public class DuckPlayTests
     [Fact]
     public void ANewGameStartsTheTimeOver()
     {
-        Wait(20);
+        Wait(30);
 
         _play.Start();
 

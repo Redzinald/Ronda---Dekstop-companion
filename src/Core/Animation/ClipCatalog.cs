@@ -102,6 +102,22 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
         return PointAt(info.TeethX, info.TeethY, frame);
     }
 
+    public SpritePoint? DuckPointOf(string clip, int frame)
+    {
+        ClipInfo info = clips[clip];
+        return PointAt(info.DuckX, info.DuckY, frame);
+    }
+
+    public double DuckAngleOf(string clip, int frame)
+    {
+        return clips[clip].DuckAngle?[frame] ?? 0;
+    }
+
+    public int? DuckLeavesFrameOf(string clip)
+    {
+        return clips[clip].DuckLeavesFrame;
+    }
+
     public int? TakenFrameOf(string clip)
     {
         return clips[clip].TakenFrame;
@@ -158,7 +174,11 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
                 clip.Value.TeethY,
                 clip.Value.RopeX,
                 clip.Value.RopeY,
-                clip.Value.Pull)));
+                clip.Value.Pull,
+                clip.Value.DuckX,
+                clip.Value.DuckY,
+                clip.Value.DuckAngle,
+                clip.Value.DuckLeavesFrame)));
     }
 
     private static SpritePoint? PointAt(IReadOnlyList<double?>? xs, IReadOnlyList<double?>? ys, int frame)
@@ -168,5 +188,5 @@ public class ClipCatalog(IReadOnlyDictionary<string, ClipInfo> clips)
 
     private sealed record AnimationFile(Dictionary<string, ClipJson> Clips);
 
-    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame, double?[]? BallX, double?[]? BallY, int? CatchFrame, double?[]? BoneX, double?[]? BoneY, int? TakenFrame, double?[]? SnackX, double?[]? SnackY, int?[]? BowlPicture, double?[]? PawX, double?[]? PawY, double[]? MoveUpPxPerFrame, double?[]? TeethX, double?[]? TeethY, double?[]? RopeX, double?[]? RopeY, double[]? Pull);
+    private sealed record ClipJson(int Frames, double[][]? Anchor, int[]? LowestRow, double[]? MovePxPerFrame, double? Fps, double?[]? BowlX, double[]? BowlY, int? BiteOnFrame, double?[]? BallX, double?[]? BallY, int? CatchFrame, double?[]? BoneX, double?[]? BoneY, int? TakenFrame, double?[]? SnackX, double?[]? SnackY, int?[]? BowlPicture, double?[]? PawX, double?[]? PawY, double[]? MoveUpPxPerFrame, double?[]? TeethX, double?[]? TeethY, double?[]? RopeX, double?[]? RopeY, double[]? Pull, double?[]? DuckX, double?[]? DuckY, double?[]? DuckAngle, int? DuckLeavesFrame);
 }

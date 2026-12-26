@@ -1,9 +1,8 @@
 using Core.Pet;
-using Core.Settings;
 
 namespace Core.Play;
 
-public class Fling(TimeProvider time, RondaSettings settings)
+public class Fling(TimeProvider time, TimeSpan measuredOver)
 {
     private readonly Queue<(long At, Coordinates Position)> _recent = new();
 
@@ -17,7 +16,7 @@ public class Fling(TimeProvider time, RondaSettings settings)
     {
         long now = time.GetTimestamp();
         _recent.Enqueue((now, position));
-        while (time.GetElapsedTime(_recent.Peek().At, now) > settings.BallFlingMeasuredOver)
+        while (time.GetElapsedTime(_recent.Peek().At, now) > measuredOver)
         {
             _ = _recent.Dequeue();
         }

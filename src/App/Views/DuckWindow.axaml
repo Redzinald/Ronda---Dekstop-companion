@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.DuckWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="108"
+        Height="108"
+        WindowStartupLocation="Manual">
+
+    <Canvas x:Name="Reach"
+            Width="108"
+            Height="108"
+            Background="Transparent"
+            Cursor="Hand"
+            RenderOptions.BitmapInterpolationMode="None"
+            PointerPressed="OnDuckPressed"
+            PointerReleased="OnDuckReleased"
+            PointerCaptureLost="OnDuckCaptureLost">
+        <Image x:Name="Duck"
+               Canvas.Left="27"
+               Canvas.Top="27"
+               Width="54"
+               Height="54"
+               IsHitTestVisible="False" />
+    </Canvas>
+
+</Window>

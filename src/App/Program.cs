@@ -18,6 +18,7 @@ using Core.BowlFetch;
 using Core.Clothes;
 using Core.ClothesCollect;
 using Core.DragAndDrop;
+using Core.Duck;
 using Core.Feeding;
 using Core.Ground;
 using Core.Hiding;
@@ -87,6 +88,7 @@ sealed class Program
         services.AddSingleton<Fall>();
         services.AddSingleton<BoneSpot>();
         services.AddSingleton<RopeSpot>();
+        services.AddSingleton<DuckSpot>();
         services.AddSingleton<GrabAndDrop>();
         services.AddSingleton<PetMenu>();
         services.AddSingleton<MenuNavigation>();
@@ -166,6 +168,10 @@ sealed class Program
         services.AddSingleton<TugRope>();
         services.AddSingleton<TugOfWar>();
         services.AddSingleton<RopeTrip>();
+        services.AddSingleton(each => new DuckShape(each.GetRequiredService<SpriteLoader>().SolidPixelsOf(DuckWindow.PictureFile)));
+        services.AddSingleton<SqueakyDuck>();
+        services.AddSingleton<DuckPlay>();
+        services.AddSingleton<DuckTrip>();
         services.AddSingleton<Playing>();
         services.AddSingleton<BowlTrip>();
         services.AddSingleton<WindowGrabPlanner>();
@@ -196,6 +202,7 @@ sealed class Program
         services.AddSingleton<StatsViewModel>();
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
+        services.AddSingleton<DuckWindow>();
         services.AddSingleton<BoneWindow>();
         services.AddSingleton<ClothesCollectWindow>();
         services.AddSingleton<SnackWindow>();

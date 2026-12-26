@@ -1,6 +1,7 @@
 using Core.Animation;
 using Core.BoneFetch;
 using Core.DragAndDrop;
+using Core.Duck;
 using Core.Energy;
 using Core.Feeding;
 using Core.Ground;
@@ -44,7 +45,8 @@ public class FetchScene
         Player = new ClipPlayer(Clips, Settings, new Random(1));
         BoneSpot = new BoneSpot(Player, Clips, Turning, Settings);
         RopeSpot = new RopeSpot(Player, Clips, Turning, Settings);
-        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, RopeSpot, Time, Settings);
+        DuckSpot = new DuckSpot(Player, Clips, Turning, Settings);
+        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, RopeSpot, DuckSpot, Time, Settings);
         Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
         FakePetMemoryStore store = new(new PetMemory { LastMealAt = Time.GetUtcNow() });
@@ -85,6 +87,8 @@ public class FetchScene
     public BoneSpot BoneSpot { get; }
 
     public RopeSpot RopeSpot { get; }
+
+    public DuckSpot DuckSpot { get; }
 
     public GrabAndDrop GrabAndDrop { get; }
 

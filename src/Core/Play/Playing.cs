@@ -1,8 +1,9 @@
+using Core.Duck;
 using Core.Rope;
 
 namespace Core.Play;
 
-public class Playing(ToyBox toys, BallPlay ballPlay, RopeTrip ropeTrip)
+public class Playing(ToyBox toys, BallPlay ballPlay, RopeTrip ropeTrip, DuckTrip duckTrip)
 {
     public void Request()
     {
@@ -12,6 +13,7 @@ public class Playing(ToyBox toys, BallPlay ballPlay, RopeTrip ropeTrip)
                 ropeTrip.Request();
                 break;
             case Toy.Duck:
+                duckTrip.Request();
                 break;
             default:
                 ballPlay.Request();

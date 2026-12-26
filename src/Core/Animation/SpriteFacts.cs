@@ -33,6 +33,10 @@ public static class SpriteFacts
     public const int ClothesShowCenterX = 96;
     public const int ClothesShowCenterY = 64;
     public const int ClothesShowPieceSize = 112;
+    public const int DuckPictureSize = 27;
+    public const int DuckAngles = 36;
+    public const int DuckSquashLevels = 4;
+    public const int DuckSquashRows = 9;
     public const int RopePictureSize = 240;
     public const int SnackHintWidth = 21;
     public const int SnackHintComeFrames = 4;

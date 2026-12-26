@@ -6,6 +6,7 @@ using Core.BowlFetch;
 using Core.Clothes;
 using Core.ClothesCollect;
 using Core.DragAndDrop;
+using Core.Duck;
 using Core.Feeding;
 using Core.Ground;
 using Core.Hiding;
@@ -26,6 +27,7 @@ using Core.WindowGrab;
 using Microsoft.Extensions.Time.Testing;
 
 using Tests.Attention;
+using Tests.Duck;
 using Tests.Hiding;
 using Tests.Menu.Scene;
 using Tests.Pet;
@@ -86,6 +88,9 @@ public class BoneScene
         Tug = new TugOfWar(Pet, Player, FetchScene.Clips, Turning, Rope, Cursor, Time, Settings, new Random(seed));
         Tug.HeMoved += dog => Position = dog;
         RopeTrip = new RopeTrip(Pet, Player, FetchScene.Clips, Turning, _scene.RopeSpot, Rope, Tug, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Cursor, Escape, Time, Settings);
+        Duck = new SqueakyDuck(RoundDuck.Shape, Cursor, Time, Settings, new Random(seed));
+        DuckPlay = new DuckPlay(Pet, Time, Settings);
+        DuckTrip = new DuckTrip(Pet, Player, FetchScene.Clips, Turning, Duck, _scene.DuckSpot, DuckPlay, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Cursor, Time, Settings, new Random(seed));
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
         Teaching = new Teaching(known, Performing, Bones, Time, Settings);
         Biscuit = new Biscuit(Cursor, Time, Settings);
@@ -98,7 +103,7 @@ public class BoneScene
         BowlTrip = new BowlTrip(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
         ComingToYou coming = new(Pet, Player, walks, _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, User, Settings);
         WindowTrip = new WindowTrip(Pet, Player, FetchScene.Clips, Turning, Menu, Hiding, _scene.Fetch, Meters, Idle, Windows, new WindowGrabPlanner(FetchScene.Clips, Settings, new Random(seed)), new WindowInTeeth(Windows, FetchScene.Clips, Settings), new WindowGrabClock(GrabAndDrop, Menu, Pet, Time, Settings), User, Settings, new Random(seed));
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, RopeTrip, Trip, BowlTrip, WindowTrip, Tiredness, coming, Hiding);
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, DuckTrip, RopeTrip, Trip, BowlTrip, WindowTrip, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
@@ -174,6 +179,14 @@ public class BoneScene
     public TugOfWar Tug { get; }
 
     public RopeTrip RopeTrip { get; }
+
+    public SqueakyDuck Duck { get; }
+
+    public DuckPlay DuckPlay { get; }
+
+    public DuckTrip DuckTrip { get; }
+
+    public DuckSpot DuckSpot => _scene.DuckSpot;
 
     public RopeSpot RopeSpot => _scene.RopeSpot;
 
@@ -305,6 +318,7 @@ public class BoneScene
             Time.Advance(Settings.TickInterval);
             ran += Settings.TickInterval;
             _ = Ball.Step(_workAreas);
+            _ = Duck.Follow();
             if (userIsActive)
             {
                 Idle.Input();

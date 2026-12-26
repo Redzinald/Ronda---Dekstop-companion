@@ -41,6 +41,22 @@ public class SpriteLoader(CoatChoice coat)
         return image;
     }
 
+    public IImage PropCellOf(string file, int cell, int columns, int size)
+    {
+        if (!_propFrames.TryGetValue((file, cell), out IImage? image))
+        {
+            image = BitmapAt($"Sprites/props/{file}").FrameInRows(cell, columns, size, size);
+            _propFrames[(file, cell)] = image;
+        }
+
+        return image;
+    }
+
+    public bool[] SolidPixelsOf(string file)
+    {
+        return BitmapAt($"Sprites/props/{file}").ToSolidPixels();
+    }
+
     public BodyShape ShapeOf(string clip, int frame)
     {
         if (!_shapes.TryGetValue(clip, out BodyShape[]? shapes))

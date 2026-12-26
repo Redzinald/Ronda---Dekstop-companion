@@ -15,7 +15,7 @@ public class PlayingTests
     {
         _ = _scene.Store.Change(memory => memory with { ToysBought = [Toy.TennisBall, Toy.Rope], Toy = Toy.TennisBall });
         _toys = new ToyBox(_scene.Store, _scene.Bones, _scene.Settings);
-        _playing = new Playing(_toys, _scene.BallPlay, _scene.RopeTrip);
+        _playing = new Playing(_toys, _scene.BallPlay, _scene.RopeTrip, _scene.DuckTrip);
     }
 
     [Fact]
@@ -42,15 +42,16 @@ public class PlayingTests
     }
 
     [Fact]
-    public void ThrowsNothingWhenTheDuckIsPicked()
+    public void ThrowsTheDuckWhenTheDuckIsPicked()
     {
         _ = _scene.Store.Change(memory => memory with { ToysBought = [Toy.Duck], Toy = Toy.Duck });
         ToyBox toys = new(_scene.Store, _scene.Bones, _scene.Settings);
         Assert.Equal(Toy.Duck, toys.Picked);
 
-        new Playing(toys, _scene.BallPlay, _scene.RopeTrip).Request();
+        new Playing(toys, _scene.BallPlay, _scene.RopeTrip, _scene.DuckTrip).Request();
 
-        _scene.Run(TimeSpan.FromSeconds(3));
+        _scene.RunUntil(() => _scene.DuckTrip.IsOn);
+        Assert.True(_scene.Duck.IsShown);
         Assert.False(_scene.Ball.IsOut);
         Assert.False(_scene.Rope.IsOut);
         Assert.False(_scene.RopeTrip.IsOn);

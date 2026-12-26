@@ -40,7 +40,7 @@ public class GrabAndDropTests
         RondaSettings settings = new() { Gravity = 2000 };
         Turning turning = new(settings);
         _player = new ClipPlayer(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, new BoneSpot(_player, Clips, turning, settings), new Core.Rope.RopeSpot(_player, Clips, turning, settings), _time, settings);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(turning, _time, settings), new Fall(_time, settings), _player, Clips, new BoneSpot(_player, Clips, turning, settings), new Core.Rope.RopeSpot(_player, Clips, turning, settings), new Core.Duck.DuckSpot(_player, Clips, turning, settings), _time, settings);
     }
 
     private void Press(int cursorX, int cursorY)

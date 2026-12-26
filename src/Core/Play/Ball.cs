@@ -7,7 +7,7 @@ namespace Core.Play;
 
 public class Ball(TimeProvider time, RondaSettings settings)
 {
-    private readonly Fling _fling = new(time, settings);
+    private readonly Fling _fling = new(time, settings.BallFlingMeasuredOver);
     private readonly BallFlight _flight = new(settings);
     private long _lastStep;
     private long _grabbedAt;

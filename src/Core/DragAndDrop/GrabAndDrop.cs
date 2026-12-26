@@ -1,5 +1,6 @@
 using Core.Animation;
 using Core.BoneFetch;
+using Core.Duck;
 using Core.Ground;
 using Core.Pet;
 using Core.Rope;
@@ -7,7 +8,7 @@ using Core.Settings;
 
 namespace Core.DragAndDrop;
 
-public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, BoneSpot boneSpot, RopeSpot ropeSpot, TimeProvider time, RondaSettings settings)
+public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer player, ClipCatalog clips, BoneSpot boneSpot, RopeSpot ropeSpot, DuckSpot duckSpot, TimeProvider time, RondaSettings settings)
 {
     private Coordinates? _pressedAt;
     private long _pressedTime;
@@ -20,6 +21,10 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
     public event Action? RopePressed;
 
     public event Action? RopeReleased;
+
+    public event Action<Coordinates>? DuckPressed;
+
+    public event Action? DuckReleased;
 
     public bool IsPressed => _pressedAt is not null;
 
@@ -37,6 +42,12 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
         if (ropeSpot.IsOnRope(cursor, windowPosition, window))
         {
             RopePressed?.Invoke();
+            return;
+        }
+
+        if (duckSpot.IsOnDuck(cursor, windowPosition, window))
+        {
+            DuckPressed?.Invoke(cursor);
             return;
         }
 
@@ -69,6 +80,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
         bool isClick = IsPressed && !IsHeld && !pet.IgnoresTouch && time.GetElapsedTime(_pressedTime) <= settings.ClickMaxDuration;
         _pressedAt = null;
         RopeReleased?.Invoke();
+        DuckReleased?.Invoke();
         if (IsHeld)
         {
             Drop(windowPosition);

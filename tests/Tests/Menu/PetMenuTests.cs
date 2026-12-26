@@ -41,7 +41,7 @@ public class PetMenuTests
     {
         RondaSettings settings = new();
         ClipPlayer player = new(Clips, settings, new Random(1));
-        _grabAndDrop = new GrabAndDrop(_pet, new Drag(new Turning(settings), _time, settings), new Fall(_time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, Clips, new Turning(settings), settings), _time, settings);
+        _grabAndDrop = new GrabAndDrop(_pet, new Drag(new Turning(settings), _time, settings), new Fall(_time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, Clips, new Turning(settings), settings), new Core.Duck.DuckSpot(player, Clips, new Turning(settings), settings), _time, settings);
         _menu = new PetMenu(_grabAndDrop, _pet, settings);
     }
 

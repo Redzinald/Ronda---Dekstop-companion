@@ -1,4 +1,5 @@
 using Core.Animation;
+using Core.Duck;
 using Core.Interfaces;
 using Core.Settings;
 
@@ -48,6 +49,17 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
     public SoundToPlay? ForCollect(string sound, bool isShowHidden)
     {
         return !isShowHidden && CanPlay && !IsCoolingDown(sound) && !quiet.IsQuiet ? Play(sound, 1) : null;
+    }
+
+    public SoundToPlay? ForDuck(DuckSqueak squeak)
+    {
+        if (!CanPlay || quiet.IsQuiet)
+        {
+            return null;
+        }
+
+        SoundToPlay sound = Play(squeak.Sound, squeak.Loudness);
+        return squeak.Pitch is { } pitch ? sound with { Pitch = pitch } : sound;
     }
 
     public SoundToPlay? TestBark()

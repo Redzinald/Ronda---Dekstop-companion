@@ -22,7 +22,7 @@ All go from 0 to 100.
 | awake, and you used the PC in the last 3 min (`PcInUseWithin`) | -0.2 a minute | `EnergyPerMinuteWhilePcInUse` |
 | walking around by himself, on top of that | -0.2 a minute | `EnergyPerMinuteWalking` |
 | tugging the rope, on top of that | -30 a minute (0.5 a second) | `EnergyPerMinuteTugging` |
-| playing with the squeaky duck (`duck.md`), on top of that | -6 a minute (2 in 20 s) | `EnergyPerMinuteWithDuck` |
+| playing with the squeaky duck (`duck.md`), on top of that | -6 a minute (3 in 30 s) | `EnergyPerMinuteWithDuck` |
 | asleep, or the app is closed | +3.3 a minute, 30 min from 0 to 100 | `EnergyPerMinuteAsleep` |
 | hidden by a fullscreen app | +0.5 a minute | `EnergyPerMinuteHidden` |
 | a ball he catches | -2 | `EnergyFromCare` |

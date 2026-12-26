@@ -1,6 +1,6 @@
 # Sprite spec
 
-The format and art rules every clip shares. The clips themselves (frames, moves, props), one file per group in `docs/clips/`: `idle-and-walk`, `feeding`, `happy-and-bark` (also jump forward), `ball-and-fetch`, `petting`, `tricks`, `rest`, `bone-fetch`, `snacks`, `bowl-fetch`, `rope`, `window-grab`.
+The format and art rules every clip shares. The clips themselves (frames, moves, props), one file per group in `docs/clips/`: `idle-and-walk`, `feeding`, `happy-and-bark` (also jump forward), `ball-and-fetch`, `petting`, `tricks`, `rest`, `bone-fetch`, `snacks`, `bowl-fetch`, `rope`, `duck`, `window-grab`.
 
 ## Format
 

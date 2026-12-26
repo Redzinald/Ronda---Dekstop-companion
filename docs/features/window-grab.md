@@ -4,8 +4,8 @@ Full of energy and left alone, he bites one of your windows and walks off with i
 
 ## How he behaves
 
-- **When:** his energy is **90** or more (`WindowGrabEnergyFrom`), nobody clicked, petted, fed or played with him for **10 min** (`WindowGrabAfter`), someone is at the PC (no input for less than `BoredAfter`), and he's free as for a bone (`bone-fetch.md`). Then at most once every **30 min** (`WindowGrabEvery`). Both waits count from the start of the app and aren't saved.
-  - Why 90 and not 100: energy drops all the time you use the PC, so he'd almost never be at 100 with you there.
+- **When:** his energy is **80** or more (`WindowGrabEnergyFrom`), nobody clicked, petted, fed or played with him for **10 min** (`WindowGrabAfter`), someone is at the PC (no input for less than `BoredAfter`), and he's free as for a bone (`bone-fetch.md`). Then at most once every **30 min** (`WindowGrabEvery`). Both waits count from the start of the app and aren't saved.
+  - Why 80 and not 100: energy drops all the time you use the PC, so he'd almost never be at 100 with you there.
   - No window he can take: he looks again after **1 min** (`WindowLookAgainAfter`). Why: listing every window each frame is wasteful.
 - **Which window:** the one with the nearest corner he can bite, wholly inside his monitor's usable area, at least **50 sprite px** each way (`WindowSmallestSide`; apps have tiny invisible ones), with room to walk.
   - Never the foreground window, or a maximized, fullscreen, minimized, topmost or admin one.

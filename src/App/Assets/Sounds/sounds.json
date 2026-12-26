@@ -143,6 +143,29 @@
       "lick_big_1.wav",
       "lick_big_2.wav",
       "lick_big_3.wav"
+    ],
+    "duck_squeak": [
+      "duck_squeak_1.wav",
+      "duck_squeak_2.wav",
+      "duck_squeak_3.wav"
+    ],
+    "duck_squeak_small": [
+      "duck_squeak_small_1.wav",
+      "duck_squeak_small_2.wav",
+      "duck_squeak_small_3.wav"
+    ],
+    "duck_squeak_long": [
+      "duck_squeak_long_1.wav",
+      "duck_squeak_long_2.wav"
+    ],
+    "duck_squeeze": [
+      "duck_squeeze_1.wav",
+      "duck_squeeze_2.wav",
+      "duck_squeeze_3.wav"
+    ],
+    "duck_let_go": [
+      "duck_let_go_1.wav",
+      "duck_let_go_2.wav"
     ]
   },
   "clipEvents": {
@@ -1160,6 +1183,435 @@
         "frame": 5,
         "sound": "ear_flap"
       }
+    ],
+    "duck_trot_start": [
+      {
+        "frame": 6,
+        "sound": "step"
+      }
+    ],
+    "duck_trot_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 6,
+        "sound": "step"
+      }
+    ],
+    "duck_trot_stop": [
+      {
+        "frame": 8,
+        "sound": "step"
+      }
+    ],
+    "duck_offer_loop": [
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 14,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "duck_give": [
+      {
+        "frame": 1,
+        "sound": "duck_squeak"
+      }
+    ],
+    "duck_offer_up_loop": [
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 14,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "duck_give_up": [
+      {
+        "frame": 1,
+        "sound": "duck_squeak"
+      }
+    ],
+    "duck_pick": [
+      {
+        "frame": 4,
+        "sound": "duck_squeak"
+      }
+    ],
+    "duck_sniff_loop": [
+      {
+        "frame": 1,
+        "sound": "sniff"
+      }
+    ],
+    "duck_nudge": [
+      {
+        "frame": 6,
+        "sound": "duck_squeak"
+      }
+    ],
+    "duck_spook": [
+      {
+        "frame": 4,
+        "sound": "whoosh",
+        "chance": 0.6
+      },
+      {
+        "frame": 10,
+        "sound": "step"
+      },
+      {
+        "frame": 12,
+        "sound": "step"
+      }
+    ],
+    "duck_stalk_loop": [
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.4
+      },
+      {
+        "frame": 24,
+        "sound": "step",
+        "chance": 0.4
+      }
+    ],
+    "duck_wiggle": [
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 18,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 28,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 38,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "duck_dive": [
+      {
+        "frame": 2,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 14,
+        "sound": "duck_squeak_long"
+      },
+      {
+        "frame": 32,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 42,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 52,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 66,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 72,
+        "sound": "step"
+      }
+    ],
+    "duck_put_down": [
+      {
+        "frame": 12,
+        "sound": "duck_squeak_small"
+      }
+    ],
+    "duck_dig": [
+      {
+        "frame": 0,
+        "sound": "scrape",
+        "chance": 0.5
+      },
+      {
+        "frame": 8,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 12,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 16,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 20,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 24,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 28,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 32,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 36,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 40,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 44,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 48,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 56,
+        "sound": "scrape",
+        "chance": 0.5
+      },
+      {
+        "frame": 64,
+        "sound": "scrape",
+        "chance": 0.5
+      },
+      {
+        "frame": 72,
+        "sound": "scrape",
+        "chance": 0.5
+      },
+      {
+        "frame": 84,
+        "sound": "sniff"
+      },
+      {
+        "frame": 100,
+        "sound": "sniff"
+      }
+    ],
+    "duck_roll": [
+      {
+        "frame": 12,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 24,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 32,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 44,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 56,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 64,
+        "sound": "pant"
+      },
+      {
+        "frame": 76,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 88,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 98,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 114,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 124,
+        "sound": "duck_squeak"
+      }
+    ],
+    "duck_pull": [
+      {
+        "frame": 10,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 30,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 36,
+        "sound": "growl",
+        "chance": 0.6
+      },
+      {
+        "frame": 60,
+        "sound": "duck_squeak_long"
+      },
+      {
+        "frame": 66,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 96,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 112,
+        "sound": "growl"
+      },
+      {
+        "frame": 132,
+        "sound": "duck_squeak_long"
+      },
+      {
+        "frame": 138,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 162,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 168,
+        "sound": "step"
+      }
+    ],
+    "duck_chomp": [
+      {
+        "frame": 2,
+        "sound": "duck_squeak"
+      }
+    ],
+    "duck_proud": [
+      {
+        "frame": 0,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 4,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 8,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 12,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 16,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 20,
+        "sound": "step",
+        "chance": 0.6
+      }
+    ],
+    "duck_sit_on": [
+      {
+        "frame": 10,
+        "sound": "duck_squeak_small"
+      },
+      {
+        "frame": 28,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 44,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 60,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 76,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 94,
+        "sound": "duck_squeak_long"
+      },
+      {
+        "frame": 116,
+        "sound": "step"
+      },
+      {
+        "frame": 184,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 224,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 238,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 252,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 266,
+        "sound": "duck_squeak"
+      },
+      {
+        "frame": 276,
+        "sound": "duck_squeak_long"
+      },
+      {
+        "frame": 308,
+        "sound": "ear_flap",
+        "chance": 0.3
+      }
     ]
   },
   "stateEvents": {
@@ -1371,6 +1823,26 @@
     "lick_big": {
       "label": "Big lick",
       "usedFor": "licks your screen (kiss)"
+    },
+    "duck_squeak": {
+      "label": "Duck squeak",
+      "usedFor": "the squeaky duck: he bites it, it hits something"
+    },
+    "duck_squeak_small": {
+      "label": "Small duck squeak",
+      "usedFor": "a light touch, a soft hit"
+    },
+    "duck_squeak_long": {
+      "label": "Long duck squeak",
+      "usedFor": "he lands on it, a hard hit"
+    },
+    "duck_squeeze": {
+      "label": "You squeeze the duck",
+      "usedFor": "you press it"
+    },
+    "duck_let_go": {
+      "label": "The duck fills up again",
+      "usedFor": "you let go of it"
     }
   }
 }

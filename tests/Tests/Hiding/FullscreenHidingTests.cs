@@ -34,7 +34,7 @@ public class FullscreenHidingTests
         RondaSettings settings = new();
         FakeTimeProvider time = new();
         ClipPlayer player = new(Clips, settings, new Random(1));
-        GrabAndDrop grabAndDrop = new(_pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, Clips, new Turning(settings), settings), time, settings);
+        GrabAndDrop grabAndDrop = new(_pet, new Drag(new Turning(settings), time, settings), new Fall(time, settings), player, Clips, new BoneSpot(player, Clips, new Turning(settings), settings), new Core.Rope.RopeSpot(player, Clips, new Turning(settings), settings), new Core.Duck.DuckSpot(player, Clips, new Turning(settings), settings), time, settings);
         _menu = new PetMenu(grabAndDrop, _pet, settings);
         _hiding = new FullscreenHiding(new FullscreenFinder(_foreground, settings, time), _pet, _menu);
     }
