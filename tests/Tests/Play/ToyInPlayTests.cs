@@ -45,13 +45,15 @@ public class ToyInPlayTests
         Assert.Equal(Toy.TennisBall, _toy.Toy);
     }
 
-    [Fact]
-    public void ABallNeverLooksLikeTheRope()
+    [Theory]
+    [InlineData(Toy.Rope)]
+    [InlineData(Toy.Duck)]
+    public void ABallNeverLooksLikeAnotherToy(Toy picked)
     {
-        FakePetMemoryStore store = new(new PetMemory { ToysBought = [Toy.TennisBall, Toy.Rope], Toy = Toy.Rope });
+        FakePetMemoryStore store = new(new PetMemory { ToysBought = [Toy.TennisBall, picked], Toy = picked });
         ToyBox toys = new(store, new Bones(store), new RondaSettings());
         ToyInPlay toy = new(_ball, toys);
-        Assert.Equal(Toy.Rope, toys.Picked);
+        Assert.Equal(picked, toys.Picked);
         Assert.Equal(Toy.TennisBall, toy.Toy);
 
         _ball.Throw(Start, Facing.Right, WorkArea, Scale);

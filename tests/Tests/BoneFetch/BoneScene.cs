@@ -270,10 +270,13 @@ public class BoneScene
 
     public void Refresh()
     {
-        _ = Tug.Follow();
-        Time.Advance(Settings.TickInterval / 4);
+        Time.Advance(Settings.TickInterval / 2);
         _refreshes++;
-        if (_refreshes % 4 == 0 && Player.Tick())
+        if (_refreshes % 2 != 0)
+        {
+            _ = Tug.Follow();
+        }
+        else if (Player.Tick())
         {
             NextFrame();
         }

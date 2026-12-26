@@ -7,12 +7,12 @@ namespace Tests.Tricks;
 
 public class PerformingTests
 {
-    private const int LongerThanAnyTrick = 300;
+    private const int LongerThanAnyTrick = 600;
 
     [Theory]
-    [InlineData(Trick.GivePaw, ClipNames.PawDown, 11)]
-    [InlineData(Trick.Spin, ClipNames.HappySpin, 33)]
-    [InlineData(Trick.RollOver, ClipNames.TrickRoll, 28)]
+    [InlineData(Trick.GivePaw, ClipNames.PawDown, 22)]
+    [InlineData(Trick.Spin, ClipNames.HappySpin, 66)]
+    [InlineData(Trick.RollOver, ClipNames.TrickRoll, 56)]
     public void PlaysTheTrickOnceAndStandsIdleAsItsLastFrameStarts(Trick trick, string clip, int frames)
     {
         TrickScene scene = new(knows: trick);

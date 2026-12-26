@@ -31,6 +31,12 @@ public class ToyStallTests
     }
 
     [Fact]
+    public void DoesNotSellTheDuckYet()
+    {
+        Assert.DoesNotContain(Toy.Duck, Open(bones: 100).Stall.Toys);
+    }
+
+    [Fact]
     public void TellsHowManyBonesAreMissing()
     {
         (TrickScene scene, _, ToyStall stall) = Open(bones: 3);

@@ -53,8 +53,8 @@ How the menu looks: under the lawn is earth, planks hold the lawn up, things lie
 | `stall_toys` | 84 x 56 | 1 |
 | `awning_toys` | 194 x 13 | 1 |
 | `swap_button` | 14 x 14 | 1 |
-| `toy_tile_tennis.png`, `toy_tile_rope.png` and `toy_counter_tennis.png`, `toy_counter_rope.png` (one file each) | 56 x 51, 22 x 24 | 1 |
-| `icon_tennis.png`, `icon_rope.png` (one file each) | 176 x 100 | 1, shown 1:1 |
+| `toy_tile_tennis.png`, `toy_tile_rope.png`, `toy_tile_duck.png` and `toy_counter_tennis.png`, `toy_counter_rope.png`, `toy_counter_duck.png` (one file each) | 56 x 51, 22 x 24 | 1 |
+| `icon_tennis.png`, `icon_rope.png`, `icon_duck.png` (one file each) | 176 x 100 | 1, shown 1:1 |
 | `switch_*_2f` | 30 x 13 | off, on |
 | `play_button_*_2f` | 20 x 19 | normal, disabled |
 | `slider_ball.png` (one file) | 13 x 13 | 1 |
@@ -80,7 +80,7 @@ The old border, shadow and tail paths go. `MenuLayout`'s numbers stay.
 
 ## Care
 
-- Buttons: Feed 20, 298 and Snacks 218, 298 (190 x 146); Play ball or Play rope 20, 454, Pet 152, 454 and Rest 284, 454 (124 x 146). The holes are in the ground picture.
+- Buttons: Feed 20, 298 and Snacks 218, 298 (190 x 146); the toy (Tennis ball, Play rope or Squeaky duck; Play ball without one) 20, 454, Pet 152, 454 and Rest 284, 454 (124 x 146). The holes are in the ground picture.
 - The 176 x 100 icon centred, 12 px from the top; name centred, 33 px above the bottom edge.
 - Swap button ("Change toy"), over the toy's hole: 28 x 28 at 114, 456, clickable 38 x 38 at 109, 451.
 - Hover: the icon sits 6 px higher; pressed: 2 px lower. No background.

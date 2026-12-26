@@ -121,6 +121,8 @@ public record RondaSettings
 
     public double EnergyPerMinuteTugging { get; init; } = -30;
 
+    public double EnergyPerMinuteWithDuck { get; init; } = -6;
+
     public double EnergyPerMinuteAsleep { get; init; } = 100.0 / 30;
 
     public double EnergyPerMinuteHidden { get; init; } = 0.5;
@@ -222,7 +224,9 @@ public record RondaSettings
 
     public int GrownHeightCm { get; init; } = 48;
 
-    public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(62.5);
+    public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(31.25);
+
+    public TimeSpan PaceFrame { get; init; } = TimeSpan.FromMilliseconds(62.5);
 
     public TimeSpan BlinkEveryMin { get; init; } = TimeSpan.FromSeconds(3);
 
@@ -331,6 +335,8 @@ public record RondaSettings
     public TimeSpan BallWaitGiveUpAfter { get; init; } = TimeSpan.FromSeconds(10);
 
     public TimeSpan BallPutAwayAfter { get; init; } = TimeSpan.FromSeconds(15);
+
+    public TimeSpan DuckPutAwayAfter { get; init; } = TimeSpan.FromSeconds(20);
 
     public int PetLoops { get; init; } = 3;
 
@@ -583,7 +589,7 @@ public record RondaSettings
 
     public double WindowWalkStretchMax { get; init; } = 1.35;
 
-    public int WindowMayLagMoves { get; init; } = 8;
+    public int WindowMayLagMoves { get; init; } = 16;
 
     public int WindowTakenPast { get; init; } = 3;
 

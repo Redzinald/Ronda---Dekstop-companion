@@ -55,9 +55,9 @@ public class ClothesShowTests
 
     private int BarksWithin(double seconds)
     {
-        for (int i = 0; i < seconds * 16; i++)
+        for (int i = 0; i < seconds * 32; i++)
         {
-            _ = After(1 / 16.0);
+            _ = After(1 / 32.0);
             _ = _player.Tick();
             _performing.Step();
         }

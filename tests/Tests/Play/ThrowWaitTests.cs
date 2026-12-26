@@ -164,8 +164,8 @@ public class ThrowWaitTests
     [Theory]
     [InlineData(ClipNames.WaitFeetStart, ClipNames.WaitFeetEnd, 4)]
     [InlineData(ClipNames.WaitFeetLoop, ClipNames.WaitFeetEnd, 4)]
-    [InlineData(ClipNames.WaitBowStart, ClipNames.WaitBowEnd, 5)]
-    [InlineData(ClipNames.WaitBowLoop, ClipNames.WaitBowEnd, 5)]
+    [InlineData(ClipNames.WaitBowStart, ClipNames.WaitBowEnd, 10)]
+    [InlineData(ClipNames.WaitBowLoop, ClipNames.WaitBowEnd, 10)]
     public void GetsUpAtOnceWhenYouThrowThenFetches(string during, string end, int endFrames)
     {
         FetchScene scene = HoldingTheBall(OnHisRight);

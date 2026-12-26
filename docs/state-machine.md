@@ -30,6 +30,7 @@ This is the exact table to implement: states, transitions, priorities and the ge
 | standing | with the rope (`WithRope`; `features/rope.md`) | rope_trot_loop × n → rope_trot_stop, to the cursor, then rope_offer_start → rope_offer_loop (rope_offer_up_ when it's above him); after a tug tug_win or tug_slip; the rope on the floor: start_run → run_loop × n → rope_pick | none |
 | standing (hind legs, or off the floor) | tugging (`Tugging`; `features/rope.md`) | tug_start, then tug_loop / tug_shake / tug_back_loop / tug_slide_loop / tug_rear_loop / tug_hang_loop by where your hand is | none |
 | standing | grabbing a window (`GrabbingWindow`; `features/window-grab.md`) | start_walk → walk_loop × n → stop_walk → window_spot → window_bite / window_rear_low / window_rear / window_jump → window_heave → window_walk_ start, loop × 2–5, stop (or window_back_ start, loop × 3–8, stop) → window_hold_loop → window_shake (half the time) → window_let_go | none |
+| standing | playing with the squeaky duck (`PlayingWithDuck`; `features/duck.md`) | not drawn yet, so nothing starts it | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
@@ -37,7 +38,7 @@ This is the exact table to implement: states, transitions, priorities and the ge
 - Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: until his energy is 100, at least **5 min** (`NapAtLeast`).
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
 - Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **50** (`features/rest.md`).
-- Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking, running, catching and jumping: 16 fps).
+- Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking: 16 fps; running, catching and jumping: 32 fps).
 - A bone every **40 min** (`BoneEveryWhenLowest`) to **10 min** (`BoneEveryWhenHappiest`) by his mood, half as long for the first 3 of a day, and up to half as long with a strong bond (`features/bone-fetch.md`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
 
@@ -98,6 +99,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | with the rope, dropped | nobody took it for 10 s | idle, the rope is gone | idle_loop goes on |
 | idle (menu closed, not hidden, no ball wanted) | energy 90 or more, no attention for 10 min, 30 min since the last window, someone at the PC, not hungry, tired or sad, "Grabs windows" on, a window he can reach | grabbing a window | start_walk, or window_spot if he's there already (cuts idle_loop / idle_blink at once) |
 | grabbing a window | he's done, or you take the window, click him, open the menu or turn the switch off, or a fullscreen app hides him | idle | window_let_go (cuts in at once); on his way there: stop_walk, or window_spot ends |
+| idle | duck play starts (not connected yet: `features/duck.md`) | playing with the duck | not drawn yet |
+| playing with the duck | nobody touched the duck for 20 s (not counted while you hold it) | idle, the duck is gone | the current clip finishes |
 | idle | focus timer started | sit_focus | sit_down |
 | sit_focus | timer finished | happy | stand_up → bow_down |
 | sit_focus | timer cancelled | idle | stand_up |

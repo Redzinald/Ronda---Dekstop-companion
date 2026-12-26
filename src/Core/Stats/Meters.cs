@@ -279,6 +279,7 @@ public class Meters
         {
             PetState.Walk => _settings.EnergyPerMinuteWalking,
             PetState.Tugging => _settings.EnergyPerMinuteTugging,
+            PetState.PlayingWithDuck => _settings.EnergyPerMinuteWithDuck,
             _ => 0,
         };
         return whileUsed + whileMoving;

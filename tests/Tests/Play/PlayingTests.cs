@@ -40,4 +40,19 @@ public class PlayingTests
         Assert.Equal(PetState.WithRope, _scene.Pet.State);
         Assert.False(_scene.Ball.IsOut);
     }
+
+    [Fact]
+    public void ThrowsNothingWhenTheDuckIsPicked()
+    {
+        _ = _scene.Store.Change(memory => memory with { ToysBought = [Toy.Duck], Toy = Toy.Duck });
+        ToyBox toys = new(_scene.Store, _scene.Bones, _scene.Settings);
+        Assert.Equal(Toy.Duck, toys.Picked);
+
+        new Playing(toys, _scene.BallPlay, _scene.RopeTrip).Request();
+
+        _scene.Run(TimeSpan.FromSeconds(3));
+        Assert.False(_scene.Ball.IsOut);
+        Assert.False(_scene.Rope.IsOut);
+        Assert.False(_scene.RopeTrip.IsOn);
+    }
 }

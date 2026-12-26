@@ -19,6 +19,7 @@ One line each. How it works is only in `docs/features/`; change a line here when
 - Gaming bark (planned: a limit of 1 to 8 h, 2 h at first). It needs its clip, and the app in front (`docs/tech-decisions.md`).
 - Connect your AI, chat (look_camera, think).
 - The puppy and growing up: hidden behind `DaysToGrow` (`docs/features/stats.md`). Day 27 was suggested, not confirmed.
+- The squeaky duck: its rules, energy and menu pictures are in; its animations and selling it aren't (`docs/features/duck.md`).
 - More toys in the Shop, red roan or other coats.
 - Him running off to fetch what you buy (a new state: `docs/state-machine.md` first).
 - Bringing the ball back to you.

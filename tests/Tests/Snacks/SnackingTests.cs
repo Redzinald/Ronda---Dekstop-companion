@@ -56,7 +56,7 @@ public class SnackingTests
     }
 
     [Fact]
-    public void HisHeadFollowsOneStripATickAndKeepsTheFrame()
+    public void HisHeadFollowsOneStripEveryOtherTickAndKeepsTheFrame()
     {
         WaitForTheBiscuit(FarAhead);
         _scene.RunUntil(() => _scene.Player.CurrentFrame == 5);
@@ -65,6 +65,9 @@ public class SnackingTests
         for (int strip = 4; strip <= 6; strip++)
         {
             _scene.Run(_scene.Settings.TickInterval);
+            Assert.Equal(SnackClips.Look(strip), _scene.Player.CurrentClip);
+
+            _scene.Run(_scene.Settings.PaceFrame - _scene.Settings.TickInterval);
             Assert.Equal(SnackClips.Look(strip), _scene.Player.CurrentClip);
         }
 
@@ -78,6 +81,8 @@ public class SnackingTests
     {
         _scene.Cursor.X = cursorX;
         WaitForTheBiscuit();
+        PutCursorAt(FarAhead);
+        _scene.Run(TimeSpan.FromSeconds(0.5));
 
         PutCursorAt(AtHisMouth);
         _scene.RunUntil(ClipNames.SnackCrunch);
@@ -113,12 +118,12 @@ public class SnackingTests
         Assert.Equal(cursor, _scene.Biscuit.Follow());
 
         _scene.Cursor.X = 1500;
-        _scene.Run(_scene.Settings.TickInterval);
+        _scene.Run(_scene.Settings.PaceFrame);
         Assert.InRange(_scene.Biscuit.Follow().X, cursor.X + 1, mouth.X - 1);
         Assert.True(_scene.Biscuit.IsOut);
         Assert.Empty(_eaten);
 
-        _scene.Run(_scene.Settings.TickInterval);
+        _scene.Run(_scene.Settings.PaceFrame);
         Assert.Equal(2, _scene.Player.CurrentFrame);
         Assert.False(_scene.Biscuit.IsOut);
         Assert.Single(_eaten);

@@ -1,0 +1,18 @@
+# made by make.py
+/out/
+/out16/
+/mid/
+/meta/
+/ov/
+/ov32/
+/ov_all/
+/final/
+/final16/
+/final32/
+/kissout/
+/build2.py
+/atlas2.py
+/atlas32.py
+/kiss.py
+/kissface.py
+/rep_*.json

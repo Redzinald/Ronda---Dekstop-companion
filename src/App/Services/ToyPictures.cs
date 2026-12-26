@@ -14,6 +14,8 @@ public class ToyPictures
     private readonly Bitmap _tennisOnCounter = AssetFiles.OpenBitmap("Menu/toy_counter_tennis.png");
     private readonly Bitmap _ropeOnTile = AssetFiles.OpenBitmap("Menu/toy_tile_rope.png");
     private readonly Bitmap _ropeOnCounter = AssetFiles.OpenBitmap("Menu/toy_counter_rope.png");
+    private readonly Bitmap _duckOnTile = AssetFiles.OpenBitmap("Menu/toy_tile_duck.png");
+    private readonly Bitmap _duckOnCounter = AssetFiles.OpenBitmap("Menu/toy_counter_duck.png");
 
     public ToyPictures()
     {
@@ -29,6 +31,7 @@ public class ToyPictures
     {
         Toy.TennisBall => _tennisOnTile,
         Toy.Rope => _ropeOnTile,
+        Toy.Duck => _duckOnTile,
         _ => null,
     };
 
@@ -36,6 +39,7 @@ public class ToyPictures
     {
         Toy.TennisBall => _tennisOnCounter,
         Toy.Rope => _ropeOnCounter,
+        Toy.Duck => _duckOnCounter,
         _ => null,
     };
 
@@ -44,6 +48,7 @@ public class ToyPictures
         Toy.RedBall => "icon_play",
         Toy.TennisBall => "icon_tennis",
         Toy.Rope => "icon_rope",
+        Toy.Duck => "icon_duck",
         _ => throw new ArgumentOutOfRangeException(nameof(toy), toy, null),
     };
 }

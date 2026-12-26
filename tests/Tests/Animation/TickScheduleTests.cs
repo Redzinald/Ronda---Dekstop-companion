@@ -7,7 +7,7 @@ namespace Tests.Animation;
 
 public class TickScheduleTests
 {
-    private static readonly TimeSpan Tick = TimeSpan.FromMilliseconds(62.5);
+    private static readonly TimeSpan Tick = TimeSpan.FromMilliseconds(31.25);
 
     private readonly FakeTimeProvider _time = new();
     private readonly TickSchedule _schedule;
@@ -28,7 +28,7 @@ public class TickScheduleTests
     {
         _time.Advance(TimeSpan.FromMilliseconds(20));
 
-        Assert.Equal(TimeSpan.FromMilliseconds(42.5), WaitNow());
+        Assert.Equal(TimeSpan.FromMilliseconds(11.25), WaitNow());
     }
 
     [Fact]
@@ -43,10 +43,10 @@ public class TickScheduleTests
     [Fact]
     public void KeepsAnEvenBeatWhenATickIsTakenLate()
     {
-        _time.Advance(TimeSpan.FromMilliseconds(70));
+        _time.Advance(TimeSpan.FromMilliseconds(35));
         Assert.True(_schedule.TryTakeTick(out _));
 
-        Assert.Equal(TimeSpan.FromMilliseconds(55), WaitNow());
+        Assert.Equal(TimeSpan.FromMilliseconds(27.5), WaitNow());
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class TickScheduleTests
     [Fact]
     public void StartsTheBeatAgainWhenRestarted()
     {
-        _time.Advance(TimeSpan.FromMilliseconds(50));
+        _time.Advance(TimeSpan.FromMilliseconds(20));
 
         _schedule.Restart();
 

@@ -118,7 +118,7 @@ public class TugOfWar
         _followedAt = _time.GetTimestamp();
         if (_pet.State == PetState.Tugging && _rope.IsInHand && _rope.Mouth is { } mouth)
         {
-            PullTheCursor(mouth, passed < _settings.TickInterval ? passed : _settings.TickInterval);
+            PullTheCursor(mouth, passed < _settings.PaceFrame ? passed : _settings.PaceFrame);
             FeelHardTugs(mouth, Math.Min(passed.TotalSeconds, LongestFrame));
             MoveHim(Math.Min(passed.TotalSeconds, LongestFrame));
         }
@@ -345,7 +345,7 @@ public class TugOfWar
 
         double slack = -_rules.PastLength(hand, mouth);
         double perFrame = slack <= 0 ? 0 : Math.Clamp(slack * _settings.RopeBackShare, _settings.RopeBackSlowest, _settings.RopeBackFastest);
-        return perFrame * seconds / _settings.TickInterval.TotalSeconds;
+        return perFrame * seconds / _settings.PaceFrame.TotalSeconds;
     }
 
     private void PullTheCursor(SpritePoint mouth, TimeSpan passed)
@@ -359,7 +359,7 @@ public class TugOfWar
         }
 
         double strength = _rules.Strength(_time.GetElapsedTime(_startedAt));
-        double pixels = Math.Min(distance, pull * _settings.RopePull * strength * (passed / _settings.TickInterval)) * _rope.Space.Scale;
+        double pixels = Math.Min(distance, pull * _settings.RopePull * strength * (passed / _settings.PaceFrame)) * _rope.Space.Scale;
         _pullX += (mouth.X - hand.X) / distance * pixels;
         _pullY += (mouth.Y - hand.Y) / distance * pixels;
         Coordinates whole = new((int)_pullX, (int)_pullY);

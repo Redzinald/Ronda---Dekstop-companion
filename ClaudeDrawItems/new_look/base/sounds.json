@@ -1,0 +1,1376 @@
+{
+  "format": "WAV, 44.1 kHz, 16-bit, mono, already levelled against each other",
+  "files": {
+    "bark": [
+      "bark_1.wav",
+      "bark_2.wav",
+      "bark_3.wav"
+    ],
+    "happy_bark": [
+      "happy_bark_1.wav",
+      "happy_bark_2.wav"
+    ],
+    "yip": [
+      "yip_1.wav",
+      "yip_2.wav",
+      "yip_3.wav"
+    ],
+    "boof": [
+      "boof_1.wav",
+      "boof_2.wav"
+    ],
+    "whine": [
+      "whine_1.wav",
+      "whine_2.wav"
+    ],
+    "yawn": [
+      "yawn_1.wav",
+      "yawn_2.wav"
+    ],
+    "sigh": [
+      "sigh_1.wav",
+      "sigh_2.wav"
+    ],
+    "sniff": [
+      "sniff_1.wav",
+      "sniff_2.wav"
+    ],
+    "pant": [
+      "pant_1.wav"
+    ],
+    "growl": [
+      "growl_1.wav",
+      "growl_2.wav"
+    ],
+    "snore": [
+      "snore_1.wav"
+    ],
+    "step": [
+      "step_1.wav",
+      "step_2.wav",
+      "step_3.wav",
+      "step_4.wav"
+    ],
+    "land": [
+      "land_1.wav",
+      "land_2.wav"
+    ],
+    "whoosh": [
+      "whoosh_1.wav",
+      "whoosh_2.wav"
+    ],
+    "ear_flap": [
+      "ear_flap_1.wav",
+      "ear_flap_2.wav"
+    ],
+    "crunch": [
+      "crunch_1.wav",
+      "crunch_2.wav",
+      "crunch_3.wav"
+    ],
+    "squeak": [
+      "squeak_1.wav",
+      "squeak_2.wav"
+    ],
+    "bounce": [
+      "bounce_1.wav",
+      "bounce_2.wav"
+    ],
+    "grumble": [
+      "grumble_1.wav",
+      "grumble_2.wav",
+      "grumble_3.wav"
+    ],
+    "sad_whine": [
+      "sad_whine_1.wav",
+      "sad_whine_2.wav"
+    ],
+    "chew": [
+      "chew_1.wav",
+      "chew_2.wav",
+      "chew_3.wav",
+      "chew_4.wav"
+    ],
+    "biscuit": [
+      "biscuit_1.wav",
+      "biscuit_2.wav"
+    ],
+    "gulp": [
+      "gulp_1.wav",
+      "gulp_2.wav"
+    ],
+    "lick": [
+      "lick_1.wav",
+      "lick_2.wav",
+      "lick_3.wav"
+    ],
+    "clunk": [
+      "clunk_1.wav",
+      "clunk_2.wav"
+    ],
+    "pour": [
+      "pour_1.wav"
+    ],
+    "scrape": [
+      "scrape_1.wav",
+      "scrape_2.wav"
+    ],
+    "tooth": [
+      "tooth_1.wav",
+      "tooth_2.wav"
+    ],
+    "paper": [
+      "paper_1.wav",
+      "paper_2.wav"
+    ],
+    "pat": [
+      "pat_1.wav",
+      "pat_2.wav"
+    ],
+    "collect_fly": [
+      "collect_fly_1.wav",
+      "collect_fly_2.wav"
+    ],
+    "collect_bone": [
+      "collect_bone_1.wav",
+      "collect_bone_2.wav"
+    ],
+    "collect_clothes": [
+      "collect_clothes_1.wav",
+      "collect_clothes_2.wav"
+    ],
+    "lick_big": [
+      "lick_big_1.wav",
+      "lick_big_2.wav",
+      "lick_big_3.wav"
+    ]
+  },
+  "clipEvents": {
+    "sniff": [
+      {
+        "frame": 1,
+        "sound": "sniff",
+        "everySec": 60
+      }
+    ],
+    "yawn": [
+      {
+        "frame": 1,
+        "sound": "yawn",
+        "everySec": 300
+      }
+    ],
+    "walk_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 8,
+        "sound": "step"
+      }
+    ],
+    "stop_walk": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "pick_up": [
+      {
+        "frame": 0,
+        "sound": "yip"
+      }
+    ],
+    "regrab": [
+      {
+        "frame": 0,
+        "sound": "yip"
+      }
+    ],
+    "fall_start": [
+      {
+        "frame": 0,
+        "sound": "whoosh"
+      }
+    ],
+    "land": [
+      {
+        "frame": 0,
+        "sound": "land"
+      },
+      {
+        "frame": 5,
+        "sound": "ear_flap"
+      }
+    ],
+    "bowl_lands": [
+      {
+        "frame": 3,
+        "sound": "clunk"
+      }
+    ],
+    "eat_loop": [
+      {
+        "frame": 2,
+        "sound": "chew"
+      }
+    ],
+    "bark_loop": [
+      {
+        "frame": 0,
+        "sound": "bark"
+      }
+    ],
+    "happy_bark": [
+      {
+        "frame": 2,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 10,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 18,
+        "sound": "happy_bark"
+      }
+    ],
+    "happy_spin_bark": [
+      {
+        "frame": 3,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 13,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 26,
+        "sound": "happy_bark"
+      }
+    ],
+    "happy_spin_hop": [
+      {
+        "frame": 27,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 35,
+        "sound": "happy_bark"
+      }
+    ],
+    "happy_feet": [
+      {
+        "frame": 2,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 10,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 14,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 18,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 22,
+        "sound": "step",
+        "chance": 0.6
+      },
+      {
+        "frame": 26,
+        "sound": "step",
+        "chance": 0.6
+      }
+    ],
+    "jump_forward": [
+      {
+        "frame": 3,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 8,
+        "sound": "step"
+      },
+      {
+        "frame": 9,
+        "sound": "step"
+      }
+    ],
+    "start_run": [
+      {
+        "frame": 1,
+        "sound": "step"
+      }
+    ],
+    "run_loop": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "step"
+      },
+      {
+        "frame": 5,
+        "sound": "step"
+      },
+      {
+        "frame": 6,
+        "sound": "step"
+      }
+    ],
+    "stop_run": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "step"
+      }
+    ],
+    "catch_high": [
+      {
+        "frame": 7,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 10,
+        "sound": "squeak"
+      },
+      {
+        "frame": 13,
+        "sound": "step"
+      },
+      {
+        "frame": 14,
+        "sound": "step"
+      }
+    ],
+    "catch_mid": [
+      {
+        "frame": 1,
+        "sound": "squeak"
+      }
+    ],
+    "catch_low": [
+      {
+        "frame": 2,
+        "sound": "squeak"
+      }
+    ],
+    "ball_drop": [
+      {
+        "frame": 4,
+        "sound": "bounce"
+      }
+    ],
+    "carry_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "carry_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "carry_stop": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "offer_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "offer_up_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "pet_end": [
+      {
+        "frame": 6,
+        "sound": "sigh"
+      }
+    ],
+    "pet_cursor_end": [
+      {
+        "frame": 6,
+        "sound": "sigh"
+      }
+    ],
+    "pat_end": [
+      {
+        "frame": 6,
+        "sound": "sigh"
+      }
+    ],
+    "belly_start": [
+      {
+        "frame": 10,
+        "sound": "land"
+      }
+    ],
+    "belly_end": [
+      {
+        "frame": 14,
+        "sound": "ear_flap"
+      }
+    ],
+    "wait_feet_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 11,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 15,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "lie_down": [
+      {
+        "frame": 1,
+        "sound": "sniff",
+        "chance": 0.6
+      },
+      {
+        "frame": 6,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 14,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 22,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 30,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 38,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 68,
+        "sound": "sigh",
+        "chance": 0.5
+      }
+    ],
+    "doze_off": [
+      {
+        "frame": 10,
+        "sound": "sigh"
+      }
+    ],
+    "wake_up": [
+      {
+        "frame": 5,
+        "sound": "yawn"
+      }
+    ],
+    "bone_idea": [
+      {
+        "frame": 4,
+        "sound": "sniff"
+      }
+    ],
+    "bone_trot_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "bone_trot_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "bone_trot_stop": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "bone_toss": [
+      {
+        "frame": 7,
+        "sound": "growl",
+        "chance": 0.4
+      },
+      {
+        "frame": 22,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 31,
+        "sound": "step"
+      },
+      {
+        "frame": 42,
+        "sound": "land"
+      }
+    ],
+    "bone_chew_loop": [
+      {
+        "frame": 1,
+        "sound": "crunch",
+        "quietEverySec": 20
+      },
+      {
+        "frame": 5,
+        "sound": "crunch"
+      },
+      {
+        "frame": 13,
+        "sound": "crunch"
+      },
+      {
+        "frame": 17,
+        "sound": "crunch"
+      },
+      {
+        "frame": 29,
+        "sound": "crunch"
+      }
+    ],
+    "bone_play_loop": [
+      {
+        "frame": 3,
+        "sound": "crunch"
+      },
+      {
+        "frame": 9,
+        "sound": "crunch"
+      },
+      {
+        "frame": 27,
+        "sound": "step"
+      },
+      {
+        "frame": 35,
+        "sound": "step"
+      },
+      {
+        "frame": 48,
+        "sound": "growl",
+        "chance": 0.4
+      },
+      {
+        "frame": 63,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 73,
+        "sound": "step"
+      }
+    ],
+    "bone_taken": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      }
+    ],
+    "trick_paw": [
+      {
+        "frame": 11,
+        "sound": "pat"
+      }
+    ],
+    "trick_roll": [
+      {
+        "frame": 9,
+        "sound": "land"
+      },
+      {
+        "frame": 24,
+        "sound": "ear_flap"
+      }
+    ],
+    "bowl_hungry": [
+      {
+        "frame": 9,
+        "sound": "sniff"
+      }
+    ],
+    "bowl_walk_start": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "bowl_walk_loop": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 9,
+        "sound": "step"
+      }
+    ],
+    "bowl_walk_stop": [
+      {
+        "frame": 5,
+        "sound": "step"
+      }
+    ],
+    "bowl_put_down": [
+      {
+        "frame": 23,
+        "sound": "clunk"
+      }
+    ],
+    "bowl_ask_paw": [
+      {
+        "frame": 9,
+        "sound": "sniff",
+        "chance": 0.5
+      },
+      {
+        "frame": 37,
+        "sound": "step"
+      },
+      {
+        "frame": 45,
+        "sound": "step"
+      }
+    ],
+    "bowl_fill": [
+      {
+        "frame": 8,
+        "sound": "pour"
+      }
+    ],
+    "snack_sit": [
+      {
+        "frame": 2,
+        "sound": "sniff"
+      }
+    ],
+    "snack_turn": [
+      {
+        "frame": 3,
+        "sound": "step"
+      },
+      {
+        "frame": 5,
+        "sound": "step"
+      },
+      {
+        "frame": 7,
+        "sound": "step"
+      }
+    ],
+    "snack_crunch": [
+      {
+        "frame": 10,
+        "sound": "biscuit"
+      },
+      {
+        "frame": 20,
+        "sound": "chew"
+      },
+      {
+        "frame": 32,
+        "sound": "chew",
+        "loudness": 0.6
+      },
+      {
+        "frame": 48,
+        "sound": "gulp"
+      }
+    ],
+    "snack_crumbs": [
+      {
+        "frame": 5,
+        "sound": "sniff"
+      }
+    ],
+    "lick_bowl": [
+      {
+        "frame": 0,
+        "sound": "lick"
+      },
+      {
+        "frame": 2,
+        "sound": "lick"
+      },
+      {
+        "frame": 4,
+        "sound": "lick"
+      }
+    ],
+    "push_loop": [
+      {
+        "frame": 0,
+        "sound": "scrape"
+      }
+    ],
+    "pet_loop": [
+      {
+        "frame": 20,
+        "sound": "grumble"
+      }
+    ],
+    "pat_loop": [
+      {
+        "frame": 20,
+        "sound": "grumble"
+      }
+    ],
+    "belly_loop": [
+      {
+        "frame": 20,
+        "sound": "grumble"
+      }
+    ],
+    "pet_cursor_loop": [
+      {
+        "frame": 20,
+        "sound": "grumble"
+      }
+    ],
+    "happy_spin": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 11,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 15,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 19,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 23,
+        "sound": "step",
+        "loudness": 1.5
+      }
+    ],
+    "bone_taken_lying": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      }
+    ],
+    "happy_bark_once": [
+      {
+        "frame": 2,
+        "sound": "happy_bark",
+        "loudness": 0.7
+      }
+    ],
+    "high_five_hit": [
+      {
+        "frame": 1,
+        "sound": "pat"
+      }
+    ],
+    "trick_flip": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "step"
+      },
+      {
+        "frame": 6,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 9,
+        "sound": "step"
+      },
+      {
+        "frame": 11,
+        "sound": "step"
+      },
+      {
+        "frame": 13,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 22,
+        "sound": "land"
+      }
+    ],
+    "rope_trot_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "rope_trot_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "rope_trot_stop": [
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "rope_offer_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "rope_offer_up_loop": [
+      {
+        "frame": 3,
+        "sound": "step",
+        "chance": 0.5
+      },
+      {
+        "frame": 7,
+        "sound": "step",
+        "chance": 0.5
+      }
+    ],
+    "rope_pick": [
+      {
+        "frame": 2,
+        "sound": "tooth"
+      }
+    ],
+    "tug_start": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      }
+    ],
+    "tug_loop": [
+      {
+        "frame": 1,
+        "sound": "growl",
+        "chance": 0.5
+      }
+    ],
+    "tug_up_loop": [
+      {
+        "frame": 1,
+        "sound": "growl",
+        "chance": 0.5
+      }
+    ],
+    "tug_shake": [
+      {
+        "frame": 0,
+        "sound": "growl"
+      }
+    ],
+    "tug_up_shake": [
+      {
+        "frame": 0,
+        "sound": "growl"
+      }
+    ],
+    "tug_back_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "tug_slide_loop": [
+      {
+        "frame": 0,
+        "sound": "scrape",
+        "chance": 0.3
+      }
+    ],
+    "tug_rear_start": [
+      {
+        "frame": 0,
+        "sound": "growl",
+        "chance": 0.5
+      }
+    ],
+    "tug_slip": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      },
+      {
+        "frame": 3,
+        "sound": "ear_flap"
+      }
+    ],
+    "tug_win": [
+      {
+        "frame": 1,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "growl",
+        "chance": 0.5
+      },
+      {
+        "frame": 6,
+        "sound": "ear_flap"
+      }
+    ],
+    "window_spot": [
+      {
+        "frame": 3,
+        "sound": "sniff",
+        "chance": 0.5
+      }
+    ],
+    "window_bite": [
+      {
+        "frame": 6,
+        "sound": "tooth"
+      }
+    ],
+    "window_rear_low": [
+      {
+        "frame": 5,
+        "sound": "tooth"
+      },
+      {
+        "frame": 6,
+        "sound": "growl",
+        "chance": 0.5
+      },
+      {
+        "frame": 10,
+        "sound": "step"
+      }
+    ],
+    "window_rear": [
+      {
+        "frame": 5,
+        "sound": "tooth"
+      },
+      {
+        "frame": 6,
+        "sound": "growl",
+        "chance": 0.5
+      },
+      {
+        "frame": 10,
+        "sound": "step"
+      }
+    ],
+    "window_jump": [
+      {
+        "frame": 5,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 8,
+        "sound": "tooth"
+      },
+      {
+        "frame": 12,
+        "sound": "land"
+      }
+    ],
+    "window_shake": [
+      {
+        "frame": 1,
+        "sound": "growl"
+      },
+      {
+        "frame": 3,
+        "sound": "ear_flap"
+      }
+    ],
+    "window_heave": [
+      {
+        "frame": 3,
+        "sound": "growl"
+      },
+      {
+        "frame": 8,
+        "sound": "scrape"
+      },
+      {
+        "frame": 12,
+        "sound": "growl"
+      },
+      {
+        "frame": 17,
+        "sound": "scrape"
+      }
+    ],
+    "window_walk_start": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "window_walk_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      },
+      {
+        "frame": 8,
+        "sound": "step"
+      },
+      {
+        "frame": 12,
+        "sound": "step"
+      }
+    ],
+    "window_walk_stop": [
+      {
+        "frame": 3,
+        "sound": "step"
+      }
+    ],
+    "window_back_start": [
+      {
+        "frame": 1,
+        "sound": "growl"
+      }
+    ],
+    "window_back_loop": [
+      {
+        "frame": 0,
+        "sound": "step"
+      },
+      {
+        "frame": 2,
+        "sound": "growl",
+        "chance": 0.2
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      }
+    ],
+    "window_back_stop": [
+      {
+        "frame": 1,
+        "sound": "step"
+      }
+    ],
+    "window_let_go": [
+      {
+        "frame": 0,
+        "sound": "tooth"
+      },
+      {
+        "frame": 5,
+        "sound": "ear_flap"
+      }
+    ]
+  },
+  "stateEvents": {
+    "bark": {
+      "onEnter": "bark"
+    },
+    "happy": {
+      "onEnter": "happy_bark",
+      "then": "pant"
+    },
+    "eating": {
+      "onEnter": "clunk",
+      "repeat": "chew",
+      "everySec": [
+        0.35,
+        0.6
+      ]
+    },
+    "ball_bow": {
+      "onEnter": "growl",
+      "chance": 0.6
+    },
+    "ball_carry": {
+      "onEnter": "squeak"
+    },
+    "ball_thrown": {
+      "onLand": "bounce"
+    },
+    "bored": {
+      "onEnter": "sigh"
+    },
+    "tired": {
+      "onEnter": "yawn"
+    },
+    "sleep": {
+      "loop": "snore",
+      "defaultOn": false
+    },
+    "look_camera": {
+      "onEnter": "boof"
+    },
+    "dragged": {
+      "afterSec": 6,
+      "sound": "whine",
+      "oncePerHold": true
+    }
+  },
+  "cooldownSec": {
+    "yip": 2.5,
+    "bark": 1.5,
+    "happy_bark": 1.5,
+    "boof": 3,
+    "whine": 10,
+    "sniff": 3,
+    "yawn": 8,
+    "sigh": 8,
+    "growl": 4,
+    "squeak": 0.4,
+    "whoosh": 0.5,
+    "land": 0.5,
+    "grumble": 10,
+    "scrape": 60
+  },
+  "rules": {
+    "pitchJitter": 0.05,
+    "variants": "pick a random version, never the same one twice in a row",
+    "defaultVolume": 0.5,
+    "loopsSilent": "idle, held, falling and walking loops make no sound of their own except paw steps",
+    "muteWhen": [
+      "a fullscreen app or game is in front (except the gaming-limit bark)",
+      "a call is running",
+      "quiet hours (user setting)"
+    ],
+    "snore": "off by default"
+  },
+  "labels": {
+    "bark": {
+      "label": "Bark",
+      "usedFor": "reminder, gaming limit"
+    },
+    "happy_bark": {
+      "label": "Happy bark",
+      "usedFor": "task done, petted"
+    },
+    "yip": {
+      "label": "Yip",
+      "usedFor": "picked up, caught mid-air"
+    },
+    "boof": {
+      "label": "Boof",
+      "usedFor": "chat opens"
+    },
+    "whine": {
+      "label": "Whine",
+      "usedFor": "held over 6 s"
+    },
+    "yawn": {
+      "label": "Yawn",
+      "usedFor": "yawn fidget, tired"
+    },
+    "sigh": {
+      "label": "Sigh",
+      "usedFor": "bored"
+    },
+    "sniff": {
+      "label": "Sniff",
+      "usedFor": "sniff fidget"
+    },
+    "pant": {
+      "label": "Panting",
+      "usedFor": "happy"
+    },
+    "growl": {
+      "label": "Play growl",
+      "usedFor": "ball bow"
+    },
+    "snore": {
+      "label": "Snore",
+      "usedFor": "sleep (off by default)"
+    },
+    "step": {
+      "label": "Paw steps",
+      "usedFor": "walking"
+    },
+    "land": {
+      "label": "Landing",
+      "usedFor": "lands after a drop"
+    },
+    "whoosh": {
+      "label": "Whoosh",
+      "usedFor": "let go"
+    },
+    "ear_flap": {
+      "label": "Head shake",
+      "usedFor": "after landing"
+    },
+    "crunch": {
+      "label": "Crunch",
+      "usedFor": "eating"
+    },
+    "squeak": {
+      "label": "Squeaky ball",
+      "usedFor": "fetch"
+    },
+    "bounce": {
+      "label": "Ball bounce",
+      "usedFor": "ball thrown"
+    },
+    "grumble": {
+      "label": "Grumble",
+      "usedFor": "petting"
+    },
+    "sad_whine": {
+      "label": "Sad whine",
+      "usedFor": "low mood, comes to you"
+    },
+    "chew": {
+      "label": "Chew",
+      "usedFor": "eating"
+    },
+    "biscuit": {
+      "label": "Biscuit snap",
+      "usedFor": "snack"
+    },
+    "gulp": {
+      "label": "Gulp",
+      "usedFor": "snack"
+    },
+    "lick": {
+      "label": "Lick",
+      "usedFor": "licks the bowl"
+    },
+    "clunk": {
+      "label": "Bowl clunk",
+      "usedFor": "the bowl is put down"
+    },
+    "pour": {
+      "label": "Pouring",
+      "usedFor": "food into his bowl"
+    },
+    "scrape": {
+      "label": "Bowl scrape",
+      "usedFor": "starts pushing the bowl"
+    },
+    "tooth": {
+      "label": "Bone click",
+      "usedFor": "you take the bone"
+    },
+    "paper": {
+      "label": "Paper",
+      "usedFor": "a present is opened"
+    },
+    "pat": {
+      "label": "Paw pat",
+      "usedFor": "gives his paw"
+    },
+    "collect_fly": {
+      "label": "Collect: flight",
+      "usedFor": "a bone or clothes fly to the middle"
+    },
+    "collect_bone": {
+      "label": "Collect: bone",
+      "usedFor": "\"Bone collected!\" lands"
+    },
+    "collect_clothes": {
+      "label": "Collect: clothes",
+      "usedFor": "\"Clothing collected!\" lands"
+    },
+    "lick_big": {
+      "label": "Big lick",
+      "usedFor": "licks your screen (kiss)"
+    }
+  }
+}

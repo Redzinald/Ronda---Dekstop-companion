@@ -11,7 +11,7 @@ Six tricks he learns for bones and then does when asked. Code: `Core/Tricks/` (`
 | Backflip (`Backflip`) | `start_run` (2), `run_loop` (8) x n, `trick_flip` (37) | 25 |
 | Kiss (`Kiss`) | `start_run` (2), `run_loop` (8) x n, `stop_run` (4), `kiss_turn` (16), `kiss_show` (108, not a strip), `kiss_wag` (68) | 15 |
 
-All 16 fps, ending on the idle rest frame; only the backflip and the kiss move him. Spin and Roll over play once; Give paw waits for your hand and High five for your clap (below).
+All 16 or 32 fps (`ronda_anim.json`), ending on the idle rest frame; only the backflip and the kiss move him. Spin and Roll over play once; Give paw waits for your hand and High five for your clap (below).
 
 ## How he behaves
 

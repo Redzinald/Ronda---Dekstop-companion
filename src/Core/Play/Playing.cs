@@ -6,13 +6,16 @@ public class Playing(ToyBox toys, BallPlay ballPlay, RopeTrip ropeTrip)
 {
     public void Request()
     {
-        if (toys.Picked == Toy.Rope)
+        switch (toys.Picked)
         {
-            ropeTrip.Request();
-        }
-        else
-        {
-            ballPlay.Request();
+            case Toy.Rope:
+                ropeTrip.Request();
+                break;
+            case Toy.Duck:
+                break;
+            default:
+                ballPlay.Request();
+                break;
         }
     }
 }

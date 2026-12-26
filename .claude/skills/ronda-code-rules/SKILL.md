@@ -13,7 +13,7 @@ description: Use when writing, placing or reviewing Ronda's C# or Avalonia code,
 |---|---|---|
 | `src/Core` | every decision: states, priorities, meters, timers, where he walks, which clip and frame shows | Avalonia types, Windows calls, references to any other project |
 | `src/Platform.Windows` | answers questions: idle time, app in front, autostart, keys, plays a sound it's handed. Implements `Core/Interfaces` | decides anything |
-| `src/App` | `Program.cs` wires everything with DI; a 62.5 ms tick drives Core; view models turn Core state into what a view shows; views draw and send input back | logic in views, code-behind or view models |
+| `src/App` | `Program.cs` wires everything with DI; a 31.25 ms tick drives Core; view models turn Core state into what a view shows; views draw and send input back | logic in views, code-behind or view models |
 | `src/AI` (later) | talks to the user's own provider through `IChatClient`. Core only knows "chat opened", "message sent", "reply arrived" | being required: with no client registered every core feature still works |
 
 - Tests: `tests/Tests`, same folders as Core.

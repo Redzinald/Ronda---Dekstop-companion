@@ -75,7 +75,7 @@ public class WallFlipTests
         BoneScene scene = Flip(500);
 
         Assert.Equal(ClipNames.TrickFlip, scene.Player.CurrentClip);
-        Assert.Equal(36, scene.Player.CurrentFrame);
+        Assert.Equal(73, scene.Player.CurrentFrame);
         scene.Run(TimeSpan.FromSeconds(10));
 
         Assert.Equal([Trick.Backflip], _finished);

@@ -80,7 +80,7 @@ public class PawShakingTests
         TakeHisPaw();
 
         PutCursorAt(PawAtRest with { Y = PawAtRest.Y + moved });
-        _scene.Run(_scene.Settings.TickInterval * 2);
+        _scene.Run(_scene.Settings.PaceFrame * 2);
 
         Assert.Equal(TrickClips.PawHold(strip), _scene.Player.CurrentClip);
     }
@@ -103,7 +103,7 @@ public class PawShakingTests
     {
         TakeHisPaw();
         PutCursorAt(PawAtRest with { Y = PawAtRest.Y + 40 });
-        _scene.Run(_scene.Settings.TickInterval * 2);
+        _scene.Run(_scene.Settings.PaceFrame * 2);
 
         Assert.Equal(new HandLook(HoldsHisPaw: true, OnScreen(new SpritePoint(18, 77)), Facing.Left), _scene.PawShaking.Follow());
     }
@@ -128,7 +128,7 @@ public class PawShakingTests
 
         _scene.RunUntil(() => _finished.Count > 0);
         Assert.Equal(ClipNames.PawDown, _scene.Player.CurrentClip);
-        Assert.Equal(10, _scene.Player.CurrentFrame);
+        Assert.Equal(21, _scene.Player.CurrentFrame);
         _scene.Run(TimeSpan.FromSeconds(2));
         Assert.Equal([Trick.GivePaw], _finished);
         Assert.Single(_scene.Started, ClipNames.PawDown);
@@ -280,7 +280,7 @@ public class PawShakingTests
         foreach (double moved in new double[] { 6, -4, 6 })
         {
             PutCursorAt(PawAtRest with { Y = PawAtRest.Y + moved });
-            _scene.Run(_scene.Settings.TickInterval * 2);
+            _scene.Run(_scene.Settings.PaceFrame * 2);
         }
     }
 

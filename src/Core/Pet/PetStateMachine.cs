@@ -45,6 +45,8 @@ public class PetStateMachine
             (PetState.WithRope, PetEvent.RopeDone) => PetState.Idle,
             (PetState.Idle, PetEvent.WindowGrabStarted) => PetState.GrabbingWindow,
             (PetState.GrabbingWindow, PetEvent.WindowGrabDone) => PetState.Idle,
+            (PetState.Idle, PetEvent.DuckPlayStarted) => PetState.PlayingWithDuck,
+            (PetState.PlayingWithDuck, PetEvent.DuckPlayDone) => PetState.Idle,
             _ => State,
         };
 

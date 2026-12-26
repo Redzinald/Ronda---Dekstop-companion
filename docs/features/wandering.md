@@ -31,15 +31,15 @@ He walks around his monitor by himself, and at an edge with another monitor righ
 - **Which edges:** another monitor counts as right beyond an edge when its usable area touches that edge and covers his floor height (its top above his floor, its bottom at his floor or lower). A monitor with a fullscreen app on top doesn't count (`hiding.md`). Such a side counts as long enough when he picks a direction.
 - **The approach:** if his walk would reach the edge, he walks the whole trot cycles that fit before his front paws are at the edge (his leading front paw: x **34.5** in his 96 px frame facing left, 61.5 facing right, `SpriteFacts.JumpLeadingPawX`), then `stop_walk` → `jump_forward`. Already that close: he jumps from where he stands. A walk that ends before the edge is an ordinary walk.
 - **The leap:** whole cycles leave him 0–32 sprite px short of the edge, so the leap is stretched by that much and he lands where a jump from the edge would put him. Only the flight frames move, so planted paws never slide.
-- **Another floor height** on the new monitor is reached in four equal steps after frames 4–7.
+- **Another floor height** on the new monitor is reached in eight equal steps after frames 8–15.
 - After landing his floor is the new monitor's, and he's idle.
 - The menu opening mid-jump lets the jump finish; before the jump, the walk stops as usual and he doesn't jump.
 
 ## How it's built
 
 - `WalkPlanner` picks the direction and the trot cycles that fit. On a side with a monitor beyond it measures from his leading front paw (`JumpTakeOff.RoomToEdge`) and returns the clips (`WalkPlan.Clips`, ending in `jump_forward`) and the landing area (`WalkPlan.JumpsOnto`).
-- `Wandering` waits, queues the clips in `ClipPlayer` (`PlayNext`) and returns the window position after every frame (62.5 ms while walking). `PetWindow` sets the position and the picture in the same tick (measured with screen captures: no jitter).
+- `Wandering` waits, queues the clips in `ClipPlayer` (`PlayNext`) and returns the window position after every frame (62.5 ms while walking, 31.25 ms while jumping). `PetWindow` sets the position and the picture in the same tick (measured with screen captures: no jitter).
 - `PetWindow` hands every screen's work area (`Screens.All`) to `Core/Pet/FrameSteps`, which passes them, minus fullscreen ones, to `Wandering.Step`. `MonitorBeyond.Edge` (in `Core/Ground` because the ball uses it too) finds the work area beyond an edge.
-- `JumpAcross` (shared with fetching) works out the leap when `jump_forward` frame 0 starts: the gap left to the edge is added to the leap (`Stride.Step` scales the clip's moves), and the floor change is spread over frames 4–7 (`SpriteFacts.JumpFloorChange*`).
+- `JumpAcross` (shared with fetching) works out the leap when `jump_forward` frame 0 starts: the gap left to the edge is added to the leap (`Stride.Step` scales the clip's moves), and the floor change is spread over frames 8–15 (`SpriteFacts.JumpFloorChange*`).
 - `Wandering.StandStill` stops a walk at the next clean step (used by the menu, Walks around and fetching).
 - Not handled: monitors with different display scaling (the window changes size when Windows moves it to the other monitor's DPI).

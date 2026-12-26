@@ -65,6 +65,19 @@ public class MetersTests
     }
 
     [Fact]
+    public void TwentySecondsWithTheDuckUseTwoEnergy()
+    {
+        MeterScene still = new();
+        MeterScene duck = new();
+        duck.Pet.Handle(PetEvent.DuckPlayStarted);
+
+        still.Run(TimeSpan.FromSeconds(20));
+        duck.Run(TimeSpan.FromSeconds(20));
+
+        Assert.Equal(2, still.Meters.Energy - duck.Meters.Energy, Decimals);
+    }
+
+    [Fact]
     public void StopsGettingTiredThreeMinutesAfterYourLastInput()
     {
         MeterScene scene = new();

@@ -240,12 +240,12 @@ public class BallTests
     public void KnowsWhereItWillBeAtEachFrameToCome()
     {
         Ball ball = new(_time, _settings);
-        TimeSpan every = TimeSpan.FromMilliseconds(62.5);
+        TimeSpan every = TimeSpan.FromMilliseconds(31.25);
         ball.Throw(new Coordinates(1500, Floor), Facing.Right, WorkArea, Scale);
         _ = Fly(ball, TimeSpan.FromMilliseconds(48), Frame);
         _time.Advance(TimeSpan.FromMilliseconds(5));
 
-        IReadOnlyList<BallPoint> path = ball.Predict([WorkArea], every, 48);
+        IReadOnlyList<BallPoint> path = ball.Predict([WorkArea], every, 96);
 
         for (int i = 1; i < path.Count; i++)
         {

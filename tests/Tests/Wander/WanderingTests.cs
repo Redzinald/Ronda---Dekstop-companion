@@ -36,7 +36,7 @@ public class WanderingTests
         [ClipNames.StartWalk] = new(6, Moves: [0.5, 0.5, 1, 1, 1.5, 1.5], Fps: 16),
         [ClipNames.WalkLoop] = new(16, Moves: [.. Enumerable.Repeat(2.0, 16)], Fps: 16),
         [ClipNames.StopWalk] = new(8, Moves: [1.5, 1.5, 1, 1, 0.5, 0.5, 0, 0], Fps: 16),
-        [ClipNames.JumpForward] = new(14, Moves: [0, 0, 0, 0, 11, 15, 12, 11, 11, 0, 0, 0, 0, 0], Fps: 16),
+        [ClipNames.JumpForward] = new(28, Moves: [0, 0, 0, 0, 0, 0, 0, 0, 6, 5, 8, 7, 6, 6, 6, 5, 6, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], Fps: 32),
     });
 
     private static readonly SpaceWithoutTaskbar NearTheRightEdge = new(1700, 0, 220, 1032);
@@ -401,7 +401,7 @@ public class WanderingTests
         Coordinates position = new(-500, 700);
         HashSet<int> places = [];
 
-        for (int i = 0; i < 20_000; i++)
+        for (int i = 0; i < 40_000; i++)
         {
             _time.Advance(OneCycleEveryTenSeconds.TickInterval);
             if (_player.Tick())
@@ -420,7 +420,7 @@ public class WanderingTests
     {
         Coordinates position = new(x, 846);
         List<Coordinates> jump = [];
-        for (int i = 0; i < 2000 && (jump.Count == 0 || _player.CurrentClip == ClipNames.JumpForward); i++)
+        for (int i = 0; i < 4000 && (jump.Count == 0 || _player.CurrentClip == ClipNames.JumpForward); i++)
         {
             _time.Advance(OneCycleEveryTenSeconds.TickInterval);
             if (_player.Tick())
@@ -429,7 +429,7 @@ public class WanderingTests
                 if (_player.CurrentClip == ClipNames.JumpForward)
                 {
                     jump.Add(position);
-                    if (jump.Count == 6)
+                    if (jump.Count == 12)
                     {
                         midAir?.Invoke();
                     }
@@ -446,7 +446,7 @@ public class WanderingTests
         List<Coordinates> jump = JumpFrom(1709);
 
         Assert.Equal(1920 - 123, jump[0].X);
-        int[] xs = [1797, 1797, 1797, 1797, 1797, 1819, 1849, 1873, 1895, 1917, 1917, 1917, 1917, 1917, 1917];
+        int[] xs = [.. Enumerable.Repeat(1797, 9), 1809, 1819, 1835, 1849, 1861, 1873, 1885, 1895, 1907, .. Enumerable.Repeat(1917, 11)];
         Assert.Equal(xs, jump.Select(position => position.X));
         Assert.Equal(PetState.Idle, _pet.State);
         Assert.Equal(Facing.Right, _turning.Facing);
@@ -457,7 +457,7 @@ public class WanderingTests
     {
         List<Coordinates> jump = JumpFrom(1709);
 
-        int[] ys = [846, 846, 846, 846, 846, 858, 870, 882, 894, 894, 894, 894, 894, 894, 894];
+        int[] ys = [.. Enumerable.Repeat(846, 9), 852, 858, 864, 870, 876, 882, 888, .. Enumerable.Repeat(894, 13)];
         Assert.Equal(ys, jump.Select(position => position.Y));
     }
 
@@ -467,7 +467,7 @@ public class WanderingTests
         List<Coordinates> jump = JumpFrom(1689);
 
         Assert.Equal(1920 - 123 - 20, jump[0].X);
-        Assert.Equal(jump[0].X, jump[4].X);
+        Assert.Equal(jump[0].X, jump[8].X);
         Assert.Equal(1917, jump[^1].X);
         Assert.Equal(894, jump[^1].Y);
     }

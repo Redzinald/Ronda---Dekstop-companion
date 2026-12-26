@@ -109,7 +109,7 @@ public class SnackOfferTests
         _scene.Run(TimeSpan.FromSeconds(9.9));
         Assert.True(_scene.SnackOffer.IsOpen);
 
-        _scene.Run(_scene.Settings.TickInterval);
+        _scene.Run(TimeSpan.FromSeconds(0.1));
         Assert.False(_scene.SnackOffer.IsOpen);
         Assert.Equal(20, Frame());
     }

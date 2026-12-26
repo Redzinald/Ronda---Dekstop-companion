@@ -30,7 +30,7 @@ You can't ask the user. Anything that needs their decision goes under suggestion
 - **Duplicates:** the same logic or the same knowledge in two places, also when the names differ. Merge it only when both copies must always change together. Two things that look alike today but follow different rules in the docs stay apart. Two or three similar lines aren't worth an abstraction.
 - **Unused code:** run `python .claude/scripts/find_unused.py`. It lists candidates, not proof; check each as described below.
 - **Quality:** methods doing several jobs, deep nesting, names that don't say what the thing is, magic numbers that belong in `RondaSettings`, logic in views or view models that belongs in Core, code-behind collecting private helpers (logic goes to Core with tests, conversions to a well-named folder such as `App/Extensions`, never `Utils`).
-- **Speed:** only where it matters: code that runs every tick (62.5 ms), every cursor check (30 ms) or in a `Render`. Look for allocations, repeated lookups, reloaded or rescaled bitmaps, redraws when nothing changed, and events or timers never released. Say why the path is hot. Leave code that runs once or on a click readable.
+- **Speed:** only where it matters: code that runs every tick (31.25 ms), every cursor check (30 ms) or in a `Render`. Look for allocations, repeated lookups, reloaded or rescaled bitmaps, redraws when nothing changed, and events or timers never released. Say why the path is hot. Leave code that runs once or on a click readable.
 
 ## Before removing anything
 

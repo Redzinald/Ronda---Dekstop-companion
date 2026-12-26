@@ -35,4 +35,6 @@ public enum PetEvent
     RopeDone,
     WindowGrabStarted,
     WindowGrabDone,
+    DuckPlayStarted,
+    DuckPlayDone,
 }

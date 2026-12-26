@@ -125,7 +125,7 @@ public class HighFiveTests
         Assert.Empty(_finished);
         _scene.RunUntil(() => _finished.Count == 1);
         Assert.Equal(ClipNames.HighFiveEnd, _scene.Player.CurrentClip);
-        Assert.Equal(9, _scene.Player.CurrentFrame);
+        Assert.Equal(19, _scene.Player.CurrentFrame);
     }
 
     [Fact]

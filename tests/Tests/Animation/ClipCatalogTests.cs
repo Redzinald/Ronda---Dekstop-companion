@@ -98,8 +98,8 @@ public class ClipCatalogTests
         Assert.All(pulling, clip => Assert.All(Enumerable.Range(0, clips.FramesOf(clip)), frame => Assert.NotNull(clips.RopePointOf(clip, frame))));
         Assert.Equal(1, clips.PullOf(ClipNames.TugLoop, 3));
         Assert.Equal(0, clips.PullOf(ClipNames.TugBackLoop, 3));
-        Assert.Null(clips.RopePointOf(ClipNames.RopePick, 1));
-        Assert.NotNull(clips.RopePointOf(ClipNames.RopePick, 2));
+        Assert.Null(clips.RopePointOf(ClipNames.RopePick, 3));
+        Assert.NotNull(clips.RopePointOf(ClipNames.RopePick, 4));
     }
 
     [Fact]
@@ -227,15 +227,15 @@ public class ClipCatalogTests
         foreach (string name in happy)
         {
             Assert.True(clips.FramesOf(name) > 0, name);
-            Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(name));
+            Assert.Equal(TimeSpan.FromMilliseconds(name is ClipNames.HappyBark or ClipNames.HappyBow ? 62.5 : 31.25), clips.FrameDurationOf(name));
             Assert.Equal(0, clips.DistanceOf(name));
         }
 
-        Assert.Equal(14, clips.FramesOf(ClipNames.JumpForward));
+        Assert.Equal(28, clips.FramesOf(ClipNames.JumpForward));
         Assert.Equal(60, clips.DistanceOf(ClipNames.JumpForward));
-        Assert.Equal(0, clips.MoveOf(ClipNames.JumpForward, 3));
-        Assert.Equal(11, clips.MoveOf(ClipNames.JumpForward, 4));
-        Assert.Equal(0, clips.MoveOf(ClipNames.JumpForward, 9));
+        Assert.Equal(0, clips.MoveOf(ClipNames.JumpForward, 7));
+        Assert.Equal(6, clips.MoveOf(ClipNames.JumpForward, 8));
+        Assert.Equal(0, clips.MoveOf(ClipNames.JumpForward, 18));
     }
 
     [Fact]
@@ -243,14 +243,14 @@ public class ClipCatalogTests
     {
         ClipCatalog clips = ClipCatalog.Parse(File.ReadAllText(RealFile));
 
-        Assert.Equal(8, clips.FramesOf(ClipNames.RunLoop));
+        Assert.Equal(16, clips.FramesOf(ClipNames.RunLoop));
         Assert.Equal(112, clips.DistanceOf(ClipNames.RunLoop));
-        Assert.Equal(18, clips.FramesOf(ClipNames.CatchHigh));
-        Assert.Equal(6, clips.FramesOf(ClipNames.CarryLoop));
+        Assert.Equal(36, clips.FramesOf(ClipNames.CatchHigh));
+        Assert.Equal(12, clips.FramesOf(ClipNames.CarryLoop));
         Assert.Equal(36, clips.DistanceOf(ClipNames.CarryLoop));
         Assert.Equal(9, clips.DistanceOf(ClipNames.CarryStart));
         Assert.Equal(9, clips.DistanceOf(ClipNames.CarryStop));
-        Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(ClipNames.CarryLoop));
+        Assert.Equal(TimeSpan.FromMilliseconds(31.25), clips.FrameDurationOf(ClipNames.CarryLoop));
         Assert.Equal(24, clips.FramesOf(ClipNames.OfferWaitLoop));
         Assert.Equal(TimeSpan.FromMilliseconds(125), clips.FrameDurationOf(ClipNames.OfferWaitLoop));
         string[] onTheSpot = [ClipNames.BallHoldLoop, ClipNames.BallDrop, ClipNames.OfferStart, ClipNames.OfferLoop, ClipNames.OfferEnd, ClipNames.OfferWaitLoop, ClipNames.OfferUpStart, ClipNames.OfferUpLoop, ClipNames.OfferUpWaitLoop, ClipNames.OfferUpEnd, ClipNames.BallGive, ClipNames.BallGiveUp];
@@ -297,13 +297,13 @@ public class ClipCatalogTests
         Assert.Equal(2, clips.FramesOf(ClipNames.WaitFeetStart));
         Assert.Equal(16, clips.FramesOf(ClipNames.WaitFeetLoop));
         Assert.Equal(4, clips.FramesOf(ClipNames.WaitFeetEnd));
-        Assert.Equal(4, clips.FramesOf(ClipNames.WaitBowStart));
+        Assert.Equal(8, clips.FramesOf(ClipNames.WaitBowStart));
         Assert.Equal(24, clips.FramesOf(ClipNames.WaitBowLoop));
-        Assert.Equal(5, clips.FramesOf(ClipNames.WaitBowEnd));
+        Assert.Equal(10, clips.FramesOf(ClipNames.WaitBowEnd));
         string[] waiting = [ClipNames.WaitFeetStart, ClipNames.WaitFeetLoop, ClipNames.WaitFeetEnd, ClipNames.WaitBowStart, ClipNames.WaitBowLoop, ClipNames.WaitBowEnd];
         foreach (string name in waiting)
         {
-            Assert.Equal(TimeSpan.FromMilliseconds(62.5), clips.FrameDurationOf(name));
+            Assert.Equal(TimeSpan.FromMilliseconds(name is ClipNames.WaitBowStart or ClipNames.WaitBowEnd ? 31.25 : 62.5), clips.FrameDurationOf(name));
             Assert.Equal(0, clips.DistanceOf(name));
         }
     }

@@ -39,8 +39,9 @@ public class WindowInTeeth(IAppWindows windows, ClipCatalog clips, RondaSettings
         }
 
         Coordinates target = _bite.TopLeftOf(_window, teeth, dog, size);
+        double kept = Math.Pow(settings.WindowGapKeptPerFrame, clips.FrameDurationOf(clip) / settings.PaceFrame);
         _gap = _gap is { } gap
-            ? (gap.X * settings.WindowGapKeptPerFrame, gap.Y * settings.WindowGapKeptPerFrame)
+            ? (gap.X * kept, gap.Y * kept)
             : (_place.X - target.X, _place.Y - target.Y);
         Coordinates next = new(
             Math.Clamp(target.X + (int)Math.Round(_gap.Value.X), _home.X, _home.Right - _window.Width),

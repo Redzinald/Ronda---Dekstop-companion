@@ -42,6 +42,7 @@ The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), be
 ## The toy stall
 
 - **Toys:** he starts with none. The tennis ball costs **5**, the rope **6** (`ToyPrices`; `rope.md`). The red ball isn't sold or given; its code and pictures are still there.
+- **The squeaky duck isn't sold yet:** it's left out of `ToyPrices` until its animations are in, then it costs **10** (`duck.md`). Why: he can't play with it before that.
 - He stands there in his own clothes with excited feet (`wait_feet_loop`), the picked toy in front of him. No shelf tabs, colours or arrows.
 - **Only what he doesn't own is on the shelf.** The first toy is picked each time the page opens.
 - **The button:** "Buy for 5", or "Can't afford 5" (disabled, tooltip "2 more bones to go").

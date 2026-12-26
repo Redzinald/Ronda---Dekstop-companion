@@ -2,6 +2,7 @@ using Core.Animation;
 using Core.Ground;
 using Core.Pet;
 using Core.Rope;
+using Core.Settings;
 
 using Tests.BoneFetch;
 using Tests.Play;
@@ -276,6 +277,42 @@ public class RopeTripTests
         Assert.True(_scene.Turning.Facing.Sign() * (_scene.Cursor.X - before) < 0);
     }
 
+    [Fact]
+    public void PullsAsHardWhateverTheTick()
+    {
+        RondaSettings settings = new();
+        double every16th = CursorPulledIn(settings with { TickInterval = settings.PaceFrame });
+        double every32nd = CursorPulledIn(settings);
+
+        Assert.True(every16th > 20);
+        Assert.InRange(every32nd / every16th, 0.85, 1.15);
+    }
+
+    private static double CursorPulledIn(RondaSettings settings)
+    {
+        BoneScene scene = new(settings: settings with { RopeShakeChance = 0 });
+        scene.Cursor.X = 900;
+        scene.Cursor.Y = 950;
+        scene.RopeTrip.Request();
+        scene.RunUntil(ClipNames.RopeOfferLoop);
+        Coordinates mouth = Assert.IsType<Coordinates>(scene.RopeSpot.MouthAt(scene.Position, FetchScene.Window));
+        (scene.Cursor.X, scene.Cursor.Y) = (mouth.X, mouth.Y);
+        scene.GrabAndDrop.Press(mouth, scene.Position, FetchScene.Window);
+        scene.Cursor.X += scene.Turning.Facing.Sign() * 60;
+        scene.RunUntil(ClipNames.TugLoop);
+
+        double pulled = 0;
+        for (TimeSpan ran = TimeSpan.Zero; ran < TimeSpan.FromSeconds(3); ran += settings.TickInterval)
+        {
+            int before = scene.Cursor.X;
+            scene.Run(settings.TickInterval);
+            pulled += Math.Abs(scene.Cursor.X - before);
+            scene.Cursor.X = before;
+        }
+
+        return pulled;
+    }
+
     [Theory]
     [InlineData("release")]
     [InlineData("escape")]
@@ -314,10 +351,10 @@ public class RopeTripTests
         _scene.Run(TimeSpan.FromSeconds(0.5));
         _scene.Cursor.Y = 400;
         _scene.RunUntil(ClipNames.TugHangLoop);
-        _scene.Run(_scene.Settings.TickInterval * (_scene.Settings.RopeHangFrames - 1));
+        _scene.Run(_scene.Settings.PaceFrame * (_scene.Settings.RopeHangFrames - 1));
         Assert.Equal(PetState.Tugging, _scene.Pet.State);
 
-        _scene.Run(_scene.Settings.TickInterval);
+        _scene.Run(_scene.Settings.PaceFrame);
         Assert.Equal(PetState.Falling, _scene.Pet.State);
         Assert.True(_scene.Rope.IsInHand);
         Assert.False(_scene.Rope.IsInHisMouth);
@@ -451,7 +488,7 @@ public class RopeTripTests
     }
 
     [Theory]
-    [InlineData(300, 0.15, 300, 0.15, 5)]
+    [InlineData(260, 0.15, 260, 0.15, 5)]
     [InlineData(160, 0.08, 100, 0.25, 7)]
     public void LosesItOnTheGroundWhenYouTugHard(int pixels, double seconds, int easedBack, double easedSeconds, int mostTugs)
     {

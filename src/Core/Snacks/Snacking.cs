@@ -20,6 +20,7 @@ public class Snacking
     private readonly RondaSettings _settings;
     private Trick? _forTrick;
     private int _strip = SnackClips.Level;
+    private int _ticksUntilHeadTurns;
     private bool _isTurning;
     private bool _isPuttingBack;
     private long? _behindHimSince;
@@ -145,8 +146,10 @@ public class Snacking
 
     private void TurnHeadToward(int strip)
     {
-        if (strip != _strip)
+        _ticksUntilHeadTurns = Math.Max(0, _ticksUntilHeadTurns - 1);
+        if (strip != _strip && _ticksUntilHeadTurns == 0)
         {
+            _ticksUntilHeadTurns = (int)Math.Round(_settings.PaceFrame / _settings.TickInterval);
             _strip += Math.Sign(strip - _strip);
             _player.SwapLoop(SnackClips.Look(_strip));
         }

@@ -9,6 +9,7 @@ public static class ToyTextExtensions
         Toy.RedBall => "Red ball",
         Toy.TennisBall => "Tennis ball",
         Toy.Rope => "Rope",
+        Toy.Duck => "Squeaky duck",
         _ => throw new ArgumentOutOfRangeException(nameof(toy), toy, null),
     };
 

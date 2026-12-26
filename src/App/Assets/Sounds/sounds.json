@@ -238,140 +238,140 @@
     ],
     "happy_spin_bark": [
       {
-        "frame": 3,
-        "sound": "happy_bark"
-      },
-      {
-        "frame": 13,
+        "frame": 6,
         "sound": "happy_bark"
       },
       {
         "frame": 26,
+        "sound": "happy_bark"
+      },
+      {
+        "frame": 52,
         "sound": "happy_bark"
       }
     ],
     "happy_spin_hop": [
       {
-        "frame": 27,
+        "frame": 54,
         "sound": "happy_bark"
       },
       {
-        "frame": 35,
+        "frame": 70,
         "sound": "happy_bark"
       }
     ],
     "happy_feet": [
       {
-        "frame": 2,
+        "frame": 4,
         "sound": "step",
         "chance": 0.6
       },
       {
-        "frame": 6,
+        "frame": 12,
         "sound": "step",
         "chance": 0.6
       },
       {
-        "frame": 10,
+        "frame": 20,
         "sound": "step",
         "chance": 0.6
       },
       {
-        "frame": 14,
+        "frame": 28,
         "sound": "step",
         "chance": 0.6
       },
       {
-        "frame": 18,
+        "frame": 36,
         "sound": "step",
         "chance": 0.6
       },
       {
-        "frame": 22,
+        "frame": 44,
         "sound": "step",
         "chance": 0.6
       },
       {
-        "frame": 26,
+        "frame": 52,
         "sound": "step",
         "chance": 0.6
       }
     ],
     "jump_forward": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "whoosh"
       },
       {
-        "frame": 8,
+        "frame": 16,
         "sound": "step"
       },
       {
-        "frame": 9,
+        "frame": 18,
         "sound": "step"
       }
     ],
     "start_run": [
       {
-        "frame": 1,
+        "frame": 2,
         "sound": "step"
       }
     ],
     "run_loop": [
       {
-        "frame": 1,
-        "sound": "step"
-      },
-      {
         "frame": 2,
         "sound": "step"
       },
       {
-        "frame": 5,
+        "frame": 4,
         "sound": "step"
       },
       {
-        "frame": 6,
+        "frame": 10,
+        "sound": "step"
+      },
+      {
+        "frame": 12,
         "sound": "step"
       }
     ],
     "stop_run": [
       {
-        "frame": 1,
+        "frame": 2,
         "sound": "step"
       },
       {
-        "frame": 2,
+        "frame": 4,
         "sound": "step"
       }
     ],
     "catch_high": [
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "whoosh"
       },
       {
-        "frame": 10,
+        "frame": 20,
         "sound": "squeak"
       },
       {
-        "frame": 13,
+        "frame": 26,
         "sound": "step"
       },
       {
-        "frame": 14,
+        "frame": 28,
         "sound": "step"
       }
     ],
     "catch_mid": [
       {
-        "frame": 1,
+        "frame": 2,
         "sound": "squeak"
       }
     ],
     "catch_low": [
       {
-        "frame": 2,
+        "frame": 4,
         "sound": "squeak"
       }
     ],
@@ -383,7 +383,7 @@
     ],
     "carry_start": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step"
       }
     ],
@@ -393,36 +393,36 @@
         "sound": "step"
       },
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step"
       }
     ],
     "carry_stop": [
       {
-        "frame": 4,
+        "frame": 8,
         "sound": "step"
       }
     ],
     "offer_loop": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step",
         "chance": 0.5
       },
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "step",
         "chance": 0.5
       }
     ],
     "offer_up_loop": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step",
         "chance": 0.5
       },
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "step",
         "chance": 0.5
       }
@@ -536,7 +536,7 @@
     ],
     "bone_trot_start": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step"
       }
     ],
@@ -546,32 +546,32 @@
         "sound": "step"
       },
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step"
       }
     ],
     "bone_trot_stop": [
       {
-        "frame": 4,
+        "frame": 8,
         "sound": "step"
       }
     ],
     "bone_toss": [
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "growl",
         "chance": 0.4
       },
       {
-        "frame": 22,
+        "frame": 44,
         "sound": "whoosh"
       },
       {
-        "frame": 31,
+        "frame": 62,
         "sound": "step"
       },
       {
-        "frame": 42,
+        "frame": 84,
         "sound": "land"
       }
     ],
@@ -643,11 +643,11 @@
     ],
     "trick_roll": [
       {
-        "frame": 9,
+        "frame": 18,
         "sound": "land"
       },
       {
-        "frame": 24,
+        "frame": 48,
         "sound": "ear_flap"
       }
     ],
@@ -797,32 +797,32 @@
     ],
     "happy_spin": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step",
         "loudness": 1.5
       },
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "step",
         "loudness": 1.5
       },
       {
-        "frame": 11,
+        "frame": 22,
         "sound": "step",
         "loudness": 1.5
       },
       {
-        "frame": 15,
+        "frame": 30,
         "sound": "step",
         "loudness": 1.5
       },
       {
-        "frame": 19,
+        "frame": 38,
         "sound": "step",
         "loudness": 1.5
       },
       {
-        "frame": 23,
+        "frame": 46,
         "sound": "step",
         "loudness": 1.5
       }
@@ -848,37 +848,37 @@
     ],
     "trick_flip": [
       {
-        "frame": 1,
-        "sound": "step"
-      },
-      {
         "frame": 2,
         "sound": "step"
       },
       {
-        "frame": 6,
-        "sound": "whoosh"
-      },
-      {
-        "frame": 9,
+        "frame": 4,
         "sound": "step"
       },
       {
-        "frame": 11,
-        "sound": "step"
+        "frame": 12,
+        "sound": "whoosh"
       },
       {
-        "frame": 13,
-        "sound": "whoosh"
+        "frame": 18,
+        "sound": "step"
       },
       {
         "frame": 22,
+        "sound": "step"
+      },
+      {
+        "frame": 26,
+        "sound": "whoosh"
+      },
+      {
+        "frame": 44,
         "sound": "land"
       }
     ],
     "rope_trot_start": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step"
       }
     ],
@@ -888,43 +888,43 @@
         "sound": "step"
       },
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step"
       }
     ],
     "rope_trot_stop": [
       {
-        "frame": 4,
+        "frame": 8,
         "sound": "step"
       }
     ],
     "rope_offer_loop": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step",
         "chance": 0.5
       },
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "step",
         "chance": 0.5
       }
     ],
     "rope_offer_up_loop": [
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "step",
         "chance": 0.5
       },
       {
-        "frame": 7,
+        "frame": 14,
         "sound": "step",
         "chance": 0.5
       }
     ],
     "rope_pick": [
       {
-        "frame": 2,
+        "frame": 4,
         "sound": "tooth"
       }
     ],
@@ -990,22 +990,22 @@
         "sound": "tooth"
       },
       {
-        "frame": 3,
+        "frame": 6,
         "sound": "ear_flap"
       }
     ],
     "tug_win": [
       {
-        "frame": 1,
+        "frame": 2,
         "sound": "step"
       },
       {
-        "frame": 4,
+        "frame": 8,
         "sound": "growl",
         "chance": 0.5
       },
       {
-        "frame": 6,
+        "frame": 12,
         "sound": "ear_flap"
       }
     ],
@@ -1024,45 +1024,45 @@
     ],
     "window_rear_low": [
       {
-        "frame": 5,
+        "frame": 10,
         "sound": "tooth"
       },
       {
-        "frame": 6,
+        "frame": 12,
         "sound": "growl",
         "chance": 0.5
       },
       {
-        "frame": 10,
+        "frame": 20,
         "sound": "step"
       }
     ],
     "window_rear": [
       {
-        "frame": 5,
+        "frame": 10,
         "sound": "tooth"
       },
       {
-        "frame": 6,
+        "frame": 12,
         "sound": "growl",
         "chance": 0.5
       },
       {
-        "frame": 10,
+        "frame": 20,
         "sound": "step"
       }
     ],
     "window_jump": [
       {
-        "frame": 5,
+        "frame": 10,
         "sound": "whoosh"
       },
       {
-        "frame": 8,
+        "frame": 16,
         "sound": "tooth"
       },
       {
-        "frame": 12,
+        "frame": 24,
         "sound": "land"
       }
     ],

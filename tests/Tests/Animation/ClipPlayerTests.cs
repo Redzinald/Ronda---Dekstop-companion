@@ -20,6 +20,7 @@ public class ClipPlayerTests
         [ClipNames.StartWalk] = new(2),
         [ClipNames.StopWalk] = new(2),
         [ClipNames.WalkLoop] = new(4, Fps: 16),
+        [ClipNames.RunLoop] = new(4, Fps: 32),
         [ClipNames.LookTurn] = new(2),
         [ClipNames.LookLoop] = new(4),
         [ClipNames.LookBlink] = new(4),
@@ -56,16 +57,21 @@ public class ClipPlayerTests
         Assert.Equal(0, player.CurrentFrame);
     }
 
-    [Fact]
-    public void HoldsAnEightFpsFrameForTwoTicks()
+    [Theory]
+    [InlineData(ClipNames.LookLoop, 4)]
+    [InlineData(ClipNames.WalkLoop, 2)]
+    [InlineData(ClipNames.RunLoop, 1)]
+    public void HoldsAFrameForAsManyTicksAsItsSpeedAsks(string clip, int ticks)
     {
         ClipPlayer player = Player(Calm);
+        player.Play(clip, clip);
 
-        Assert.False(player.Tick());
-        Assert.Equal(0, player.CurrentFrame);
-
-        Assert.True(player.Tick());
-        Assert.Equal(1, player.CurrentFrame);
+        for (int frame = 1; frame <= 3; frame++)
+        {
+            Assert.All(Enumerable.Range(1, ticks - 1), _ => Assert.False(player.Tick()));
+            Assert.True(player.Tick());
+            Assert.Equal(frame, player.CurrentFrame);
+        }
     }
 
     [Fact]
@@ -82,22 +88,12 @@ public class ClipPlayerTests
         Assert.Equal((ClipNames.LookBlink, 2), (player.CurrentClip, player.CurrentFrame));
         Assert.Equal(0, started);
 
+        Assert.False(player.Tick());
+        Assert.False(player.Tick());
         Assert.True(player.Tick());
         Assert.Equal((ClipNames.LookBlink, 3), (player.CurrentClip, player.CurrentFrame));
         Frames(player, 1);
         Assert.Equal((ClipNames.LookBlink, 0), (player.CurrentClip, player.CurrentFrame));
-    }
-
-    [Fact]
-    public void ShowsASixteenFpsFrameEveryTick()
-    {
-        ClipPlayer player = Player(Calm);
-        player.Play(ClipNames.WalkLoop, ClipNames.WalkLoop);
-
-        Assert.True(player.Tick());
-        Assert.True(player.Tick());
-
-        Assert.Equal(2, player.CurrentFrame);
     }
 
     [Fact]
@@ -108,9 +104,9 @@ public class ClipPlayerTests
         Frames(player, 4);
         Assert.Equal(ClipNames.WalkLoop, player.CurrentClip);
 
-        bool[] newFrames = [.. Enumerable.Range(0, 8).Select(_ => player.Tick())];
+        bool[] newFrames = [.. Enumerable.Range(0, 16).Select(_ => player.Tick())];
 
-        bool[] expected = [true, true, true, true, false, true, false, true];
+        bool[] expected = [false, true, false, true, false, true, false, true, false, false, false, true, false, false, false, true];
         Assert.Equal(expected, newFrames);
         Assert.Equal(ClipNames.IdleLoop, player.CurrentClip);
     }

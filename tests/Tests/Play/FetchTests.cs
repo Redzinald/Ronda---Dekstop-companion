@@ -96,9 +96,9 @@ public class FetchTests
 
         Assert.Equal(Facing.Right, scene.Turning.Facing);
         List<int> runSteps = [.. scene.Track.Zip(scene.Track.Skip(1)).Where(pair => pair.First.Clip == ClipNames.RunLoop).Select(pair => pair.Second.X - pair.First.X)];
-        Assert.True(runSteps.Count >= 3 * 8);
-        Assert.All(runSteps[..8], step => Assert.Equal(28, step));
-        Assert.Contains(runSteps, step => step != 28);
+        Assert.True(runSteps.Count >= 3 * 16);
+        Assert.All(runSteps[..16], step => Assert.Equal(14, step));
+        Assert.Contains(runSteps, step => step != 14);
         Assert.InRange(scene.BallOnTheCatchFrame!.X - scene.MouthOnTheCatchFrame!.X, -3, 3);
     }
 

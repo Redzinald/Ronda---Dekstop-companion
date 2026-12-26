@@ -72,7 +72,7 @@ public class KissingTests
         scene.RunUntil(during);
 
         scene.Escape.Press();
-        scene.Run(scene.Settings.TickInterval);
+        scene.Run(scene.Settings.PaceFrame);
 
         Assert.Equal(ClipNames.IdleLoop, scene.Player.CurrentClip);
         Assert.Equal(PetState.Idle, scene.Pet.State);

@@ -26,6 +26,8 @@ A few items move by themselves:
 
 ## Rebuilding (after changing a clip or an item)
 
+**For the clips in the app now, use `ClaudeDrawItems/new_look/make.py` (its README).** It runs `build.py` and `atlas.py` on the new look; run alone, `build.py` stops, because its plain dog is the old one.
+
 Run from any folder; the outputs go there, in `ov/` (gitignored):
 
 ```

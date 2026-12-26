@@ -15,7 +15,7 @@ public class CatchPlannerTests
     private static readonly ClipCatalog Clips = FetchScene.Clips;
     private const int StandingTop = 1032 - 186;
     private const double RestingBallY = 1032 - 9;
-    private const int Frames = 96;
+    private const int Frames = 192;
 
     private readonly RondaSettings _settings = new();
     private readonly CatchPlanner _planner;
@@ -180,8 +180,8 @@ public class CatchPlannerTests
     }
 
     [Theory]
-    [InlineData(ClipNames.CatchHigh, 20)]
-    [InlineData(ClipNames.CatchMid, 11)]
+    [InlineData(ClipNames.CatchHigh, 40)]
+    [InlineData(ClipNames.CatchMid, 22)]
     public void CatchesAnAimedThrowInTheAirAtItsOwnHeight(string catchClip, int catchOnFrame)
     {
         FakeTimeProvider time = new();

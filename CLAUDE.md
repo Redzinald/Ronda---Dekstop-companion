@@ -14,7 +14,7 @@ Desktop pet with an optional LLM "brain": an Australian Cattle Dog, male, energe
 
 ## Docs
 
-- `docs/features/<feature>.md`: how each feature behaves and is built. Read it before changing the feature, update it after. Named like the feature: ball-and-fetch, bone-collect, bone-fetch, bowl-fetch, clothes, clothes-collect, coming-to-you (low mood), drag-and-drop, feeding, hiding (fullscreen), menu, petting, presents, rest (nap, sleep, crash), rope, shop, snacks, sound, stats (energy, mood, bond), tricks, wandering, window-grab.
+- `docs/features/<feature>.md`: how each feature behaves and is built. Read it before changing the feature, update it after. Named like the feature: ball-and-fetch, bone-collect, bone-fetch, bowl-fetch, clothes, clothes-collect, coming-to-you (low mood), drag-and-drop, duck, feeding, hiding (fullscreen), menu, petting, presents, rest (nap, sleep, crash), rope, shop, snacks, sound, stats (energy, mood, bond), tricks, wandering, window-grab.
 - `docs/state-machine.md`: states, transitions, priorities. Implement exactly; don't invent transitions or timings.
 - `docs/clips/<group>.md`: the frames, moves and props of each animation. `docs/sprite-spec.md`: the sprite format and art rules they share.
 - `docs/menu/LOOK_SPEC.md`: how the menu looks: places, colours, fonts, pictures.

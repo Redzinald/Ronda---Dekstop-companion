@@ -23,7 +23,7 @@ A biscuit on your cursor: he sits down, follows it with his head and takes it fr
 - **Starting:** the Snacks tile (closes the menu), or a right click while a trick's offer is open. Both wait until he's idle, then `look_back` if he was looking at you, and `snack_sit`. One at a time; asked for before a trick ends, it becomes that trick's treat.
 - **State `Snacking`** (events `SnackStarted`, `SnackDone`), until the last frame of `snack_crumbs` or `snack_up` starts.
 - **The biscuit** is on your cursor from `snack_sit`'s first frame. He turns to face it on that frame.
-- **He waits:** `snack_look_0..8` point his nose at it, 12 degrees apart, 3 = level. Every tick (`TickInterval`) his head goes one strip nearer, in the middle of the loop.
+- **He waits:** `snack_look_0..8` point his nose at it, 12 degrees apart, 3 = level. Every **62.5 ms** (`PaceFrame`, two ticks) his head goes one strip nearer, in the middle of the loop.
 - **Behind him:** more than **60** px into his 96 px frame (`SnackTurnPast`) for **0.3 s** (`SnackTurnAfter`): `snack_turn`, then he faces the other way.
 - **He takes it, no click needed,** when his head is at most one strip off and the biscuit is within **13** sprite px (`SnackReach`) of where that strip's mouth will be: `snack_take_N` → `snack_crunch` → `snack_crumbs`. The biscuit slides into his mouth; on `takenFrame` the normal cursor is back, the snack counts and leaves the stock.
 - **You put it back** (nothing counts, the trick still does):

@@ -17,6 +17,6 @@ public class ToyInPlay
 
     private static Toy? PickedBall(ToyBox toys)
     {
-        return toys.Picked == Toy.Rope ? null : toys.Picked;
+        return toys.Picked is Toy.Rope or Toy.Duck ? null : toys.Picked;
     }
 }
