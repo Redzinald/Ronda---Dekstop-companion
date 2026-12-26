@@ -32,6 +32,7 @@ using Tests.Pet;
 using Tests.Play;
 using Tests.Rest;
 using Tests.Settings;
+using Tests.Snacks;
 using Tests.Tricks;
 using Tests.WindowGrab;
 
@@ -85,12 +86,13 @@ public class BoneScene
         Tug = new TugOfWar(Pet, Player, FetchScene.Clips, Turning, Rope, Cursor, Time, Settings, new Random(seed));
         Tug.HeMoved += dog => Position = dog;
         RopeTrip = new RopeTrip(Pet, Player, FetchScene.Clips, Turning, _scene.RopeSpot, Rope, Tug, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Cursor, Escape, Time, Settings);
-        Tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
         Teaching = new Teaching(known, Performing, Bones, Time, Settings);
         Biscuit = new Biscuit(Cursor, Time, Settings);
         Snacks = new SnackStock(Store);
-        Snacking = new Snacking(Pet, Player, FetchScene.Clips, Turning, new SnackAim(FetchScene.Clips), Biscuit, Snacks, Performing, Hiding, Time, Settings);
+        Snacking = new Snacking(Pet, Player, FetchScene.Clips, Turning, new SnackAim(FetchScene.Clips), Biscuit, Snacks, Hiding, Time, Settings);
+        SnackOffer = new SnackOffer(Pet, Player, Performing, Snacking, Snacks, Biscuit, Hiding, RightClicks, Time, Settings);
+        Tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu, Snacking, SnackOffer);
         User = new CurrentUserSettings(new FakeSettingsStore(new UserSettings { WalksAround = walksAround }));
         WalkToSpot walks = new(FetchScene.Clips, Turning);
         BowlTrip = new BowlTrip(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
@@ -118,6 +120,10 @@ public class BoneScene
     public SnackStock Snacks { get; }
 
     public Snacking Snacking { get; }
+
+    public SnackOffer SnackOffer { get; }
+
+    public FakeRightClicks RightClicks { get; } = new();
 
     public FakeForegroundApp Foreground { get; } = new();
 
@@ -232,6 +238,12 @@ public class BoneScene
     public TimeSpan RunUntil(PetState state)
     {
         return RunUntil(() => Pet.State == state);
+    }
+
+    public void GiveHimTheOfferedSnack()
+    {
+        _ = RunUntil(() => SnackOffer.IsOpen);
+        SnackOffer.Accept();
     }
 
     public void ClickOnTheBone()

@@ -260,7 +260,7 @@ public class SnackingTests
     }
 
     [Fact]
-    public void ComesByItselfAfterATrickAndKnowsWhichOne()
+    public void ASnackAskedForBeforeATrickEndsIsItsTreat()
     {
         _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.Spin));
         Assert.True(_scene.Teaching.TryTeach(Trick.Spin));
@@ -270,6 +270,7 @@ public class SnackingTests
         _scene.RunUntil(ClipNames.SnackCrumbs);
         Assert.Equal([ClipNames.HappySpin, ClipNames.SnackSit], _scene.Started.Where(clip => clip is ClipNames.HappySpin or ClipNames.SnackSit));
         Assert.Equal([Trick.Spin], _eaten);
+        Assert.False(_scene.SnackOffer.IsOpen);
 
         _scene.RunUntil(PetState.Idle);
         WaitForTheBiscuit(AtHisMouth);
@@ -348,7 +349,7 @@ public class SnackingTests
     }
 
     [Fact]
-    public void WithNoSnacksLeftThereIsNoneToAskForAndNoTreatAfterATrick()
+    public void WithNoSnacksLeftThereIsNoneToAskForAndNoOfferAfterATrick()
     {
         while (!_scene.Snacks.IsEmpty)
         {
@@ -364,6 +365,8 @@ public class SnackingTests
         Assert.True(_scene.Teaching.TryTeach(Trick.Spin));
         _scene.RunUntil(ClipNames.HappySpin);
         _scene.RunUntil(PetState.Idle);
+        Assert.False(_scene.SnackOffer.IsOpen);
+        _scene.SnackOffer.Accept();
         _scene.Run(TimeSpan.FromSeconds(5));
 
         Assert.Equal([Trick.Spin], finished);

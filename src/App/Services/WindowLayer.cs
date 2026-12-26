@@ -8,6 +8,7 @@ public enum WindowLayer
     Bone,
     Clothes,
     Snack,
+    SnackHint,
     Kiss,
     Hand,
     Rope,

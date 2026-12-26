@@ -2,6 +2,7 @@ using Core.Animation;
 using Core.Menu;
 using Core.Pet;
 using Core.Play;
+using Core.Snacks;
 using Core.Stats;
 using Core.Wander;
 
@@ -15,8 +16,10 @@ public class Tiredness
     private readonly Fetch _fetch;
     private readonly PetMenu _menu;
     private readonly ClipPlayer _player;
+    private readonly Snacking _snacking;
+    private readonly SnackOffer _snackOffer;
 
-    public Tiredness(Meters meters, PetStateMachine pet, ClipPlayer player, Wandering wandering, Resting resting, Fetch fetch, PetMenu menu)
+    public Tiredness(Meters meters, PetStateMachine pet, ClipPlayer player, Wandering wandering, Resting resting, Fetch fetch, PetMenu menu, Snacking snacking, SnackOffer snackOffer)
     {
         _meters = meters;
         _pet = pet;
@@ -24,6 +27,8 @@ public class Tiredness
         _fetch = fetch;
         _menu = menu;
         _player = player;
+        _snacking = snacking;
+        _snackOffer = snackOffer;
 
         ShowInFidgets();
         meters.Changed += ShowInFidgets;
@@ -32,9 +37,11 @@ public class Tiredness
 
     private bool IsStillFetching => _fetch.WantsBall && !_menu.IsOpen;
 
+    private bool MayStillHaveASnack => _snackOffer.IsOpen || _snacking.IsAsked;
+
     public void Step()
     {
-        if (_meters.IsCrashed && _pet.State == PetState.Idle && !IsStillFetching)
+        if (_meters.IsCrashed && _pet.State == PetState.Idle && !IsStillFetching && !MayStillHaveASnack)
         {
             _resting.Crash();
         }

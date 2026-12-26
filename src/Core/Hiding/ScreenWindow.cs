@@ -2,7 +2,7 @@ using Core.Ground;
 
 namespace Core.Hiding;
 
-public record ScreenWindow(int Left, int Top, int Right, int Bottom, bool IsTopmost, bool IsMaximized, int ProcessId)
+public record ScreenWindow(int Left, int Top, int Right, int Bottom, bool IsTopmost, bool IsMaximized, int ProcessId, bool HasFrame = true)
 {
     public bool Covers(MonitorBounds monitor) => Left <= monitor.Left && Top <= monitor.Top && Right >= monitor.Right && Bottom >= monitor.Bottom;
 

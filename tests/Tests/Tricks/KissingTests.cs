@@ -54,6 +54,7 @@ public class KissingTests
     {
         BoneScene scene = Asked();
 
+        scene.GiveHimTheOfferedSnack();
         scene.RunUntil(ClipNames.SnackSit);
 
         Assert.Equal([Trick.Kiss], _finished);

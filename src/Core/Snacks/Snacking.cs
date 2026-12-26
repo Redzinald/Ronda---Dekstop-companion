@@ -26,7 +26,7 @@ public class Snacking
     private Coordinates _dog = new(0, 0);
     private DogWindowDimensions _window = new(0, 0);
 
-    public Snacking(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, SnackAim aim, Biscuit biscuit, SnackStock stock, Performing performing, FullscreenHiding hiding, TimeProvider time, RondaSettings settings)
+    public Snacking(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, SnackAim aim, Biscuit biscuit, SnackStock stock, FullscreenHiding hiding, TimeProvider time, RondaSettings settings)
     {
         _pet = pet;
         _player = player;
@@ -39,7 +39,6 @@ public class Snacking
         _time = time;
         _settings = settings;
 
-        performing.Finished += trick => Ask(trick);
         biscuit.Clicked += PutBack;
         player.Ticked += WatchTheBiscuit;
         player.FrameStarted += Continue;
@@ -52,17 +51,31 @@ public class Snacking
         };
     }
 
+    public event Action? Asked;
+
     public event Action<Trick?>? Eaten;
 
     public bool IsAsked { get; private set; }
 
-    private bool IsWatching => _pet.State == PetState.Snacking && _player.CurrentClip == SnackClips.Look(_strip);
+    public bool IsFullscreenOn => _hiding.IsHidden || _hiding.Covers(_biscuit.Follow());
 
-    private bool IsFullscreenOn => _hiding.IsHidden || _hiding.Covers(_biscuit.Follow());
+    private bool IsWatching => _pet.State == PetState.Snacking && _player.CurrentClip == SnackClips.Look(_strip);
 
     public void Request()
     {
-        Ask(forTrick: null);
+        if (!_stock.IsEmpty && _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Snacking))
+        {
+            IsAsked = true;
+            Asked?.Invoke();
+        }
+    }
+
+    public void MakeItTheTreatFor(Trick trick)
+    {
+        if (IsAsked)
+        {
+            _forTrick = trick;
+        }
     }
 
     public void Step(Coordinates dog, DogWindowDimensions window)
@@ -76,15 +89,6 @@ public class Snacking
         else if (_pet.State == PetState.Snacking && _player.CurrentClip == ClipNames.SnackSit && _player.CurrentFrame == 0)
         {
             TurnToTheBiscuit();
-        }
-    }
-
-    private void Ask(Trick? forTrick)
-    {
-        if (!_stock.IsEmpty && _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Snacking))
-        {
-            IsAsked = true;
-            _forTrick = forTrick ?? _forTrick;
         }
     }
 

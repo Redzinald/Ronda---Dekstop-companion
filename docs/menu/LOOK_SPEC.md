@@ -137,10 +137,11 @@ The three stalls, the grey one too, are in the ground picture, and `stall_toys` 
 
 ## Options, one page
 
-- Names at x 34, Jersey 15, `MenuWoodInk`, at y: Volume 304, Mute 350, Quiet in fullscreen games 392, Quiet during calls 434, Walks around 482, Grabs windows 524, Start with Windows 566.
-- Switches (60 x 26) at x 336, y 352, 394, 436, 484, 526, 568; clickable 68 x 40 around them.
+- Names at x 34, Jersey 15, `MenuWoodInk`, at y: Volume 304, Mute 348, Quiet in fullscreen games 388, Quiet during calls 428, Walks around 484, Grabs windows 524, Start with Windows 564.
+- Switches (60 x 26) at x 336, y 350, 390, 430, 486, 526, 566; clickable 68 x 40 around them.
 - Volume: groove 132, 316 (168 x 12), 2 px `MenuWoodEdge` line, square; empty 4A2E1B with a 2 px 2D1A0E top; filled 4D9A4A with a 7DBB68 top (night E0A23C, FFD98A). The knob is `slider_ball` (26 x 26, centre y 321). Percent centred in x 306 to 352, y 308. Test bark 356, 302 (40 x 38, `play_button`).
 - Skin and Gaming bark aren't shown until they do something. Their saved settings, if any, stay.
+- The planks and lines are part of `ground_options`. Adding or removing a row means redrawing it in `menu_look.py`.
 
 ## Places older than this look
 

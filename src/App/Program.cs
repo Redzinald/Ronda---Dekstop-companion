@@ -144,6 +144,7 @@ sealed class Program
         services.AddSingleton<SnackAim>();
         services.AddSingleton<Biscuit>();
         services.AddSingleton<Snacking>();
+        services.AddSingleton<SnackOffer>();
         services.AddSingleton<Resting>();
         services.AddSingleton<Tiredness>();
         services.AddSingleton<WalkToSpot>();
@@ -198,6 +199,7 @@ sealed class Program
         services.AddSingleton<BoneWindow>();
         services.AddSingleton<ClothesCollectWindow>();
         services.AddSingleton<SnackWindow>();
+        services.AddSingleton<SnackHintWindow>();
         services.AddSingleton<KissPictures>();
         services.AddSingleton<KissWindow>();
         services.AddSingleton<HandWindow>();
@@ -218,6 +220,7 @@ sealed class Program
             services.AddSingleton<IPreciseTimer, WindowsPreciseTimer>();
             services.AddSingleton<IMouseCursor, WindowsMouseCursor>();
             services.AddSingleton<IEscapeKey, WindowsEscapeKey>();
+            services.AddSingleton<IRightClicks, WindowsRightClicks>();
             services.AddSingleton<IIdleMonitor, WindowsIdleMonitor>();
             services.AddSingleton<IClickThrough, WindowsClickThrough>();
             services.AddSingleton<IAlwaysOnTop, WindowsAlwaysOnTop>();

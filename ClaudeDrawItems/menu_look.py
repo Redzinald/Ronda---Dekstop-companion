@@ -210,8 +210,8 @@ def grounds(look, p):
     for i in range(3): put(im, wood(194, 38, p, 60 + i, 3), 10, 150 + i * 43); shade(im, 11, 188 + i * 43, 192, 2, 70)
     yield 'tricks', im
     im = earth(p)
-    for y, h, seed in ((147, 99, 80), (251, 51, 81)): put(im, wood(194, h, p, seed, 3), 10, y); shade(im, 11, y + h, 192, 2, 70)
-    for y in (172, 196, 220, 276): a = Art(182, 2); a.rect(0, 0, 182, 1, p['wd']); a.rect(0, 1, 182, 1, p['wl']); put(im, a, 16, y)
+    for y, h, seed in ((147, 88, 80), (239, 64, 81)): put(im, wood(194, h, p, seed, 3), 10, y); shade(im, 11, y + h, 192, 2, 70)
+    for y in (172, 191, 211, 259, 279): a = Art(182, 2); a.rect(0, 0, 182, 1, p['wd']); a.rect(0, 1, 182, 1, p['wl']); put(im, a, 16, y)
     yield 'options', im
     im = earth(p, [(10, 149, 194, 73, 3), (10, 227, 95, 73, 5), (109, 227, 95, 73, 6)])
     put(im, stall(f'stall_snacks_{look}', p), 15, 151); put(im, stall(f'stall_clothing_{look}', p), 15, 229); put(im, toys_off(look, p), 114, 229)

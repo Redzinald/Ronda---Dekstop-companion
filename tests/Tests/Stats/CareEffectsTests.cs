@@ -20,6 +20,7 @@ using Tests.Menu.Scene;
 using Tests.Pet;
 using Tests.Play;
 using Tests.Rest;
+using Tests.Snacks;
 
 namespace Tests.Stats;
 
@@ -35,6 +36,7 @@ public class CareEffectsTests
     private readonly FakeMouseCursor _cursor = new(400);
     private readonly Biscuit _biscuit;
     private readonly Snacking _snacking;
+    private readonly SnackOffer _snackOffer;
     private readonly Meters _meters;
     private Coordinates _position = new(500, FetchScene.StandingTop);
 
@@ -58,7 +60,9 @@ public class CareEffectsTests
         _boneTrip = new BoneTrip(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, _scene.BoneSpot, _scene.GrabAndDrop, _scene.Menu, hiding, _scene.Fetch, collecting, new BoneClock(store, _scene.Meters, _scene.Time, settings), presents, opening, _scene.Meters, _scene.Time, settings, new Random(1));
         _meters = new Meters(store, hunger, _scene.Pet, _idle, hiding, _scene.Time, settings);
         _biscuit = new Biscuit(_cursor, _scene.Time, settings);
-        _snacking = new Snacking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, new SnackAim(FetchScene.Clips), _biscuit, new SnackStock(store), _performing, hiding, _scene.Time, settings);
+        SnackStock stock = new(store);
+        _snacking = new Snacking(_scene.Pet, _scene.Player, FetchScene.Clips, _scene.Turning, new SnackAim(FetchScene.Clips), _biscuit, stock, hiding, _scene.Time, settings);
+        _snackOffer = new SnackOffer(_scene.Pet, _scene.Player, _performing, _snacking, stock, _biscuit, hiding, new FakeRightClicks(), _scene.Time, settings);
         _ = new CareEffects(_meters, _stroking, _feeding, _scene.Fetch, _boneTrip, _performing, _snacking);
         _scene.Time.Advance(settings.PcInUseWithin);
         _meters.SetForDebugging(energy: 50, mood: 20);
@@ -109,6 +113,8 @@ public class CareEffectsTests
     {
         _meters.SetForDebugging(energy: 80, mood: 40);
         _performing.Request(Trick.GivePaw);
+        RunUntil(() => _snackOffer.IsOpen);
+        _snackOffer.Accept();
         RunUntil(() => _biscuit.IsOut);
         Assert.InRange(_meters.Mood, 47, 48);
 

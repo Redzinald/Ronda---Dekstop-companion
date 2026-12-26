@@ -6,7 +6,7 @@ One line each. How it works is only in `docs/features/`; change a line here when
 
 - **Him:** idle with blinks and fidgets, wandering, jumping to the next monitor, grab and drop, sounds, hidden under fullscreen apps.
 - **Menu:** the "under the grass" look, living scene, tabs Care, Tricks, Shop, Clothes, Stats, and Options.
-- **Care:** Feed (every 6 h), Snacks (bought in the Shop), Play ball with throwing and fetching, once you buy him the tennis ball, Play rope (tug of war), once you buy him the rope, Pet (three kinds, and rubbing his head), Rest.
+- **Care:** Feed (every 6 h), Snacks (bought in the Shop, offered after a trick: right click), Play ball with throwing and fetching, once you buy him the tennis ball, Play rope (tug of war), once you buy him the rope, Pet (three kinds, and rubbing his head), Rest.
 - **Tricks:** Give paw (a handshake), Spin, Roll over, High five, Backflip, Kiss.
 - **Meters:** food, energy, mood and bond are real and saved. Tired, crashing, coming to you with a low mood.
 - **By himself:** fetches bones, brings his empty bowl when hungry, brings presents, grabs a window when full of energy and left alone, lies down and sleeps when nobody is there.

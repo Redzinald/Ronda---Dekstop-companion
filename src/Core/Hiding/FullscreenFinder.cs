@@ -38,7 +38,7 @@ public class FullscreenFinder(IForegroundApp screen, RondaSettings settings, Tim
         {
             foreach (MonitorBounds monitor in undecided.Where(window.Overlaps).ToList())
             {
-                bool showsFullscreen = window.Covers(monitor) && !window.IsMaximized;
+                bool showsFullscreen = window.Covers(monitor) && !(window.IsMaximized && window.HasFrame);
                 if (showsFullscreen)
                 {
                     covered.Add((monitor, window));

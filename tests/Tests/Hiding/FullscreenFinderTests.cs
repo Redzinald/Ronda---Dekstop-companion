@@ -61,6 +61,12 @@ public class FullscreenFinderTests
     }
 
     [Fact]
+    public void ABrowserThatWentFullscreenFromMaximizedCountsThoughItStillSaysMaximized()
+    {
+        Assert.Equal([Main], Find(GameOnMain with { IsMaximized = true, HasFrame = false }));
+    }
+
+    [Fact]
     public void LooksPastAlwaysOnTopWindowsThatDoNotCoverTheMonitor()
     {
         Assert.Equal([Main], Find(TaskbarOnMain, GameOnMain));

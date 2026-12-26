@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.SnackHintWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="42"
+        Height="38"
+        WindowStartupLocation="Manual">
+
+    <Image x:Name="Hint"
+           Width="42"
+           Height="38"
+           RenderOptions.BitmapInterpolationMode="None" />
+
+</Window>

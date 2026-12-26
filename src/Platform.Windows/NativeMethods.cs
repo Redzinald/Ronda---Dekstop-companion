@@ -4,7 +4,10 @@ namespace Platform.Windows;
 
 internal static class NativeMethods
 {
+    internal const int GwlStyle = -16;
     internal const int GwlExStyle = -20;
+    internal const int WsCaption = 0xC00000;
+    internal const int WsThickFrame = 0x40000;
     internal const int WsExTopmost = 0x8;
     internal const int WsExTransparent = 0x20;
     internal const int WsExToolWindow = 0x80;
@@ -26,6 +29,24 @@ internal static class NativeMethods
     internal const uint TokenQuery = 0x8;
     internal const int TokenElevation = 20;
     internal const int VkEscape = 0x1B;
+    internal const int WhMouseLl = 14;
+    internal const int WmRButtonDown = 0x204;
+    internal const int WmRButtonUp = 0x205;
+
+    internal delegate nint HookCallback(int code, nint message, nint data);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowsHookExW")]
+    internal static extern nint SetWindowsHookEx(int kind, HookCallback callback, nint module, uint threadId);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool UnhookWindowsHookEx(nint hook);
+
+    [DllImport("user32.dll")]
+    internal static extern nint CallNextHookEx(nint hook, int code, nint message, nint data);
+
+    [DllImport("kernel32.dll", EntryPoint = "GetModuleHandleW", CharSet = CharSet.Unicode)]
+    internal static extern nint GetModuleHandle(string? name);
 
     [DllImport("dwmapi.dll")]
     internal static extern int DwmFlush();

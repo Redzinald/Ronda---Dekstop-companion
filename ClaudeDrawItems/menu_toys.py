@@ -18,7 +18,8 @@ import shop
 
 TOYS = {   # in Care, on the tile, on the counter: how big, and how far it's turned
     'tennis': ((.70, 0), (.42, 0), (.24, 0)),
-    'rope': ((.60, -.95), (.42, 0), (.225, 0))}       # in Care it slants down to the right, clear of the swap button
+    'rope': ((.60, -.95), (.42, 0), (.225, 0)),       # in Care it slants down to the right, clear of the swap button
+    'duck': ((.70, 0), (.42, 0), (.24, 0))}
 SWAP = ['.....k...', 'kkkkkkk..', '.....k...', '.........', '...k.....', '..kkkkkkk', '...k.....']
 
 BALL = '8fa31c b6cf2a d6ea3e eef98c fbfdf2 c9cfc0'.split()      # green dark to light, then the seam in light and shade

@@ -34,6 +34,11 @@ public static class SpriteFacts
     public const int ClothesShowCenterY = 64;
     public const int ClothesShowPieceSize = 112;
     public const int RopePictureSize = 240;
+    public const int SnackHintWidth = 21;
+    public const int SnackHintComeFrames = 4;
+    public const int SnackHintLoopFrames = 16;
+    public const int SnackHintGoFrames = 3;
+    public const double SnackHintFps = 16;
     public const int ParcelSize = 12;
     public const int ParcelBelowMouth = 3;
     public const double WindowPastTeethWalkingOff = 8;

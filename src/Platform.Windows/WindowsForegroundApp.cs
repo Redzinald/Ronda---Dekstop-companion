@@ -44,7 +44,7 @@ public class WindowsForegroundApp : IForegroundApp
                 if (process != ownProcess && WindowFacts.CanBeSeen(window, extended, className) && NativeMethods.GetWindowRect(window, out NativeRect rect))
                 {
                     bool topmost = (extended & NativeMethods.WsExTopmost) != 0;
-                    windows.Add(new ScreenWindow(rect.Left, rect.Top, rect.Right, rect.Bottom, topmost, NativeMethods.IsZoomed(window), (int)AppProcess(window, process, className)));
+                    windows.Add(new ScreenWindow(rect.Left, rect.Top, rect.Right, rect.Bottom, topmost, NativeMethods.IsZoomed(window), (int)AppProcess(window, process, className), HasFrame(window)));
                 }
 
                 return true;
@@ -121,6 +121,11 @@ public class WindowsForegroundApp : IForegroundApp
         {
             _ = NativeMethods.CloseHandle(process);
         }
+    }
+
+    private static bool HasFrame(nint window)
+    {
+        return (NativeMethods.GetWindowLong(window, NativeMethods.GwlStyle) & (NativeMethods.WsCaption | NativeMethods.WsThickFrame)) != 0;
     }
 
     private static uint AppProcess(nint window, uint process, string className)

@@ -1,15 +1,20 @@
 using Core.Animation;
+using Core.Hiding;
 using Core.Menu;
 using Core.Pet;
 using Core.Rest;
 using Core.Settings;
+using Core.Snacks;
 using Core.Stats;
 using Core.Tricks;
 
 using Microsoft.Extensions.Time.Testing;
 
+using Tests.Attention;
+using Tests.Hiding;
 using Tests.Pet;
 using Tests.Play;
+using Tests.Snacks;
 
 namespace Tests.Rest;
 
@@ -26,7 +31,12 @@ public class RestScene
         LookAtYou = new LookAtYou(Menu, Pet, Player);
         _performing = new Performing(Pet, Player, FetchScene.Clips, new KnownTricks(new FakePetMemoryStore()));
         Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, _performing, Idle, Meters, Time, Settings, new Random(1));
-        _tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu);
+        FullscreenHiding hiding = new(new FullscreenFinder(new FakeForegroundApp(), Settings, Time), Pet, Menu);
+        Biscuit biscuit = new(new FakeMouseCursor(500), Time, Settings);
+        SnackStock stock = new(new FakePetMemoryStore());
+        Snacking snacking = new(Pet, Player, FetchScene.Clips, _scene.Turning, new SnackAim(FetchScene.Clips), biscuit, stock, hiding, Time, Settings);
+        SnackOffer offer = new(Pet, Player, _performing, snacking, stock, biscuit, hiding, new FakeRightClicks(), Time, Settings);
+        _tiredness = new Tiredness(Meters, Pet, Player, _scene.Wandering, Resting, _scene.Fetch, Menu, snacking, offer);
     }
 
     public RondaSettings Settings { get; }

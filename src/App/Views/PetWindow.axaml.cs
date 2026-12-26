@@ -16,6 +16,7 @@ using Core.Interfaces;
 using Core.Pet;
 using Core.Presents;
 using Core.Rope;
+using Core.Snacks;
 using Core.Tricks;
 
 namespace App.Views;
@@ -42,10 +43,12 @@ public partial class PetWindow : Window
     private readonly TugRope _tugRope;
     private readonly HighFive _highFive;
     private readonly Kissing _kissing;
+    private readonly SnackOffer _snackOffer;
     private readonly Turning _turning;
     private readonly ClipPlayer _player;
     private readonly RefreshLoop _refreshLoop;
     private readonly SpriteLoader _sprites;
+    private readonly ClothesLoader _clothes;
     private readonly DogDresser _dresser;
     private readonly Wardrobe _wardrobe;
     private readonly IMouseCursor _cursor;
@@ -53,7 +56,7 @@ public partial class PetWindow : Window
     private double _shift;
     private Facing _shownFacing;
 
-    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, HighFive highFive, Kissing kissing, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, HighFive highFive, Kissing kissing, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -65,10 +68,12 @@ public partial class PetWindow : Window
         _tugRope = tugRope;
         _highFive = highFive;
         _kissing = kissing;
+        _snackOffer = snackOffer;
         _turning = turning;
         _player = player;
         _refreshLoop = refreshLoop;
         _sprites = sprites;
+        _clothes = clothes;
         _dresser = dresser;
         _wardrobe = wardrobe;
         _cursor = cursor;
@@ -82,14 +87,7 @@ public partial class PetWindow : Window
         Opened += DropOnFirstOpen;
         tug.HeMoved += MoveDogTo;
         Deactivated += (_, _) => _rope.LetGo();
-        clickThroughWatcher.Watch(this, mouse =>
-            !_kissing.IsAtTheScreen
-            && (_rope.IsInHand
-            || _rope.IsLyingUnder(mouse)
-            || _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
-            || Dog.Look?.Outfit.CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, clothes.ShapeOf) == true
-            || _boneSpot.IsOnParcel(mouse, DogPosition, DogDimensions)
-            || _highFive.CatchesMouse(mouse, DogPosition, DogDimensions)));
+        clickThroughWatcher.Watch(this, CatchesMouse);
         alwaysOnTopWatcher.Watch(this, WindowLayer.Pet);
         fullscreenWatcher.Watch(this, () => DogDimensions.CenterOf(DogPosition));
         pettingWatcher.Watch(() => DogPosition, () => DogDimensions);
@@ -118,6 +116,17 @@ public partial class PetWindow : Window
     private int HeadRoom => (int)Math.Round(DogTop * RenderScaling);
 
     private int DogMargin => (int)Math.Round(DogLeft * RenderScaling);
+
+    public bool CatchesMouse(Coordinates mouse)
+    {
+        return !_kissing.IsAtTheScreen
+            && (_rope.IsInHand
+            || _rope.IsLyingUnder(mouse)
+            || _sprites.ShapeOf(_player.CurrentClip, _player.CurrentFrame).CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _grabAndDrop.IsPressed)
+            || Dog.Look?.Outfit.CatchesMouse(mouse, DogPosition, DogDimensions, _turning.Facing, _clothes.ShapeOf) == true
+            || _boneSpot.IsOnParcel(mouse, DogPosition, DogDimensions)
+            || _highFive.CatchesMouse(mouse, DogPosition, DogDimensions));
+    }
 
     private void MoveDogTo(Coordinates dog)
     {

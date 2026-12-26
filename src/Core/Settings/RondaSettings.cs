@@ -411,6 +411,8 @@ public record RondaSettings
 
     public TimeSpan SnackWaitFor { get; init; } = TimeSpan.FromSeconds(30);
 
+    public TimeSpan SnackOfferFor { get; init; } = TimeSpan.FromSeconds(10);
+
     public double SnackClickMovesUnder { get; init; } = 10;
 
     public TimeSpan BoredAfter { get; init; } = TimeSpan.FromMinutes(3);

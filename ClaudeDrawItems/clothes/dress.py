@@ -32,6 +32,8 @@ DRAG_REST = [(36, 40), (40, 45), (45, 47.2), (52, 46.9), (62, 47.3), (71, 50.8),
              (60, 65.5), (49, 66.3), (36.5, 70.3), (27.5, 66.5), (25.4, 56), (28.5, 48.5)]
 SIT_REST = [(36, 40), (39, 44), (42, 47.4), (47.3, 47), (54, 47), (61, 47.3), (68, 49), (73, 52.4), (76, 56.5), (77, 60.5), (76, 65), (67, 70.5),
             (60.5, 65.6), (52, 65.5), (41, 69.5), (33, 70.2), (27.2, 65.5), (25.5, 59), (26.6, 52), (29.5, 47), (32.5, 43.5)]     # poses3.SIT_SIL
+TRUNK = [(31, 57), (30, 63), (36, 53), (36, 59), (34, 67), (38.6, 67), (43, 52), (43, 60), (50, 53), (50, 61), (58, 54), (66, 58),
+         (45, 42), (51, 41), (58, 41.5)]                       # standing points inside his trunk, and just above his back (a handle)
 _run_rest = None
 def rest_points(n):
     global _run_rest
@@ -191,9 +193,12 @@ def compose(layers):
         c.fwd = None
     else:
         rest = rest_points(len(B.pts))
-        uv = TPS(B.pts, rest)(CXY)
+        src, rest = list(B.pts), list(rest)
+        if getattr(B, 'rig', None) is not None:              # the gallop: his chest and back keep their shape however low his neck goes
+            src += [B.rig.T(p) for p in TRUNK]; rest += TRUNK
+        uv = TPS(src, rest)(CXY)
         c.U, c.V = uv[:, 0].reshape(H, W), uv[:, 1].reshape(H, W); c.Z = np.full((H, W), 8.0)
-        c.fwd = TPS(rest, B.pts)
+        c.fwd = TPS(rest, src)
     c.kind = np.zeros((H, W), np.uint8)
     for i, L in enumerate(layers):
         s = (c.own == i) & ~c.ring; c.kind[s] = L.kind[s]
@@ -255,6 +260,15 @@ def hook_modules():
         if L.headp: o.headp = dict(L.headp, flip=True)
         return o
     HD.flip_layer = flip_layer
+    import run as RN
+    _rb, _rf, on = RN.body_layer, RN.frame, []
+    def run_body(body, *a):
+        L = _rb(body, *a); L.rig = body if on else None; return L
+    def run_frame(*a, **k):                                   # only the run and the catches: the flip and the window jump keep theirs
+        on.append(1)
+        try: return _rf(*a, **k)
+        finally: on.pop()
+    RN.body_layer, RN.frame = run_body, run_frame
     # leg heights are measured on the plain dog, so clothes never change a pose
     _lr = WK._lowest_row
     def lowest(*a):

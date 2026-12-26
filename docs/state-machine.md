@@ -117,8 +117,8 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle | asked for a trick he knows, or just taught one | doing a trick | paw_up, happy_spin, trick_roll, high_five_start or start_run (backflip, kiss; kiss_turn near the middle); look_back first if he's looking at you |
 | doing a trick (backflip) | no side of his monitor is free any more as he sets off | idle, not counted | the current clip finishes |
 | doing a trick (kiss) | Esc, or a fullscreen app on his monitor | idle, not counted | idle_loop at once |
-| doing a trick | the clip's last frame starts | idle, then having a snack if there's one left | the same clip (ends on the idle rest frame) |
-| idle (no fullscreen app, a snack left) | "Snacks" in the menu, or a trick finished | having a snack | snack_sit; look_back first if he's looking at you |
+| doing a trick | the clip's last frame starts | idle; a snack is offered if there's one left (`docs/features/snacks.md`) | the same clip (ends on the idle rest frame) |
+| idle (no fullscreen app, a snack left) | "Snacks" in the menu, or a right click while a trick's snack offer is open | having a snack | snack_sit; look_back first if he's looking at you |
 | having a snack, waiting | the biscuit is at his mouth | having a snack, eating | snack_take_N at once → snack_crunch → snack_crumbs |
 | having a snack, waiting | a click, 30 s, or a fullscreen app | having a snack, getting up | his head goes level → snack_up (after snack_sit or snack_turn if one plays) |
 | having a snack | the last frame of snack_crumbs or snack_up starts | idle | the same clip (ends on the idle rest frame) |

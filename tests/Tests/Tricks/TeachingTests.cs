@@ -116,6 +116,7 @@ public class TeachingTests
         scene.Bones.Add(3);
         Assert.True(scene.Teaching.TryTeach(Trick.GivePaw));
 
+        scene.GiveHimTheOfferedSnack();
         scene.RunUntil(ClipNames.SnackSit);
 
         Assert.Equal([ClipNames.PawDown, ClipNames.HappyBarkOnce, ClipNames.SnackSit], scene.Started.TakeLast(3));

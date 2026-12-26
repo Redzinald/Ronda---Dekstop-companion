@@ -24,6 +24,10 @@ public partial class PetWindow
             e.Pointer.Capture(Dog);
             StartMoving();
         }
+        else if (e.GetCurrentPoint(this).Properties.PointerUpdateKind == PointerUpdateKind.RightButtonPressed)
+        {
+            _snackOffer.Accept();
+        }
     }
 
     private void OnDogReleased(object? sender, PointerReleasedEventArgs e)
