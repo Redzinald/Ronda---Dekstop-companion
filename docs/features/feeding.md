@@ -31,5 +31,6 @@
 
 - **When:** his food is at 0% (`stats.md`), or he has never eaten.
 - **Feed is unlocked too:** he brings out his empty bowl and follows your cursor with it until he's fed (`bowl-fetch.md`).
-- **Food at 0%:** he won't play ball (the tile is grey, tooltip "Too hungry to play"; he ignores a ball you throw or hold) and goes on no bone trips. Tricks still work, for the treat (`snacks.md`). Energy and mood drop faster (`stats.md`).
+- **Before that, food below 20%** (`FoodLowBelow`): he won't play (the tile is grey, tooltip "Too hungry to play"; he ignores a ball you throw or hold), does and learns no tricks (`tricks.md`), goes on no bone trips and grabs no windows.
+- **Food at 0%:** energy and mood drop faster too (`stats.md`).
 - **A late meal**, counted from when he got hungry, cheers him up less (`stats.md`).

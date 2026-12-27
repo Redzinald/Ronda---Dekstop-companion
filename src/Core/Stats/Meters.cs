@@ -55,7 +55,9 @@ public class Meters
 
     public bool IsHungry => _hunger.IsHungry;
 
-    public bool WantsToPlay => !IsTired && !IsHungry;
+    public bool IsTooHungryToPlay => _hunger.IsTooHungryToPlay;
+
+    public bool WantsToPlay => !IsTired && !IsTooHungryToPlay;
 
     public double Bond => Limit(_memory.BondWhenLastCaredFor - BondLost());
 

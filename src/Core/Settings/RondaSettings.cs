@@ -192,6 +192,8 @@ public record RondaSettings
 
     public int MoodHighAbove { get; init; } = 70;
 
+    public int FoodLowBelow { get; init; } = 20;
+
     public double DropsFasterWhenHungry { get; init; } = 1.5;
 
     public double BondPerCare { get; init; } = 0.9;

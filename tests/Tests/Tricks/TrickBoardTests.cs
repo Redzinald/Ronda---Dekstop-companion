@@ -194,6 +194,26 @@ public class TrickBoardTests
         Assert.Equal(on, scene.Known.Knows(Trick.Spin));
     }
 
+    [Theory]
+    [InlineData(20, true)]
+    [InlineData(19, false)]
+    [InlineData(0, false)]
+    public void EveryButtonIsOffWhenHeIsTooHungry(double food, bool on)
+    {
+        TrickScene scene = new(bones: 10, knows: Trick.GivePaw);
+        scene.Hunger.Ate();
+        scene.Hunger.UseFood(100 - food);
+
+        Assert.Equal(!on, scene.Board.IsTooHungry);
+        Assert.False(scene.Board.IsTooTired);
+        Assert.Equal(on, scene.Board.CanPress(Trick.GivePaw));
+        Assert.Equal(on, scene.Board.CanPress(Trick.Spin));
+
+        scene.Board.Press(Trick.Spin);
+        Assert.Equal(on, scene.Known.Knows(Trick.Spin));
+        Assert.Equal(on ? 2 : 10, scene.Bones.Count);
+    }
+
     [Fact]
     public void TellsWhenAButtonChanges()
     {

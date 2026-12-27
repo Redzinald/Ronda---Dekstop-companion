@@ -7,7 +7,7 @@ Now and then he has an idea, runs off the screen, comes back with a bone and pla
 - **When:** his mood decides (`BoneClock`): a bone every **40 min** at mood 20 (`BoneEveryWhenLowest`), every **10 min** at 100 (`BoneEveryWhenHappiest`), evenly in between. Counted from each bone taken. The wait follows his mood as it changes, so time with a high mood brings the bone closer. Below 20 it stands still.
   - **The first 3 bones of a day** (`QuickBonesPerDay`) take **half** the wait (`QuickBoneWaitShare`).
   - How far he is and the day's count are saved every minute. Why: restarting the app gave more bones. Time with the app closed or the PC asleep doesn't count.
-  - Only from idle (in `idle_loop` or `idle_blink`), with the menu closed, not hidden under a fullscreen app, no ball he wants, energy 20 or more (`rest.md`), mood 20 or more (`coming-to-you.md`) and not hungry (`feeding.md`). Otherwise he goes as soon as that's true.
+  - Only from idle (in `idle_loop` or `idle_blink`), with the menu closed, not hidden under a fullscreen app, no ball he wants, energy 20 or more (`rest.md`), mood 20 or more (`coming-to-you.md`) and food 20 or more (`feeding.md`). Otherwise he goes as soon as that's true.
 - **A stronger bond brings bones sooner:** the wait × (1 − bond / 200), so half as long at bond 100 (`BoneWaitCutAtFullBond`). The bond of the moment counts (`stats.md`).
 - **Debug builds:** the tray's "Fetch a bone (debug)" closes the menu and sends him without the wait (`BoneTrip.SendNow`). If he's busy he goes once he's idle; with a trip on or a bone in his mouth it does nothing.
 - **Which way:** the nearer side edge with no monitor beyond (`MonitorBeyond.Edge`). None free: he skips it and waits the same time again.

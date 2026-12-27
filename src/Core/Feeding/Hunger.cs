@@ -1,6 +1,7 @@
 using Core.Interfaces;
 using Core.Pet;
 using Core.Settings;
+using Core.Stats;
 
 namespace Core.Feeding;
 
@@ -15,6 +16,10 @@ public class Hunger(IPetMemoryStore store, TimeProvider time, RondaSettings sett
     public TimeSpan HungryIn => Until(HungryAt);
 
     public bool IsHungry => HungryIn == TimeSpan.Zero;
+
+    public int Food => (int)Math.Ceiling(Meters.Full * (HungryIn / settings.FoodEmptyAfter));
+
+    public bool IsTooHungryToPlay => Food < settings.FoodLowBelow;
 
     public DateTimeOffset? HungryAt => HasEatenInTheFuture ? null : _memory.HungryAt ?? _memory.LastMealAt + settings.FoodEmptyAfter;
 

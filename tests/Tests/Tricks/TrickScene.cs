@@ -49,6 +49,8 @@ public class TrickScene
 
     public Meters Meters => _scene.Meters;
 
+    public Hunger Hunger => _scene.Hunger;
+
     public FakePetMemoryStore Store { get; }
 
     public KnownTricks Known { get; }

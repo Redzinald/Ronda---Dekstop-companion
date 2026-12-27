@@ -50,9 +50,10 @@ All go from 0 to 100.
 
 - **Below 20** (`MoodLowBelow`) he comes to you and fetches no bones: `coming-to-you.md`.
 
-### Hungry
+### Too hungry and hungry
 
-- He won't play ball (`Meters.WantsToPlay`) and goes on no bone trips; tricks still work. A new dog is hungry until his first meal.
+- **Below 20** (`FoodLowBelow`, `Meters.IsTooHungryToPlay`) he won't play, do or learn tricks, fetch bones or grab windows (`Meters.WantsToPlay`), the same as when he's tired. It uses the whole percent the page shows. A meal ends it, or enough snacks.
+- **At 0** he is hungry: he brings his bowl (`bowl-fetch.md`) and tires faster. A new dog is at 0 until his first meal.
 - Energy and mood go down **1.5x** as fast (`DropsFasterWhenHungry`) while his food is empty. If he gets hungry while the app is closed, only the time after that counts as hungry. Energy he gains is the same.
 
 ### Bond
@@ -73,7 +74,7 @@ All go from 0 to 100.
 
 | row | above 50 | 20 to 50 | below 20 |
 |---|---|---|---|
-| Food | "Hungry at 18:40" | same | same; "Hungry since 12:10" once it's empty, "Hungry" if he has never eaten |
+| Food | "Hungry at 18:40" | same | "Too hungry to play"; "Hungry since 12:10" once it's empty, "Hungry" if he has never eaten |
 | Energy | "Ready to play" | "Getting tired" | "Needs a nap"; "Asleep until 14:32" while he sleeps off a crash (rounded up to the minute) |
 | Mood | what last cheered him up: "Petted at 14:20", "Played at", "Fed at", "Bone taken at" or "Did a trick at"; "Happy to be here" before the first one | "Wants attention" | "Misses you" |
 | Bond | "Day 8 together", counted from the day he came | same | same |

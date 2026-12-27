@@ -66,7 +66,7 @@ public partial class StatsViewModel : ObservableObject
 
     public int ArmWidth => IsGrown ? MeasuringPost.GrownArmWidth : MeasuringPost.PuppyArmWidth;
 
-    public string FoodText => _stats.ToFoodText();
+    public string FoodText => _stats.ToFoodText(_bar.LevelOf(_stats.Food));
 
     public string EnergyText => _stats.ToEnergyText(_bar.LevelOf(_stats.Energy));
 
@@ -74,7 +74,7 @@ public partial class StatsViewModel : ObservableObject
 
     public string BondText => _stats.ToBondText();
 
-    public string FoodTip => _stats.ToFoodTip();
+    public string FoodTip => _stats.ToFoodTip(_bar.LevelOf(_stats.Food), _settings);
 
     public string EnergyTip => _stats.ToEnergyTip(_bar.LevelOf(_stats.Energy), _settings);
 

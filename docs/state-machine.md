@@ -37,7 +37,7 @@ This is the exact table to implement: states, transitions, priorities and the ge
 ## Default timings (tweak in settings)
 - Bored after **3 min** without input; asleep after lying **1 min**. The Rest button's nap: until his energy is 100, at least **5 min** (`NapAtLeast`).
 - Happy lasts **1.5 s**; bark **~3 s** (repeats every 5 min while the gaming limit is exceeded); eating **30 s** (40 bites), then no meal for **6 h** (`MealEvery`); ball_bow and waiting for your throw last **10 s** without a throw.
-- Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **50** (`features/rest.md`).
+- Energy, mood and bond: how fast they change is in `features/stats.md`. **Below 20** energy he is tired, at **0** he crashes and sleeps until **50** (`features/rest.md`). **Below 20** food he is too hungry for play, tricks, bone trips and window grabs (`features/feeding.md`).
 - Clips play at **8 fps** unless they have their own `fps` in `ronda_anim.json` (walking: 16 fps; running, catching and jumping: 32 fps).
 - A bone every **40 min** (`BoneEveryWhenLowest`) to **10 min** (`BoneEveryWhenHappiest`) by his mood, half as long for the first 3 of a day, and up to half as long with a strong bond (`features/bone-fetch.md`); he plays with it until you take it.
 - Everything else lives with its feature in `docs/features/`: walking speed and wander habits (`wandering.md`), gravity, press vs drag and grab (`drag-and-drop.md`), the menu's pop and night look (`menu.md`), the meal (`feeding.md`), the ball and fetch (`ball-and-fetch.md`), fullscreen checks (`hiding.md`), sound cooldowns (`sound.md`). Click-through is checked every **30 ms** (`docs/tech-decisions.md`, Pet window).
@@ -76,7 +76,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | bored | any input (after "Rest" or a tired break: only a click) | idle | get_up |
 | bored | lying for 1 min | sleep | doze_off |
 | sleep | any input (after a crash: only energy 50; after "Rest": a click, or nap time over with someone at the PC) | idle | wake_up (gets up and stretches) |
-| idle (menu closed, not hidden, no ball wanted) | every 10–40 min by his mood (sooner for the day's first 3 and with a strong bond), not hungry, tired or sad, if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
+| idle (menu closed, not hidden, no ball wanted) | every 10–40 min by his mood (sooner for the day's first 3 and with a strong bond), not too hungry, tired or sad, if a side edge has no monitor beyond | fetching a bone | bone_idea (cuts idle_loop / idle_blink at once) |
 | fetching a bone | gone for 1.5–3 s | with the bone | bone_trot_loop |
 | with the bone | a click on the bone (while he trots in: once he has stopped) | idle | bone_taken, or bone_taken_lying while lying (each cuts in at once and ends on idle) |
 | with the bone, a present | a click on the parcel (while he trots in: once he has stopped) | idle | ball_give |
@@ -84,11 +84,11 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | idle (menu closed, not hidden, PC in use, Walks around on) | hungry and Feed unlocked, energy 20 or more, a side edge has no monitor beyond; goes before coming to you | fetching his bowl | bowl_hungry (look_back first if he's looking at you) |
 | fetching his bowl | gone for 1.5–3 s | with his bowl | bowl_walk_loop |
 | with his bowl, standing on the floor | "Feed" in the menu | idle, then eating at once | the current clip finishes → bowl_fill |
-| with his bowl, standing on the floor | "Pet", "Rest", "Snacks" or a trick asked | idle, then that at once | the current clip finishes → that one's clip |
+| with his bowl, standing on the floor | "Pet", "Rest" or "Snacks" asked | idle, then that at once | the current clip finishes → that one's clip |
 | idle after that, still hungry | (next frame) | with his bowl | bowl_ask_look |
 | falling, grabbed with his bowl | reached the ground | idle, then with his bowl | land → bowl_put_down |
 | with his bowl | not hungry any more, or energy below 20 | idle, without the bowl | the current clip finishes |
-| idle (menu closed, not hidden, no ball wanted) | "Play rope" in the menu, no bone trip on, not hungry or tired | with the rope, which flies from his paws | idle_loop until it lies still, then start_run |
+| idle (menu closed, not hidden, no ball wanted) | "Play rope" in the menu, no bone trip on, not too hungry or tired | with the rope, which flies from his paws | idle_loop until it lies still, then start_run |
 | with the rope | you press on it | tugging | tug_start (cuts in at once) |
 | tugging | you let go, Esc, Alt+Tab, or a fullscreen app | with the rope | tug_win at once |
 | tugging | dragged 3000 px (hard tugs count for more), or further than he can follow | with the rope; it's in your hand | tug_slip at once |
@@ -97,7 +97,7 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | with the rope | nobody took it for 3 s | with the rope, which lies on the floor | ball_drop → idle_loop (offering up: rope_offer_up_end → rope_offer_start first) |
 | with the rope, dropped | you lift it and your hand is near his mouth | tugging | tug_start (cuts in at once) |
 | with the rope, dropped | nobody took it for 10 s | idle, the rope is gone | idle_loop goes on |
-| idle (menu closed, not hidden, no ball wanted) | energy 80 or more, no attention for 10 min, 30 min since the last window, someone at the PC, not hungry, tired or sad, "Grabs windows" on, a window he can reach | grabbing a window | start_walk, or window_spot if he's there already (cuts idle_loop / idle_blink at once) |
+| idle (menu closed, not hidden, no ball wanted) | energy 80 or more, no attention for 10 min, 30 min since the last window, someone at the PC, not too hungry, tired or sad, "Grabs windows" on, a window he can reach | grabbing a window | start_walk, or window_spot if he's there already (cuts idle_loop / idle_blink at once) |
 | grabbing a window | he's done, or you take the window, click him, open the menu or turn the switch off, or a fullscreen app hides him | idle | window_let_go (cuts in at once); on his way there: stop_walk, or window_spot ends |
 | idle | duck play starts (not connected yet: `features/duck.md`) | playing with the duck | not drawn yet |
 | playing with the duck | nobody touched the duck for 30 s (not counted while you hold it) | idle, the duck is gone | the whole game or hunt finishes |

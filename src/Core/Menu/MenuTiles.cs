@@ -15,13 +15,13 @@ public class MenuTiles(Meters meters, Hunger hunger, SnackStock snacks, ToyBox t
 
     public bool CanSnack => IsUp && !IsOutOfSnacks;
 
-    public bool CanDoTricks => IsUp && !meters.IsTired;
+    public bool CanDoTricks => IsUp && meters.WantsToPlay;
 
     public bool HasNoToy => toys.HasNone;
 
-    public bool CanPlay => IsUp && meters.WantsToPlay && !HasNoToy;
+    public bool CanPlay => CanDoTricks && !HasNoToy;
 
-    public bool IsTooHungryToPlay => CanDoTricks && meters.IsHungry;
+    public bool IsTooHungryToPlay => IsUp && !meters.IsTired && meters.IsTooHungryToPlay;
 
     public bool CanFeed => IsUp && hunger.IsMealDue;
 }

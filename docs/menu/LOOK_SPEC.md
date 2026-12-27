@@ -16,7 +16,7 @@ How the menu looks: under the lawn is earth, planks hold the lawn up, things lie
 
 - `Assets/Fonts/Jersey10-Regular.ttf` ("Jersey 10") at **18.667**, line height 20: everything.
 - `Assets/Fonts/Jersey15-Regular.ttf` ("Jersey 15") at **27**, line height 28: names of rows, tricks, the picked piece, the snack amount, "Grown up".
-- Only these two sizes (except the "?" on Tricks), regular weight: at them the letters land on whole pixels. The window needs `TextOptions.TextRenderingMode="Alias"`.
+- Only these two sizes, regular weight: at them the letters land on whole pixels. The window needs `TextOptions.TextRenderingMode="Alias"`.
 
 ## Colours (`Styles/MenuColors.axaml`)
 
@@ -89,7 +89,7 @@ The old border, shadow and tail paths go. `MenuLayout`'s numbers stay.
 ## Tricks
 
 - Three planks (in the ground picture), 86 px apart. For plank i, y = 300 + 86 i: photo 30, y + 8 (84 x 56, square, a 2 px `MenuWoodEdge` line around it); name x 128, y + 21, Jersey 15, `MenuWoodInk`; plate 258, y + 14 (140 x 44, `plate_70`).
-- Not learned yet: the photo is plain black with a white "?" in its middle, Jersey 15 at 54, day and night the same. Why 54: twice 27, so it still lands on whole pixels.
+- Not learned yet: `secret_photo.png` (84 x 56, one for day and night) in the photo's place, with the same night shade over it.
 - The dashed box and "More tricks are coming later" go. The list shows three tricks at a time.
 - Arrows (`wood_buttons`, `MenuEarlier` and `MenuMore`, 38 x 38) at x 168 and 222, y 560: show the next or previous three tricks (fewer on the last page if that's all there is), the Off pictures at the ends.
 

@@ -31,7 +31,9 @@ public class TrickBoard
 
     public event Action? Changed;
 
-    public bool IsTooTired => !_tiles.CanDoTricks;
+    public bool IsTooHungry => _tiles.IsTooHungryToPlay;
+
+    public bool IsTooTired => !_tiles.CanDoTricks && !IsTooHungry;
 
     public bool HasNoWallFor(Trick trick)
     {
@@ -66,7 +68,7 @@ public class TrickBoard
 
     public bool CanPress(Trick trick)
     {
-        return !IsTooTired && !HasNoWallFor(trick) && OfferOf(trick) switch
+        return _tiles.CanDoTricks && !HasNoWallFor(trick) && OfferOf(trick) switch
         {
             TrickOffer.Known => true,
             TrickOffer.Teach => _performing.CanAsk,

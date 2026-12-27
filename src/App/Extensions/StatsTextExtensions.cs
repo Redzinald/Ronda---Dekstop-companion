@@ -20,9 +20,13 @@ public static class StatsTextExtensions
         _ => $"{stats.DaysUntilGrown} days until he’s\u00A0grown",
     };
 
-    public static string ToFoodText(this DogStats stats) => stats.HungryAt is { } hungryAt
-        ? $"Hungry {(stats.IsHungry ? "since" : "at")} {hungryAt.ToClockText()}"
-        : "Hungry";
+    public static string ToFoodText(this DogStats stats, MeterLevel food) => stats.HungryAt switch
+    {
+        null => "Hungry",
+        { } since when stats.IsHungry => $"Hungry since {since.ToClockText()}",
+        _ when food == MeterLevel.Low => "Too hungry to play",
+        { } at => $"Hungry at {at.ToClockText()}",
+    };
 
     public static string ToEnergyText(this DogStats stats, MeterLevel energy) => energy switch
     {
@@ -41,9 +45,12 @@ public static class StatsTextExtensions
 
     public static string ToBondText(this DogStats stats) => $"Day {stats.DaysTogether} together";
 
-    public static string ToFoodTip(this DogStats stats) => $"Food {stats.Food}%. " + (stats.IsHungry
-        ? "He’s hungry: no ball and no bones until he eats, and he gets tired and sad faster."
-        : "Catches and tricks use a little. When it’s empty he won’t play ball or fetch bones.");
+    public static string ToFoodTip(this DogStats stats, MeterLevel food, RondaSettings settings) => $"Food {stats.Food}%. " + food switch
+    {
+        _ when stats.IsHungry => "He’s hungry: no play, tricks or bones until he eats, and he gets tired and sad faster.",
+        MeterLevel.Low => "Too hungry for play, tricks and bones. Give him a meal or snacks.",
+        _ => $"Catches and tricks use a little. Below {settings.FoodLowBelow}% he won’t play, do tricks or fetch bones.",
+    };
 
     public static string ToEnergyTip(this DogStats stats, MeterLevel energy, RondaSettings settings) => $"Energy {stats.Energy}%. " + energy switch
     {

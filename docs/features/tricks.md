@@ -83,8 +83,9 @@ Its own tab (`menu.md`). Three planks with a photo, the name and a button; two a
 | "Good boy!" | the next **1.6 s** (`TrickPraiseFor`) | off |
 | "Paw!", "Spin!", "Roll over!", "High five!", "Flip!", "Kiss!" | he knows it | pale |
 
-- **Not learned yet:** a white "?" on black instead of the photo; the name still shows. The photo appears with "Good boy!" (`TrickBoard.IsSecret`). Why: the trick stays a surprise until he has done it once.
-- **Tired (below 20) or crashed:** every button is off, tooltip "Too tired for tricks" (`MenuTiles.CanDoTricks`). Hungry, they stay on.
+- **Not learned yet:** a "?" with a paw print for its dot, over a night sky (`secret_photo.png`), instead of the photo; the name still shows. The photo appears with "Good boy!" (`TrickBoard.IsSecret`). Why: the trick stays a surprise until he has done it once.
+- **Tired (below 20) or crashed:** every button is off, tooltip "Too tired for tricks" (`MenuTiles.CanDoTricks`).
+- **Too hungry (food below 20, `stats.md`):** every button is off, "Teach" too, tooltip "Too hungry for tricks".
 - **No free wall:** the backflip's button is off, tooltip "No free wall on this screen" (`TrickBoard.HasNoWallFor`).
 
 ## How it's built
@@ -103,4 +104,4 @@ Its own tab (`menu.md`). Three planks with a photo, the name and a button; two a
 - **`KissWindow`** covers his monitor above everything but the hand (`WindowLayer.Kiss`), never catches the mouse or takes the focus. It opens empty and loads its pictures on `kiss_turn`'s first frame, so nothing blinks when he comes closer. `KissView` draws it.
 - `Teaching.Step` ends the praise, on his frame steps (`FrameSteps`).
 - **Layout:** `docs/menu/LOOK_SPEC.md`. The three planks are in the ground picture, so more tricks are reached with the arrows. At night 14% black over the photo.
-- **Pictures (`Assets/Menu/`):** `trick_photos.png`, 84 x 56 photos side by side in the order of `Trick`, shown 1:1 (`TrickPhotos`). The button is `plate_70_*`: `TricksPage` gives it the resource names `MenuPlateButton` looks up, so the theme is shared with the Shop's button.
+- **Pictures (`Assets/Menu/`):** `trick_photos.png`, 84 x 56 photos side by side in the order of `Trick`, shown 1:1 (`TrickPhotos`). `secret_photo.png` is the same size, drawn by `ClaudeDrawItems/secret_photo.py`. The button is `plate_70_*`: `TricksPage` gives it the resource names `MenuPlateButton` looks up, so the theme is shared with the Shop's button.

@@ -10,7 +10,7 @@ public class CurrentStats(Meters meters, Hunger hunger, TimeProvider time, Ronda
         Today = DateOnly.FromDateTime(time.GetLocalNow().DateTime),
         CameOn = meters.CameOn,
         GrownOn = meters.CameOn.AddDays(settings.DaysToGrow),
-        Food = (int)Math.Ceiling(Meters.Full * (hunger.HungryIn / settings.FoodEmptyAfter)),
+        Food = hunger.Food,
         HungryAt = ClockAt(hunger.HungryAt),
         Energy = (int)meters.Energy,
         AsleepUntil = WholeMinuteAfter(ClockAt(meters.AsleepUntil)),

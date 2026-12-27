@@ -16,7 +16,7 @@ Hungry (8 h after a meal, sooner with play: `stats.md`) and Feed is unlocked: he
 - **The cursor moves away** by more than 48 sprite px (`FollowsCursorPast`), checked as an ask clip ends: `bowl_pick_up` → `bowl_walk_start` → `bowl_walk_loop` × n → `bowl_walk_stop`.
 - **Cursor on another monitor:** he waits at the edge of his monitor nearest to it, as in `coming-to-you.md`.
 - **Feed:** once the bowl stands and the clip ends, `bowl_fill` and the meal, where he stands and without turning. He pushes the bowl off the way he faces.
-- **Pet, a trick, Snacks or Rest:** once the bowl stands and the clip ends, he does it without the bowl. Then he has it again (`bowl_ask_look`), but not after a snack he ate: that makes him less hungry (`snacks.md`).
+- **Pet, Snacks or Rest:** once the bowl stands and the clip ends, he does it without the bowl. Then he has it again (`bowl_ask_look`), but not after a snack he ate: that makes him less hungry (`snacks.md`).
 - Asked for any of these while he walks with the bowl, he stops at the end of the trot cycle and puts it down first.
 - **Rubbing his head** with the cursor does nothing while he has the bowl, the same as with a bone.
 - **Grabbed with it:** he has it again after landing (`bowl_put_down`). **Grabbed before he has it:** he starts over once he's idle.
@@ -27,7 +27,7 @@ Hungry (8 h after a meal, sooner with play: `stats.md`) and Feed is unlocked: he
 
 ## How it's built
 
-- **States:** `FetchingBowl` (hungry, walking off, gone) → `WithBowl` (walks in, asks, follows you) → idle, or `Feeding` through idle. After a grab, a petting, a trick or a nap: idle → `WithBowl` on the next frame.
+- **States:** `FetchingBowl` (hungry, walking off, gone) → `WithBowl` (walks in, asks, follows you) → idle, or `Feeding` through idle. After a grab, a petting or a nap: idle → `WithBowl` on the next frame.
 - `BowlTrip.Step` runs right after `BoneTrip` in `FrameSteps`.
 - **Handing over:** as the last frame of a clip with the bowl on the floor starts, he goes idle if something is asked (`IsAsked` / `IsBusy`). Why there: that feature's step runs later in the same frame and queues its clip, so no idle cycle without the bowl shows in between.
 - `Feeding.HasHisBowl` is the one place that knows he has it. Why: the meal then starts with `bowl_fill` instead of `bowl_lands`, without knowing about `BowlTrip`.

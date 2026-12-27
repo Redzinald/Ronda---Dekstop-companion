@@ -94,7 +94,7 @@ public class MenuTilesTests
     [Fact]
     public void AWokenDogCanDoTricksAndEatAgain()
     {
-        MeterScene scene = new(energy: 0, sinceLastMeal: TimeSpan.FromHours(7));
+        MeterScene scene = new(energy: 0, sinceLastMeal: TimeSpan.FromHours(6));
         MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
         Assert.False(tiles.IsUp);
 
@@ -105,17 +105,22 @@ public class MenuTilesTests
         Assert.True(tiles.CanFeed);
     }
 
-    [Fact]
-    public void AHungryDogDoesTricksButWillNotPlay()
+    [Theory]
+    [InlineData(20, true)]
+    [InlineData(19, false)]
+    [InlineData(0, false)]
+    public void PlayAndTricksNeedTwentyFood(int food, bool isUpForIt)
     {
-        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(8));
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(8 * (100 - food) / 100.0));
         MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
 
-        Assert.True(tiles.CanDoTricks);
-        Assert.False(tiles.CanPlay);
-        Assert.True(tiles.IsTooHungryToPlay);
+        Assert.Equal(food, scene.Stats.Food);
+        Assert.Equal(isUpForIt, tiles.CanDoTricks);
+        Assert.Equal(isUpForIt, tiles.CanPlay);
+        Assert.Equal(!isUpForIt, tiles.IsTooHungryToPlay);
 
         scene.Hunger.Ate();
+        Assert.True(tiles.CanDoTricks);
         Assert.True(tiles.CanPlay);
         Assert.False(tiles.IsTooHungryToPlay);
     }
