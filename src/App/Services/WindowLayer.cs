@@ -5,6 +5,7 @@ public enum WindowLayer
     Pet,
     Ball,
     Duck,
+    SqueakLines,
     Menu,
     Bone,
     Clothes,

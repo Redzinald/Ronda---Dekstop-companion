@@ -90,7 +90,7 @@ public class BoneScene
         RopeTrip = new RopeTrip(Pet, Player, FetchScene.Clips, Turning, _scene.RopeSpot, Rope, Tug, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Cursor, Escape, Time, Settings);
         Duck = new SqueakyDuck(RoundDuck.Shape, Cursor, Time, Settings, new Random(seed));
         DuckPlay = new DuckPlay(Pet, Time, Settings);
-        DuckTrip = new DuckTrip(Pet, Player, FetchScene.Clips, Turning, Duck, _scene.DuckSpot, DuckPlay, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Cursor, Time, Settings, new Random(seed));
+        DuckTrip = new DuckTrip(Pet, Player, FetchScene.Clips, Turning, Duck, _scene.DuckSpot, DuckPlay, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Time, Settings, new Random(seed));
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
         Teaching = new Teaching(known, Performing, Bones, Time, Settings);
         Biscuit = new Biscuit(Cursor, Time, Settings);

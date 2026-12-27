@@ -37,6 +37,9 @@ public static class SpriteFacts
     public const int DuckAngles = 36;
     public const int DuckSquashLevels = 4;
     public const int DuckSquashRows = 9;
+    public const int SqueakLinesSize = 48;
+    public const int SqueakLinesFrames = 5;
+    public const double SqueakLinesFps = 16;
     public const int RopePictureSize = 240;
     public const int SnackHintWidth = 21;
     public const int SnackHintComeFrames = 4;

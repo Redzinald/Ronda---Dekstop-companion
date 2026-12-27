@@ -4,7 +4,6 @@ using Core.Chance;
 using Core.DragAndDrop;
 using Core.Ground;
 using Core.Hiding;
-using Core.Interfaces;
 using Core.Menu;
 using Core.Pet;
 using Core.Play;
@@ -33,21 +32,20 @@ public class DuckTrip
     private readonly FullscreenHiding _hiding;
     private readonly Fetch _fetch;
     private readonly Meters _meters;
-    private readonly IMouseCursor _mouse;
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
     private readonly Random _random;
     private readonly DuckWalks _walks;
-    private readonly DuckGameBag _games;
+    private readonly ShuffledBag<DuckGame> _games;
+    private readonly ShuffledBag<DuckApproach> _openings;
+    private readonly ShuffledBag<DuckApproach> _approaches;
     private readonly HeadTilt _head;
     private readonly Stride _stride;
 
     private DuckStage _stage;
     private bool _isRequested;
     private bool _wasTouched;
-    private bool _hasMetIt;
-    private bool _isOfferedUp;
-    private long _offeredSince;
+    private DuckApproach? _approach;
     private int _squeezes;
     private int _chomps;
     private int _chompsDone;
@@ -59,7 +57,7 @@ public class DuckTrip
     private RopeSpace _space = new(0, 1);
     private SpritePoint _mouth = new(0, 0);
 
-    public DuckTrip(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, SqueakyDuck duck, DuckSpot spot, DuckPlay play, GrabAndDrop grabAndDrop, BoneTrip bone, PetMenu menu, FullscreenHiding hiding, Fetch fetch, Meters meters, IMouseCursor mouse, TimeProvider time, RondaSettings settings, Random random)
+    public DuckTrip(PetStateMachine pet, ClipPlayer player, ClipCatalog clips, Turning turning, SqueakyDuck duck, DuckSpot spot, DuckPlay play, GrabAndDrop grabAndDrop, BoneTrip bone, PetMenu menu, FullscreenHiding hiding, Fetch fetch, Meters meters, TimeProvider time, RondaSettings settings, Random random)
     {
         _pet = pet;
         _player = player;
@@ -73,12 +71,13 @@ public class DuckTrip
         _hiding = hiding;
         _fetch = fetch;
         _meters = meters;
-        _mouse = mouse;
         _time = time;
         _settings = settings;
         _random = random;
         _walks = new DuckWalks(clips, settings);
-        _games = new DuckGameBag(random);
+        _games = new ShuffledBag<DuckGame>(random);
+        _openings = new ShuffledBag<DuckApproach>(random);
+        _approaches = new ShuffledBag<DuckApproach>(random);
         _head = new HeadTilt(settings);
         _stride = new Stride(clips);
 
@@ -108,9 +107,7 @@ public class DuckTrip
 
     private bool WasJustTouched => _duck.IsPressed || _time.GetElapsedTime(_touchedAt) < _settings.DuckWowFor;
 
-    private bool CursorIsAboveHim => _mouse.GetPosition() is { } cursor && _space.ToSprite(cursor).Y < _settings.DuckUpAboveRow;
-
-    private bool AnswersASqueeze => _stage is DuckStage.Bringing or DuckStage.Offering or DuckStage.ReadyToPlay or DuckStage.Proud;
+    private bool AnswersASqueeze => _duck.IsInHisMouth && IsThrough && _stage != DuckStage.Answering;
 
     public void Request()
     {
@@ -166,7 +163,7 @@ public class DuckTrip
     private void ThrowIt()
     {
         _isRequested = false;
-        _hasMetIt = false;
+        _approach = _openings.Next();
         _wasTouched = false;
         _play.Start();
         _turning.Face(_home.SideWithMoreRoom(_dog.X, _window));
@@ -200,6 +197,11 @@ public class DuckTrip
 
     private void CarryOn()
     {
+        if (IsThrough && _stage == DuckStage.Playing && !_duck.IsInHisMouth)
+        {
+            _turning.Face(_turning.Facing.Opposite());
+        }
+
         if (StopWhenLeftAlone() || BreakOffWhenTouched())
         {
             return;
@@ -216,15 +218,6 @@ public class DuckTrip
             case DuckStage.Pouncing:
                 Pounce();
                 break;
-            case DuckStage.Bringing:
-                BringIt();
-                break;
-            case DuckStage.Offering:
-                KeepOffering();
-                break;
-            case DuckStage.ReadyToPlay when IsThrough:
-                PlayAGame();
-                break;
             case DuckStage.Playing:
                 GoOnPlaying();
                 break;
@@ -239,34 +232,15 @@ public class DuckTrip
 
     private bool StopWhenLeftAlone()
     {
-        if (!_play.IsOver || _player.CurrentFrame != 0)
+        if (!_play.IsOver || !IsThrough)
         {
             return false;
         }
 
-        string? last = _player.CurrentClip switch
-        {
-            ClipNames.RunLoop => ClipNames.StopRun,
-            ClipNames.WalkLoop => ClipNames.StopWalk,
-            ClipNames.DuckTrotLoop => ClipNames.DuckTrotStop,
-            ClipNames.DuckOfferLoop => ClipNames.DuckOfferEnd,
-            ClipNames.DuckOfferUpLoop => ClipNames.DuckOfferUpEnd,
-            ClipNames.DuckSitLoop => ClipNames.DuckSitUp,
-            _ => null,
-        };
-        if (last is not null)
-        {
-            _stage = DuckStage.Deciding;
-            Start(_turning.Facing, [last]);
-        }
-        else if (_player.CurrentClip is not (ClipNames.StopRun or ClipNames.StopWalk or ClipNames.DuckTrotStop or ClipNames.DuckOfferEnd or ClipNames.DuckOfferUpEnd or ClipNames.DuckSitUp or ClipNames.DuckGetUp))
-        {
-            _stage = DuckStage.None;
-            _duck.PutAway();
-            _player.Play(ClipNames.IdleLoop, ClipNames.IdleLoop);
-            _pet.Handle(PetEvent.DuckPlayDone);
-        }
-
+        _stage = DuckStage.None;
+        _duck.PutAway();
+        _player.Play(ClipNames.IdleLoop, ClipNames.IdleLoop);
+        _pet.Handle(PetEvent.DuckPlayDone);
         return true;
     }
 
@@ -303,6 +277,7 @@ public class DuckTrip
             return false;
         }
 
+        _approach = null;
         if (_player.CurrentClip is ClipNames.StartRun or ClipNames.RunLoop)
         {
             _stage = DuckStage.Deciding;
@@ -320,7 +295,7 @@ public class DuckTrip
     {
         if (_duck.IsInHisMouth)
         {
-            PlayOrBringIt();
+            PlayAGame();
         }
         else if (_duck.IsPressed)
         {
@@ -331,7 +306,16 @@ public class DuckTrip
         {
             ChaseIt();
         }
-        else if (!_hasMetIt)
+        else
+        {
+            GoForIt();
+        }
+    }
+
+    private void GoForIt()
+    {
+        _approach ??= _approaches.Next();
+        if (_approach == DuckApproach.Sniff)
         {
             GoAndSniff();
         }
@@ -377,7 +361,7 @@ public class DuckTrip
         }
         else if (_player.CurrentClip == ClipNames.DuckNudge && _player.CurrentFrame == NudgeTouchesFrame)
         {
-            _hasMetIt = true;
+            _approach = _random.Next(2) == 0 ? DuckApproach.Dive : DuckApproach.RunAndGrab;
             _duck.Nudge();
         }
         else if (IsThrough)
@@ -388,15 +372,16 @@ public class DuckTrip
 
     private void HuntIt(bool isCrouched)
     {
-        if (_walks.ToPounce(_duck.X, isCrouched, _dog, _window) is not { } walk)
+        if (_walks.ToPounce(_duck.X, _approach ?? DuckApproach.Stalk, isCrouched, _random.NextDouble() < _settings.DuckWiggleChance, _dog, _window) is not { } walk)
         {
             MakeRoom();
             return;
         }
 
-        bool isRun = walk.Clips[0] == ClipNames.StartRun;
+        bool isRun = walk.Clips[^1] == ClipNames.StopRun;
         _stage = isRun ? DuckStage.Deciding : DuckStage.Pouncing;
-        Start(walk.Facing, walk.Clips, walk.Stretch);
+        bool divesAtOnce = walk.Clips[0] == ClipNames.DuckDive;
+        Start(walk.Facing, walk.Clips, divesAtOnce ? _walks.DiveStretch(_duck.X, walk.Facing, _dog, _window) : walk.Stretch);
     }
 
     private void MakeRoom()
@@ -441,7 +426,7 @@ public class DuckTrip
             && double.Hypot(mouth.X - _duck.X, mouth.Y - _duck.Y) <= _settings.DuckCatchWithin;
         if (isOnIt || (clip == ClipNames.DuckPick && _duck.IsAtRest))
         {
-            _hasMetIt = true;
+            _approach = null;
             _squeezes = 0;
             _duck.Catch(_turning.Facing);
             return;
@@ -472,89 +457,6 @@ public class DuckTrip
         else if (_player.CurrentClip != ClipNames.DuckSitLoop)
         {
             Start(TowardTheDuck(), [ClipNames.DuckSitLoop]);
-        }
-    }
-
-    private void PlayOrBringIt()
-    {
-        _squeezes = 0;
-        if (_random.NextDouble() < _settings.DuckBringChance)
-        {
-            SetOutToYou();
-        }
-        else
-        {
-            PlayAGame();
-        }
-    }
-
-    private void SetOutToYou()
-    {
-        _stage = DuckStage.Bringing;
-        DuckWalk walk = !_menu.IsOpen && _mouse.GetPosition() is { } cursor
-            ? _walks.ToCursor(cursor.X, _turning.Facing, _dog, _home, _window)
-            : new DuckWalk(_turning.Facing, []);
-        if (walk.Clips.Count > 0)
-        {
-            Start(walk.Facing, walk.Clips, walk.Stretch);
-        }
-        else
-        {
-            StartOffering(walk.Facing);
-        }
-    }
-
-    private void BringIt()
-    {
-        if (IsThrough)
-        {
-            StartOffering(_turning.Facing);
-        }
-        else if (_player.CurrentClip == ClipNames.DuckTrotLoop && _player.CurrentFrame == 0 && _mouse.GetPosition() is { } cursor)
-        {
-            DuckWalk rest = _walks.RestOfTheTrot(cursor.X, _turning.Facing, _dog, _home, _window);
-            if (rest.Clips.Count == 1)
-            {
-                Start(rest.Facing, rest.Clips, rest.Stretch);
-                return;
-            }
-
-            _player.ReplaceNext(rest.Clips.Skip(1));
-            _stretch = rest.Stretch;
-            _stride.Begin(_dog.X, _turning.Facing);
-            _stride.Step(ClipNames.DuckTrotLoop, 0, _stretch);
-        }
-    }
-
-    private void StartOffering(Facing facing)
-    {
-        _stage = DuckStage.Offering;
-        _offeredSince = _time.GetTimestamp();
-        _isOfferedUp = CursorIsAboveHim;
-        Start(facing, [_isOfferedUp ? ClipNames.DuckOfferUpStart : ClipNames.DuckOfferStart]);
-    }
-
-    private void KeepOffering()
-    {
-        if (!IsThrough)
-        {
-            return;
-        }
-
-        string end = _isOfferedUp ? ClipNames.DuckOfferUpEnd : ClipNames.DuckOfferEnd;
-        if (_time.GetElapsedTime(_offeredSince) >= _settings.DuckOfferFor)
-        {
-            _stage = DuckStage.ReadyToPlay;
-            Start(_turning.Facing, [end]);
-        }
-        else if (_isOfferedUp != CursorIsAboveHim)
-        {
-            _isOfferedUp = !_isOfferedUp;
-            Start(_turning.Facing, [end, _isOfferedUp ? ClipNames.DuckOfferUpStart : ClipNames.DuckOfferStart]);
-        }
-        else
-        {
-            Start(_turning.Facing, [_isOfferedUp ? ClipNames.DuckOfferUpLoop : ClipNames.DuckOfferLoop]);
         }
     }
 
@@ -590,15 +492,11 @@ public class DuckTrip
         string clip = _player.CurrentClip;
         if (IsThrough)
         {
-            if (!_duck.IsInHisMouth)
-            {
-                _turning.Face(_turning.Facing.Opposite());
-            }
-
             DecideWhatNext();
         }
         else if (_duck.IsInHisMouth && _clips.DuckLeavesFrameOf(clip) == _player.CurrentFrame)
         {
+            _squeezes = 0;
             RememberTheMouth();
             Squirt(clip);
         }
@@ -641,8 +539,7 @@ public class DuckTrip
         _duck.Face(_turning.Facing);
         _spot.CanBePressed = false;
         _stage = DuckStage.Deciding;
-        bool isUp = _player.CurrentClip is ClipNames.DuckOfferUpStart or ClipNames.DuckOfferUpLoop or ClipNames.DuckOfferUpEnd;
-        Start(_turning.Facing, [isUp ? ClipNames.DuckGiveUp : ClipNames.DuckGive], fromFrame: 1);
+        Start(_turning.Facing, [ClipNames.DuckGive], fromFrame: 1);
     }
 
     private void LetItOut(double speedX, double speedY, double angle)
@@ -655,6 +552,10 @@ public class DuckTrip
         if (_pet.State == PetState.PlayingWithDuck && _clips.DuckPointOf(_player.CurrentClip, _player.CurrentFrame) is { } point)
         {
             _mouth = InTheRoom(point);
+            if (_duck.IsInHisMouth)
+            {
+                _duck.CarryAt(_mouth, _turning.Facing);
+            }
         }
     }
 

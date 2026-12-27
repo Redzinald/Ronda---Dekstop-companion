@@ -128,6 +128,11 @@ public class SqueakyDuck
         Changed?.Invoke();
     }
 
+    public void CarryAt(SpritePoint mouth, Facing facing)
+    {
+        _flight.Put(mouth.X, mouth.Y, 0, facing, _walls);
+    }
+
     public void Face(Facing facing)
     {
         _flight.Put(X, Y, 0, facing, _walls);

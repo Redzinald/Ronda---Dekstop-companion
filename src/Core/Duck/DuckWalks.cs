@@ -11,7 +11,7 @@ public class DuckWalks(ClipCatalog clips, RondaSettings settings)
 
     private double PickColumn { get; } = clips.DuckPointOf(ClipNames.DuckPick, clips.CatchFrameOf(ClipNames.DuckPick)!.Value)!.X;
 
-    private double MouthColumn { get; } = clips.DuckPointOf(ClipNames.DuckTrotLoop, 0)!.X;
+    private double PickReach { get; } = Enumerable.Range(0, clips.CatchFrameOf(ClipNames.DuckPick)!.Value).Sum(frame => clips.MoveOf(ClipNames.DuckPick, frame));
 
     private double DiveLength { get; } = clips.DistanceOf(ClipNames.DuckDive);
 
@@ -37,7 +37,7 @@ public class DuckWalks(ClipCatalog clips, RondaSettings settings)
             : Cover(facing, distance, ClipNames.StartWalk, ClipNames.WalkLoop, ClipNames.StopWalk);
     }
 
-    public DuckWalk? ToPounce(double duckX, bool isCrouched, Coordinates dog, DogWindowDimensions window)
+    public DuckWalk? ToPounce(double duckX, DuckApproach approach, bool isCrouched, bool wiggles, Coordinates dog, DogWindowDimensions window)
     {
         if (FacingWithin(DiveColumn - PickColumn, duckX, DiveColumn, dog, window) is not { } facing)
         {
@@ -45,6 +45,11 @@ public class DuckWalks(ClipCatalog clips, RondaSettings settings)
         }
 
         double distance = Distance(duckX, DiveColumn, facing, dog, window);
+        if (approach == DuckApproach.RunAndGrab)
+        {
+            return RunAndPick(duckX, facing, dog, window);
+        }
+
         if (distance > settings.DuckRunsPast)
         {
             return Run(facing, distance - settings.DuckRunsTo);
@@ -57,9 +62,11 @@ public class DuckWalks(ClipCatalog clips, RondaSettings settings)
 
         double cycle = clips.DistanceOf(ClipNames.DuckStalkLoop);
         double stalk = distance - DiveLength;
-        int loops = Math.Max(0, (int)Math.Round(stalk / cycle));
-        string[] crouch = isCrouched ? [] : [ClipNames.DuckStalkStart];
-        return new DuckWalk(facing, [.. crouch, .. Enumerable.Repeat(ClipNames.DuckStalkLoop, loops), ClipNames.DuckWiggle, ClipNames.DuckDive], loops > 0 ? stalk / (loops * cycle) : 1);
+        bool divesFromHere = approach != DuckApproach.Stalk && distance <= DiveLength * settings.DuckDiveMost;
+        int loops = divesFromHere ? 0 : Math.Max(0, (int)Math.Round(stalk / cycle));
+        string[] crouch = isCrouched || divesFromHere ? [] : [ClipNames.DuckStalkStart];
+        string[] wiggle = wiggles ? [ClipNames.DuckWiggle] : [];
+        return new DuckWalk(facing, [.. crouch, .. Enumerable.Repeat(ClipNames.DuckStalkLoop, loops), .. wiggle, ClipNames.DuckDive], loops > 0 ? stalk / (loops * cycle) : 1);
     }
 
     public DuckWalk? ToMakeRoom(double duckX, Coordinates dog, SpaceWithoutTaskbar home, DogWindowDimensions window)
@@ -89,29 +96,6 @@ public class DuckWalks(ClipCatalog clips, RondaSettings settings)
         return Math.Clamp(Distance(duckX, DiveColumn, facing, dog, window) / DiveLength, settings.DuckDiveLeast, settings.DuckDiveMost);
     }
 
-    public DuckWalk ToCursor(int cursorX, Facing now, Coordinates dog, SpaceWithoutTaskbar home, DogWindowDimensions window)
-    {
-        if (Math.Abs(DistanceToCursor(cursorX, now, dog, home, window)) <= settings.FollowsCursorPast)
-        {
-            return new DuckWalk(now, []);
-        }
-
-        Facing facing = cursorX < window.CenterOf(dog).X ? Facing.Left : Facing.Right;
-        double distance = DistanceToCursor(cursorX, facing, dog, home, window);
-        return distance > settings.FollowsCursorPast
-            ? Cover(facing, distance, ClipNames.DuckTrotStart, ClipNames.DuckTrotLoop, ClipNames.DuckTrotStop)
-            : new DuckWalk(facing, []);
-    }
-
-    public DuckWalk RestOfTheTrot(int cursorX, Facing now, Coordinates dog, SpaceWithoutTaskbar home, DogWindowDimensions window)
-    {
-        double distance = Math.Max(0, DistanceToCursor(cursorX, now, dog, home, window));
-        double cycle = clips.DistanceOf(ClipNames.DuckTrotLoop);
-        double stop = clips.DistanceOf(ClipNames.DuckTrotStop);
-        int loops = LoopsFor(distance, stop, cycle);
-        return new DuckWalk(now, [.. Enumerable.Repeat(ClipNames.DuckTrotLoop, loops), ClipNames.DuckTrotStop], distance / (stop + (loops * cycle)));
-    }
-
     private static Facing Toward(double duckX, Coordinates dog, DogWindowDimensions window)
     {
         return duckX * window.Scale < window.CenterOf(dog).X ? Facing.Left : Facing.Right;
@@ -130,19 +114,24 @@ public class DuckWalks(ClipCatalog clips, RondaSettings settings)
         return facing.Sign() * (x - (dog.X / window.Scale) - facing.InFrame(column));
     }
 
-    private double DistanceToCursor(int cursorX, Facing facing, Coordinates dog, SpaceWithoutTaskbar home, DogWindowDimensions window)
-    {
-        int farthest = Math.Max(home.X, home.Right - window.Width);
-        int dogX = Math.Clamp(cursorX - window.ToScreen(facing.InFrame(MouthColumn)), home.X, farthest);
-        return facing.Sign() * (dogX - dog.X) / window.Scale;
-    }
-
     private DuckWalk Pick(double duckX, Facing facing, Coordinates dog, DogWindowDimensions window)
     {
-        int caughtOn = clips.CatchFrameOf(ClipNames.DuckPick)!.Value;
-        double reach = Enumerable.Range(0, caughtOn).Sum(frame => clips.MoveOf(ClipNames.DuckPick, frame));
         double distance = Distance(duckX, PickColumn, facing, dog, window);
-        return new DuckWalk(facing, [ClipNames.DuckPick], Math.Max(0, distance) / reach);
+        return new DuckWalk(facing, [ClipNames.DuckPick], Math.Max(0, distance) / PickReach);
+    }
+
+    private DuckWalk RunAndPick(double duckX, Facing facing, Coordinates dog, DogWindowDimensions window)
+    {
+        double distance = Distance(duckX, PickColumn, facing, dog, window);
+        double ends = clips.DistanceOf(ClipNames.StartRun) + PickReach;
+        if (distance < ends)
+        {
+            return Pick(duckX, facing, dog, window);
+        }
+
+        double cycle = clips.DistanceOf(ClipNames.RunLoop);
+        int loops = LoopsFor(distance, ends, cycle);
+        return new DuckWalk(facing, [ClipNames.StartRun, .. Enumerable.Repeat(ClipNames.RunLoop, loops), ClipNames.DuckPick], distance / (ends + (loops * cycle)));
     }
 
     private DuckWalk Run(Facing facing, double distance)

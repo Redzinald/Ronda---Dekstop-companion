@@ -338,7 +338,7 @@ public record RondaSettings
 
     public TimeSpan DuckPutAwayAfter { get; init; } = TimeSpan.FromSeconds(30);
 
-    public double DuckBringChance { get; init; } = 0.5;
+    public double DuckWiggleChance { get; init; } = 0.5;
 
     public double DuckThrowSideMin { get; init; } = 330;
 
@@ -461,10 +461,6 @@ public record RondaSettings
     public double DuckDiveMost { get; init; } = 1.9;
 
     public double DuckCatchWithin { get; init; } = 9;
-
-    public TimeSpan DuckOfferFor { get; init; } = TimeSpan.FromSeconds(5);
-
-    public double DuckUpAboveRow { get; init; } = 44;
 
     public double DuckDigSideMin { get; init; } = 230;
 

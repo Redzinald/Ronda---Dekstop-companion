@@ -1,15 +1,16 @@
+using Core.Chance;
 using Core.Duck;
 
-namespace Tests.Duck;
+namespace Tests.Chance;
 
-public class DuckGameBagTests
+public class ShuffledBagTests
 {
     [Fact]
-    public void PlaysEveryGameOncePerRoundAndNeverTheSameTwiceInARow()
+    public void GivesEachOncePerRoundAndNeverTheSameTwiceInARow()
     {
         for (int seed = 0; seed < 50; seed++)
         {
-            DuckGameBag bag = new(new Random(seed));
+            ShuffledBag<DuckGame> bag = new(new Random(seed));
             List<DuckGame> games = [.. Enumerable.Range(0, 40).Select(_ => bag.Next())];
 
             Assert.All(games.Chunk(4), round => Assert.Equal(4, round.Distinct().Count()));

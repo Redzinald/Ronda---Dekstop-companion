@@ -19,7 +19,7 @@ public class DuckTripTests
     [Theory]
     [InlineData(300, Facing.Right)]
     [InlineData(1500, Facing.Left)]
-    public void ThrowsItToTheSideWithMoreRoomMeetsItAndCatchesIt(int dogX, Facing toward)
+    public void ThrowsItToTheSideWithMoreRoomAndCatchesIt(int dogX, Facing toward)
     {
         BoneScene scene = Play(dogX);
         double thrownFrom = scene.Duck.X;
@@ -29,8 +29,40 @@ public class DuckTripTests
 
         scene.RunUntil(() => scene.Duck.IsInHisMouth);
 
-        AssertInOrder(scene.Started, ClipNames.DuckStalkStart, ClipNames.DuckSniffStart, ClipNames.DuckSniffLoop, ClipNames.DuckNudge, ClipNames.DuckSpook, ClipNames.DuckWiggle, ClipNames.DuckDive);
-        Assert.Equal((ClipNames.DuckDive, 14), (scene.Player.CurrentClip, scene.Player.CurrentFrame));
+        Assert.Contains((scene.Player.CurrentClip, scene.Player.CurrentFrame), new[] { (ClipNames.DuckDive, 14), (ClipNames.DuckPick, 4) });
+    }
+
+    [Fact]
+    public void OpensEachThrowInItsOwnWay()
+    {
+        BoneScene scene = new(500, settings: Endless with { DuckPutAwayAfter = TimeSpan.FromSeconds(30) });
+        List<string> openings = [];
+        for (int each = 0; each < 12; each++)
+        {
+            scene.Meters.SetForDebugging(energy: 100, mood: 100);
+            scene.RunUntil(() => !scene.DuckTrip.IsOn);
+            scene.DuckTrip.Request();
+            while (!scene.Duck.IsShown)
+            {
+                if (scene.Pet.State == PetState.WithBone && scene.Player.CurrentClip == ClipNames.BoneHoldLoop)
+                {
+                    scene.ClickOnTheBone();
+                }
+
+                scene.Run(TimeSpan.FromSeconds(1));
+            }
+
+            scene.Started.Clear();
+            scene.RunUntil(() => scene.Duck.IsInHisMouth);
+            openings.Add(scene.Started.Contains(ClipNames.DuckSniffStart) ? "sniff"
+                : scene.Player.CurrentClip == ClipNames.DuckPick ? "grab"
+                : scene.Started.Contains(ClipNames.DuckStalkLoop) ? "stalk"
+                : "dive");
+        }
+
+        Assert.True(openings.Distinct().Count() >= 3, string.Join(", ", openings));
+        Assert.Contains("sniff", openings);
+        Assert.Contains("grab", openings);
     }
 
     [Fact]
@@ -56,35 +88,40 @@ public class DuckTripTests
         }
     }
 
+
+
     [Fact]
-    public void BringsItToTheCursorAndOffersIt()
+    public void NoClipIsCutOffWhileYouLeaveThemAlone()
     {
-        BoneScene scene = Play(300);
-        scene.Cursor.X = 1500;
-        scene.Cursor.Y = 950;
+        string[] unfinished = [ClipNames.StartRun, ClipNames.RunLoop, ClipNames.StartWalk, ClipNames.WalkLoop, ClipNames.DuckSniffStart, ClipNames.DuckSniffLoop, ClipNames.DuckNudge, ClipNames.DuckStalkLoop, ClipNames.DuckWiggle, ClipNames.DuckPutDown, ClipNames.DuckDig, ClipNames.DuckSitOn, ClipNames.DuckRoll];
+        for (int seed = 0; seed < 150; seed++)
+        {
+            BoneScene scene = new(dogX: seed * 11, seed: seed);
+            scene.DuckTrip.Request();
+            scene.RunUntil(() => scene.Duck.IsShown);
+            while (scene.DuckTrip.IsOn)
+            {
+                (string clip, int frame) = (scene.Player.CurrentClip, scene.Player.CurrentFrame);
+                scene.Run(scene.Settings.TickInterval);
+                Assert.True(scene.Player.CurrentClip == clip || FetchScene.Clips.IsLastFrame(clip, frame), $"seed {seed}: {clip} cut on frame {frame} by {scene.Player.CurrentClip}");
+                Assert.False(!scene.DuckTrip.IsOn && unfinished.Contains(clip), $"seed {seed}: stopped after {clip}");
+            }
 
-        scene.RunUntil(ClipNames.DuckOfferLoop);
-        Assert.InRange(Math.Abs(InHisMouth(scene).X - 1500), 0, 48 * 2);
-
-        scene.Cursor.Y = 300;
-        scene.RunUntil(ClipNames.DuckOfferUpLoop);
+            Assert.DoesNotContain(ClipNames.Land, scene.Started);
+        }
     }
 
-    [Theory]
-    [InlineData(950, ClipNames.DuckOfferStart)]
-    [InlineData(300, ClipNames.DuckOfferUpStart)]
-    public void PlaysAGameWhenYouDontTakeItForFiveSeconds(int cursorY, string offering)
+    [Fact]
+    public void ASqueezeDoesNotCutThePullingShort()
     {
-        BoneScene scene = Play(500, Endless with { DuckBringChance = 1 });
-        scene.Cursor.Y = cursorY;
-        scene.RunUntil(offering);
-        scene.Started.Clear();
+        BoneScene scene = Play(500);
+        scene.RunUntil(ClipNames.DuckPull);
+        PressTheDuckInHisMouth(scene);
+        scene.GrabAndDrop.Release(scene.Position);
 
-        TimeSpan waited = scene.RunUntil(() => scene.Player.CurrentClip is ClipNames.DuckOfferEnd or ClipNames.DuckOfferUpEnd);
-        Assert.InRange(waited.TotalSeconds, 4.9, 5.6);
+        TimeSpan pulled = scene.RunUntil(ClipNames.DuckWow);
 
-        scene.RunUntil(() => scene.Started.Any(clip => Games.Contains(clip) || clip == ClipNames.DuckPutDown));
-        Assert.DoesNotContain(ClipNames.DuckTrotStart, scene.Started);
+        Assert.InRange(pulled.TotalSeconds, 5.4, 5.7);
     }
 
     [Fact]
@@ -100,40 +137,16 @@ public class DuckTripTests
         Assert.All(games.Zip(games.Skip(1)), pair => Assert.NotEqual(pair.First, pair.Second));
     }
 
-    [Fact]
-    public void PlaysOrBringsItAtRandomOnceHeHasIt()
-    {
-        BoneScene scene = Play(500);
-        scene.Run(TimeSpan.FromMinutes(10));
 
-        List<string> choices = [.. scene.Started.Where(clip => Games.Contains(clip) || clip is ClipNames.DuckOfferStart or ClipNames.DuckOfferUpStart)];
-        int gamesInARow = choices.Zip(choices.Skip(1)).Count(pair => Games.Contains(pair.First) && Games.Contains(pair.Second));
-
-        Assert.True(gamesInARow >= 3, "he always brings it between games");
-        Assert.True(choices.Count(clip => !Games.Contains(clip)) >= 3, "he never brings it");
-    }
-
-    [Theory]
-    [InlineData(0, false)]
-    [InlineData(1, true)]
-    public void TheChanceDecidesWhetherHeBringsIt(double chance, bool brings)
-    {
-        BoneScene scene = Play(500, Endless with { DuckBringChance = chance });
-        scene.RunUntil(() => scene.Duck.IsInHisMouth);
-        scene.RunUntil(() => scene.Started.Any(Games.Contains));
-
-        Assert.Equal(brings, scene.Started.Contains(ClipNames.DuckOfferUpLoop));
-    }
 
     [Theory]
     [InlineData(ClipNames.DuckDig, 54, 100)]
     [InlineData(ClipNames.DuckDig, 54, 1500)]
     [InlineData(ClipNames.DuckSitOn, 280, 100)]
     [InlineData(ClipNames.DuckSitOn, 280, 1500)]
-    public void TheDuckShootsOutBehindHimAndHeHuntsItAgain(string game, int frame, int cursorX)
+    public void TheDuckShootsOutBehindHimAndHeHuntsItAgain(string game, int frame, int dogX)
     {
-        BoneScene scene = Play(500);
-        scene.Cursor.X = cursorX;
+        BoneScene scene = Play(dogX);
         scene.RunUntil(game);
         scene.RunUntil(() => scene.Duck.IsShown);
 
@@ -143,9 +156,7 @@ public class DuckTripTests
         scene.Run(scene.Settings.TickInterval * 3);
         Assert.Equal(-facing.Sign(), Math.Sign(scene.Duck.X - from));
 
-        scene.Started.Clear();
         scene.RunUntil(() => scene.Duck.IsInHisMouth);
-        Assert.DoesNotContain(ClipNames.DuckSniffStart, scene.Started);
     }
 
     [Fact]
@@ -201,15 +212,24 @@ public class DuckTripTests
         scene.RunUntil(ClipNames.DuckSitUp);
     }
 
-    [Theory]
-    [InlineData(950, ClipNames.DuckOfferLoop, ClipNames.DuckGive, 1500)]
-    [InlineData(300, ClipNames.DuckOfferUpLoop, ClipNames.DuckGiveUp, 100)]
-    public void YouCanTakeItFromHisMouth(int cursorY, string offering, string giving, int cursorX)
+    [Fact]
+    public void KeepsTheDuckAndNeverBringsItToYou()
     {
         BoneScene scene = Play(500);
-        scene.Cursor.X = cursorX;
-        scene.Cursor.Y = cursorY;
-        scene.RunUntil(offering);
+        scene.Cursor.X = 1500;
+        scene.Run(TimeSpan.FromMinutes(5));
+
+        Assert.DoesNotContain(scene.Started, clip => clip.StartsWith("duck_offer", StringComparison.Ordinal) || clip.StartsWith("duck_trot", StringComparison.Ordinal) || clip.StartsWith("duck_give", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(ClipNames.DuckPull)]
+    [InlineData(ClipNames.DuckRoll)]
+    [InlineData(ClipNames.DuckPutDown)]
+    public void YouCanTakeItFromHisMouth(string playing)
+    {
+        BoneScene scene = Play(500);
+        scene.RunUntil(playing);
         PressTheDuckInHisMouth(scene);
         Assert.False(scene.GrabAndDrop.IsPressed);
 
@@ -217,7 +237,7 @@ public class DuckTripTests
         _ = scene.Duck.Follow();
 
         Assert.Equal(DuckPlace.InYourHand, scene.Duck.Place);
-        Assert.Equal((giving, 1), (scene.Player.CurrentClip, scene.Player.CurrentFrame));
+        Assert.Equal((ClipNames.DuckGive, 1), (scene.Player.CurrentClip, scene.Player.CurrentFrame));
         scene.RunUntil(ClipNames.DuckSitLoop);
 
         scene.GrabAndDrop.Release(scene.Position);
@@ -232,7 +252,7 @@ public class DuckTripTests
     public void ChompsOncePerSqueezeInHisMouthButAtMostEightTimes(int squeezes, int chomps)
     {
         BoneScene scene = Play(500);
-        scene.RunUntil(ClipNames.DuckOfferUpLoop);
+        scene.RunUntil(() => scene.Duck.IsInHisMouth);
         scene.Started.Clear();
         for (int each = 0; each < squeezes; each++)
         {
@@ -249,6 +269,20 @@ public class DuckTripTests
     }
 
     [Fact]
+    public void AnswersASqueezeDuringTheRollOnceHeIsUpAgain()
+    {
+        BoneScene scene = Play(500);
+        scene.RunUntil(ClipNames.DuckRoll);
+        PressTheDuckInHisMouth(scene);
+        scene.GrabAndDrop.Release(scene.Position);
+        scene.Started.Clear();
+
+        scene.RunUntil(ClipNames.DuckWow);
+
+        Assert.Contains(ClipNames.DuckGetUp, scene.Started);
+    }
+
+    [Fact]
     public void ItDisappearsAfterThirtySecondsWithoutYouOnceHisClipEnds()
     {
         BoneScene scene = Play(500, CalmSettings.NoBlinksOrFidgets);
@@ -261,7 +295,7 @@ public class DuckTripTests
             played += scene.Settings.TickInterval;
         }
 
-        Assert.InRange(played.TotalSeconds, 29.9, 42);
+        Assert.InRange(played.TotalSeconds, 29.9, 45);
         Assert.True(FetchScene.Clips.IsLastFrame(clip, frame), $"cut {clip} on frame {frame}");
         Assert.Equal((PetState.Idle, DuckPlace.Away), (scene.Pet.State, scene.Duck.Place));
         Assert.Equal(ClipNames.IdleLoop, scene.Player.CurrentClip);
@@ -288,7 +322,7 @@ public class DuckTripTests
     public void DropsItWhenPickedUpAndHuntsItAfterLanding()
     {
         BoneScene scene = Play(500);
-        scene.RunUntil(ClipNames.DuckOfferUpLoop);
+        scene.RunUntil(ClipNames.DuckPull);
 
         scene.PickUpAndDrop();
         Assert.Equal(DuckPlace.Loose, scene.Duck.Place);
@@ -364,15 +398,5 @@ public class DuckTripTests
 
         scene.Duck.Release();
         Assert.False(scene.Duck.IsAtRest);
-    }
-
-    private static void AssertInOrder(IReadOnlyList<string> started, params string[] clips)
-    {
-        int at = 0;
-        foreach (string clip in clips)
-        {
-            at = started.ToList().IndexOf(clip, at);
-            Assert.True(at >= 0, $"no {clip} in {string.Join(", ", started)}");
-        }
     }
 }

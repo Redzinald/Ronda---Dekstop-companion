@@ -26,7 +26,7 @@ One line each. How it works is only in `docs/features/`; change a line here when
 
 ## In the repo but not used
 
-- Clips: `bone_trot_start`, `trick_paw`.
+- Clips: `bone_trot_start`, `trick_paw`, `duck_trot_*`, `duck_offer_*`, `duck_give_up`.
 - Clothes: the Santa hat, coat and boots, in `wear.json` but not in `ClothesCatalog`.
 - From the first menu package, replaced or never wired in: strips `ball_bow_loop`, `ball_carry_loop`, `happy_loop`, `lie_loop`, `sit`, `tired_loop`; `props/bowl_cream.png`.
 - Only read by drawing scripts: `Assets/Menu/stall_*` (not `stall_toys_*`), `buy_button_*`.

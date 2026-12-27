@@ -170,6 +170,7 @@ sealed class Program
         services.AddSingleton<RopeTrip>();
         services.AddSingleton(each => new DuckShape(each.GetRequiredService<SpriteLoader>().SolidPixelsOf(DuckWindow.PictureFile)));
         services.AddSingleton<SqueakyDuck>();
+        services.AddSingleton<SqueakLines>();
         services.AddSingleton<DuckPlay>();
         services.AddSingleton<DuckTrip>();
         services.AddSingleton<Playing>();
@@ -203,6 +204,7 @@ sealed class Program
         services.AddSingleton<PetWindow>();
         services.AddSingleton<BallWindow>();
         services.AddSingleton<DuckWindow>();
+        services.AddSingleton<SqueakLinesWindow>();
         services.AddSingleton<BoneWindow>();
         services.AddSingleton<ClothesCollectWindow>();
         services.AddSingleton<SnackWindow>();
