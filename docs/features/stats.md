@@ -10,9 +10,9 @@ All go from 0 to 100.
 
 ### Food
 
-- 100 after a meal, empty **6 h** later (`MealEvery`).
-- `FoodUsedByCare`: a ball he catches **-1**, a finished trick **-1**, nothing else. Each 1 makes him hungry 3.6 min sooner.
-- It doesn't bring the next meal forward: Feed stays off until 6 h after the last one (`feeding.md`).
+- 100 after a meal, empty **8 h** later (`FoodEmptyAfter`).
+- `FoodUsedByCare`: a ball he catches **-1**, a finished trick **-1**, nothing else. Each 1 makes him hungry 4.8 min sooner.
+- It doesn't bring the next meal forward: Feed stays off until 6 h after the last one (`MealEvery`, `feeding.md`).
 - A snack: **+10** (`FoodFromSnack`), never past 100; the next meal doesn't move (`snacks.md`).
 
 ### Energy
@@ -42,7 +42,7 @@ All go from 0 to 100.
 - `MoodFromCare`: a finished petting (menu or cursor) **+25**, a finished meal **+30**, a ball he catches **+10**, a bone you take **+3**, a finished trick **+8**.
 - **A snack** (`snacks.md`): after a trick **+12** (`MoodFromTreat`), weakened like that trick; without one **+5** (`MoodFromSnack`), half for each one before it within 30 min. No bond, no energy.
 - **The same thing again within 30 min** (`RepeatsWithin`, counted from the last time) gives less each time (`MoodKeptOnRepeat`): petting and tricks **half** of the time before, each trick on its own; a catch **a fifth less**, so a ball session gives at most +50. Meals and bones never weaken. Saved, so a restart doesn't reset it. Why: four pettings in a row filled his mood.
-- **A late meal:** **+15** (`MoodFromLateMeal`) once Feed has been unlocked for more than **1 h** (`MealIsLateAfter`) of you using the PC. Why only that time: Feed often unlocks at night, and breakfast would always be late.
+- **A late meal:** **+15** (`MoodFromLateMeal`) once he has been hungry for more than **1 h** (`MealIsLateAfter`) of you using the PC. A snack ends the wait: it starts again when he's next hungry. Why only that time: he often gets hungry at night, and breakfast would always be late.
 - **You're back** after **6 h** or more without input (`MissesYouAfter`; the app closed and the PC asleep count too): **+40** (`MoodFromSeeingYouAgain`). A greeting animation comes later.
 - **A good sleep:** **+10** (`MoodFromGoodSleep`) when the Rest button's nap ends by itself (`rest.md`).
 - **Above 70** (`MoodHighAbove`) he is happy: 1.5x bond, and happy fidgets among the others (`HappyFidgetWeights`: `happy_bow`, `happy_feet`, `happy_spin`, 1 each; not while tired).
@@ -63,7 +63,7 @@ All go from 0 to 100.
 
 ### What counts as finished
 
-- **Petting:** its end clip has played. **Meal:** the last bite, where the 6 h start too. A grab before that: it doesn't count.
+- **Petting:** its end clip has played. **Meal:** the last bite, where the 6 h and the 8 h start too. A grab before that: it doesn't count.
 - **Catch:** the ball is in his mouth. **Bone:** your click takes it. **Trick:** its clip has played (`tricks.md`).
 
 ## The page

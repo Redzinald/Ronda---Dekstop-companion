@@ -316,7 +316,7 @@ public class SnackingTests
     [Fact]
     public void PutsHisEmptyBowlDownForASnack()
     {
-        _scene.Hunger.SetLastMeal(_scene.Time.GetUtcNow() - _scene.Settings.MealEvery);
+        _scene.Hunger.SetLastMeal(_scene.Time.GetUtcNow() - _scene.Settings.FoodEmptyAfter);
         _scene.User.Change(_scene.User.Value with { WalksAround = true });
         _scene.RunUntil(PetState.WithBowl);
 

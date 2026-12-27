@@ -479,7 +479,7 @@ public class BoneTripTests
     public void StaysHomeWhileHeIsHungry()
     {
         BoneScene scene = new();
-        scene.Hunger.SetLastMeal(scene.Time.GetUtcNow() - TimeSpan.FromHours(7));
+        scene.Hunger.SetLastMeal(scene.Time.GetUtcNow() - TimeSpan.FromHours(9));
         scene.Run(TimeSpan.FromMinutes(45));
         Assert.DoesNotContain(ClipNames.BoneIdea, scene.Started);
 

@@ -29,7 +29,7 @@ sit_focus (sitting, timer emote) · think (sitting, head and eyes up, think emot
 ## After changing a clip
 
 1. **Clothes:** rebuild them (`ClaudeDrawItems/clothes/README.md`), or he shows undressed in it and `ClothesOverlaysTests` fails. In the new look: `ClaudeDrawItems/new_look/README.md`. They may stick out of his frame by up to 16 px.
-2. **Silver coat:** `ClaudeDrawItems/silver/export.py`; after the kiss close-up, `silver/kiss_close.py`. `strips_silver/` has the same names and frame counts as `strips/`; a clip missing there shows its blue strip. For now silver still has the old body and bow, and in the 32 fps clips each of its frames twice, so clothes sit a pixel or two off on him, more in the bows. `export.py` draws the old look: don't run it for the 32 fps clips. Only in builds with `src/App/owner.txt` (`docs/features/clothes.md`).
+2. **Black coat (`Coat.Silver`, `strips_silver/`, `kiss/dog_silver.png`):** `ClaudeDrawItems/black/make.py` draws every clip and the kiss close-up again, 15 to 20 minutes. Same names, frame counts and outline as `strips/` (it checks every frame), so clothes and JSON hold for both; a clip missing there shows its blue strip. Near black with fine silver hairs, black and silver speckled face, silver muzzle, dark brown eyes, dark legs with silver-white socks, white tail tip. `ClaudeDrawItems/silver/` draws the old silver coat, now only for the two puppy strips: don't run it for grown clips. Only in builds with `src/App/owner.txt` (`docs/features/clothes.md`).
 3. **Sounds:** which sound plays on which frame is in `sounds.json` (`docs/features/sound.md`).
 
 ## The scripts (`ClaudeDrawItems/`)

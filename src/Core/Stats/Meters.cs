@@ -31,6 +31,7 @@ public class Meters
         _time = time;
         _settings = settings;
         _memory = store.Load().Meters ?? FirstRun();
+        ForgetMealWaitUnlessHungry();
         PassTimeAway();
     }
 
@@ -112,6 +113,7 @@ public class Meters
     {
         CatchUp();
         _hunger.AddFood(_settings.FoodFromSnack);
+        ForgetMealWaitUnlessHungry();
         if (forTrick is not null)
         {
             CheerUp(_settings.MoodFromTreat * KeptOnRepeat(Care.Trick, TimesLately(Care.Trick, forTrick) - 1));
@@ -186,12 +188,20 @@ public class Meters
             return;
         }
 
-        if (passed > TimeSpan.Zero && _hunger.IsMealDue && IsPcInUse)
+        if (passed > TimeSpan.Zero && IsHungry && IsPcInUse)
         {
             _memory = _memory with { MealWaitedFor = _memory.MealWaitedFor + passed };
         }
 
         PassTime(EnergyPerMinuteNow(), moodDrops: _pet.State != PetState.Sleeping);
+    }
+
+    private void ForgetMealWaitUnlessHungry()
+    {
+        if (!IsHungry)
+        {
+            _memory = _memory with { MealWaitedFor = TimeSpan.Zero };
+        }
     }
 
     private void PassTimeAway()

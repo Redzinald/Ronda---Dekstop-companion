@@ -267,6 +267,8 @@ public record RondaSettings
 
     public TimeSpan MealEvery { get; init; } = TimeSpan.FromHours(6);
 
+    public TimeSpan FoodEmptyAfter { get; init; } = TimeSpan.FromHours(8);
+
     public double PushEndWithin { get; init; } = 15;
 
     public double BallThrowHeight { get; init; } = 55;

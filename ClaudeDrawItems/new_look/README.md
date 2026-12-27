@@ -30,5 +30,5 @@ Only `install` changes the app's files. The rest is made in this folder, gitigno
 
 ## Known limits
 
-- Not in the new look yet: the silver coat and the puppy.
+- Not in the new look yet: the puppy. The black coat is made from this one: `../black/make.py`.
 - On the 3 quick frames where he rolls onto his back, parts of hats are left out.

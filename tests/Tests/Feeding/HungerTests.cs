@@ -41,6 +41,31 @@ public class HungerTests
     }
 
     [Fact]
+    public void IsHungryEightHoursAfterAMeal()
+    {
+        Hunger hunger = NewHunger();
+        hunger.Ate();
+
+        _time.Advance(TimeSpan.FromHours(8) - TimeSpan.FromSeconds(1));
+        Assert.False(hunger.IsHungry);
+
+        _time.Advance(TimeSpan.FromSeconds(1));
+        Assert.True(hunger.IsHungry);
+    }
+
+    [Fact]
+    public void KeepsTheHungryTimeAnOlderVersionSaved()
+    {
+        DateTimeOffset hungryAt = _time.GetUtcNow() + TimeSpan.FromHours(2);
+        _store.Save(new PetMemory { LastMealAt = _time.GetUtcNow() - TimeSpan.FromHours(3), HungryAt = hungryAt });
+
+        Hunger hunger = NewHunger();
+
+        Assert.Equal(hungryAt, hunger.HungryAt);
+        Assert.Equal(TimeSpan.FromHours(3), hunger.NextMealIn);
+    }
+
+    [Fact]
     public void RemembersTheLastMealAfterARestart()
     {
         NewHunger().Ate();
@@ -59,12 +84,12 @@ public class HungerTests
         hunger.Ate();
 
         hunger.UseFood(10);
-        hunger.UseFood(15);
+        hunger.UseFood(40);
 
-        Assert.Equal(TimeSpan.FromHours(4.5), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(4), hunger.HungryIn);
         Assert.Equal(TimeSpan.FromHours(6), hunger.NextMealIn);
 
-        _time.Advance(TimeSpan.FromHours(4.5));
+        _time.Advance(TimeSpan.FromHours(4));
         Assert.Equal(TimeSpan.Zero, hunger.HungryIn);
         Assert.False(hunger.IsMealDue);
     }
@@ -76,7 +101,7 @@ public class HungerTests
         hunger.Ate();
         hunger.UseFood(50);
 
-        Assert.Equal(TimeSpan.FromHours(3), NewHunger().HungryIn);
+        Assert.Equal(TimeSpan.FromHours(4), NewHunger().HungryIn);
     }
 
     [Fact]
@@ -89,7 +114,7 @@ public class HungerTests
 
         hunger.Ate();
 
-        Assert.Equal(TimeSpan.FromHours(6), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(8), hunger.HungryIn);
     }
 
     [Fact]
@@ -100,7 +125,7 @@ public class HungerTests
         Assert.Null(hunger.HungryAt);
 
         hunger.Ate();
-        _time.Advance(TimeSpan.FromHours(5.9));
+        _time.Advance(TimeSpan.FromHours(7.9));
         DateTimeOffset gotHungry = _time.GetUtcNow();
         hunger.UseFood(10);
         Assert.Equal(gotHungry, hunger.HungryAt);
@@ -119,9 +144,9 @@ public class HungerTests
 
         hunger.AddFood(10);
 
-        Assert.Equal(TimeSpan.FromHours(3.6), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(5.8), hunger.HungryIn);
         Assert.Equal(TimeSpan.FromHours(3), hunger.NextMealIn);
-        Assert.Equal(TimeSpan.FromHours(3.6), NewHunger().HungryIn);
+        Assert.Equal(TimeSpan.FromHours(5.8), NewHunger().HungryIn);
     }
 
     [Fact]
@@ -134,7 +159,7 @@ public class HungerTests
         hunger.AddFood(10);
         hunger.AddFood(10);
 
-        Assert.Equal(TimeSpan.FromHours(6), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(8), hunger.HungryIn);
     }
 
     [Theory]
@@ -151,7 +176,7 @@ public class HungerTests
 
         hunger.AddFood(10);
 
-        Assert.Equal(TimeSpan.FromHours(0.6), hunger.HungryIn);
+        Assert.Equal(TimeSpan.FromHours(0.8), hunger.HungryIn);
         Assert.True(hunger.IsMealDue);
     }
 
@@ -183,9 +208,9 @@ public class HungerTests
 
         hunger.Ate();
 
-        Assert.Equal(now + TimeSpan.FromHours(6), hunger.HungryAt);
+        Assert.Equal(now + TimeSpan.FromHours(8), hunger.HungryAt);
         Assert.Equal(TimeSpan.Zero, hunger.HungryBetween(now, now + TimeSpan.FromHours(5)));
-        Assert.Equal(TimeSpan.FromHours(1), hunger.HungryBetween(now, now + TimeSpan.FromHours(7)));
-        Assert.Equal(TimeSpan.FromHours(1), hunger.HungryBetween(now + TimeSpan.FromHours(7), now + TimeSpan.FromHours(8)));
+        Assert.Equal(TimeSpan.FromHours(1), hunger.HungryBetween(now, now + TimeSpan.FromHours(9)));
+        Assert.Equal(TimeSpan.FromHours(1), hunger.HungryBetween(now + TimeSpan.FromHours(9), now + TimeSpan.FromHours(10)));
     }
 }

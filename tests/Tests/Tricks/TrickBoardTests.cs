@@ -41,6 +41,29 @@ public class TrickBoardTests
         Assert.True(scene.Board.CanPress(Trick.Spin));
     }
 
+    [Theory]
+    [InlineData(8)]
+    [InlineData(7)]
+    public void ATrickHeDoesNotKnowIsSecret(int bones)
+    {
+        TrickScene scene = new(bones, knows: Trick.GivePaw);
+
+        Assert.True(scene.Board.IsSecret(Trick.Spin));
+        Assert.False(scene.Board.IsSecret(Trick.GivePaw));
+    }
+
+    [Fact]
+    public void ATrickStaysSecretUntilHeHasLearnedIt()
+    {
+        TrickScene scene = new(bones: 8);
+
+        scene.Board.Press(Trick.Spin);
+        Assert.True(scene.Board.IsSecret(Trick.Spin));
+
+        scene.RunUntil(() => scene.Finished == 1);
+        Assert.False(scene.Board.IsSecret(Trick.Spin));
+    }
+
     [Fact]
     public void AGrabEndsTheLearning()
     {

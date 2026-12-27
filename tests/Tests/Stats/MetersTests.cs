@@ -181,7 +181,7 @@ public class MetersTests
     [Fact]
     public void GoesDownHalfAsFastAgainWhenHungry()
     {
-        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(8));
 
         scene.Run(TimeSpan.FromHours(1));
 
@@ -192,7 +192,7 @@ public class MetersTests
     [Fact]
     public void SleepsNoFasterWhenHungry()
     {
-        MeterScene scene = new(energy: 10, sinceLastMeal: TimeSpan.FromHours(6));
+        MeterScene scene = new(energy: 10, sinceLastMeal: TimeSpan.FromHours(8));
 
         scene.CloseFor(TimeSpan.FromMinutes(6));
 
@@ -202,7 +202,7 @@ public class MetersTests
     [Fact]
     public void CountsOnlyTheTimeAfterHeGotHungryWhileTheAppWasClosed()
     {
-        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(5));
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(7));
 
         scene.CloseFor(TimeSpan.FromHours(3));
 
@@ -408,7 +408,7 @@ public class MetersTests
     [Fact]
     public void ASnackCheersHimUpHalfAsMuchEachTimeAndGivesNoBondOrEnergy()
     {
-        MeterScene scene = new(energy: 50, mood: 0, sinceLastMeal: TimeSpan.FromHours(3));
+        MeterScene scene = new(energy: 50, mood: 0, sinceLastMeal: TimeSpan.FromHours(4));
 
         scene.Meters.EnjoySnack();
         Assert.Equal(5, scene.Meters.Mood, Decimals);
@@ -428,17 +428,45 @@ public class MetersTests
     }
 
     [Theory]
-    [InlineData(59, 30)]
-    [InlineData(61, 15)]
-    public void ALateMealCheersHimUpHalfAsMuch(int minutesLate, double mood)
+    [InlineData(8, 59, 30)]
+    [InlineData(8, 61, 15)]
+    [InlineData(6, 179, 30)]
+    [InlineData(6, 181, 15)]
+    public void AMealIsLateAnHourAfterHeGotHungry(int hoursSinceTheMeal, int minutesAtThePc, double mood)
     {
-        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
-        scene.Run(TimeSpan.FromMinutes(minutesLate));
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(hoursSinceTheMeal));
+        scene.Run(TimeSpan.FromMinutes(minutesAtThePc));
         scene.Meters.SetForDebugging(energy: 50, mood: 0);
 
         scene.Meters.Enjoy(Care.Meal);
 
         Assert.Equal(mood, scene.Meters.Mood, Decimals);
+    }
+
+    [Fact]
+    public void AMealAfterASnackIsNotLate()
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(8));
+        scene.Run(TimeSpan.FromMinutes(61));
+        scene.Meters.EnjoySnack();
+        scene.Meters.SetForDebugging(energy: 50, mood: 0);
+
+        scene.Meters.Enjoy(Care.Meal);
+
+        Assert.Equal(30, scene.Meters.Mood, Decimals);
+    }
+
+    [Fact]
+    public void AWaitSavedWhileHeIsNotHungryDoesNotMakeTheMealLate()
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(7));
+        scene.Store.Save(scene.Store.Saved with { Meters = scene.Store.Saved.Meters! with { MealWaitedFor = TimeSpan.FromHours(2) } });
+        scene.Open();
+        scene.Meters.SetForDebugging(energy: 50, mood: 0);
+
+        scene.Meters.Enjoy(Care.Meal);
+
+        Assert.Equal(30, scene.Meters.Mood, Decimals);
     }
 
     [Fact]

@@ -15,7 +15,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 - **What he owns:** collar, trail boots, beanie, in every colour (`StartingClothes`, confirmed 2026-12-23). The rest is bought in the Shop (`shop.md`).
 - **Nothing owned for a part, or no costume:** a "Look in the shop" button (`shop.md`).
 - **A row that doesn't fit** gets two arrows and slides in **0.25 s** (`ClothesSlide`), at once with Windows animations off. The last page ends with the last piece, so it's never half empty.
-- **Coat (only in the owner's builds):** two dots, Blue and Silver, between the Body and Paws tags. Free; a click changes him at once on the desktop, on every menu page and in the kiss. Remembered in `pet.json` (`PetMemory.Coat`, Blue at first). Builds without the silver pictures always show him blue, with no sign of the choice.
+- **Coat (only in the owner's builds):** two dots, Blue and Black, between the Body and Paws tags. Free; a click changes him at once on the desktop, on every menu page and in the kiss. Remembered in `pet.json` (`PetMemory.Coat`, Blue at first). Builds without the black pictures always show him blue, with no sign of the choice.
 - What he wears is remembered after a restart (`pet.json`). The colour of a piece he isn't wearing isn't.
 
 ## How he's drawn dressed
@@ -27,8 +27,8 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 - **Facing right**, the whole view is mirrored, so the pieces go along. The 2027 glasses and the 6 7 glasses have a back-to-front picture for that; `PetWindow` picks the picture again when he turns while held.
 - **Room:** the pet window has 32 DIP (16 sprite px) above his frame for hats, besides the 80 DIP at the sides (`feeding.md`). `PetWindow.DogPosition` leaves it out, so Core still works in his 96 px frame.
 - `PetWindow.DogScreen` finds his monitor from his frame without the room above, so that room can't make him count as on the monitor above.
-- **Coats:** each coat has its own strips (`strips/`, `strips_silver/`) and kiss close-up (`kiss/dog.png`, `kiss/dog_silver.png`), with the same frames and outline, so the clothes, `wear.json`, `ronda_anim.json` and `kiss.json` hold for both. `SpriteLoader` and `KissPictures` pick the picture; a clip without a silver strip shows its blue one.
-- **Silver is only built with `src/App/owner.txt`** (ignored by git): without it `App.csproj` leaves the silver pictures out. Move it away before building a copy for someone else.
+- **Coats:** the black coat is `Coat.Silver` in code, folders and file names, because `pet.json` saves "Silver". Each coat has its own strips (`strips/`, `strips_silver/`) and kiss close-up (`kiss/dog.png`, `kiss/dog_silver.png`), with the same frames and outline, so the clothes, `wear.json`, `ronda_anim.json` and `kiss.json` hold for both. `SpriteLoader` and `KissPictures` pick the picture; a clip without a black strip shows its blue one.
+- **Black is only built with `src/App/owner.txt`** (ignored by git): without it `App.csproj` leaves the black pictures out. Move it away before building a copy for someone else.
 - A new or changed clip needs the clothes rebuilt (the README); `ClothesOverlaysTests` fails until then.
 
 ## How the page is built
@@ -36,7 +36,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 - `ClothesCatalog`: the 37 pieces with their part and colours, and the 10 costumes. New ones go at the end. Its order is the order of the pictures in `clothes_tiles.png` and `costume_tiles.png`; `ClothesPictures` relies on that.
 - The cone is on his Head and the visor on his Face, so he can wear both.
 - `Wardrobe`: what he owns and wears. When loading, it leaves out saved clothes he doesn't own.
-- `CoatChoice`: his coat, loaded and saved like `Wardrobe`; `Program` tells it if the build has the silver pictures. Without them a saved Silver stays saved but he's blue. `CoatDotViewModel` is a dot.
+- `CoatChoice`: his coat, loaded and saved like `Wardrobe`; `Program` tells it if the build has the black pictures. Without them a saved Silver stays saved but he's blue. `CoatDotViewModel` is a dot.
 - `PetMemory` is shared with `Hunger`, `Bones` and `Meters`, so each changes only its own part, through `IPetMemoryStore.Change` (`Core/Pet/PetMemoryStoreExtensions`), which loads it again right before saving. Otherwise a meal would undo his clothes, or the other way round.
 - `ClothesBrowser`: which part or the costumes; it shows a newly bought piece at once. `RowPager`: how far the row has moved. `ClothesRow`: where each tile is, when there are arrows.
 - A tile is a `TileButton` with the `MenuTile` theme, in layers: plate, picture, strip, dots or name, ring (`docs/menu/LOOK_SPEC.md`). A piece with one colour has no strip (`HasStrip`).

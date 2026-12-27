@@ -15,6 +15,8 @@ public partial class TrickViewModel(Trick trick, TrickBoard board, IImage photo)
 
     public IImage Photo { get; } = photo;
 
+    public bool IsSecret => board.IsSecret(trick);
+
     public bool CanTeach => board.OfferOf(trick) == TrickOffer.Teach;
 
     public bool HasPrice => board.OfferOf(trick) is TrickOffer.Teach or TrickOffer.CantAfford;
@@ -42,6 +44,7 @@ public partial class TrickViewModel(Trick trick, TrickBoard board, IImage photo)
 
     public void Refresh()
     {
+        OnPropertyChanged(nameof(IsSecret));
         OnPropertyChanged(nameof(CanTeach));
         OnPropertyChanged(nameof(HasPrice));
         OnPropertyChanged(nameof(ButtonText));

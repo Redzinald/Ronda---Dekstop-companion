@@ -14,11 +14,12 @@
 - **While pushing** (state `Pushing`, event `PushStarted`): presses, drags and clicks on him are ignored until the bowl is gone (`PetStateMachine.IgnoresTouch`).
 - While he eats or pushes he doesn't wander or turn to look at you. If the menu is still open when the meal ends, he turns to you again.
 - **One meal every 6 h** (`MealEvery`, `Hunger`): the 6 h start with his 40th bite, so a meal cut short by a grab doesn't count. The time is saved in `%APPDATA%\Ronda\pet.json` (`PetMemory.LastMealAt`), so a restart doesn't reset it. A PC clock set back before that time makes him hungry again, and Feed is on.
-- **Catches and tricks make him hungry a little sooner** (`FoodUsedByCare`, amounts in `stats.md`, saved as `PetMemory.HungryAt`), but the next meal stays 6 h after the last. So he can be hungry while Feed is still greyed out; snacks are for that.
+- **He's hungry 8 h after a meal** (`FoodEmptyAfter`), 2 h after Feed unlocks, so he can be fed before that.
+- **Catches and tricks make him hungry a little sooner** (`FoodUsedByCare`, amounts in `stats.md`, saved as `PetMemory.HungryAt`), but the next meal stays 6 h after the last. So a lot of play can make him hungry while Feed is still greyed out; snacks are for that.
 - **The Feed tile** is greyed out until then (disabled, grey icon) and says "Feed in 5 h 42 min" (rounded up to the minute; "Feed in 42 min" under an hour), refreshed every **1 s** (`MetersCheckInterval`). Also greyed out while he sleeps off a crash (`rest.md`).
 - **His meters:** the last bite counts as a finished meal for energy, mood and bond (`stats.md`).
 - **Sounds:** clunk on `bowl_lands` frame 3; chew on every bite (`eat_loop` frame 2), quieter with each one, down to **0.45** (`LastBiteLoudness`, `sound.md`).
-- **A snack** (`snacks.md`) makes him hungry 36 min later (`Hunger.AddFood`), also when he has never eaten; the next meal stays where it was.
+- **A snack** (`snacks.md`) makes him hungry 48 min later (`Hunger.AddFood`), also when he has never eaten; the next meal stays where it was.
 
 ## How it's built
 
@@ -28,6 +29,7 @@
 
 ## Hungry
 
+- **When:** his food is at 0% (`stats.md`), or he has never eaten.
 - **Feed is unlocked too:** he brings out his empty bowl and follows your cursor with it until he's fed (`bowl-fetch.md`).
 - **Food at 0%:** he won't play ball (the tile is grey, tooltip "Too hungry to play"; he ignores a ball you throw or hold) and goes on no bone trips. Tricks still work, for the treat (`snacks.md`). Energy and mood drop faster (`stats.md`).
-- **A late meal** cheers him up less (`stats.md`).
+- **A late meal**, counted from when he got hungry, cheers him up less (`stats.md`).

@@ -76,7 +76,7 @@ public class BoneScene
         Feeding = new Core.Feeding.Feeding(Pet, Player, FetchScene.Clips, Turning, isHungry ? Hunger : new Hunger(new FakePetMemoryStore(), Time, Settings), Settings);
         if (isHungry)
         {
-            Hunger.SetLastMeal(Time.GetUtcNow() - Settings.MealEvery);
+            Hunger.SetLastMeal(Time.GetUtcNow() - Settings.FoodEmptyAfter);
         }
 
         Resting = new Resting(Pet, Player, FetchScene.Clips, Menu, Performing, Idle, _scene.Meters, Time, Settings, new Random(1));

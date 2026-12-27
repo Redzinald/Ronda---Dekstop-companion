@@ -25,7 +25,7 @@ public class TiredPlayTests
     public void WillNotPlayWhileHungry()
     {
         FetchScene scene = new(ClipNames.CatchLow);
-        scene.Hunger.SetLastMeal(scene.Time.GetUtcNow() - TimeSpan.FromHours(6));
+        scene.Hunger.SetLastMeal(scene.Time.GetUtcNow() - TimeSpan.FromHours(8));
 
         scene.Play.Request();
         scene.Frames(1);

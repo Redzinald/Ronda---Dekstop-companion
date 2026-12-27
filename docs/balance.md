@@ -4,6 +4,8 @@
 
 The numbers (the user, 2026-12-24) are each in one place: meters in `docs/features/stats.md`, the crash and nap in `rest.md`, bones in `bone-fetch.md`, prices in `shop.md` and `tricks.md`, snacks in `snacks.md`, presents in `presents.md`. Clothes have no effect on his meters.
 
+- **Feed unlocks before he's hungry** (`feeding.md`). Why: fed in that gap, he never gets hungry, brings no bowl and the meal isn't late.
+
 ## Waits for art or UI
 
 | what | how it should work | art |

@@ -45,6 +45,16 @@
                             <Panel>
                                 <Image Source="{Binding Photo}" />
                                 <Border Background="{DynamicResource PhotoShade}" />
+                                <Border Background="Black"
+                                        IsVisible="{Binding IsSecret}">
+                                    <TextBlock Classes="big"
+                                               FontSize="54"
+                                               LineHeight="56"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Foreground="White"
+                                               Text="?" />
+                                </Border>
                             </Panel>
                         </Border>
                         <TextBlock Classes="big"

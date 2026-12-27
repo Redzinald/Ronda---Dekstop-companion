@@ -1,10 +1,11 @@
 # Fetching his empty bowl
 
-Hungry and Feed is unlocked: he walks off the screen, comes back with his empty bowl, puts it down under your cursor and asks until he's fed. Code: `Core/BowlFetch/BowlTrip`. Clips and the bowl's pictures: `docs/clips/bowl-fetch.md`. The meal itself: `feeding.md`.
+Hungry (8 h after a meal, sooner with play: `stats.md`) and Feed is unlocked: he walks off the screen, comes back with his empty bowl, puts it down under your cursor and asks until he's fed. Code: `Core/BowlFetch/BowlTrip`. Clips and the bowl's pictures: `docs/clips/bowl-fetch.md`. The meal itself: `feeding.md`.
 
 ## How he behaves
 
 - **When:** he's idle, hungry and Feed is unlocked (`Hunger.IsHungry` and `IsMealDue`), energy 20 or more, the menu closed, not hidden, you used the PC in the last 3 min (`PcInUseWithin`) and Walks around is on. He goes at once, before coming to you with a low mood (`coming-to-you.md`).
+  - Feed unlocked but not hungry yet: he stays.
   - Hungry with Feed still locked (catches and tricks used up his food): he stays.
 - **Off he goes:** the current idle cycle or fidget ends (`look_back` first if he was looking at you) → `bowl_hungry` → `start_walk` → `walk_loop` until he's just past the edge.
   - Which edge: as for a bone, the nearer one with no monitor beyond (`MonitorBeyond.NearestFreeSide`). None free: he doesn't go.

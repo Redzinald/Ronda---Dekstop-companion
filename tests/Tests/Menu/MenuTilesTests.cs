@@ -62,7 +62,7 @@ public class MenuTilesTests
         MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(5));
         MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
 
-        for (int i = 0; i < 20; i++)
+        for (int i = 0; i < 40; i++)
         {
             scene.Meters.Enjoy(Care.Catch);
         }
@@ -70,6 +70,17 @@ public class MenuTilesTests
         Assert.True(scene.Stats.IsHungry);
         Assert.False(tiles.CanFeed);
         Assert.Equal(TimeSpan.FromHours(1), tiles.NextMealIn);
+    }
+
+    [Fact]
+    public void FeedUnlocksBeforeHeIsHungry()
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
+        MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
+
+        Assert.True(tiles.CanFeed);
+        Assert.True(tiles.CanPlay);
+        Assert.False(scene.Stats.IsHungry);
     }
 
     [Fact]
@@ -97,7 +108,7 @@ public class MenuTilesTests
     [Fact]
     public void AHungryDogDoesTricksButWillNotPlay()
     {
-        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6));
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(8));
         MenuTiles tiles = Tiles(scene, new SnackStock(scene.Store));
 
         Assert.True(tiles.CanDoTricks);

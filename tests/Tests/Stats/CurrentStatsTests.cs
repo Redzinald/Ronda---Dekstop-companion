@@ -28,7 +28,7 @@ public class CurrentStatsTests
     [Fact]
     public void FoodIsEmptyOnlyOnceHeIsHungry()
     {
-        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(6) - TimeSpan.FromSeconds(1));
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(8) - TimeSpan.FromSeconds(1));
         Assert.Equal(1, scene.Stats.Food);
         Assert.Equal(new TimeOnly(9, 0, 1), scene.Stats.HungryAt);
 
@@ -36,6 +36,16 @@ public class CurrentStatsTests
 
         Assert.True(scene.Stats.IsHungry);
         Assert.Equal(new TimeOnly(9, 0, 1), scene.Stats.HungryAt);
+    }
+
+    [Theory]
+    [InlineData(4, 50)]
+    [InlineData(6, 25)]
+    public void FoodRunsOutOverEightHours(double hoursSinceTheMeal, int food)
+    {
+        MeterScene scene = new(sinceLastMeal: TimeSpan.FromHours(hoursSinceTheMeal));
+
+        Assert.Equal(food, scene.Stats.Food);
     }
 
     [Fact]

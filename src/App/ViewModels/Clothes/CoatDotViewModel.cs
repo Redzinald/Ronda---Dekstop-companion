@@ -15,7 +15,13 @@ public partial class CoatDotViewModel(Coat coat, CoatChoice choice) : Observable
 
     public bool IsChosen => choice.Coat == coat;
 
-    public string ScreenReaderName => IsChosen ? $"Coat: {coat}, chosen" : $"Coat: {coat}";
+    public string ScreenReaderName => IsChosen ? $"Coat: {Name}, chosen" : $"Coat: {Name}";
+
+    private string Name => coat switch
+    {
+        Coat.Silver => "Black",
+        _ => "Blue",
+    };
 
     public void Refresh()
     {

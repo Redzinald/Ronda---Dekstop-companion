@@ -22,7 +22,7 @@ public class DebugStats(Meters meters, Hunger hunger, PresentSchedule presents, 
     {
         Sample sample = Samples[_next];
         _next = (_next + 1) % Samples.Count;
-        hunger.SetLastMeal(time.GetUtcNow() - (sample.IsHungry ? settings.MealEvery : TimeSpan.Zero));
+        hunger.SetLastMeal(time.GetUtcNow() - (sample.IsHungry ? settings.FoodEmptyAfter : TimeSpan.Zero));
         meters.SetForDebugging(sample.Energy, sample.Mood, sample.Bond);
         if (sample.Bond is not null)
         {

@@ -83,6 +83,7 @@ Its own tab (`menu.md`). Three planks with a photo, the name and a button; two a
 | "Good boy!" | the next **1.6 s** (`TrickPraiseFor`) | off |
 | "Paw!", "Spin!", "Roll over!", "High five!", "Flip!", "Kiss!" | he knows it | pale |
 
+- **Not learned yet:** a white "?" on black instead of the photo; the name still shows. The photo appears with "Good boy!" (`TrickBoard.IsSecret`). Why: the trick stays a surprise until he has done it once.
 - **Tired (below 20) or crashed:** every button is off, tooltip "Too tired for tricks" (`MenuTiles.CanDoTricks`). Hungry, they stay on.
 - **No free wall:** the backflip's button is off, tooltip "No free wall on this screen" (`TrickBoard.HasNoWallFor`).
 

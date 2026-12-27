@@ -37,7 +37,7 @@ A biscuit on your cursor: he sits down, follows it with his head and takes it fr
 
 ## What it does (`Meters.EnjoySnack`, `stats.md`)
 
-- **Food +10%** (`FoodFromSnack`): `Hunger.AddFood` makes him hungry 36 min later, from now if he's hungry already, never past full. The next meal doesn't move. Full, he eats it all the same.
+- **Food +10%** (`FoodFromSnack`): `Hunger.AddFood` makes him hungry 48 min later, from now if he's hungry already, never past full. The next meal doesn't move. Full, he eats it all the same.
 - **After a trick:** mood **+12** (`MoodFromTreat`), weakened like that trick. With the trick's own +8 that's +20.
 - **Without one:** mood **+5** (`MoodFromSnack`), half for each one before it within 30 min (`RepeatsWithin`). Treats after tricks don't count for that.
 - No bond, no energy, and the Stats page's "Petted at 14:20" stays as it was.

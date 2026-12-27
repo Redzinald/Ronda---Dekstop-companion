@@ -14,4 +14,3 @@ Shared format and art rules: `docs/sprite-spec.md`. How he plays with it: `docs/
 - **Playing with it.** `duck_pull` (178), `duck_roll` (132) then `duck_get_up` (16), `duck_put_down` (20) then `duck_dig` (136, the duck leaves on 54), `duck_sit_on` (324, 50.5 px, leaves on 280).
 - **When you squeeze it.** `duck_wow` (10, 16 fps, hold 6 to 8), `duck_chomp` (12), `duck_proud` (32).
 - **Listening to it.** `duck_sit` (13, 16 fps), `duck_sit_loop` (24, 16 fps, loops), `duck_sit_up` (10, 16 fps). `duck_tilt` (13): not played through; one picture per head angle, −24° to 24° in steps of 4, 6 is straight.
-- Silver coat: not drawn; he shows the normal coat in these.

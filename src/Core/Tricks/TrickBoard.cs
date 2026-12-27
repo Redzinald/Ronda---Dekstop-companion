@@ -49,6 +49,11 @@ public class TrickBoard
         };
     }
 
+    public bool IsSecret(Trick trick)
+    {
+        return OfferOf(trick) is TrickOffer.Teach or TrickOffer.CantAfford or TrickOffer.Learning;
+    }
+
     public int PriceOf(Trick trick)
     {
         return _teaching.PriceOf(trick);
