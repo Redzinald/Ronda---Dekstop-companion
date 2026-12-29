@@ -37,4 +37,6 @@ public enum PetEvent
     WindowGrabDone,
     DuckPlayStarted,
     DuckPlayDone,
+    NoGravityStarted,
+    NoGravityDone,
 }

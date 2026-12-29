@@ -11,6 +11,7 @@ One line each. How it works is only in `docs/features/`; change a line here when
 - **Meters:** food, energy, mood and bond are real and saved. Tired, crashing, coming to you with a low mood.
 - **By himself:** fetches bones, brings his empty bowl when hungry, brings presents, grabs a window when full of energy and left alone, lies down and sleeps when nobody is there.
 - **Clothes and Shop:** 37 pieces, 10 costumes, "collected!" shows for bones and clothes. A tennis ball, a rope and a squeaky duck in the toy stall. Black coat in the owner's builds only.
+- **No gravity:** in the Astronaut costume he floats, bounces off the sides of the screen and can be thrown. A double click starts and ends it.
 - **Rulebook:** the ? in the menu drops a book about raising him; closing it gets it eaten.
 - **App:** safe saving, one Ronda at a time, starts with Windows.
 

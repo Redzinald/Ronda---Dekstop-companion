@@ -26,6 +26,22 @@ public class FallTests
     }
 
     [Fact]
+    public void KeepsThePushHeCameWithButStaysOnHisMonitor()
+    {
+        Fall fall = new(_time, TestSettings);
+        fall.Start(new Coordinates(1600, 100), sidewaysSpeed: 600, downSpeed: -900);
+
+        _time.Advance(TimeSpan.FromSeconds(0.1));
+        Coordinates pushed = fall.Update(WorkArea, Window, SpriteFacts.StandingBottomRow);
+        _time.Advance(TimeSpan.FromSeconds(0.9));
+        Coordinates later = fall.Update(WorkArea, Window, SpriteFacts.StandingBottomRow);
+
+        Assert.True(pushed.X > 1600);
+        Assert.Equal(WorkArea.Y, pushed.Y);
+        Assert.Equal(WorkArea.Right - Window.Width, later.X);
+    }
+
+    [Fact]
     public void StartsWhereHeWasDropped()
     {
         Fall fall = new(_time, TestSettings);

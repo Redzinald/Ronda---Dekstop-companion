@@ -10,6 +10,14 @@ public static class SoundNames
 
     public const string Paper = "paper";
 
+    public const string Yip = "yip";
+
+    public const string Land = "land";
+
+    public const string Whoosh = "whoosh";
+
+    public const string Clunk = "clunk";
+
     public const string Bounce = "bounce";
 
     public const string Pat = "pat";

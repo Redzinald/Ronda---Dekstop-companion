@@ -46,7 +46,8 @@ public class FetchScene
         BoneSpot = new BoneSpot(Player, Clips, Turning, Settings);
         RopeSpot = new RopeSpot(Player, Clips, Turning, Settings);
         DuckSpot = new DuckSpot(Player, Clips, Turning, Settings);
-        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), new Fall(Time, Settings), Player, Clips, BoneSpot, RopeSpot, DuckSpot, Time, Settings);
+        Fall = new Fall(Time, Settings);
+        GrabAndDrop = new GrabAndDrop(Pet, new Drag(Turning, Time, Settings), Fall, Player, Clips, BoneSpot, RopeSpot, DuckSpot, Time, Settings);
         Menu = new PetMenu(GrabAndDrop, Pet, Settings);
         CurrentUserSettings user = new(new FakeSettingsStore(new UserSettings { WalksAround = walksAround, Energy = EnergyLevel.Strong }));
         FakePetMemoryStore store = new(new PetMemory { LastMealAt = Time.GetUtcNow() });
@@ -71,6 +72,8 @@ public class FetchScene
     }
 
     public RondaSettings Settings { get; }
+
+    public Fall Fall { get; }
 
     public IReadOnlyList<SpaceWithoutTaskbar> WorkAreas { get; }
 

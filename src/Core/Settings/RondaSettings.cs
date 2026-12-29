@@ -24,6 +24,8 @@ public record RondaSettings
 
     public TimeSpan ClickMaxDuration { get; init; } = TimeSpan.FromMilliseconds(250);
 
+    public TimeSpan DoubleClickWithin { get; init; } = TimeSpan.FromMilliseconds(300);
+
     public TimeSpan MenuPopIn { get; init; } = TimeSpan.FromSeconds(0.32);
 
     public TimeSpan MenuPopOut { get; init; } = TimeSpan.FromSeconds(0.18);
@@ -499,6 +501,68 @@ public record RondaSettings
     public TimeSpan DuckWowFor { get; init; } = TimeSpan.FromSeconds(0.5);
 
     public int DuckChompsMost { get; init; } = 8;
+
+    public double FallSidewaysDrag { get; init; } = 3;
+
+    public double NoGravityMaxThrow { get; init; } = 900;
+
+    public double NoGravityAirDrag { get; init; } = 0.04;
+
+    public double NoGravityMaxSpin { get; init; } = 9;
+
+    public double NoGravityInertia { get; init; } = 520;
+
+    public double NoGravityPawsKeep { get; init; } = 1;
+
+    public double NoGravityBackKeep { get; init; } = 0.88;
+
+    public double NoGravityNoseKeep { get; init; } = 0.8;
+
+    public double NoGravityBumKeep { get; init; } = 0.88;
+
+    public double NoGravityPushOff { get; init; } = 120;
+
+    public double NoGravitySoftHit { get; init; } = 40;
+
+    public TimeSpan NoGravityLookAhead { get; init; } = TimeSpan.FromSeconds(0.5);
+
+    public double NoGravitySeesItComing { get; init; } = 0.6;
+
+    public double NoGravityFlyFrom { get; init; } = 170;
+
+    public double NoGravityFloatUnder { get; init; } = 120;
+
+    public TimeSpan NoGravitySwimAfter { get; init; } = TimeSpan.FromSeconds(2.5);
+
+    public TimeSpan NoGravitySwimsForMin { get; init; } = TimeSpan.FromSeconds(1.6);
+
+    public TimeSpan NoGravitySwimsForMax { get; init; } = TimeSpan.FromSeconds(2.8);
+
+    public double NoGravitySwimSpeed { get; init; } = 34;
+
+    public double NoGravitySwimUpDown { get; init; } = 9;
+
+    public TimeSpan NoGravityRestsMin { get; init; } = TimeSpan.FromSeconds(4);
+
+    public TimeSpan NoGravityRestsMax { get; init; } = TimeSpan.FromSeconds(8);
+
+    public double NoGravityPullFrom { get; init; } = 110;
+
+    public double NoGravityPullHardFrom { get; init; } = 330;
+
+    public TimeSpan NoGravityGrabFade { get; init; } = TimeSpan.FromSeconds(0.1);
+
+    public TimeSpan NoGravityThrowMeasuredOver { get; init; } = TimeSpan.FromMilliseconds(70);
+
+    public TimeSpan NoGravityLiftFor { get; init; } = TimeSpan.FromSeconds(0.5);
+
+    public double NoGravityLiftHeight { get; init; } = 44;
+
+    public double NoGravityKeepsWhenOff { get; init; } = 0.4;
+
+    public double NoGravityStepsPerSecond { get; init; } = 120;
+
+    public TimeSpan NoGravityLongestFrame { get; init; } = TimeSpan.FromMilliseconds(50);
 
     public int PetLoops { get; init; } = 3;
 

@@ -41,7 +41,7 @@ public class Performing
 
     public bool IsBusy => Current is not null;
 
-    public bool CanAsk => !IsBusy && _pet.State is not (PetState.Dragged or PetState.Falling);
+    public bool CanAsk => !IsBusy && !_pet.IsOffTheGround;
 
     public void Request(Trick trick)
     {
@@ -54,7 +54,7 @@ public class Performing
 
     public void BarkHappily()
     {
-        _wantsToBark = _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Resting or PetState.Sleeping);
+        _wantsToBark = !_pet.IsOffTheGround && _pet.State is not (PetState.Resting or PetState.Sleeping);
     }
 
     public void CallOff()

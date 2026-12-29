@@ -4,7 +4,13 @@ public class PetStateMachine
 {
     public PetState State { get; private set; } = PetState.Idle;
 
-    public bool IgnoresTouch => State == PetState.Pushing;
+    public bool IgnoresTouch => State is PetState.Pushing or PetState.NoGravity;
+
+    public bool IsOffTheGround => State is PetState.Dragged or PetState.Falling or PetState.NoGravity;
+
+    public bool IsHeldAfloat { get; set; }
+
+    public bool IsInYourHand => State == PetState.Dragged || IsHeldAfloat;
 
     public event Action<PetState>? Entered;
 
@@ -47,6 +53,8 @@ public class PetStateMachine
             (PetState.GrabbingWindow, PetEvent.WindowGrabDone) => PetState.Idle,
             (PetState.Idle, PetEvent.DuckPlayStarted) => PetState.PlayingWithDuck,
             (PetState.PlayingWithDuck, PetEvent.DuckPlayDone) => PetState.Idle,
+            (PetState.Dragged, PetEvent.NoGravityStarted) => PetState.NoGravity,
+            (PetState.NoGravity, PetEvent.NoGravityDone) => PetState.Falling,
             _ => State,
         };
 

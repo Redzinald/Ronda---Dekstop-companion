@@ -52,7 +52,7 @@ public class Stroking
 
     public void Request()
     {
-        if (_pet.State is PetState.Dragged or PetState.Falling)
+        if (_pet.IsOffTheGround)
         {
             return;
         }

@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:App.Controls"
+        x:Class="App.Views.NoGravityWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="288"
+        Height="288"
+        WindowStartupLocation="Manual">
+
+    <Panel x:Name="Reach"
+           Background="Transparent"
+           Cursor="Hand"
+           PointerPressed="OnDogPressed"
+           PointerReleased="OnDogReleased"
+           PointerCaptureLost="OnDogCaptureLost">
+        <controls:FloatView x:Name="Dog"
+                            IsHitTestVisible="False"
+                            ClipToBounds="True" />
+    </Panel>
+
+</Window>

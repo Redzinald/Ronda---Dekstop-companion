@@ -3,6 +3,7 @@ namespace App.Services;
 public enum WindowLayer
 {
     Pet,
+    NoGravity,
     Ball,
     Duck,
     SqueakLines,

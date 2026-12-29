@@ -15,7 +15,7 @@ public class PlayingTests
     {
         _ = _scene.Store.Change(memory => memory with { ToysBought = [Toy.TennisBall, Toy.Rope], Toy = Toy.TennisBall });
         _toys = new ToyBox(_scene.Store, _scene.Bones, _scene.Settings);
-        _playing = new Playing(_toys, _scene.BallPlay, _scene.RopeTrip, _scene.DuckTrip);
+        _playing = new Playing(_toys, _scene.BallPlay, _scene.RopeTrip, _scene.DuckTrip, _scene.Pet);
     }
 
     [Fact]
@@ -48,7 +48,7 @@ public class PlayingTests
         ToyBox toys = new(_scene.Store, _scene.Bones, _scene.Settings);
         Assert.Equal(Toy.Duck, toys.Picked);
 
-        new Playing(toys, _scene.BallPlay, _scene.RopeTrip, _scene.DuckTrip).Request();
+        new Playing(toys, _scene.BallPlay, _scene.RopeTrip, _scene.DuckTrip, _scene.Pet).Request();
 
         _scene.RunUntil(() => _scene.DuckTrip.IsOn);
         Assert.True(_scene.Duck.IsShown);

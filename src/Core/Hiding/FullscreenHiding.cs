@@ -15,7 +15,7 @@ public class FullscreenHiding(FullscreenFinder finder, PetStateMachine pet, PetM
     public void Check(Coordinates ronda)
     {
         IReadOnlyList<MonitorBounds> fullscreen = finder.Find();
-        bool hide = pet.State != PetState.Dragged && fullscreen.Any(monitor => monitor.Contains(ronda));
+        bool hide = !pet.IsInYourHand && fullscreen.Any(monitor => monitor.Contains(ronda));
         if (hide == IsHidden && fullscreen.Count == _fullscreen.Count && fullscreen.All(_fullscreen.Contains))
         {
             return;

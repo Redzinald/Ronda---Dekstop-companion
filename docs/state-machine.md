@@ -31,6 +31,7 @@ This is the exact table to implement: states, transitions, priorities and the ge
 | standing (hind legs, or off the floor) | tugging (`Tugging`; `features/rope.md`) | tug_start, then tug_loop / tug_shake / tug_back_loop / tug_slide_loop / tug_rear_loop / tug_hang_loop by where your hand is | none |
 | standing | grabbing a window (`GrabbingWindow`; `features/window-grab.md`) | start_walk → walk_loop × n → stop_walk → window_spot → window_bite / window_rear_low / window_rear / window_jump → window_heave → window_walk_ start, loop × 2–5, stop (or window_back_ start, loop × 3–8, stop) → window_hold_loop → window_shake (half the time) → window_let_go | none |
 | standing | playing with the squeaky duck (`PlayingWithDuck`; `features/duck.md`) | start_run → run_loop × n → stop_run → duck_stalk_start, then at random: sniffs it, stalks it, dives (duck_dive, half the time after duck_wiggle) or runs into duck_pick; with it: one random game after another; duck_sit_loop while you hold it | none |
+| any | no gravity (`NoGravity`; `features/no-gravity.md`) | lift → float, then fly, paddle and the bounces by what he does; in your hand float, pull1 or pull2 (its own pictures and window) | none |
 | any | dragged | hanging from the scruff | none |
 | any | falling (after a drop, and at launch) | fall_start → fall_loop | none |
 
@@ -133,7 +134,10 @@ dragged > bark > chat (look_camera / think) > focus > eating / play / petting > 
 | ball_bow | ball thrown | walk (runs) → ball_carry | jump_up |
 | ball_bow | no throw for 10 s | idle | bow_up |
 | ball_carry | brought back to you | ball_bow | drop_ball → bow_down |
-| any but pushing the bowl | drag starts | dragged | pick_up (regrab if falling) |
+| any on the ground but pushing the bowl | a double click, in the whole Astronaut costume | no gravity (what he was doing ends as if he was picked up) | lift (cuts in at once) |
+| no gravity | you press and drag him, or let go | no gravity (a drag here isn't "dragged") | float / pull1 / pull2, then he flies |
+| no gravity | a double click, a costume piece comes off or changes colour, or a fullscreen app hides him | falling, once he has turned upright | fly while he turns → fall_loop |
+| any but pushing the bowl and no gravity | drag starts | dragged | pick_up (regrab if falling) |
 | dragged | dropped | falling | fall_start |
 | falling | reached the ground | idle | land |
 

@@ -7,6 +7,7 @@ using Core.ClothesCollect;
 using Core.Duck;
 using Core.Feeding;
 using Core.Hiding;
+using Core.NoGravity;
 using Core.Pet;
 using Core.Play;
 using Core.Rope;
@@ -17,7 +18,7 @@ using Core.Tricks;
 
 namespace App.Services;
 
-public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer sounds, BoneTrip bone, BowlTrip bowl, RopeTrip rope, ComingToYou coming, Feeding feeding, Ball ball, SqueakyDuck duck, BoneShow boneShow, ClothesShow clothesShow, BookShow bookShow, PawShaking pawShaking, Bones bones, FullscreenHiding hiding)
+public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer sounds, BoneTrip bone, BowlTrip bowl, RopeTrip rope, ComingToYou coming, Feeding feeding, Ball ball, SqueakyDuck duck, BoneShow boneShow, ClothesShow clothesShow, BookShow bookShow, PawShaking pawShaking, Bones bones, FloatEffects floating, FullscreenHiding hiding)
 {
     private SoundMoment Now => new()
     {
@@ -40,6 +41,7 @@ public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer so
         clothesShow.Landed += at => PlayCollect(SoundNames.CollectClothes, at);
         bookShow.Sounded += sound => sounds.Play(chooser.ForBook(sound));
         pawShaking.Taken += () => sounds.Play(chooser.ForCollect(SoundNames.Pat, hiding.IsHidden));
+        floating.Sounded += sound => sounds.Play(chooser.ForNoGravity(sound));
         bones.Spent += () => sounds.Play(chooser.ForCollect(SoundNames.Buy, isShowHidden: false));
     }
 

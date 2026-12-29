@@ -66,7 +66,7 @@ public class Feeding
 
     public void Serve()
     {
-        if (!IsEating && _hunger.IsMealDue && _pet.State is not (PetState.Dragged or PetState.Falling))
+        if (!IsEating && _hunger.IsMealDue && !_pet.IsOffTheGround)
         {
             IsAsked = true;
         }

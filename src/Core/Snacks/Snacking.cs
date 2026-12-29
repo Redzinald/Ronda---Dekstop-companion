@@ -64,7 +64,7 @@ public class Snacking
 
     public void Request()
     {
-        if (!_stock.IsEmpty && _pet.State is not (PetState.Dragged or PetState.Falling or PetState.Snacking))
+        if (!_stock.IsEmpty && !_pet.IsOffTheGround && _pet.State != PetState.Snacking)
         {
             IsAsked = true;
             Asked?.Invoke();

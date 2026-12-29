@@ -6,6 +6,7 @@ using App.Services;
 using App.ViewModels;
 
 using Core.Menu;
+using Core.NoGravity;
 
 namespace App.Views;
 
@@ -17,7 +18,7 @@ public partial class MenuWindow : Window
     private bool _isAnimating;
     private TimeSpan? _lastFrame;
 
-    public MenuWindow(PetMenu menu, MenuViewModel viewModel, PetWindow pet, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher)
+    public MenuWindow(PetMenu menu, MenuViewModel viewModel, PetWindow pet, NoGravityTrip noGravity, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher)
     {
         InitializeComponent();
         DataContext = viewModel;
@@ -33,7 +34,7 @@ public partial class MenuWindow : Window
         _menu.Closed += Animate;
         _pet.PositionChanged += (_, _) =>
         {
-            if (_menu.IsOpen)
+            if (_menu.IsOpen && !noGravity.IsOn)
             {
                 MoveNextToPet();
             }

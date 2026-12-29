@@ -11,6 +11,7 @@ using Core.Feeding;
 using Core.Ground;
 using Core.Hiding;
 using Core.Menu;
+using Core.NoGravity;
 using Core.Pet;
 using Core.Petting;
 using Core.Play;
@@ -30,6 +31,7 @@ using Tests.Attention;
 using Tests.Duck;
 using Tests.Hiding;
 using Tests.Menu.Scene;
+using Tests.NoGravity;
 using Tests.Pet;
 using Tests.Play;
 using Tests.Rest;
@@ -103,7 +105,10 @@ public class BoneScene
         BowlTrip = new BowlTrip(Pet, Player, FetchScene.Clips, Turning, walks, Feeding, Stroking, Performing, Snacking, Resting, Menu, Hiding, Hunger, Meters, Idle, Cursor, User, Time, Settings, new Random(seed));
         ComingToYou coming = new(Pet, Player, walks, _scene.Wandering, new LookAtYou(Menu, Pet, Player), Menu, Hiding, _scene.Fetch, Ball, Meters, Idle, Cursor, User, Settings);
         WindowTrip = new WindowTrip(Pet, Player, FetchScene.Clips, Turning, Menu, Hiding, _scene.Fetch, Meters, Idle, Windows, new WindowGrabPlanner(FetchScene.Clips, Settings, new Random(seed)), new WindowInTeeth(Windows, FetchScene.Clips, Settings), new WindowGrabClock(GrabAndDrop, Menu, Pet, Time, Settings), User, Settings, new Random(seed));
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, DuckTrip, RopeTrip, Trip, BowlTrip, WindowTrip, Tiredness, coming, Hiding);
+        FloatEffects effects = new(new Random(seed));
+        Body = new FloatingBody(FloatFile.Clips);
+        NoGravity = new NoGravityTrip(Pet, Player, Turning, Wardrobe, Menu, Hiding, GrabAndDrop, _scene.Fall, FloatFile.Clips, Body, new Flight(Body, FloatFile.Clips, effects, Settings, new Random(seed)), new ScruffSwing(Body, effects, Settings), effects, Time, Settings, new Random(seed));
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, DuckTrip, RopeTrip, Trip, BowlTrip, WindowTrip, NoGravity, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
@@ -167,6 +172,10 @@ public class BoneScene
     public FakeEscapeKey Escape { get; } = new();
 
     public FrameSteps Steps { get; }
+
+    public FloatingBody Body { get; }
+
+    public NoGravityTrip NoGravity { get; }
 
     public Meters Meters => _scene.Meters;
 

@@ -23,4 +23,5 @@ public enum PetState
     Tugging,
     GrabbingWindow,
     PlayingWithDuck,
+    NoGravity,
 }

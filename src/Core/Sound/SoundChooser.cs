@@ -1,6 +1,7 @@
 using Core.Animation;
 using Core.Duck;
 using Core.Interfaces;
+using Core.NoGravity;
 using Core.Rulebook;
 using Core.Settings;
 
@@ -61,6 +62,17 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
 
         SoundToPlay sound = Play(squeak.Sound, squeak.Loudness);
         return squeak.Pitch is { } pitch ? sound with { Pitch = pitch } : sound;
+    }
+
+    public SoundToPlay? ForNoGravity(FloatSound floating)
+    {
+        if (!CanPlay || quiet.IsQuiet || (floating.Sound == SoundNames.Yip && IsCoolingDown(floating.Sound)))
+        {
+            return null;
+        }
+
+        SoundToPlay sound = Play(floating.Sound, floating.Loudness);
+        return sound with { Pitch = sound.Pitch * floating.Pitch };
     }
 
     public SoundToPlay? ForBook(BookSound book)

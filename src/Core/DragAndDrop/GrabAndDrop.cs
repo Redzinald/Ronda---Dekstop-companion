@@ -14,7 +14,11 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
     private long _pressedTime;
     private bool _pressedOnBone;
 
-    public event Action? Clicked;
+    public event Action? Clicked
+    {
+        add => Clicks.Single += value;
+        remove => Clicks.Single -= value;
+    }
 
     public event Action? BoneClicked;
 
@@ -25,6 +29,8 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
     public event Action<Coordinates>? DuckPressed;
 
     public event Action? DuckReleased;
+
+    public Clicks Clicks { get; } = new(time, settings);
 
     public bool IsPressed => _pressedAt is not null;
 
@@ -53,6 +59,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
         _pressedAt = cursor;
         _pressedTime = time.GetTimestamp();
+        Clicks.Press();
         _pressedOnBone = boneSpot.IsOnBone(cursor, windowPosition, window);
         if (IsFalling)
         {
@@ -90,10 +97,8 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
         {
             BoneClicked?.Invoke();
         }
-        else if (isClick)
-        {
-            Clicked?.Invoke();
-        }
+
+        Clicks.Release(isClick && !_pressedOnBone);
     }
 
     public void Drop(Coordinates windowPosition)
@@ -134,6 +139,7 @@ public class GrabAndDrop(PetStateMachine pet, Drag drag, Fall fall, ClipPlayer p
 
     private void Lift(Coordinates cursor, Coordinates windowPosition, DogWindowDimensions window)
     {
+        Clicks.Forget();
         player.Play(IsFalling ? ClipNames.Regrab : ClipNames.PickUp, ClipNames.DraggedLoop);
         fall.Stop();
         drag.Grab(cursor, windowPosition, CurrentAnchor(), window);

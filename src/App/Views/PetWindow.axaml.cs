@@ -14,6 +14,7 @@ using Core.Duck;
 using Core.Feeding;
 using Core.Ground;
 using Core.Interfaces;
+using Core.NoGravity;
 using Core.Pet;
 using Core.Presents;
 using Core.Rope;
@@ -38,6 +39,7 @@ public partial class PetWindow : Window
 
     private readonly GrabAndDrop _grabAndDrop;
     private readonly FrameSteps _steps;
+    private readonly NoGravityTrip _noGravity;
     private readonly Feeding _feeding;
     private readonly BoneSpot _boneSpot;
     private readonly RopeTrip _rope;
@@ -58,13 +60,15 @@ public partial class PetWindow : Window
     private readonly FrameTicker _frameTicker;
     private double _shift;
     private Facing _shownFacing;
+    private bool _isDogElsewhere;
 
-    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, DuckSpot duckSpot, SqueakyDuck duck, HighFive highFive, Kissing kissing, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, NoGravityTrip noGravity, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, DuckSpot duckSpot, SqueakyDuck duck, HighFive highFive, Kissing kissing, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
         _grabAndDrop = grabAndDrop;
         _steps = steps;
+        _noGravity = noGravity;
         _feeding = feeding;
         _boneSpot = boneSpot;
         _rope = rope;
@@ -124,7 +128,8 @@ public partial class PetWindow : Window
 
     public bool CatchesMouse(Coordinates mouse)
     {
-        return !_kissing.IsAtTheScreen
+        return !_isDogElsewhere
+            && !_kissing.IsAtTheScreen
             && (_rope.IsInHand
             || _rope.IsLyingUnder(mouse)
             || _duck.IsPressed
@@ -135,7 +140,20 @@ public partial class PetWindow : Window
             || _highFive.CatchesMouse(mouse, DogPosition, DogDimensions));
     }
 
-    private void MoveDogTo(Coordinates dog)
+    public void HideTheDog()
+    {
+        _isDogElsewhere = true;
+        ShowDog();
+    }
+
+    public void ShowTheDogFalling()
+    {
+        _isDogElsewhere = false;
+        ShowDog();
+        StartMoving();
+    }
+
+    public void MoveDogTo(Coordinates dog)
     {
         _shift = _feeding.Shift;
         Position = new PixelPoint(dog.X - DogMargin - DogDimensions.ToScreen(_shift), dog.Y - HeadRoom);
@@ -183,6 +201,11 @@ public partial class PetWindow : Window
         }
 
         Screen? fallScreen = DogScreen;
+        if (fallScreen is not null)
+        {
+            _noGravity.StartIfDue(DogPosition, fallScreen.ToSpaceWithoutTaskbar(), DogDimensions);
+        }
+
         if (!_grabAndDrop.IsFalling || fallScreen is null)
         {
             return false;
@@ -204,8 +227,8 @@ public partial class PetWindow : Window
     private void ShowDog()
     {
         _shownFacing = _turning.Facing;
-        Dog.IsVisible = !_kissing.IsAtTheScreen;
-        if (_kissing.IsAtTheScreen)
+        Dog.IsVisible = !_kissing.IsAtTheScreen && !_isDogElsewhere;
+        if (!Dog.IsVisible)
         {
             return;
         }
