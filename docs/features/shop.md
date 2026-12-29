@@ -25,6 +25,7 @@ The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), be
   - 2: bandana, scarf, cone, visor. 3: bow tie, rain boots, box.
   - 4: party hat, dog tags, silk tie, tuxedo bow tie. 5: propeller hat, 2027 glasses, hi-vis vest, harness, combat boots, socks and slides. 6: puffer vest, raincoat, two-tone shoes, 6 7 glasses, plunger, moon boots. 7: fedora, camo helmet. 8: moon helmet.
   - 9: bomber jacket, tracksuit. 12: hot dog, camo jacket, classic suit. 13: banana peel. 15: pinstripe suit. 18: moon suit.
+- **Order:** every shelf goes from cheap to expensive, costumes by the price they have now. The same price: the order of `ClothesCatalog`.
 - **A click on a piece** picks it: he wears it on the page over his own clothes. The dog on the desktop doesn't change.
 - **Costumes:** the ones from `ClothesCatalog.Costumes` (10) that he misses a piece of.
   - Picking one: he wears exactly that costume on the page, without his own clothes.
@@ -43,7 +44,7 @@ The menu's Shop tab: a front page with three stalls (snacks, clothing, toys), be
 
 - **Toys:** he starts with none. The tennis ball costs **5**, the rope **6**, the squeaky duck **10** (`ToyPrices`; `rope.md`, `duck.md`). The red ball isn't sold or given; its code and pictures are still there.
 - He stands there in his own clothes with excited feet (`wait_feet_loop`), the picked toy in front of him. No shelf tabs, colours or arrows.
-- **Only what he doesn't own is on the shelf.** The first toy is picked each time the page opens.
+- **Only what he doesn't own is on the shelf,** from cheap to expensive. The first toy is picked each time the page opens.
 - **The button:** "Buy for 5", or "Can't afford 5" (disabled, tooltip "2 more bones to go").
 - **Buying** takes the bones and gives him the toy at once. Its tile leaves the shelf, the toy stays in front of him and the button says "It's yours!" (disabled) until the next visit.
 - **Nothing left:** "You have everything here", with no toy, name or button.

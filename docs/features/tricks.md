@@ -73,7 +73,7 @@ All 16 or 32 fps (`ronda_anim.json`), ending on the idle rest frame; only the ba
 
 ## The Tricks page
 
-Its own tab (`menu.md`). Three planks with a photo, the name and a button; two arrows under them show the next or previous three (`TrickPager`), greyed out at the ends. Tricks from the page before never stay; a last page with fewer leaves planks empty. It opens at the top. Asking for a trick he knows closes the menu, so it's out of the way for the trick and its treat. Teaching keeps it open, so you see "Learning..." and "Good boy!" (only the backflip and the kiss close it, because he runs off); so does a press while he's still busy with a trick, or held or falling.
+Its own tab (`menu.md`). Tricks go from cheap to expensive (`TrickPrices`), learned ones too. Three planks with a photo, the name and a button; two arrows under them show the next or previous three (`TrickPager`), greyed out at the ends. Tricks from the page before never stay; a last page with fewer leaves planks empty. It opens at the top. Asking for a trick he knows closes the menu, so it's out of the way for the trick and its treat. Teaching keeps it open, so you see "Learning..." and "Good boy!" (only the backflip and the kiss close it, because he runs off); so does a press while he's still busy with a trick, or held or falling.
 
 | the button (`TrickOffer`) | when | look |
 |---|---|---|
@@ -83,7 +83,7 @@ Its own tab (`menu.md`). Three planks with a photo, the name and a button; two a
 | "Good boy!" | the next **1.6 s** (`TrickPraiseFor`) | off |
 | "Paw!", "Spin!", "Roll over!", "High five!", "Flip!", "Kiss!" | he knows it | pale |
 
-- **Not learned yet:** a "?" with a paw print for its dot, over a night sky (`secret_photo.png`), instead of the photo; the name still shows. The photo appears with "Good boy!" (`TrickBoard.IsSecret`). Why: the trick stays a surprise until he has done it once.
+- **Not learned yet:** a "?" with a paw print for its dot, on black with a soft grey glow (`secret_photo.png`), instead of the photo; the name still shows. The photo appears with "Good boy!" (`TrickBoard.IsSecret`). Why: the trick stays a surprise until he has done it once.
 - **Tired (below 20) or crashed:** every button is off, tooltip "Too tired for tricks" (`MenuTiles.CanDoTricks`).
 - **Too hungry (food below 20, `stats.md`):** every button is off, "Teach" too, tooltip "Too hungry for tricks".
 - **No free wall:** the backflip's button is off, tooltip "No free wall on this screen" (`TrickBoard.HasNoWallFor`).

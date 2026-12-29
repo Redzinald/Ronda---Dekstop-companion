@@ -33,9 +33,9 @@ public class ShopStallTests
     }
 
     [Fact]
-    public void KeepsTheVisorAndTheGlassesUnderHead()
+    public void KeepsTheVisorAndTheGlassesUnderHeadFromCheapToExpensive()
     {
-        Assert.Equal([5, 4, 2, 2, 5, 7, 7, 6, 6, 8], _stall.Pieces.Select(_stall.PriceOf));
+        Assert.Equal([2, 2, 4, 5, 5, 6, 6, 7, 7, 8], _stall.Pieces.Select(_stall.PriceOf));
         Assert.Equal([ClothesPiece.Visor, ClothesPiece.NewYearGlasses, ClothesPiece.SixSevenGlasses], _stall.Pieces.Where(info => info.Part == ClothesPart.Face).Select(info => info.Piece));
     }
 
@@ -63,6 +63,7 @@ public class ShopStallTests
     public void DoesNotSellWithOneBoneTooFew()
     {
         _stall.Show(ClothesPart.Body);
+        _stall.Pick(ClothesPiece.PufferVest);
         _bones.Add(5);
 
         _stall.BuyOrWear();
@@ -77,6 +78,7 @@ public class ShopStallTests
     public void PaysOnlyOnceForAPiece()
     {
         _stall.Show(ClothesPart.Body);
+        _stall.Pick(ClothesPiece.PufferVest);
         _bones.Add(20);
 
         _stall.BuyOrWear();
@@ -150,11 +152,11 @@ public class ShopStallTests
     [Fact]
     public void KeepsThePickWhenItsShelfIsOpenedAgain()
     {
-        _stall.Pick(ClothesPiece.Cone);
+        _stall.Pick(ClothesPiece.Fedora);
 
         _stall.Show(ClothesPart.Head);
 
-        Assert.Equal(ClothesPiece.Cone, _stall.Picked?.Piece);
+        Assert.Equal(ClothesPiece.Fedora, _stall.Picked?.Piece);
     }
 
     [Fact]
@@ -164,7 +166,7 @@ public class ShopStallTests
 
         _stall.Pick(ClothesPiece.Beanie);
 
-        Assert.Equal(ClothesPiece.PropellerHat, _stall.Picked?.Piece);
+        Assert.Equal(ClothesPiece.Cone, _stall.Picked?.Piece);
     }
 
     [Fact]
@@ -177,9 +179,9 @@ public class ShopStallTests
         _stall.BuyOrWear();
 
         Assert.Equal(1, shelfChanges);
-        Assert.DoesNotContain(_stall.Pieces, info => info.Piece == ClothesPiece.PropellerHat);
+        Assert.DoesNotContain(_stall.Pieces, info => info.Piece == ClothesPiece.Cone);
         Assert.Equal(_stall.Pieces.Count, _stall.Pager.Row.Count);
-        Assert.Equal(ClothesPiece.PropellerHat, _stall.Picked?.Piece);
+        Assert.Equal(ClothesPiece.Cone, _stall.Picked?.Piece);
 
         _stall.Show(ClothesPart.Neck);
         _stall.Show(ClothesPart.Head);
@@ -209,6 +211,6 @@ public class ShopStallTests
     {
         _stall.Pick(ClothesPiece.HotDog);
 
-        Assert.Equal(ClothesPiece.PropellerHat, _stall.Picked?.Piece);
+        Assert.Equal(ClothesPiece.Cone, _stall.Picked?.Piece);
     }
 }

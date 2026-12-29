@@ -38,6 +38,31 @@ public class ClothesBrowserTests
         Assert.Equal(6, _browser.Pieces.Count);
     }
 
+    [Theory]
+    [InlineData(ClothesPart.Head)]
+    [InlineData(ClothesPart.Face)]
+    [InlineData(ClothesPart.Neck)]
+    [InlineData(ClothesPart.Body)]
+    [InlineData(ClothesPart.Paws)]
+    public void ShowsPiecesFromCheapToExpensive(ClothesPart part)
+    {
+        _browser.Show(part);
+
+        List<int> prices = [.. _browser.Pieces.Select(info => new RondaSettings().ClothesPrices[info.Piece])];
+
+        Assert.Equal(prices.Order(), prices);
+    }
+
+    [Fact]
+    public void ShowsCostumesFromCheapToExpensive()
+    {
+        _browser.ShowCostumes();
+
+        List<int> prices = [.. _browser.Costumes.Select(costume => costume.Pieces.Sum(piece => new RondaSettings().ClothesPrices[piece]))];
+
+        Assert.Equal(prices.Order(), prices);
+    }
+
     [Fact]
     public void AnotherPartStartsAtTheFirstPiece()
     {

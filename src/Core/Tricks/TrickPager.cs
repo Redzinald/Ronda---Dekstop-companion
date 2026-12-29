@@ -1,4 +1,5 @@
 using Core.Menu;
+using Core.Settings;
 
 namespace Core.Tricks;
 
@@ -6,12 +7,13 @@ public class TrickPager
 {
     private const int Planks = 3;
 
-    private static readonly Trick[][] Pages = [.. Enum.GetValues<Trick>().Chunk(Planks)];
+    private readonly Trick[][] _pages;
 
     private int _page;
 
-    public TrickPager(MenuNavigation navigation)
+    public TrickPager(MenuNavigation navigation, RondaSettings settings)
     {
+        _pages = [.. Enum.GetValues<Trick>().OrderBy(trick => settings.TrickPrices[trick]).Chunk(Planks)];
         navigation.Changed += () =>
         {
             if (navigation.Tab == MenuTab.Tricks)
@@ -23,11 +25,11 @@ public class TrickPager
 
     public event Action? Changed;
 
-    public IReadOnlyList<Trick> Shown => Pages[_page];
+    public IReadOnlyList<Trick> Shown => _pages[_page];
 
     public bool CanShowEarlier => _page > 0;
 
-    public bool CanShowMore => _page < Pages.Length - 1;
+    public bool CanShowMore => _page < _pages.Length - 1;
 
     public void ShowEarlier()
     {
@@ -41,7 +43,7 @@ public class TrickPager
 
     private void MoveTo(int page)
     {
-        int allowed = Math.Clamp(page, 0, Pages.Length - 1);
+        int allowed = Math.Clamp(page, 0, _pages.Length - 1);
         if (allowed != _page)
         {
             _page = allowed;

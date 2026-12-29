@@ -28,10 +28,12 @@ public class ShopStallCostumesTests
     }
 
     [Fact]
-    public void OpensWithTheFirstOfAllTenCostumesPicked()
+    public void OpensWithTheCheapestOfAllTenCostumesPicked()
     {
         Assert.True(_stall.ShowsCostumes);
-        Assert.Equal(ClothesCatalog.Costumes, _stall.Costumes);
+        Assert.Equal(
+            [CostumeName.WinterWalk, CostumeName.Cyber, CostumeName.RainyDay, CostumeName.Biker, CostumeName.NewYear, CostumeName.SnackTime, CostumeName.Military, CostumeName.Brainrot, CostumeName.Mafia, CostumeName.Astronaut],
+            _stall.Costumes.Select(costume => costume.Name));
         Assert.Empty(_stall.Pieces);
         Assert.Equal(WinterWalk, _stall.PickedCostume);
         Assert.Null(_stall.Picked);
@@ -73,7 +75,7 @@ public class ShopStallCostumesTests
     [Fact]
     public void ACostumeCostsAFifthLessThanThePiecesHeDoesNotOwn()
     {
-        Assert.Equal([6, 7, 10, 6, 9, 14, 22, 26, 24, 26], _stall.Costumes.Select(_stall.PriceOf));
+        Assert.Equal([6, 6, 7, 9, 10, 14, 22, 24, 26, 26], _stall.Costumes.Select(_stall.PriceOf));
     }
 
     [Theory]
@@ -206,7 +208,7 @@ public class ShopStallCostumesTests
 
         _stall.ShowCostumes();
 
-        Assert.Equal([6, 7, 10, 2, 9, 14, 22, 26, 24, 26], _stall.Costumes.Select(_stall.PriceOf));
+        Assert.Equal([2, 6, 7, 9, 10, 14, 22, 24, 26, 26], _stall.Costumes.Select(_stall.PriceOf));
     }
 
     private static Costume Named(CostumeName name)

@@ -64,12 +64,12 @@ public class Wardrobe
 
     public IReadOnlyList<ClothesInfo> OwnedFor(ClothesPart part)
     {
-        return ClothesCatalog.Pieces.Where(info => info.Part == part && Owns(info.Piece)).ToList();
+        return ClothesCatalog.Pieces.Where(info => info.Part == part && Owns(info.Piece)).OrderBy(info => _settings.ClothesPrices[info.Piece]).ToList();
     }
 
     public IReadOnlyList<Costume> OwnedCostumes()
     {
-        return ClothesCatalog.Costumes.Where(Owns).ToList();
+        return ClothesCatalog.Costumes.Where(Owns).OrderBy(costume => costume.Pieces.Sum(piece => _settings.ClothesPrices[piece])).ToList();
     }
 
     public ClothesItem? WornOn(ClothesPart part)

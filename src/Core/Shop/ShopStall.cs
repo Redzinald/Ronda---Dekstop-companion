@@ -31,9 +31,9 @@ public class ShopStall
 
     public bool ShowsCostumes => Shelf is null;
 
-    public IReadOnlyList<ClothesInfo> Pieces => Shelf is { } shelf ? ShopShelves.PiecesOn(shelf).Where(info => !_wardrobe.Owns(info.Piece)).ToList() : [];
+    public IReadOnlyList<ClothesInfo> Pieces => Shelf is { } shelf ? ShopShelves.PiecesOn(shelf).Where(info => !_wardrobe.Owns(info.Piece)).OrderBy(PriceOf).ToList() : [];
 
-    public IReadOnlyList<Costume> Costumes => ShowsCostumes ? ClothesCatalog.Costumes.Where(costume => !_wardrobe.Owns(costume)).ToList() : [];
+    public IReadOnlyList<Costume> Costumes => ShowsCostumes ? ClothesCatalog.Costumes.Where(costume => !_wardrobe.Owns(costume)).OrderBy(PriceOf).ToList() : [];
 
     public bool IsSoldOut => Pager.Row.Count == 0;
 
@@ -177,7 +177,7 @@ public class ShopStall
     {
         Shelf = ShopShelves.Of(part);
         List<ClothesInfo> pieces = [.. Pieces];
-        int first = Math.Max(0, pieces.FindIndex(info => info.Part == part));
+        int first = part == Shelf ? 0 : Math.Max(0, pieces.FindIndex(info => info.Part == part));
         Picked = pieces.ElementAtOrDefault(first);
         PickedCostume = null;
         Pager.Show(NewRow(), withInView: first);

@@ -27,7 +27,7 @@ public class ToyStall
 
     public event Action? Changed;
 
-    public IReadOnlyList<Toy> Toys => [.. _settings.ToyPrices.Keys.Where(toy => !_toys.Owns(toy))];
+    public IReadOnlyList<Toy> Toys => [.. _settings.ToyPrices.Keys.Where(toy => !_toys.Owns(toy)).OrderBy(PriceOf)];
 
     public Toy? Picked { get; private set; }
 

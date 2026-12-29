@@ -6,6 +6,7 @@ What he wears, on the desktop and on the menu's Clothes tab, where you pick it p
 
 - **Parts:** Head, Face, Neck, Body, Paws. A tag for each shows what he wears there, or "Nothing". It opens on Head, then on the part it was last on.
 - **A click on a piece** puts it on; again takes it off. One piece per part: a new one replaces the old one.
+- **Order:** from cheap to expensive by `ClothesPrices`, costumes by the sum of all their pieces.
 - **Colours:** a dot changes the piece's colour. On a piece he isn't wearing it only changes the picture; it doesn't put it on.
 - **Full costumes** replace everything he wears. A costume shows once he owns all its pieces, and counts as worn only in its exact colours.
 - He wears it at once, in every clip, on the desktop and on the page.

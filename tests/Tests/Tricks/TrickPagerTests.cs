@@ -1,4 +1,5 @@
 using Core.Menu;
+using Core.Settings;
 using Core.Tricks;
 
 namespace Tests.Tricks;
@@ -11,13 +12,13 @@ public class TrickPagerTests
     public TrickPagerTests()
     {
         _navigation = new MenuNavigation(new TrickScene().Menu);
-        _pager = new TrickPager(_navigation);
+        _pager = new TrickPager(_navigation, new RondaSettings());
     }
 
     [Fact]
     public void OpensAtTheTop()
     {
-        Assert.Equal([Trick.GivePaw, Trick.Spin, Trick.RollOver], _pager.Shown);
+        Assert.Equal([Trick.GivePaw, Trick.HighFive, Trick.Spin], _pager.Shown);
         Assert.False(_pager.CanShowEarlier);
         Assert.True(_pager.CanShowMore);
     }
@@ -26,15 +27,15 @@ public class TrickPagerTests
     public void ShowsOnlyNewTricksOnTheNextPage()
     {
         _pager.ShowMore();
-        Assert.Equal([Trick.HighFive, Trick.Backflip, Trick.Kiss], _pager.Shown);
+        Assert.Equal([Trick.RollOver, Trick.Kiss, Trick.Backflip], _pager.Shown);
         Assert.True(_pager.CanShowEarlier);
 
         _pager.ShowEarlier();
-        Assert.Equal([Trick.GivePaw, Trick.Spin, Trick.RollOver], _pager.Shown);
+        Assert.Equal([Trick.GivePaw, Trick.HighFive, Trick.Spin], _pager.Shown);
     }
 
     [Fact]
-    public void ShowsEveryTrickOnce()
+    public void ShowsEveryTrickOnceFromCheapToExpensive()
     {
         List<Trick> seen = [.. _pager.Shown];
         while (_pager.CanShowMore)
@@ -43,7 +44,7 @@ public class TrickPagerTests
             seen.AddRange(_pager.Shown);
         }
 
-        Assert.Equal(Enum.GetValues<Trick>(), seen);
+        Assert.Equal([Trick.GivePaw, Trick.HighFive, Trick.Spin, Trick.RollOver, Trick.Kiss, Trick.Backflip], seen);
     }
 
     [Fact]
@@ -63,7 +64,7 @@ public class TrickPagerTests
         int changesAtTheEnd = changes;
         _pager.ShowMore();
         Assert.Equal(changesAtTheEnd, changes);
-        Assert.Contains(Enum.GetValues<Trick>()[^1], _pager.Shown);
+        Assert.Contains(Trick.Backflip, _pager.Shown);
     }
 
     [Fact]
