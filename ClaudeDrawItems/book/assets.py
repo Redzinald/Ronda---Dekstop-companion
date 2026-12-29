@@ -16,7 +16,7 @@ def shoot(L):
 def bare(x): subprocess.run([sys.executable,HERE+'/book.py'],env={**os.environ,'BARE':x},check=True,stdout=subprocess.DEVNULL)
 if 1:
     subprocess.run([sys.executable,HERE+'/texts.py'],check=True)
-    bare('cb'); shoot([('ShortContents','p0.png')]+[(f'Short{i}',f'p{i}.png') for i in range(1,9)]+[('ShortCover','front.png')]); bare('ct'); shoot([('ShortContents','p0n.png')])
+    bare('cb'); shoot([('ShortContents','p0.png')]+[(f'Short{i}',f'p{i}.png') for i in range(1,10)]+[('ShortCover','front.png')]); bare('ct'); shoot([('ShortContents','p0n.png')])
     bare('')      # the whole cover
     shoot([('ShortCover','cover.png')])
 from pages import *

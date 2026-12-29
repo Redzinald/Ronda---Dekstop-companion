@@ -150,9 +150,9 @@ public class PresentTests
     }
 
     [Theory]
-    [InlineData(10, ClipNames.CarryLoop)]
-    [InlineData(9, ClipNames.BoneTrotLoop)]
-    public void ABoneTripBringsTheFirstPresentFromBond10(double bond, string clip)
+    [InlineData(20, ClipNames.CarryLoop)]
+    [InlineData(19, ClipNames.BoneTrotLoop)]
+    public void ABoneTripBringsTheFirstPresentFromBond20(double bond, string clip)
     {
         BoneScene scene = new();
         scene.Meters.SetForDebugging(energy: 100, mood: 100, bond);

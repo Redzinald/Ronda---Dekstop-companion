@@ -11,7 +11,7 @@ public class PresentScheduleTests
     {
         MeterScene scene = new();
         PresentSchedule presents = WithoutTodaysParcel(scene);
-        foreach (int bond in (int[])[10, 25, 50, 75, 100])
+        foreach (int bond in (int[])[20, 50, 75, 100])
         {
             scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: bond - 0.1);
             Assert.False(presents.IsDue);
@@ -29,7 +29,7 @@ public class PresentScheduleTests
         MeterScene scene = new(bond: 60);
         PresentSchedule presents = WithoutTodaysParcel(scene);
 
-        for (int taken = 0; taken < 3; taken++)
+        for (int taken = 0; taken < 2; taken++)
         {
             Assert.True(presents.IsDue);
             _ = presents.Take();
@@ -41,12 +41,12 @@ public class PresentScheduleTests
     [Fact]
     public void DoesNotBringTheSameOneAgainAfterTheBondDroppedOrARestart()
     {
-        MeterScene scene = new(bond: 10);
+        MeterScene scene = new(bond: 20);
         PresentSchedule presents = WithoutTodaysParcel(scene);
         _ = presents.Take();
 
         scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: 5);
-        scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: 12);
+        scene.Meters.SetForDebugging(energy: 100, mood: 100, bond: 22);
 
         Assert.False(presents.IsDue);
         Assert.False(NewSchedule(scene).IsDue);

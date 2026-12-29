@@ -7,7 +7,7 @@ The ? button in the menu drops a book, "How to raise a cattle dog", on the scree
 - **Opens** from the ? button left of the gear (`menu.md`). The menu closes, and the book drops in the middle of that monitor's work area and opens on the contents.
 - **Parts, in order:** `Press` → `Drop` → `Open` → `Reading` ⇄ `Turn` → `Close` → `Eaten` → gone.
 - **Turning pages:** the corners, the tabs, the list on the contents page, his tag (back to the contents) and the left and right arrow keys. A jump turns at most 3 pages (`BookTurnsAtMost`).
-- **Closing:** the X, Esc, Alt+F4, or next on page 8.
+- **Closing:** the X, Esc, Alt+F4, or next on page 9.
 - **Dragging:** hold the open book anywhere that isn't a button and move it, also to another monitor. It closes and gets eaten where you left it; the next book drops in the middle again.
 - **A click during a turn** is remembered and done after it; only the last one counts. Clicks while it drops, opens, closes or gets eaten do nothing.
 - **One book at a time:** ? while it's open only closes the menu.

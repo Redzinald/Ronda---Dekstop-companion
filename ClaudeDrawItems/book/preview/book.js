@@ -17,7 +17,7 @@ const HALF = { w: 344, y: 20, h: 440 };                // one side of the open b
 const PAGE = { w: 316, y: 28, h: 398 };                // one sheet of paper
 const EYE = 1500, MIDY = 234;                          // how far away you look from: things that come up get bigger
 
-const NAMES = ['cover', 'front', 'strap', 'tag', 'mask', 'eaten', 'dust', 'ask', 'p0n', ...Array.from({ length: 9 }, (_, i) => 'p' + i)];
+const NAMES = ['cover', 'front', 'strap', 'tag', 'mask', 'eaten', 'dust', 'ask', 'p0n', ...Array.from({ length: 10 }, (_, i) => 'p' + i)];
 const img = {};
 const cv = document.getElementById('stage'), g = cv.getContext('2d');
 const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return x; };
@@ -241,7 +241,7 @@ function act(what) {
   if (S.view !== 'open') return;
   if (what === 'close') return start(closeBook, eatBook);
   const to = what === 'next' ? S.page + 1 : what === 'prev' ? S.page - 1 : what;
-  if (to > 8) return start(closeBook, eatBook);
+  if (to > 9) return start(closeBook, eatBook);
   if (to < 0 || to === S.page) return;
   start(() => turnTo(to));
 }
@@ -252,7 +252,7 @@ function at(x, y) {
   x -= OX; y -= OY; const inside = (a, b, w, h) => x >= a && x < a + w && y >= b && y < b + h;
   if (inside(624, 36, 36, 36)) return 'close'; if (inside(324, 128, 52, 62)) return 0;
   if (inside(610, 376, 58, 52)) return 'next'; if (S.page && inside(34, 376, 52, 52)) return 'prev';
-  for (let i = 0; i < 8; i++) { if (inside(680, 38 + 48 * i, 66, 36)) return i + 1; if (!S.page && inside(404, 43 + 44 * i, 262, 36)) return i + 1; }
+  for (let i = 0; i < 9; i++) { if (inside(680, 38 + 42 * i, 66, 36)) return i + 1; if (!S.page && inside(404, 43 + 38 * i, 262, 36)) return i + 1; }
   return null;
 }
 const spot = e => { const r = cv.getBoundingClientRect(); return at((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height); };
@@ -279,6 +279,6 @@ function glow() { const to = S.hover === 'ask' ? 4 : 0; if (S.lit !== to) { S.li
 function loop(t) { const d = Math.min(200, t - last); last = t; acc += d; const tick = 1000 / FPS * slow; while (acc >= tick) { acc -= tick; glow(); step(); } requestAnimationFrame(loop); }
 
 const ready = Promise.all(NAMES.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = ok; i.onerror = no; i.src = (n === 'ask' ? '' : '../../../src/App/Assets/Book/') + n + (n === 'dust' ? '.webp' : '.png'); img[n] = i; }))).then(() => {
-  for (let i = 0; i < 9; i++) { const c = layer(760, 468); c.drawImage(img['p' + i], 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(img.mask, 0, 0); sheet[i] = c.canvas; }
+  for (let i = 0; i < 10; i++) { const c = layer(760, 468); c.drawImage(img['p' + i], 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(img.mask, 0, 0); sheet[i] = c.canvas; }
   rest(); if (!window.HOLD) requestAnimationFrame(t => { last = t; loop(t); });
 }).catch(() => { document.getElementById('hint').textContent = 'A picture did not load. Reload the page to try again.'; });

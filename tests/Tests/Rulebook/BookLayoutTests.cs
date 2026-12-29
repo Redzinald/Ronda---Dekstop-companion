@@ -12,21 +12,38 @@ public class BookLayoutTests
     }
 
     [Fact]
-    public void TheCornersTheXTheTagTheTabsAndTheListCanBeClicked()
+    public void TheCornersTheXAndTheTagCanBeClicked()
     {
         Assert.Equal(BookCommand.Close, At(640, 50, 2));
         Assert.Equal(BookCommand.GoTo(0), At(350, 150, 2));
         Assert.Equal(BookCommand.Next, At(630, 400, 2));
         Assert.Equal(BookCommand.Previous, At(50, 400, 2));
-        Assert.Equal(BookCommand.GoTo(8), At(700, 38 + (48 * 7) + 5, 2));
-        Assert.Equal(BookCommand.GoTo(3), At(500, 43 + 88 + 5, 0));
+    }
+
+    [Theory]
+    [InlineData(1, 38, 43)]
+    [InlineData(2, 80, 81)]
+    [InlineData(3, 122, 119)]
+    [InlineData(4, 164, 157)]
+    [InlineData(5, 206, 195)]
+    [InlineData(6, 248, 233)]
+    [InlineData(7, 290, 271)]
+    [InlineData(8, 332, 309)]
+    [InlineData(9, 374, 347)]
+    public void EachTabAndEachLineOfTheListOpensItsOwnPage(int page, int tabTop, int lineTop)
+    {
+        foreach (int down in (int[])[0, 35])
+        {
+            Assert.Equal(BookCommand.GoTo(page), At(700, tabTop + down, 2));
+            Assert.Equal(BookCommand.GoTo(page), At(500, lineTop + down, 0));
+        }
     }
 
     [Fact]
     public void TheContentsHaveNoWayBackAndOtherPagesHaveNoList()
     {
         Assert.Null(At(50, 400, 0));
-        Assert.Null(At(500, 43 + 88 + 5, 2));
+        Assert.Null(At(500, 43 + 76 + 5, 2));
     }
 
     [Theory]

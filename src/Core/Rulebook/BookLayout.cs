@@ -14,7 +14,7 @@ public static class BookLayout
     public const int BookWidth = 760;
     public const int BookHeight = 468;
     public const int ClosedLeft = 296;
-    public const int LastPage = 8;
+    public const int LastPage = 9;
 
     public static readonly IReadOnlyList<(int X, int Y)> Bites =
     [
@@ -65,8 +65,8 @@ public static class BookLayout
 
         for (int i = 0; i < LastPage; i++)
         {
-            bool isOnTab = IsInside(x, y, 680, 38 + (48 * i), 66, 36);
-            bool isInList = page == 0 && IsInside(x, y, 404, 43 + (44 * i), 262, 36);
+            bool isOnTab = IsInside(x, y, 680, 38 + (42 * i), 66, 36);
+            bool isInList = page == 0 && IsInside(x, y, 404, 43 + (38 * i), 262, 36);
             if (isOnTab || isInList)
             {
                 return BookCommand.GoTo(i + 1);

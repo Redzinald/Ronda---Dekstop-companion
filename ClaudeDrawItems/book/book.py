@@ -6,13 +6,14 @@ N=['cover','contents','about','feed','energy','mood','grow','clothing','shop']; 
 SH=np.array(Image.open(HERE+'/pictures/sheet.png'))
 def pic(n):
     if n=='tricks': return Image.open(HERE+'/pictures/roll.png')      # from his third sheet, cut by new/cut3.py
+    if n=='bond': return Image.open(HERE+'/pictures/hug.png')      # his fourth picture, cut by cut_hug.py
     i=N.index(n); y=(i//3)*133; c=SH[y:y+134,(i%3)*100:(i%3)*100+100].copy()
     if n!='cover': c[...,3]=np.where(c[...,3]<100,0,255)
     ys,xs=np.nonzero(c[...,3]>0); return Image.fromarray(c[ys.min():ys.max()+1,xs.min():xs.max()+1]) if n!='cover' else Image.fromarray(c)
 big=lambda im:im.resize((im.width*Z,im.height*Z),0)
 pages.ART=lambda n,A=pages.ART:A(n) if n.startswith('stall') else Image.new('RGBA',(1,1))   # the old dog stays out
 def put(page,n,cx,bottom):
-    im=Image.open(f'outw/{page}.png').convert('RGBA'); p=big(pic(n)); im.alpha_composite(p,(round(cx-p.width/2),bottom-p.height)); im.save(f'outw/{page}.png'); print(n,p.size,'x',round(cx-p.width/2),round(cx+p.width/2),'top',bottom-p.height)
+    im=Image.open(f'outw/{page}.png').convert('RGBA'); p=big(pic(n)) if n!='bond' else pic(n).resize([v*2 for v in pic(n).size],0); im.alpha_composite(p,(round(cx-p.width/2),bottom-p.height)); im.save(f'outw/{page}.png'); print(n,p.size,'x',round(cx-p.width/2),round(cx+p.width/2),'top',bottom-p.height)
 def cover7():
     im=Image.new('RGBA',(CWID,CHEI),CLEAR); w,h=170,212; S=168                                    # S: top of the strap
     bk=leather(w,h,5).im; 'b' in BARE or drop(im,edged(bk,'2a1a10'),12,13,0,4,70); pg=Art(w-6,h-6); pg.rect(0,0,w-6,h-6,'2a1a10'); pg.rect(0,0,w-7,h-7,'f8edda')
@@ -33,8 +34,8 @@ def d_grow(im): K.bite(im,[(194+i*11,217+(i%2),8+(i*5%3)) for i in range(4)],2.2
 nothing=lambda im:None
 def d_tricks(im): K.wet(im,[(35,177,13,4.8),(46,179,9,3.4),(27,179,7,3)],shine=[(31,174.8,4),(44,177.4,2.6)]); K.wet(im,[(21,170.5,2,1.5)])
 def d_clothing(im): K.bite(im,[(191,217,10),(205,218,15),(220,217,11)],seed=7); K.scraps(im,[(184,204),(229,207)])
-pages.MARKS.update(about=nothing,grow=d_grow,mood=nothing,tricks=d_tricks,clothing=d_clothing)
+pages.MARKS.update(about=nothing,bond=nothing,grow=d_grow,mood=nothing,tricks=d_tricks,clothing=d_clothing)
 pages.m_contents=lambda im:(K.bite(im,[(240,217,12),(257,216,18),(275,217,13)],seed=3),K.scraps(im,[(230,198),(285,199),(293,206)]))
 if __name__=='__main__':
     cover7(); openbook('s0',None,contents,back=False); put('s0','contents',160,410)
-    for i,(n,m) in enumerate((('about',None),('grow',None),('feed','food'),('energy','energy'),('mood','mood'),('tricks',None),('clothing',None),('shop',None))): openbook(f's{i+1}',i,chapter(n,m)); put(f's{i+1}',n,187,350)
+    for i,(n,m) in enumerate((('about',None),('grow',None),('feed','food'),('energy','energy'),('mood','mood'),('bond',None),('tricks',None),('clothing',None),('shop',None))): openbook(f's{i+1}',i,chapter(n,m)); put(f's{i+1}',n,187,350)

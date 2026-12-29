@@ -111,6 +111,10 @@ public class BookShowTests
     {
         OpenAndRead(page: 8);
         _show.Do(BookCommand.Next);
+        _ = PartsUntilStill();
+        Assert.Equal(9, _show.Look!.Page);
+
+        _show.Do(BookCommand.Next);
         Assert.Equal(BookPart.Close, _show.Look!.Part);
     }
 

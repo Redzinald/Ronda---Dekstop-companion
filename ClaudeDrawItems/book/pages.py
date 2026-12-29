@@ -25,12 +25,16 @@ for k in SMALL: SMALL[k]=small(k,{'feed':.62,'bored':.62,'sleep':.6,'play':.6,'t
 DR['love']=(24,22,lambda d,S:[G(d,S,[(12,21),(1,9),(1,4),(5,0),(9,1),(12,4),(15,1),(19,0),(23,4),(23,9)],'e05563'),R(d,S,4,3,4,2,'f79aa4')])
 DR['wear']=(26,22,lambda d,S:[G(d,S,[(8,0),(18,0),(26,5),(23,11),(19,9),(19,22),(7,22),(7,9),(3,11),(0,5)],'4f8fd0'),G(d,S,[(9,0),(17,0),(13,4)],'2b4c78'),R(d,S,16,9,3,13,'3569a4'),R(d,S,7,14,12,2,'f3cf73')])
 DR['shop']=(28,18,lambda d,S:[E(d,S,1,1,8,8,'fffaf0'),E(d,S,1,9,8,8,'fffaf0'),E(d,S,19,1,8,8,'fffaf0'),E(d,S,19,9,8,8,'fffaf0'),R(d,S,6,5,16,8,'fffaf0'),R(d,S,7,11,14,2,'d9cbb0'),E(d,S,2,13,6,3,'d9cbb0'),E(d,S,20,13,6,3,'d9cbb0')])
-KEYS=['breed','grow','feed','sleep','love','train','wear','shop']      # the tabs, same order as CH in build6.py
-for k in KEYS: SMALL[k]=small(k,{'breed':.55,'grow':.55,'train':.56,'play':.56,'love':.6,'wear':.6,'feed':.6,'bored':.6,'sleep':.6,'shop':.6}[k])
+KEYS=['breed','grow','feed','sleep','love','bond','train','wear','shop']      # the tabs, same order as CH in texts.py
+for k in KEYS: SMALL[k]=None if k=='bond' else small(k,{'breed':.55,'grow':.55,'train':.56,'play':.56,'love':.6,'wear':.6,'feed':.6,'bored':.6,'sleep':.6,'shop':.6}[k])
 def menuhoop():
     """the hoop on its stand from the Tricks tab of the app's own menu"""
     a=np.array(picture('tabs_day_6f').convert('RGBA'))[8:22,57:72].copy(); r,g,b=(a[...,q].astype(int) for q in range(3)); keep=(r+g+b<170)|((r>170)&(g<90))|((r>225)&(g>210)&(b>190))|((r>120)&(r<190)&(g<60)); a[~keep]=0; ys,xs=np.nonzero(a[...,3]); return Image.fromarray(a[ys.min():ys.max()+1,xs.min():xs.max()+1])
 SMALL['train']=menuhoop()
+def menubond():
+    """his collar with the tag, from the Bond sign on the Stats page"""
+    a=np.array(picture('stat_bond_day').convert('RGBA'))[7:17,3:14].copy(); r,g,b=(a[...,q].astype(int) for q in range(3)); a[~((r+g+b<170)|(b>r+40)|((r>230)&(g>150)&(b<100))|(r+g+b>620))]=0; return Image.fromarray(a)
+SMALL['bond']=menubond()
 
 def buckle(): 
     a=Art(18,20); a.rect(0,0,18,20,'2a1a10'); a.rect(1,1,16,18,'b9c3ca'); a.rect(1,1,16,1,'e6ecef'); a.rect(1,17,16,2,'7f8b94'); a.rect(4,4,10,12,'2a1a10'); a.rect(5,5,8,10,CLEAR)
@@ -74,6 +78,7 @@ def inkx(im,cx=321,cy=27):
                     X,Y=round(x)+i,round(y)+j; d=math.hypot(X-x,Y-y)
                     if d<=w: p[X,Y]=min(p.get((X,Y),9),d/w)
     for (x,y),d in p.items(): im.putpixel((cx+x,cy+y),hexa('6e4c28' if d<.78 or r.random()<.45 else '9a7448'))
+TABS=(0,1,2,3,0,2,1,3,0)      # their colours; the collar and the shirt are blue, so not on blue
 X0,Y0,CW,CHH=4,10,344,216; PX,PY,PW,PH=11,14,330,204; MID=PX+PW//2
 def openbook(name,picked=None,deco=None,left_stack=3,back=True):
     im=Image.new('RGBA',(BW,BH),CLEAR)
@@ -81,10 +86,10 @@ def openbook(name,picked=None,deco=None,left_stack=3,back=True):
     bites=[(-2,-2,17),(17,-4,11),(-4,19,10)]; cov=edged(bitemask(d.im,bites),'2a1a10'); drop(im,cov,X0,Y0,0,4,70)
     # cloth tabs, one per chapter, under the pages' edge
     for i,k in enumerate(KEYS if 't' not in BARE else []):
-        on=i==picked; w=36 if on else 31; t=Art(w,18); c=('f8edda','fffaf0','cdb78f') if on else (['e9b44c','8fc0ec','a6cf8a','f0a58c'][i%4],['f6d58a','b7d8f4','c6e4b0','f9c8b6'][i%4],['b8862e','5f97c9','79a35f','c47a62'][i%4])
+        on=i==picked; w=36 if on else 31; t=Art(w,18); c=('f8edda','fffaf0','cdb78f') if on else (['e9b44c','8fc0ec','a6cf8a','f0a58c'][TABS[i]],['f6d58a','b7d8f4','c6e4b0','f9c8b6'][TABS[i]],['b8862e','5f97c9','79a35f','c47a62'][TABS[i]])
         t.rect(0,0,w,18,'2a1a10'); t.rect(0,1,w-1,16,c[0]); t.rect(0,1,w-1,1,c[1]); t.rect(0,15,w-1,2,c[2]); 
         for q in((w-1,0),(w-1,17)): t.px(*q,CLEAR)
-        x=PX+PW-3; y=PY+6+i*24; drop(im,t.im,x,y,0,1,60); o=SMALL[k]; im.alpha_composite(o,(x+(w+3)//2-o.width//2,y+9-o.height//2))
+        x=PX+PW-3; y=PY+6+i*21; drop(im,t.im,x,y,0,1,60); o=SMALL[k]; im.alpha_composite(o,(x+(w+3)//2-o.width//2,y+9-o.height//2))
     pg=Art(PW,PH); pg.rect(0,0,PW,PH,'b89f74'); pg.rect(0,0,PW,PH-1,'cdb78f')
     for q in range(0,6,2): pg.rect(q,0,1,PH-5+q//2,'f8edda'); pg.rect(PW-1-q,0,1,PH-5+q//2,'f8edda')
     pg.rect(4,PH-3,PW-8,1,'f8edda'); pg.rect(6,0,PW-12,PH-5,'f8edda'); r=random.Random(3); m=PW//2
@@ -93,7 +98,7 @@ def openbook(name,picked=None,deco=None,left_stack=3,back=True):
     pb=bitemask(pg.im,[(-7,-5,20),(12,-8,14),(-9,16,12)]); a=np.array(pb); mm=a[...,3]>0; q=np.pad(mm,1); inn=q[:-2,1:-1]&q[2:,1:-1]&q[1:-1,:-2]&q[1:-1,2:]; yy,xx=np.mgrid[:PH,:PW]; a[mm&~inn&(xx<30)&(yy<30)]=hexa('b08a5a')
     im.alpha_composite(Image.fromarray(a),(PX,PY))
     if picked is not None:                       # the picked tab grows out of the page
-        im.alpha_composite(Image.new('RGBA',(5,14),hexa('f8edda')),(PX+PW-5,PY+8+picked*24))
+        im.alpha_composite(Image.new('RGBA',(5,14),hexa('f8edda')),(PX+PW-5,PY+8+picked*21))
     n=26; im=ear(im,PX+PW-n-5,PY+PH-n-4,n)
     if back: im=ear(im,PX+5,PY+PH-n-4,n,True)
     if deco: deco(im)
@@ -105,7 +110,7 @@ def openbook(name,picked=None,deco=None,left_stack=3,back=True):
 ART=lambda n:Image.open(f'{HERE}/pictures/{n}.png').convert('RGBA')
 def slots(im,x,y,kind,n,c):
     """his real sign from the Stats page, n of ten slots filled"""
-    s=picture(f'stat_{kind}_day').copy(); d=ImageDraw.Draw(s); a,b={'g':('b6e67a','6fb83f'),'o':('ffd98a','f0a02e'),'r':('ff9c8a','d9402f')}[c]
+    s=picture(f'stat_{kind}_day').copy(); d=ImageDraw.Draw(s); a,b={'g':('b6e67a','6fb83f'),'o':('ffd98a','f0a02e'),'r':('ff9c8a','d9402f'),'b':('a9d6ff','4a93dc')}[c]
     for i in range(n): d.rectangle([17+4*i,9,19+4*i,10],fill=hexa(a)); d.rectangle([17+4*i,11,19+4*i,15],fill=hexa(b))
     drop(im,s,x,y,0,1,50)
 import marks as K
@@ -125,7 +130,7 @@ MARKS=dict(about=m_about,feed=m_feed,energy=m_energy,mood=m_mood,grow=m_grow,tri
 def contents(im):
     MARKED and m_contents(im)
     im.alpha_composite(ART('base'),(20,84))
-    for i in range(8): im.alpha_composite(paw('7a4a24',255,9+i,1,[-8,6,0,10,-6,8,-4,5][i]),(MID+16,PY+12+i*22))
+    for i in range(9): im.alpha_composite(paw('7a4a24',255,9+i,1,[-8,6,0,10,-6,8,-4,5,-7][i]),(MID+16,PY+12+i*19))
 def pagepaw(im,cx=248,cy=203,c='ecdcbc',e='e3d0ab'):
     """the faded paw under the page number"""
     yy,xx=np.mgrid[:im.height,:im.width]; o=lambda x,y,a,b,q=0:(((xx-x)*math.cos(q)+(yy-y)*math.sin(q))/a)**2+((-(xx-x)*math.sin(q)+(yy-y)*math.cos(q))/b)**2<=1
@@ -135,7 +140,9 @@ def pagepaw(im,cx=248,cy=203,c='ecdcbc',e='e3d0ab'):
 def chapter(name,meter=None):
     def deco(im):
         MARKED and MARKS[name](im); pagepaw(im); a=ART(name); im.alpha_composite(a,(14,176-a.height))
-        if meter:
+        if name=='bond':
+            for i,n in enumerate((2,5,8,10)): slots(im,MID+16,76+i*24,'bond',n,'b')
+        elif meter:
             for i,(n,c) in enumerate(((8,'g'),(4,'o'),(1,'r'))): slots(im,MID+16,73+i*26,meter,n,c)
         if name=='shop':
             for i,k in enumerate(('snacks','clothing','toys')): drop(im,ART('stall_'+k),MID+16,67+i*34,0,1,45)

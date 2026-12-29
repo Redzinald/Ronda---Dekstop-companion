@@ -60,7 +60,7 @@ All go from 0 to 100.
 
 - **+0.9** (`BondPerCare`) for the day's **first** petting, meal, catch, bone taken and trick, **1.5x** while he is happy (`BondGrowsFasterWhenHappy`), at most **3.5** a day (`BondMostPerDay`). So 4 of the 5 reach it, and 100 takes about a month. Why: 15 quick pettings gave a whole day's bond.
 - **A missed day** is one you used the PC with him there and did none of these. The first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. It counts once you use the PC on a later day. Why: holidays cost nothing.
-- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. At 10, 25, 50, 75 and 100 he brings a present: `presents.md`.
+- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. At 20, 50, 75 and 100 he brings a present: `presents.md`.
 
 ### What counts as finished
 

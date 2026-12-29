@@ -630,7 +630,7 @@ public record RondaSettings
 
     public int BowlWalkInLoopsMin { get; init; } = 3;
 
-    public IReadOnlyList<int> PresentsAtBond { get; init; } = [10, 25, 50, 75, 100];
+    public IReadOnlyList<int> PresentsAtBond { get; init; } = [20, 50, 75, 100];
 
     public TimeSpan DailyParcelWithin { get; init; } = TimeSpan.FromHours(6);
 

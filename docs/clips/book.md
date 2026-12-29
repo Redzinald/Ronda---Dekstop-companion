@@ -7,7 +7,8 @@ A book window, "How to raise a cattle dog": it drops from the sky, opens, its pa
 
 ## Pictures (`src/App/Assets/Book/`)
 
-- `p0.png` to `p8.png` (760 x 468): the open book with its texts, without the collar. 0 contents, 1 About, 2 Grow, 3 Feed, 4 Energy, 5 Mood, 6 Tricks, 7 Clothing, 8 Shop. `p0n.png`: the contents without tabs, for when the lid opens.
+- `p0.png` to `p9.png` (760 x 468): the open book with its texts, without the collar. 0 contents, 1 About, 2 Grow, 3 Feed, 4 Energy, 5 Mood, 6 Bond, 7 Tricks, 8 Clothing, 9 Shop. `p0n.png`: the contents without tabs, for when the lid opens.
+- **Places to click**, in the open book: the nine tabs at 680, 38 + 42 x i (66 x 36), the contents list at 404, 43 + 38 x i (262 x 36).
 - `cover.png` (392 x 468): closed. `front.png`: the lid alone.
 - `strap.png` (22 x 128) and `tag.png` (56 x 64): his collar, the bookmark, drawn over the open book.
 - `mask.png` (760 x 468): where there's paper; cuts the turning sheet out of a page.

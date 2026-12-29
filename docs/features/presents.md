@@ -4,7 +4,7 @@ Sometimes he comes back from a bone trip with a wrapped parcel instead of a bone
 
 ## How it behaves
 
-- **Clothes:** once each at bond **10, 25, 50, 75 and 100** (`PresentsAtBond`). A bond that drops and comes back doesn't bring the same one again. A bond that is already high brings the ones below it one trip after another.
+- **Clothes:** once each at bond **20, 50, 75 and 100** (`PresentsAtBond`). A bond that drops and comes back doesn't bring the same one again. A bond that is already high brings the ones below it one trip after another.
 - **The daily parcel:** once a day, due at a random moment within **6 h** (`DailyParcelWithin`) of the day's start with the app open. Not taken that day, it's still due the next.
 - Once one is due, his next bone trip brings it (`bone-fetch.md`: when he goes, which way, how long he's gone). Both due: the clothes first.
 - **Comes in** at a trot with the parcel in his mouth: `carry_loop` × 4–8 (as with a bone) → `carry_stop` → `ball_hold_loop` once.
@@ -17,7 +17,7 @@ Sometimes he comes back from a bone trip with a wrapped parcel instead of a bone
 - **You own them all:** **15** bones (`PresentBones`) with one "Bone collected!".
 - **Menu buttons and grabbing** work as with a bone: he has the parcel again after landing.
 - It counts as a bone taken for mood and bond, and the Stats page says "Bone taken at". Why not its own `Care`: older builds can't read a new name in `pet.json` and would start from an empty one. It doesn't make the next bone wait longer.
-- **Debug builds:** the tray's "Bring a present (debug)" sends him for one now, at any bond (`BoneTrip.SendNow(forPresent: true)`). The S key's bond 60 makes those at 10, 25 and 50 due (`stats.md`).
+- **Debug builds:** the tray's "Bring a present (debug)" sends him for one now, at any bond (`BoneTrip.SendNow(forPresent: true)`). The S key's bond 60 makes those at 20 and 50 due (`stats.md`).
 
 ## How it's built
 
