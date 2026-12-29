@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="App.Views.RavenWindow"
+        Title="Ronda"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        Width="100"
+        Height="100"
+        WindowStartupLocation="Manual">
+
+    <Canvas IsHitTestVisible="False"
+            ClipToBounds="True"
+            RenderOptions.BitmapInterpolationMode="None">
+        <Image x:Name="Bird"
+               Width="144"
+               Height="152" />
+    </Canvas>
+
+</Window>

@@ -143,6 +143,13 @@ public class Meters
         SaveAndTell();
     }
 
+    public void GetTiredFrom(Trick failed)
+    {
+        CatchUp();
+        SetEnergy(_memory.Energy + _settings.EnergyFromTrick.GetValueOrDefault(failed));
+        SaveAndTell();
+    }
+
     public void SetForDebugging(double energy, double mood, double? bond = null)
     {
         CatchUp();

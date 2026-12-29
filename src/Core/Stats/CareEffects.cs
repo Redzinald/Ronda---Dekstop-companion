@@ -15,6 +15,7 @@ public class CareEffects
         fetch.Caught += () => meters.Enjoy(Care.Catch);
         boneTrip.Taken += () => meters.Enjoy(Care.Bone);
         performing.Finished += trick => meters.Enjoy(Care.Trick, trick);
+        performing.Failed += meters.GetTiredFrom;
         snacking.Eaten += meters.EnjoySnack;
         boneTrip.SetOut += meters.SetOutForABone;
     }

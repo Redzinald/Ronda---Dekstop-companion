@@ -53,7 +53,8 @@ public class Kissing(Performing performing, ClipPlayer player, ClipCatalog clips
             _stride.Begin(dog.X, _run.Facing);
         }
 
-        player.ReplaceNext([.. player.LookBackFirst, .. _run?.Clips ?? [], ClipNames.KissTurn, ClipNames.KissShow, ClipNames.KissWag], ClipNames.IdleLoop);
+        string[] kiss = performing.IsFailing ? [ClipNames.FailKiss] : [ClipNames.KissShow, ClipNames.KissWag];
+        player.ReplaceNext([.. player.LookBackFirst, .. _run?.Clips ?? [], ClipNames.KissTurn, .. kiss], ClipNames.IdleLoop);
     }
 
     private Coordinates Run(KissRun run, Coordinates dog, DogWindowDimensions window)

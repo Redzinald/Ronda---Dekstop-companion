@@ -20,6 +20,7 @@ Only `install` changes the app's files. The rest is made in this folder, gitigno
 - `base/`: `ronda_anim.json` and `sounds.json` at 16 fps. `fast` doubles these, so **a new clip, move or cue goes in here too**, or `install` loses it.
 
 - `duck32.py`: the squeaky duck's 34 clips and their clothes. Not part of `make.py`: **run `duck32.py install` again after `make.py install`**, or the duck is lost. Its start says how.
+- `../trick_signs/`: the tricks that go wrong and his clips under the signs (10 clips). Not part of `make.py` either: **run its `build.py install` again after `make.py install`**.
 
 ## Checks
 

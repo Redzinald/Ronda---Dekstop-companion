@@ -28,6 +28,7 @@ All go from 0 to 100.
 | a ball he catches | -2 | `EnergyFromCare` |
 | a finished meal | +10 | `EnergyFromCare` |
 | a finished trick | Give paw -1, Spin -2, Roll over -5, High five -1, Backflip -5, Kiss -5 | `EnergyFromTrick` |
+| a trick he failed to learn, after its sign | the same as that trick | `EnergyFromTrick` |
 | a bone trip, as he sets out | -0.5 | `EnergyPerBoneTrip` |
 
 - Lying awake counts as awake.
@@ -60,12 +61,12 @@ All go from 0 to 100.
 
 - **+0.9** (`BondPerCare`) for the day's **first** petting, meal, catch, bone taken and trick, **1.5x** while he is happy (`BondGrowsFasterWhenHappy`), at most **3.5** a day (`BondMostPerDay`). So 4 of the 5 reach it, and 100 takes about a month. Why: 15 quick pettings gave a whole day's bond.
 - **A missed day** is one you used the PC with him there and did none of these. The first is free (`BondFreeMissedDays`), each one after it **-2** (`BondLostPerMissedDay`). A day with care gives a free day again. It counts once you use the PC on a later day. Why: holidays cost nothing.
-- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. At 20, 50, 75 and 100 he brings a present: `presents.md`.
+- **The higher it is, the sooner he fetches the next bone:** `bone-fetch.md`. With Mood and Food it also raises his chance to learn a trick: `tricks.md`. At 20, 50, 75 and 100 he brings a present: `presents.md`.
 
 ### What counts as finished
 
 - **Petting:** its end clip has played. **Meal:** the last bite, where the 6 h and the 8 h start too. A grab before that: it doesn't count.
-- **Catch:** the ball is in his mouth. **Bone:** your click takes it. **Trick:** its clip has played (`tricks.md`).
+- **Catch:** the ball is in his mouth. **Bone:** your click takes it. **Trick:** its clip has played, and the sign is over if he just learned it. A failed one never counts: it only costs energy (`tricks.md`).
 
 ## The page
 

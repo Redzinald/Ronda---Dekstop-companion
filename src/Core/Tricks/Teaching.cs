@@ -8,19 +8,23 @@ public class Teaching
     private readonly KnownTricks _known;
     private readonly Performing _performing;
     private readonly Bones _bones;
+    private readonly TeachChance _chance;
+    private readonly Random _random;
     private readonly TimeProvider _time;
     private readonly RondaSettings _settings;
     private DateTimeOffset _praisedUntil;
 
-    public Teaching(KnownTricks known, Performing performing, Bones bones, TimeProvider time, RondaSettings settings)
+    public Teaching(KnownTricks known, Performing performing, Bones bones, TeachChance chance, TimeProvider time, RondaSettings settings, Random random)
     {
         _known = known;
         _performing = performing;
         _bones = bones;
+        _chance = chance;
+        _random = random;
         _time = time;
         _settings = settings;
 
-        performing.Changed += PraiseWhenOver;
+        performing.Changed += EndWhenOver;
     }
 
     public event Action? Changed;
@@ -34,6 +38,11 @@ public class Teaching
         return _settings.TrickPrices[trick];
     }
 
+    public int ChancePercentOf(Trick trick)
+    {
+        return _chance.PercentFor(trick);
+    }
+
     public bool TryTeach(Trick trick)
     {
         if (_known.Knows(trick) || !_performing.CanAsk || !_bones.TrySpend(PriceOf(trick)))
@@ -41,8 +50,17 @@ public class Teaching
             return false;
         }
 
-        _known.Learn(trick);
-        _performing.Request(trick);
+        bool isLearned = _random.NextDouble() * 100 < ChancePercentOf(trick);
+        if (isLearned)
+        {
+            _known.Learn(trick);
+        }
+        else
+        {
+            _known.FailAt(trick);
+        }
+
+        _performing.Try(new Lesson(trick, isLearned));
         Learning = trick;
         Praised = null;
         Changed?.Invoke();
@@ -58,14 +76,17 @@ public class Teaching
         }
     }
 
-    private void PraiseWhenOver()
+    private void EndWhenOver()
     {
-        if (Learning is not null && !_performing.IsBusy)
+        if (Learning is { } trick && !_performing.IsBusy)
         {
-            Praised = Learning;
             Learning = null;
-            _praisedUntil = _time.GetUtcNow() + _settings.TrickPraiseFor;
-            _performing.BarkHappily();
+            if (_known.Knows(trick))
+            {
+                Praised = trick;
+                _praisedUntil = _time.GetUtcNow() + _settings.TrickPraiseFor;
+            }
+
             Changed?.Invoke();
         }
     }

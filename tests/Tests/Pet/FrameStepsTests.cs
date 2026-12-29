@@ -180,8 +180,8 @@ public class FrameStepsTests
 
     private static void TeachHimToSpin(BoneScene scene)
     {
-        scene.Bones.Add(scene.Teaching.PriceOf(Trick.Spin));
-        Assert.True(scene.Teaching.TryTeach(Trick.Spin));
+        scene.Known.Learn(Trick.Spin);
+        scene.Performing.Request(Trick.Spin);
     }
 
     private static void HoldTheBall(BoneScene scene)

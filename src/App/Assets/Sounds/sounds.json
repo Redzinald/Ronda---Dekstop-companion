@@ -216,6 +216,39 @@
     "buy": [
       "buy_1.wav",
       "buy_2.wav"
+    ],
+    "raven": [
+      "raven_1.wav",
+      "raven_2.wav"
+    ],
+    "sign_shake": [
+      "sign_shake_1.wav",
+      "sign_shake_2.wav"
+    ],
+    "sign_push": [
+      "sign_push_1.wav",
+      "sign_push_2.wav",
+      "sign_push_3.wav"
+    ],
+    "sign_drop": [
+      "sign_drop_1.wav",
+      "sign_drop_2.wav"
+    ],
+    "sign_nail": [
+      "sign_nail_1.wav",
+      "sign_nail_2.wav"
+    ],
+    "sign_rosette": [
+      "sign_rosette_1.wav",
+      "sign_rosette_2.wav"
+    ],
+    "scratch": [
+      "scratch_1.wav",
+      "scratch_2.wav"
+    ],
+    "wall_claws": [
+      "wall_claws_1.wav",
+      "wall_claws_2.wav"
     ]
   },
   "clipEvents": {
@@ -1662,6 +1695,219 @@
         "sound": "ear_flap",
         "chance": 0.3
       }
+    ],
+    "fail_give_paw": [
+      {
+        "frame": 4,
+        "sound": "step"
+      },
+      {
+        "frame": 40,
+        "sound": "step"
+      },
+      {
+        "frame": 50,
+        "sound": "scratch"
+      },
+      {
+        "frame": 108,
+        "sound": "step"
+      },
+      {
+        "frame": 130,
+        "sound": "step"
+      }
+    ],
+    "fail_spin": [
+      {
+        "frame": 8,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 16,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 42,
+        "sound": "raven"
+      },
+      {
+        "frame": 60,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 68,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 78,
+        "sound": "boof",
+        "loudness": 0.7
+      },
+      {
+        "frame": 184,
+        "sound": "step",
+        "loudness": 1.5
+      },
+      {
+        "frame": 194,
+        "sound": "step",
+        "loudness": 1.5
+      }
+    ],
+    "fail_roll_over": [
+      {
+        "frame": 20,
+        "sound": "land"
+      },
+      {
+        "frame": 104,
+        "sound": "sigh",
+        "loudness": 0.6
+      },
+      {
+        "frame": 123,
+        "sound": "land",
+        "loudness": 0.7
+      },
+      {
+        "frame": 170,
+        "sound": "ear_flap"
+      }
+    ],
+    "fail_high_five": [
+      {
+        "frame": 103,
+        "sound": "land",
+        "loudness": 1.4
+      },
+      {
+        "frame": 122,
+        "sound": "sigh",
+        "loudness": 0.6
+      },
+      {
+        "frame": 182,
+        "sound": "ear_flap"
+      }
+    ],
+    "fail_backflip": [
+      {
+        "frame": 2,
+        "sound": "step"
+      },
+      {
+        "frame": 4,
+        "sound": "step"
+      },
+      {
+        "frame": 18,
+        "sound": "step"
+      },
+      {
+        "frame": 20,
+        "sound": "wall_claws"
+      },
+      {
+        "frame": 59,
+        "sound": "land"
+      },
+      {
+        "frame": 109,
+        "sound": "land",
+        "loudness": 1.3
+      },
+      {
+        "frame": 176,
+        "sound": "ear_flap"
+      }
+    ],
+    "fail_kiss": [
+      {
+        "frame": 74,
+        "sound": "land",
+        "loudness": 0.6
+      },
+      {
+        "frame": 118,
+        "sound": "sigh",
+        "loudness": 0.6
+      },
+      {
+        "frame": 246,
+        "sound": "step"
+      },
+      {
+        "frame": 254,
+        "sound": "step"
+      }
+    ],
+    "sign_glad": [
+      {
+        "frame": 14,
+        "sound": "step",
+        "loudness": 1.3
+      },
+      {
+        "frame": 22,
+        "sound": "step",
+        "loudness": 1.3
+      },
+      {
+        "frame": 30,
+        "sound": "step",
+        "loudness": 1.3
+      },
+      {
+        "frame": 38,
+        "sound": "step",
+        "loudness": 1.3
+      },
+      {
+        "frame": 82,
+        "sound": "happy_bark",
+        "loudness": 0.7
+      },
+      {
+        "frame": 87,
+        "sound": "land"
+      },
+      {
+        "frame": 100,
+        "sound": "step"
+      },
+      {
+        "frame": 108,
+        "sound": "step"
+      }
+    ],
+    "sign_glad_over": [
+      {
+        "frame": 36,
+        "sound": "step"
+      }
+    ],
+    "sign_sad": [
+      {
+        "frame": 70,
+        "sound": "sigh",
+        "loudness": 0.5
+      },
+      {
+        "frame": 108,
+        "sound": "sad_whine",
+        "loudness": 0.8
+      }
+    ],
+    "sign_sad_over": [
+      {
+        "frame": 46,
+        "sound": "ear_flap"
+      }
     ]
   },
   "stateEvents": {
@@ -1929,6 +2175,38 @@
     "buy": {
       "label": "Buy",
       "usedFor": "you buy something with bones"
+    },
+    "raven": {
+      "label": "Raven",
+      "usedFor": "the raven over the failed spin"
+    },
+    "sign_shake": {
+      "label": "Ground shakes",
+      "usedFor": "before the trick sign comes up"
+    },
+    "sign_push": {
+      "label": "Sign breaks out",
+      "usedFor": "each heave of the trick sign"
+    },
+    "sign_drop": {
+      "label": "Sign drops",
+      "usedFor": "the trick sign goes back into the ground"
+    },
+    "sign_nail": {
+      "label": "Nail lets go",
+      "usedFor": "the failed sign"
+    },
+    "sign_rosette": {
+      "label": "Rosette",
+      "usedFor": "the learned sign"
+    },
+    "scratch": {
+      "label": "Scratching",
+      "usedFor": "the failed give paw"
+    },
+    "wall_claws": {
+      "label": "Claws on the wall",
+      "usedFor": "the failed backflip"
     }
   }
 }

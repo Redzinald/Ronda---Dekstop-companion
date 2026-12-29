@@ -15,6 +15,7 @@ public class WallFlip
     private WallFlipPlan? _plan;
     private SpaceWithoutTaskbar _workArea = new(0, 0, 0, 0);
     private bool _isRunning;
+    private bool _turnsRound;
     private double _stretch;
     private int _floorY;
     private double _risen;
@@ -34,6 +35,7 @@ public class WallFlip
             if (state == PetState.Dragged)
             {
                 _plan = null;
+                _turnsRound = false;
             }
         };
     }
@@ -42,9 +44,23 @@ public class WallFlip
 
     public bool HasFreeWall { get; private set; }
 
+    private bool IsAtTheWall => _player.CurrentClip is ClipNames.TrickFlip or ClipNames.FailBackflip;
+
     public Coordinates Step(Coordinates dog, SpaceWithoutTaskbar workArea, IReadOnlyCollection<SpaceWithoutTaskbar> workAreas, DogWindowDimensions window)
     {
         LookForAWall(dog, workArea, workAreas, window);
+        if (_turnsRound)
+        {
+            _turnsRound = false;
+            _turning.Face(_turning.Facing.Opposite());
+        }
+
+        if (_plan is not null && _performing.Doing is null && !IsAtTheWall)
+        {
+            _plan = null;
+            return _isRunning ? new Coordinates(workArea.KeepInside(dog.X, window), _floorY) : dog;
+        }
+
         if (_plan is null && _performing.Doing == Trick.Backflip)
         {
             SetOff(dog, workArea, workAreas, window);
@@ -77,7 +93,7 @@ public class WallFlip
         _floorY = dog.Y;
         _risen = 0;
         _riseWhenFrameEnds = 0;
-        _player.ReplaceNext([.. _player.LookBackFirst, .. _plan.Clips], ClipNames.IdleLoop);
+        _player.ReplaceNext([.. _player.LookBackFirst, .. _plan.RunClips, _performing.LastClipOf(Trick.Backflip)], ClipNames.IdleLoop);
     }
 
     private Coordinates Run(WallFlipPlan plan, Coordinates dog, DogWindowDimensions window)
@@ -97,9 +113,10 @@ public class WallFlip
         _stride.Step(clip, frame, clip is ClipNames.StartRun or ClipNames.RunLoop ? _stretch : 1);
         _risen += _riseWhenFrameEnds;
         _riseWhenFrameEnds = _clips.RiseOf(clip, frame);
-        if (clip == ClipNames.TrickFlip && _clips.IsLastFrame(clip, frame))
+        if (IsAtTheWall && _clips.IsLastFrame(clip, frame))
         {
             _plan = null;
+            _turnsRound = clip == ClipNames.FailBackflip;
         }
 
         return new Coordinates(_stride.XAfter(_stride.Moved, window), _floorY - window.ToScreen(_risen));

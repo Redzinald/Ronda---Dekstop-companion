@@ -138,10 +138,15 @@ sealed class Program
         services.AddSingleton<KnownTricks>();
         services.AddSingleton<Performing>();
         services.AddSingleton<Kissing>();
+        services.AddSingleton<Stumble>();
+        services.AddSingleton<Raven>();
+        services.AddSingleton(_ => SignShow.Parse(AssetFiles.ReadText("Sprites/trick_sign.json")));
+        services.AddSingleton<TrickSign>();
         services.AddSingleton<PawShaking>();
         services.AddSingleton<HighFive>();
         services.AddSingleton<WallFlipPlanner>();
         services.AddSingleton<WallFlip>();
+        services.AddSingleton<TeachChance>();
         services.AddSingleton<Teaching>();
         services.AddSingleton<TrickBoard>();
         services.AddSingleton<TrickPager>();
@@ -224,6 +229,8 @@ sealed class Program
         services.AddSingleton<SnackHintWindow>();
         services.AddSingleton<KissPictures>();
         services.AddSingleton<KissWindow>();
+        services.AddSingleton<TrickSignWindow>();
+        services.AddSingleton<RavenWindow>();
         services.AddSingleton<HandWindow>();
         services.AddSingleton<RopeWindow>();
         services.AddSingleton<MenuIcons>();

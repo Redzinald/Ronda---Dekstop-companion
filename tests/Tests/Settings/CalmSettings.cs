@@ -13,4 +13,10 @@ public static class CalmSettings
         FidgetEveryMin = Never,
         FidgetEveryMax = Never,
     };
+
+    public static RondaSettings WhereHe(this RondaSettings settings, bool learns)
+    {
+        double chance = learns ? 100 : 0;
+        return settings with { TeachChanceMin = chance, TeachChanceMax = chance };
+    }
 }

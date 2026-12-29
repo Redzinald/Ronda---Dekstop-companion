@@ -36,6 +36,7 @@ public partial class TrickViewModel(Trick trick, TrickBoard board, IImage photo)
         { IsTooTired: true } => "Too tired for tricks",
         _ when board.HasNoWallFor(trick) => "No free wall on this screen",
         _ when board.OfferOf(trick) == TrickOffer.CantAfford => board.MissingBonesFor(trick).ToMissingBonesText(),
+        _ when CanTeach => $"{board.TeachChancePercentOf(trick)}% chance to succeed",
         _ => null,
     };
 

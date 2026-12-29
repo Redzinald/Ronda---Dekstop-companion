@@ -56,6 +56,9 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
               "tricks": [
                 "RollOver"
               ],
+              "failedTries": {
+                "Kiss": 2
+              },
               "bones": 7,
               "snacks": 6,
               "boneProgress": 0.4,
@@ -103,6 +106,7 @@ public sealed class JsonPetMemoryStoreTests : IDisposable
         Assert.Equal([ClothesPiece.Scarf], memory.Bought);
         Assert.Equal(Coat.Silver, memory.Coat);
         Assert.Equal([Trick.RollOver], memory.Tricks);
+        Assert.Equal(2, memory.FailedTries[Trick.Kiss]);
         Assert.Equal(Care.Meal, memory.Meters?.LastCare);
         Assert.Equal(Saved.ReplaceLineEndings(), _folder.Read(PetFile).ReplaceLineEndings());
     }

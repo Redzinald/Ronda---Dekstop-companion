@@ -1,6 +1,6 @@
 # Tricks
 
-Six tricks he learns for bones and then does when asked. Code: `Core/Tricks/` (`Trick`, `TrickClips`, `KnownTricks`, `Teaching`, `Performing`, `PawShaking`, `Shake`, `HandLook`, `HighFive`, `HandSpot`, `WallFlip`, `WallFlipPlanner`, `WallFlipPlan`, `Kissing`, `KissRunPlanner`, `KissShow`, `TrickBoard`, `TrickOffer`, `TrickPager`), `App/ViewModels/Tricks/`, `App/Views/MenuPages/TricksPage`, `App/Views/HandWindow`, `App/Views/KissWindow`.
+Six tricks he learns for bones and then does when asked. Code: `Core/Tricks/` (`Trick`, `TrickClips`, `KnownTricks`, `Teaching`, `Performing`, `PawShaking`, `Shake`, `HandLook`, `HighFive`, `HandSpot`, `WallFlip`, `WallFlipPlanner`, `WallFlipPlan`, `Kissing`, `KissRunPlanner`, `KissShow`, `TrickBoard`, `TrickOffer`, `TrickPager`, `TeachChance`, `Lesson`, `TrickSign`, `SignShow`, `Raven`, `Stumble`), `App/ViewModels/Tricks/`, `App/Views/MenuPages/TricksPage`, `App/Views/HandWindow`, `App/Views/KissWindow`, `App/Views/TrickSignWindow`, `App/Views/RavenWindow`.
 
 | trick (`Trick`) | clip (frames) | price in bones (`TrickPrices`) |
 |---|---|---|
@@ -15,14 +15,30 @@ All 16 or 32 fps (`ronda_anim.json`), ending on the idle rest frame; only the ba
 
 ## How he behaves
 
-- **State `DoingTrick`** (events `TrickStarted`, `TrickDone`): from the start until the (last) clip's last frame starts, then idle.
+- **State `DoingTrick`** (events `TrickStarted`, `TrickDone`): from the start until the (last) clip's last frame starts, then idle. When he's being taught, until the last frame of the sign's `_over` clip starts.
 - **Starting:** a request waits until he's idle, then the current idle cycle or fidget ends, `look_back` if he was looking at you, and the trick.
 - **One request at a time:** another one is ignored while one waits or plays, and while he's held or falls. He can't be asked for a trick he doesn't know.
 - **A grab** cancels it, waiting or playing, and it doesn't count.
-- **Teaching** (`Teaching.TryTeach`): takes the bones, saves the trick at once (`PetMemory.Tricks` in `pet.json`), then he does it. A grab then doesn't undo it.
+- **Teaching** (`Teaching.TryTeach`): takes the bones, then decides once whether he learns it (below). Learned: saved at once (`PetMemory.Tricks` in `pet.json`), then he does it. Failed: not learned, no refund, and he can be taught again for the full price.
 - **No bones are taken** when he knows it already, there are too few, or he can't be asked right now. Why: he always shows what you just paid for.
-- **His meters:** each finished trick, the first one too, is `Care.Trick`: energy **-1**, **-2**, **-5**, High five **-1**, Backflip **-5** and Kiss **-5** (`EnergyFromTrick`), food **-1**, mood **+8**, less when repeated (`stats.md`).
+- **His meters:** each finished trick, the one he just learned too (after its sign), is `Care.Trick`: energy **-1**, **-2**, **-5**, High five **-1**, Backflip **-5** and Kiss **-5** (`EnergyFromTrick`), food **-1**, mood **+8**, less when repeated (`stats.md`).
 - **Then his treat, if you give it:** a hint on your cursor offers a snack for 10 s, and a right click anywhere gives it: mood **+12** more when he eats it. Without one, or with no snacks left, the trick still counts (`snacks.md`).
+
+## Teaching can fail (`TeachChance`, `Lesson`, `TrickSign`)
+
+- **The chance in %** = **35** (`TeachChanceBase`) + **20** (`TeachChanceYoung`) x how young he is + **45** (`TeachChanceCare`) x the average of his Bond, Mood and Food / 100 + **10** (`TeachChancePerFail`) x his failed tries at this trick, rounded, never below **5** (`TeachChanceMin`) or above **95** (`TeachChanceMax`).
+  - How young: 1 on the day he came, falling to 0 after `DaysToGrow` days; 0 when `DaysToGrow` is 0.
+  - The menu shows the percent, never what it depends on.
+- **Failed tries** are counted for each trick on its own and saved at once (`PetMemory.FailedTries`), also when a grab cuts the clip short. The count goes when he learns the trick. Why: bad luck can't go on forever, and the bones weren't for nothing.
+- **Only while teaching:** a trick he knows never fails and never brings up a sign.
+- **He fails:** his fail clip replaces the trick (`docs/clips/trick-signs.md`).
+  - Give paw and High five don't wait for your hand. High five moves him 9 px forward, never off the screen (`Stumble`).
+  - The backflip keeps its run-up, and he turns round as the clip ends. The kiss keeps its run and `kiss_turn`.
+  - Spin: a raven flies over him and on across his monitor (`Raven`), also after the clip has ended.
+- **The sign,** learned or failed: starts 26 frames (`leadFrames`) before his last clip ends, or at its first frame if it's shorter. `idle_loop` while it rises, `sign_glad` or `sign_sad`, then the `_over` clip as it drops.
+- **After the sign:** learned, the trick counts, then the treat hint and "Good boy!". Failed, he only loses the trick's energy (`EnergyFromTrick`): no mood, bond, food, treat hint or praise.
+- **A grab, or a fullscreen app on his monitor,** ends the clip, the sign and the raven at once. The result stays, but it doesn't count, so a fail then costs no energy. In the middle of a backflip a fullscreen app puts him back on the floor.
+- **Windows animations off:** nothing trembles and no earth flies.
 
 ## Give paw (`PawShaking`)
 
@@ -69,18 +85,18 @@ All 16 or 32 fps (`ronda_anim.json`), ending on the idle rest frame; only the ba
 
 ## Sounds (`sounds.json`, `sound.md`)
 
-- pat as you take his paw (`PawShaking.Taken`, not in `clipEvents`) and on `high_five_hit` 1; land on `trick_roll` 9 (the roll), ear_flap on `trick_roll` 24; step on `trick_flip` 1, 2, 9, 11; whoosh on `trick_flip` 6, 13; land on `trick_flip` 22. `happy_spin` has steps. The kiss's cues are in `kiss.json` (`KissShow.Cues`, added to the `SoundCatalog`), lick_big for the three licks. A trick he just learned ends with one happy bark before the treat (`sound.md`).
+- pat as you take his paw (`PawShaking.Taken`, not in `clipEvents`) and on `high_five_hit` 1; land on `trick_roll` 9 (the roll), ear_flap on `trick_roll` 24; step on `trick_flip` 1, 2, 9, 11; whoosh on `trick_flip` 6, 13; land on `trick_flip` 22. `happy_spin` has steps. The kiss's cues are in `kiss.json` (`KissShow.Cues`, added to the `SoundCatalog`), lick_big for the three licks. The fail and sign clips have their own cues; the sign's sounds are in `sound.md`.
 
 ## The Tricks page
 
-Its own tab (`menu.md`). Tricks go from cheap to expensive (`TrickPrices`), learned ones too. Three planks with a photo, the name and a button; two arrows under them show the next or previous three (`TrickPager`), greyed out at the ends. Tricks from the page before never stay; a last page with fewer leaves planks empty. It opens at the top. Asking for a trick he knows closes the menu, so it's out of the way for the trick and its treat. Teaching keeps it open, so you see "Learning..." and "Good boy!" (only the backflip and the kiss close it, because he runs off); so does a press while he's still busy with a trick, or held or falling.
+Its own tab (`menu.md`). Tricks go from cheap to expensive (`TrickPrices`), learned ones too. Three planks with a photo, the name and a button; two arrows under them show the next or previous three (`TrickPager`), greyed out at the ends. Tricks from the page before never stay; a last page with fewer leaves planks empty. It opens at the top. Asking for a trick and teaching one close the menu, so it's out of the way for the trick, the sign and the treat. It stays open when you press a trick he knows while he's still busy with one, or held or falling.
 
 | the button (`TrickOffer`) | when | look |
 |---|---|---|
-| "Teach for 8" + bone | he doesn't know it, you have enough bones | green; off while another trick waits or plays, or he's held or falls |
+| "Teach for 8" + bone | he doesn't know it, you have enough bones | green, tooltip "72% chance to succeed"; off while another trick waits or plays, or he's held or falls |
 | "Can't afford 8" + bone | too few bones | off, tooltip "2 more bones to go" |
-| "Learning..." | from teaching until the clip ends or a grab | off |
-| "Good boy!" | the next **1.6 s** (`TrickPraiseFor`) | off |
+| "Learning..." | from teaching until the sign is over or a grab | off |
+| "Good boy!" | the next **1.6 s** (`TrickPraiseFor`), if he learned it | off |
 | "Paw!", "Spin!", "Roll over!", "High five!", "Flip!", "Kiss!" | he knows it | pale |
 
 - **Not learned yet:** a "?" with a paw print for its dot, on black with a soft grey glow (`secret_photo.png`), instead of the photo; the name still shows. The photo appears with "Good boy!" (`TrickBoard.IsSecret`). Why: the trick stays a surprise until he has done it once.
@@ -98,6 +114,9 @@ Its own tab (`menu.md`). Tricks go from cheap to expensive (`TrickPrices`), lear
 - `moveUpPxPerFrame` in `ronda_anim.json` is how far his window goes up as each frame ends (`ClipCatalog.RiseOf`), like `movePxPerFrame` sideways.
 - **`Kissing.Step`** gives his position, right after `WallFlip.Step`. It replaces the queue once `Performing.Doing` is the kiss, and asks for Esc (`IEscapeKey`) on every frame of his.
 - **`kiss_show`** is a clip without a strip (`KissShow.Clips`, added to the `ClipCatalog`): the show, its sounds and his own clips then share one clock. While it plays `PetWindow` hides him and catches no mouse (`Kissing.IsAtTheScreen`).
+- **`Performing.Lesson`** is the try that's going on. `Performing.LastClipOf` says which clip ends it, `Finished` or `Failed` how it went.
+- **`TrickSign`** counts the sign's frames on his ticks (32 a second), so the sign, his clips and the sounds share one clock. `SignShow` reads `Sprites/trick_sign.json` and says what to draw on a frame, ported from `ClaudeDrawItems/trick_signs/trick_signs_sim.js`.
+- **`TrickSignWindow`** (under him) and **`RavenWindow`** (over him) are see-through strips as wide as his monitor's work area (`ScreenStrip`), so nothing shows past its sides or below the floor. `PetWindow` moves only his picture when the ground shakes him (`TrickSign.Hop`), so his place stays the same.
 - **`KissShow`** reads `Sprites/kiss/kiss.json` and says what to draw on a frame, back to front, in screen pixels: him and his clothes under, him and his clothes over (`ClothesOverlays.DrawOrder`), tongue, slobber, hearts.
   - The 960 x 540 canvas goes from "rest" (2 DIP per px, its `paws` on column 51 and row 93 of his frame) to "cover" (fills the monitor, centred) by `near`. The slobber always uses "cover".
   - Facing right everything is mirrored; the glasses with writing have their own pictures.

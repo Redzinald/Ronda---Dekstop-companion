@@ -254,8 +254,8 @@ public class PawShakingTests
 
     private void Ask()
     {
-        _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.GivePaw));
-        Assert.True(_scene.Teaching.TryTeach(Trick.GivePaw));
+        _scene.Known.Learn(Trick.GivePaw);
+        _scene.Performing.Request(Trick.GivePaw);
     }
 
     private void OfferHisPaw(int cursorX = 200)

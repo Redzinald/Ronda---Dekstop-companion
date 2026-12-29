@@ -138,7 +138,7 @@ public class KissingTests
             Assert.Equal(PetState.Idle, scene.Pet.State);
             _finished.Add(trick);
         };
-        scene.Bones.Add(scene.Teaching.PriceOf(Trick.Kiss));
-        Assert.True(scene.Teaching.TryTeach(Trick.Kiss));
+        scene.Known.Learn(Trick.Kiss);
+        scene.Performing.Request(Trick.Kiss);
     }
 }

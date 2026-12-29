@@ -391,6 +391,15 @@ public class SoundChooserTests
         Assert.NotEqual(1, _chooser.ForCollect(SoundNames.CollectBone, isShowHidden: false)!.Pitch);
     }
 
+    [Fact]
+    public void ALouderCollectSoundPlaysLouder()
+    {
+        double normal = _chooser.ForCollect(SoundNames.CollectBone, isShowHidden: false)!.Volume;
+
+        Assert.Equal(1.2 * normal, _chooser.ForCollect(SoundNames.CollectBone, isShowHidden: false, loudness: 1.2)!.Volume, 6);
+        Assert.Null(_chooser.ForCollect(SoundNames.CollectBone, isShowHidden: true, loudness: 1.2));
+    }
+
     [Theory]
     [InlineData(SoundNames.CollectFly)]
     [InlineData(SoundNames.CollectBone)]

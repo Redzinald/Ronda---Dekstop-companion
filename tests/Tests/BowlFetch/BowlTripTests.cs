@@ -413,8 +413,8 @@ public class BowlTripTests
         }
         else
         {
-            scene.Bones.Add(scene.Teaching.PriceOf(Trick.GivePaw));
-            Assert.True(scene.Teaching.TryTeach(Trick.GivePaw));
+            scene.Known.Learn(Trick.GivePaw);
+            scene.Performing.Request(Trick.GivePaw);
         }
     }
 

@@ -182,8 +182,8 @@ public class HighFiveTests
 
     private void Ask()
     {
-        _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.HighFive));
-        Assert.True(_scene.Teaching.TryTeach(Trick.HighFive));
+        _scene.Known.Learn(Trick.HighFive);
+        _scene.Performing.Request(Trick.HighFive);
     }
 
     private void HoldUpHisPaws(int cursorX = 200)

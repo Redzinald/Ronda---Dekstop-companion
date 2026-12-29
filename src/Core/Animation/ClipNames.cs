@@ -111,6 +111,7 @@ public static class ClipNames
     public const string BoneTakenLying = "bone_taken_lying";
     public const string PawUp = "paw_up";
     public const string PawOfferLoop = "paw_offer_loop";
+    public const string PawHoldPrefix = "paw_hold_";
     public const string PawDown = "paw_down";
     public const string TrickRoll = "trick_roll";
     public const string TrickFlip = "trick_flip";
@@ -123,6 +124,16 @@ public static class ClipNames
     public const string SnackCrunch = "snack_crunch";
     public const string SnackCrumbs = "snack_crumbs";
     public const string SnackUp = "snack_up";
+    public const string FailGivePaw = "fail_give_paw";
+    public const string FailSpin = "fail_spin";
+    public const string FailRollOver = "fail_roll_over";
+    public const string FailHighFive = "fail_high_five";
+    public const string FailBackflip = "fail_backflip";
+    public const string FailKiss = "fail_kiss";
+    public const string SignGlad = "sign_glad";
+    public const string SignGladOver = "sign_glad_over";
+    public const string SignSad = "sign_sad";
+    public const string SignSadOver = "sign_sad_over";
     public const string KissTurn = "kiss_turn";
     public const string KissShow = "kiss_show";
     public const string KissWag = "kiss_wag";

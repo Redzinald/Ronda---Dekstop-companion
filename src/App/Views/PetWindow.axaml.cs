@@ -62,7 +62,7 @@ public partial class PetWindow : Window
     private Facing _shownFacing;
     private bool _isDogElsewhere;
 
-    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, NoGravityTrip noGravity, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, DuckSpot duckSpot, SqueakyDuck duck, HighFive highFive, Kissing kissing, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
+    public PetWindow(GrabAndDrop grabAndDrop, FrameSteps steps, NoGravityTrip noGravity, Feeding feeding, BoneSpot boneSpot, RopeTrip rope, TugRope tugRope, TugOfWar tug, DuckSpot duckSpot, SqueakyDuck duck, HighFive highFive, Kissing kissing, TrickSign trickSign, SnackOffer snackOffer, Turning turning, ClipPlayer player, RefreshLoop refreshLoop, ClickThroughWatcher clickThroughWatcher, AlwaysOnTopWatcher alwaysOnTopWatcher, FullscreenWatcher fullscreenWatcher, PettingWatcher pettingWatcher, SpriteLoader sprites, ClothesLoader clothes, DogDresser dresser, Wardrobe wardrobe, CoatChoice coat, FrameTicker frameTicker, IMouseCursor cursor)
     {
         InitializeComponent();
 
@@ -93,6 +93,7 @@ public partial class PetWindow : Window
         _player.LoopSwapped += ShowFrame;
         _wardrobe.Changed += ShowDog;
         coat.Changed += ShowDog;
+        trickSign.Changed += () => Canvas.SetTop(Dog, DogTop - (SpriteScale * trickSign.Hop));
         Opened += DropOnFirstOpen;
         tug.HeMoved += MoveDogTo;
         Deactivated += (_, _) => _rope.LetGo();

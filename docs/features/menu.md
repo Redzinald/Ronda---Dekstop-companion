@@ -5,7 +5,7 @@ A click on him pops his menu in and out; while it's open he looks at you. How it
 ## How it behaves
 
 - **Opening:** a click on him opens or closes it (press vs drag: `drag-and-drop.md`). Pops in over **0.32 s** and out over **0.18 s** (`MenuPopIn`, `MenuPopOut`).
-- **Closing by itself:** starting a drag closes it (`CloseMenuOnDrag`); hiding in fullscreen closes it at once, without the pop-out; Feed, Snacks, Play ball, Play rope, Pet, Rest and asking for a trick he knows close it, teaching one doesn't, except the backflip and the kiss, because he runs off.
+- **Closing by itself:** starting a drag closes it (`CloseMenuOnDrag`); hiding in fullscreen closes it at once, without the pop-out; Feed, Snacks, Play ball, Play rope, Pet, Rest, asking for a trick and teaching one close it.
 - **Walks:** while it's open he starts no walks and stops one he's on (`wandering.md`); the wait for the next walk restarts when it closes.
 - **He looks at you** while it's open: `look_turn` → `look_loop` (with `look_blink` every 3–6 s) → `look_back` when it closes. `look_turn` may start at once from `idle_loop`/`idle_blink`, `look_back` at once from `look_loop`/`look_blink` (both start on the matching pose). Not while he eats or pushes the bowl; if the menu is still open when the meal ends, he turns to you then.
 - **Night look** from **20:00 to 7:00** local time (`NightStarts`, `NightEnds`), checked every minute.

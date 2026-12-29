@@ -7,7 +7,7 @@ One line each. How it works is only in `docs/features/`; change a line here when
 - **Him:** idle with blinks and fidgets, wandering, jumping to the next monitor, grab and drop, sounds, hidden under fullscreen apps.
 - **Menu:** the "under the grass" look, living scene, tabs Care, Tricks, Shop, Clothes, Stats, and Options.
 - **Care:** Feed (every 6 h), Snacks (bought in the Shop, offered after a trick: right click), Play ball with throwing and fetching, once you buy him the tennis ball, Play rope (tug of war), once you buy him the rope, Squeaky duck, once you buy him the duck, Pet (three kinds, and rubbing his head), Rest.
-- **Tricks:** Give paw (a handshake), Spin, Roll over, High five, Backflip, Kiss.
+- **Tricks:** Give paw (a handshake), Spin, Roll over, High five, Backflip, Kiss. Teaching one can fail; a sign says how it went.
 - **Meters:** food, energy, mood and bond are real and saved. Tired, crashing, coming to you with a low mood.
 - **By himself:** fetches bones, brings his empty bowl when hungry, brings presents, grabs a window when full of energy and left alone, lies down and sleeps when nobody is there.
 - **Clothes and Shop:** 37 pieces, 10 costumes, "collected!" shows for bones and clothes. A tennis ball, a rope and a squeaky duck in the toy stall. Black coat in the owner's builds only.

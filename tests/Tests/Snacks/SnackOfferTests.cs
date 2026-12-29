@@ -247,9 +247,8 @@ public class SnackOfferTests
 
     private void FinishASpin(bool isOffered = true)
     {
-        _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.Spin));
-        Assert.True(_scene.Teaching.TryTeach(Trick.Spin));
-        _scene.RunUntil(ClipNames.HappyBarkOnce);
+        _scene.Known.Learn(Trick.Spin);
+        _scene.Performing.Request(Trick.Spin);
         _scene.RunUntil(PetState.Idle);
         _scene.Run(_scene.Settings.SnackOfferFor);
 

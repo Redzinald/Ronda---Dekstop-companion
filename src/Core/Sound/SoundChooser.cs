@@ -48,9 +48,9 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
             : null;
     }
 
-    public SoundToPlay? ForCollect(string sound, bool isShowHidden)
+    public SoundToPlay? ForCollect(string sound, bool isShowHidden, double loudness = 1)
     {
-        return !isShowHidden && CanPlay && !IsCoolingDown(sound) && !quiet.IsQuiet ? Play(sound, 1) : null;
+        return !isShowHidden && CanPlay && !IsCoolingDown(sound) && !quiet.IsQuiet ? Play(sound, loudness) : null;
     }
 
     public SoundToPlay? ForDuck(DuckSqueak squeak)

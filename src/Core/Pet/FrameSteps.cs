@@ -16,7 +16,7 @@ using Core.WindowGrab;
 
 namespace Core.Pet;
 
-public class FrameSteps(Wandering wandering, Feeding.Feeding feeding, Stroking stroking, Performing performing, PawShaking pawShaking, HighFive highFive, WallFlip wallFlip, Kissing kissing, Teaching teaching, Snacking snacking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, DuckTrip duckTrip, RopeTrip ropeTrip, BoneTrip boneTrip, BowlTrip bowlTrip, WindowTrip windowTrip, NoGravityTrip noGravityTrip, Tiredness tiredness, ComingToYou comingToYou, FullscreenHiding hiding)
+public class FrameSteps(Wandering wandering, Feeding.Feeding feeding, Stroking stroking, Performing performing, PawShaking pawShaking, HighFive highFive, WallFlip wallFlip, Kissing kissing, Stumble stumble, Raven raven, TrickSign trickSign, Teaching teaching, Snacking snacking, Resting resting, BallPlay ballPlay, Fetch fetch, ThrowWait throwWait, BallPutAway ballPutAway, DuckTrip duckTrip, RopeTrip ropeTrip, BoneTrip boneTrip, BowlTrip bowlTrip, WindowTrip windowTrip, NoGravityTrip noGravityTrip, Tiredness tiredness, ComingToYou comingToYou, FullscreenHiding hiding)
 {
     public Coordinates Step(Coordinates position, SpaceWithoutTaskbar workArea, IReadOnlyCollection<SpaceWithoutTaskbar> everyWorkArea, DogWindowDimensions window)
     {
@@ -26,6 +26,9 @@ public class FrameSteps(Wandering wandering, Feeding.Feeding feeding, Stroking s
         performing.Step();
         dog = wallFlip.Step(dog, workArea, everyWorkArea, window);
         dog = kissing.Step(dog, workArea, window);
+        dog = stumble.Step(dog, workArea, window);
+        raven.Step(dog, workArea, window);
+        trickSign.Step(dog, workArea, window);
         pawShaking.Step(dog, window);
         highFive.Step(dog, window);
         teaching.Step();

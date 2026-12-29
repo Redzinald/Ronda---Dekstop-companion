@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 
+using Core.Tricks;
+
 namespace App.Extensions;
 
 public static class WindowExtensions
@@ -17,6 +19,14 @@ public static class WindowExtensions
         {
             window.Hide();
         }
+    }
+
+    public static void Cover(this Window window, ScreenStrip strip)
+    {
+        double scaling = strip.SpriteScale / SignShow.PixelsPerSpritePixel;
+        window.Position = new PixelPoint(strip.X, strip.Y);
+        window.Width = strip.Width / scaling;
+        window.Height = strip.Height / scaling;
     }
 
     public static void RenderOffScreenThenHide(this Window window, Func<bool> stillHidden)

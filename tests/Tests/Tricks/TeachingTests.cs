@@ -84,21 +84,21 @@ public class TeachingTests
     }
 
     [Fact]
-    public void BarksHappilyOnceAfterANewTrick()
+    public void BarksOnlyUnderTheSignAfterANewTrick()
     {
         TrickScene scene = new(bones: 10);
         _ = scene.Teaching.TryTeach(Trick.GivePaw);
 
         scene.RunUntil(() => scene.Finished == 1);
-        Assert.DoesNotContain(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce);
         scene.Run(200);
 
-        Assert.Single(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce && each.Frame == 0);
+        Assert.Single(scene.Frames, each => each.Clip == ClipNames.SignGlad && each.Frame == 0);
+        Assert.DoesNotContain(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce);
         Assert.Equal(PetState.Idle, scene.Pet.State);
     }
 
     [Fact]
-    public void DoesNotBarkAfterATrickHeAlreadyKnew()
+    public void NoSignComesUpForATrickHeAlreadyKnew()
     {
         TrickScene scene = new(knows: Trick.GivePaw);
         scene.Performing.Request(Trick.GivePaw);
@@ -106,11 +106,11 @@ public class TeachingTests
         scene.RunUntil(() => scene.Finished == 1);
         scene.Run(200);
 
-        Assert.DoesNotContain(scene.Frames, each => each.Clip == ClipNames.HappyBarkOnce);
+        Assert.DoesNotContain(scene.Frames, each => each.Clip == ClipNames.SignGlad);
     }
 
     [Fact]
-    public void BarksBeforeTheTreatForANewTrick()
+    public void HasHisTreatOnlyAfterTheSignForANewTrick()
     {
         BoneScene scene = new();
         scene.Bones.Add(3);
@@ -119,6 +119,6 @@ public class TeachingTests
         scene.GiveHimTheOfferedSnack();
         scene.RunUntil(ClipNames.SnackSit);
 
-        Assert.Equal([ClipNames.PawDown, ClipNames.HappyBarkOnce, ClipNames.SnackSit], scene.Started.TakeLast(3));
+        Assert.Equal([ClipNames.PawDown, ClipNames.SignGlad, ClipNames.SignGladOver, ClipNames.SnackSit], scene.Started.Where(clip => clip != ClipNames.IdleLoop).TakeLast(4));
     }
 }

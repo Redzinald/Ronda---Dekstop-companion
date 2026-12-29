@@ -2,7 +2,9 @@ namespace App.Services;
 
 public enum WindowLayer
 {
+    TrickSign,
     Pet,
+    Raven,
     NoGravity,
     Ball,
     Duck,

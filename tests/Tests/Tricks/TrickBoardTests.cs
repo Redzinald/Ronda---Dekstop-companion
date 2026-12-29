@@ -101,23 +101,12 @@ public class TrickBoardTests
         Assert.Equal([ClipNames.PawUp], scene.Tricks);
     }
 
-    [Fact]
-    public void TeachingKeepsTheMenuOpenSoYouSeeThePraise()
-    {
-        TrickScene scene = new(bones: 8);
-        scene.Menu.Open();
-
-        scene.Board.Press(Trick.Spin);
-        scene.RunUntil(() => scene.Finished == 1);
-
-        Assert.True(scene.Menu.IsOpen);
-        Assert.Equal(TrickOffer.Praise, scene.Board.OfferOf(Trick.Spin));
-    }
-
     [Theory]
+    [InlineData(Trick.GivePaw)]
+    [InlineData(Trick.Spin)]
     [InlineData(Trick.Backflip)]
     [InlineData(Trick.Kiss)]
-    public void TeachingATrickHeRunsOffForClosesTheMenu(Trick trick)
+    public void TeachingClosesTheMenu(Trick trick)
     {
         TrickScene scene = new(bones: 25);
         scene.Run(4);

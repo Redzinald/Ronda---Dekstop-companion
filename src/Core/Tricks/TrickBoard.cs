@@ -61,6 +61,11 @@ public class TrickBoard
         return _teaching.PriceOf(trick);
     }
 
+    public int TeachChancePercentOf(Trick trick)
+    {
+        return _teaching.ChancePercentOf(trick);
+    }
+
     public int MissingBonesFor(Trick trick)
     {
         return Math.Max(0, PriceOf(trick) - _bones.Count);
@@ -86,10 +91,7 @@ public class TrickBoard
         if (!_known.Knows(trick))
         {
             _ = _teaching.TryTeach(trick);
-            if (trick is Trick.Backflip or Trick.Kiss)
-            {
-                _menu.Close();
-            }
+            _menu.Close();
         }
         else if (_performing.CanAsk)
         {

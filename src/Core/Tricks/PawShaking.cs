@@ -85,6 +85,11 @@ public class PawShaking
     {
         TimeSpan passed = _time.GetElapsedTime(_followedAt);
         _followedAt = _time.GetTimestamp();
+        if (!TrickClips.IsPawOut(_player.CurrentClip))
+        {
+            _stage = PawStage.None;
+        }
+
         if (!IsGoingOn)
         {
             return null;

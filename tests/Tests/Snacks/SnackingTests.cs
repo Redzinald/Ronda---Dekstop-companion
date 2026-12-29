@@ -267,8 +267,8 @@ public class SnackingTests
     [Fact]
     public void ASnackAskedForBeforeATrickEndsIsItsTreat()
     {
-        _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.Spin));
-        Assert.True(_scene.Teaching.TryTeach(Trick.Spin));
+        _scene.Known.Learn(Trick.Spin);
+        _scene.Performing.Request(Trick.Spin);
         _scene.Snacking.Request();
         _scene.RunUntil(ClipNames.SnackSit);
         PutCursorAt(AtHisMouth);
@@ -366,8 +366,8 @@ public class SnackingTests
 
         List<Trick> finished = [];
         _scene.Performing.Finished += finished.Add;
-        _scene.Bones.Add(_scene.Teaching.PriceOf(Trick.Spin));
-        Assert.True(_scene.Teaching.TryTeach(Trick.Spin));
+        _scene.Known.Learn(Trick.Spin);
+        _scene.Performing.Request(Trick.Spin);
         _scene.RunUntil(ClipNames.HappySpin);
         _scene.RunUntil(PetState.Idle);
         Assert.False(_scene.SnackOffer.IsOpen);

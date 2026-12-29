@@ -27,7 +27,7 @@ The stack and what every feature shares. Each feature's own implementation notes
 ## Shared implementation notes
 
 - **Pet window:** `WindowDecorations="None"` (Avalonia 12; `SystemDecorations` in 11), `TransparencyLevelHint="Transparent"`, `Background="{x:Null}"`, `Topmost="True"`, `ShowInTaskbar="False"`, `ShowActivated="False"`. It's wider than his picture, for the bowl (`features/feeding.md`), and taller, for hats (`features/clothes.md`).
-- **Always on top, in a fixed order:** pet at the bottom, then the ball (so the ball in his mouth is never behind his head), then the menu (`App/Services/WindowLayer`).
+- **Always on top, in a fixed order:** the trick sign at the bottom, then the pet, then the ball (so the ball in his mouth is never behind his head), then the menu (`App/Services/WindowLayer`).
   - Something outside Ronda can clear `WS_EX_TOPMOST` while Avalonia still says `Topmost` (seen 2026-12-22 with Apex Legends fullscreen on the other monitor: he sat behind a maximized VS Code, only the ball showing). Clearing it on one of Ronda's windows clears it on all three.
   - So every **1 s** (`AlwaysOnTopCheckInterval`) and whenever one of them is shown, `AlwaysOnTopWatcher` checks that all three are topmost and in that order (`EnumWindows`); if not, it puts each back with `SetWindowPos(HWND_TOPMOST)`, bottom first, without activating (`Platform.Windows/WindowsAlwaysOnTop`).
   - Putting back only the window that lost the flag raised him above the ball.

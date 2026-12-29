@@ -126,6 +126,22 @@ public class CareEffectsTests
     }
 
     [Fact]
+    public void AFailedLessonTiresHimOnceItIsOver()
+    {
+        _meters.SetForDebugging(energy: 80, mood: 40);
+        _performing.Try(new Lesson(Trick.Spin, IsLearned: false));
+        RunUntil(() => _scene.Player.CurrentClip == ClipNames.FailSpin);
+        Assert.Equal(80, _meters.Energy, 6);
+
+        _scene.Player.Play(ClipNames.SignSadOver, ClipNames.IdleLoop);
+        RunUntil(() => _scene.Pet.State == PetState.Idle);
+
+        Assert.Equal(78, _meters.Energy, 6);
+        Assert.Null(_meters.LastCare);
+        Assert.False(_snackOffer.IsOpen);
+    }
+
+    [Fact]
     public void ATrickCutShortByAGrabDoesNotCount()
     {
         _performing.Request(Trick.GivePaw);

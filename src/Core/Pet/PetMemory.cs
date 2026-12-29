@@ -23,6 +23,8 @@ public record PetMemory
 
     public IReadOnlyList<Trick> Tricks { get; init; } = [];
 
+    public IReadOnlyDictionary<Trick, int> FailedTries { get; init; } = new Dictionary<Trick, int>();
+
     public int Bones { get; init; }
 
     public int Snacks { get; init; }

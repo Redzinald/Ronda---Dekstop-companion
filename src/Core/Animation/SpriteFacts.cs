@@ -46,6 +46,11 @@ public static class SpriteFacts
     public const int SnackHintLoopFrames = 16;
     public const int SnackHintGoFrames = 3;
     public const double SnackHintFps = 16;
+    public const int RavenWidth = 72;
+    public const int RavenHeight = 76;
+    public const int RavenFrames = 10;
+    public const int RavenMiddleX = 36;
+    public const int RavenMiddleY = 40;
     public const int ParcelSize = 12;
     public const int ParcelBelowMouth = 3;
     public const double WindowPastTeethWalkingOff = 8;

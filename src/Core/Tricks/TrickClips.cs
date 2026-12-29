@@ -42,8 +42,36 @@ public static class TrickClips
         };
     }
 
+    public static string FailOf(Trick trick)
+    {
+        return trick switch
+        {
+            Trick.Spin => ClipNames.FailSpin,
+            Trick.RollOver => ClipNames.FailRollOver,
+            Trick.HighFive => ClipNames.FailHighFive,
+            Trick.Backflip => ClipNames.FailBackflip,
+            Trick.Kiss => ClipNames.FailKiss,
+            _ => ClipNames.FailGivePaw,
+        };
+    }
+
+    public static string UnderTheSign(bool isLearned)
+    {
+        return isLearned ? ClipNames.SignGlad : ClipNames.SignSad;
+    }
+
+    public static string AsTheSignDrops(bool isLearned)
+    {
+        return isLearned ? ClipNames.SignGladOver : ClipNames.SignSadOver;
+    }
+
     public static string PawHold(int strip)
     {
-        return $"paw_hold_{strip}";
+        return $"{ClipNames.PawHoldPrefix}{strip}";
+    }
+
+    public static bool IsPawOut(string clip)
+    {
+        return clip == ClipNames.PawOfferLoop || clip.StartsWith(ClipNames.PawHoldPrefix, StringComparison.Ordinal);
     }
 }

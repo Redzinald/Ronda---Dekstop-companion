@@ -146,8 +146,8 @@ public class WallFlipTests
     {
         BoneScene scene = new(dogX, others: others);
         scene.Performing.Finished += _finished.Add;
-        scene.Bones.Add(scene.Teaching.PriceOf(Trick.Backflip));
-        Assert.True(scene.Teaching.TryTeach(Trick.Backflip));
+        scene.Known.Learn(Trick.Backflip);
+        scene.Performing.Request(Trick.Backflip);
         return scene;
     }
 

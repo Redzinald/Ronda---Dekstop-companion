@@ -597,6 +597,18 @@ public record RondaSettings
         [Trick.Kiss] = 15,
     };
 
+    public double TeachChanceBase { get; init; } = 35;
+
+    public double TeachChanceYoung { get; init; } = 20;
+
+    public double TeachChanceCare { get; init; } = 45;
+
+    public double TeachChancePerFail { get; init; } = 10;
+
+    public double TeachChanceMin { get; init; } = 5;
+
+    public double TeachChanceMax { get; init; } = 95;
+
     public TimeSpan TrickPraiseFor { get; init; } = TimeSpan.FromSeconds(1.6);
 
     public double PawHandNear { get; init; } = 30;

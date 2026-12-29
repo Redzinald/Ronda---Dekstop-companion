@@ -53,9 +53,8 @@ public class WallFlipPlannerTests
         WallFlipPlan plan = Planner.Plan(room, Screen, [Screen], Window)!;
 
         Assert.Equal(Facing.Left, plan.Wall);
-        Assert.Equal([ClipNames.StartRun, ClipNames.RunLoop, ClipNames.StopRun, ClipNames.StartRun], plan.Clips.Take(4));
-        Assert.Equal(ClipNames.TrickFlip, plan.Clips[^1]);
-        Assert.Single(plan.Clips, ClipNames.StopRun);
+        Assert.Equal([ClipNames.StartRun, ClipNames.RunLoop, ClipNames.StopRun, ClipNames.StartRun], plan.RunClips.Take(4));
+        Assert.Single(plan.RunClips, ClipNames.StopRun);
     }
 
     [Fact]
@@ -64,7 +63,7 @@ public class WallFlipPlannerTests
         WallFlipPlan plan = Planner.Plan(252 + 480, Screen, [Screen], Window)!;
 
         Assert.False(plan.RunsAwayFirst);
-        Assert.Equal([ClipNames.StartRun, ClipNames.RunLoop, ClipNames.RunLoop, ClipNames.TrickFlip], plan.Clips);
+        Assert.Equal([ClipNames.StartRun, ClipNames.RunLoop, ClipNames.RunLoop], plan.RunClips);
     }
 
     [Fact]

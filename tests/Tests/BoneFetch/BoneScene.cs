@@ -55,11 +55,11 @@ public class BoneScene
     private int _refreshes;
     private readonly IReadOnlyList<SpaceWithoutTaskbar> _workAreas;
 
-    public BoneScene(int dogX = 500, SpaceWithoutTaskbar? home = null, IReadOnlyList<SpaceWithoutTaskbar>? others = null, int seed = 1, bool walksAround = false, bool isHungry = false, RondaSettings? settings = null)
+    public BoneScene(int dogX = 500, SpaceWithoutTaskbar? home = null, IReadOnlyList<SpaceWithoutTaskbar>? others = null, int seed = 1, bool walksAround = false, bool isHungry = false, bool learns = true, RondaSettings? settings = null)
     {
         _home = home ?? Main;
         _workAreas = [_home, .. others ?? []];
-        _scene = new FetchScene(ClipNames.CatchLow, walksAround: walksAround, workAreas: _workAreas, settings: settings);
+        _scene = new FetchScene(ClipNames.CatchLow, walksAround: walksAround, workAreas: _workAreas, settings: (settings ?? CalmSettings.NoBlinksOrFidgets).WhereHe(learns));
         Position = new Coordinates(dogX, FetchScene.StandingTop);
         Hiding = new FullscreenHiding(new FullscreenFinder(Foreground, Settings, Time), Pet, Menu);
         Idle = new FakeIdleMonitor(Time);
@@ -67,8 +67,8 @@ public class BoneScene
         Meters.SetForDebugging(energy: 100, mood: 100);
         Bones = new Bones(Store);
         Wardrobe = new Wardrobe(Store, Settings);
-        KnownTricks known = new(Store);
-        Performing = new Performing(Pet, Player, FetchScene.Clips, known);
+        Known = new KnownTricks(Store);
+        Performing = new Performing(Pet, Player, FetchScene.Clips, Known);
         PawShaking = new PawShaking(Pet, Player, FetchScene.Clips, Turning, Cursor, Hiding, Time, Settings);
         HighFive = new HighFive(Player, Turning, Cursor, Time, Settings);
         WallFlip = new WallFlip(Pet, Performing, new WallFlipPlanner(FetchScene.Clips, Settings), Player, FetchScene.Clips, Turning);
@@ -94,7 +94,9 @@ public class BoneScene
         DuckPlay = new DuckPlay(Pet, Time, Settings);
         DuckTrip = new DuckTrip(Pet, Player, FetchScene.Clips, Turning, Duck, _scene.DuckSpot, DuckPlay, GrabAndDrop, Trip, Menu, Hiding, _scene.Fetch, Meters, Time, Settings, new Random(seed));
         Stroking = new Stroking(Pet, Player, FetchScene.Clips, _scene.Fetch, Ball, Time, Settings, new Random(1));
-        Teaching = new Teaching(known, Performing, Bones, Time, Settings);
+        Teaching = new Teaching(Known, Performing, Bones, new TeachChance(new CurrentStats(Meters, Hunger, Time, Settings), Known, Settings), Time, Settings, new Random(seed));
+        TrickSign = new TrickSign(Performing, Player, FetchScene.Clips, SignFile.Show, new DayNightClock(Time, Settings), new FakeSystemAnimations(), Hiding);
+        Raven = new Raven(Pet, Player, Turning, Hiding);
         Biscuit = new Biscuit(Cursor, Time, Settings);
         Snacks = new SnackStock(Store);
         Snacking = new Snacking(Pet, Player, FetchScene.Clips, Turning, new SnackAim(FetchScene.Clips), Biscuit, Snacks, Hiding, Time, Settings);
@@ -108,14 +110,20 @@ public class BoneScene
         FloatEffects effects = new(new Random(seed));
         Body = new FloatingBody(FloatFile.Clips);
         NoGravity = new NoGravityTrip(Pet, Player, Turning, Wardrobe, Menu, Hiding, GrabAndDrop, _scene.Fall, FloatFile.Clips, Body, new Flight(Body, FloatFile.Clips, effects, Settings, new Random(seed)), new ScruffSwing(Body, effects, Settings), effects, Time, Settings, new Random(seed));
-        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, DuckTrip, RopeTrip, Trip, BowlTrip, WindowTrip, NoGravity, Tiredness, coming, Hiding);
+        Steps = new FrameSteps(_scene.Wandering, Feeding, Stroking, Performing, PawShaking, HighFive, WallFlip, new Kissing(Performing, Player, FetchScene.Clips, Turning, Hiding, Escape, Settings), new Stumble(Player, FetchScene.Clips, Turning), Raven, TrickSign, Teaching, Snacking, Resting, BallPlay, _scene.Fetch, _scene.ThrowWait, _scene.PutAway, DuckTrip, RopeTrip, Trip, BowlTrip, WindowTrip, NoGravity, Tiredness, coming, Hiding);
     }
 
     public Coordinates Position { get; private set; }
 
     public CurrentUserSettings User { get; }
 
+    public KnownTricks Known { get; }
+
     public Performing Performing { get; }
+
+    public TrickSign TrickSign { get; }
+
+    public Raven Raven { get; }
 
     public PawShaking PawShaking { get; }
 
