@@ -7,6 +7,8 @@ public class Bones(IPetMemoryStore store)
 {
     public event Action? Changed;
 
+    public event Action? Spent;
+
     public int Count { get; private set; } = Math.Max(0, store.Load().Bones);
 
     public void Add(int bones)
@@ -24,6 +26,7 @@ public class Bones(IPetMemoryStore store)
         }
 
         ChangeTo(Count - bones);
+        Spent?.Invoke();
         return true;
     }
 

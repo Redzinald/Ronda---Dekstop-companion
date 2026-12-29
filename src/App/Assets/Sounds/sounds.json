@@ -212,6 +212,10 @@
       "book_bite_10.wav",
       "book_bite_11.wav",
       "book_bite_12.wav"
+    ],
+    "buy": [
+      "buy_1.wav",
+      "buy_2.wav"
     ]
   },
   "clipEvents": {
@@ -1921,6 +1925,10 @@
     "book_bite": {
       "label": "A bite of the book",
       "usedFor": "the rulebook gets eaten, in order, one per bite"
+    },
+    "buy": {
+      "label": "Buy",
+      "usedFor": "you buy something with bones"
     }
   }
 }

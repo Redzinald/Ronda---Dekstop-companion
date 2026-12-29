@@ -30,6 +30,8 @@ public static class SoundNames
 
     public const string CollectClothes = "collect_clothes";
 
+    public const string Buy = "buy";
+
     public const string BookButton = "book_button";
 
     public const string BookFall = "book_fall";

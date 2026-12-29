@@ -4,7 +4,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
 
 ## How it sounds
 
-- **The files:** 72 WAV files (44.1 kHz, 16-bit, mono, levelled against each other) in `src/App/Assets/Sounds/`, 1–4 versions per sound, all made in code (`ClaudeDrawItems/sfx2.py`, `sfx4.py`; exported by `export_sounds.py`). `sounds.json` maps clip frames to sounds (`clipEvents`, frames counted from 0) and lists state events, cooldowns and rules.
+- **The files:** 120 WAV files (44.1 kHz, 16-bit, mono, levelled against each other) in `src/App/Assets/Sounds/`, 1–4 versions per sound (book_page 7, book_bite 12), made in code (`ClaudeDrawItems/sfx2.py`, `sfx4.py`; exported by `export_sounds.py`), except buy, which is cut from real CC0 recordings (`sfx_buy.py`). `sounds.json` maps clip frames to sounds (`clipEvents`, frames counted from 0) and lists state events, cooldowns and rules.
 - **A cue's fields** (`SoundCue`): `frame`, `sound`, `chance` (default 1), `loudness` (times the volume, default 1), `everySec` (this cue at most once in N s), `quietEverySec` (also plays while he's quiet, at most once in N s).
 - **Played now** (clip, frame):
   - idle fidgets: sniff (sniff, 1, at most once a minute), yawn (yawn, 1, at most every 5 min), step (`happy_feet` 60%, `happy_spin` at 1.5 loudness); the ear flick and head tilt are silent;
@@ -34,6 +34,9 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - collect_fly has no random pitch change: it lasts exactly as long as `BoneFlight` (2 s), so it ends as the piece lands.
   - Windows animations off: only the landing sound, at once.
   - Silent when the show is hidden under a fullscreen app (`FullscreenHiding.Covers`), also with Quiet in fullscreen games off.
+- **Buying:** buy, once the moment bones are spent: snacks, a toy, a piece of clothing, a whole costume (once), a trick. Silent when there aren't enough bones.
+  - No cooldown. Follows volume, mute and quiet times.
+  - With clothes it plays together with collect_fly; neither waits for the other.
 - **The meal gets quieter:** chewing falls evenly from 1 at the first bite to **0.45** (`LastBiteLoudness`) at the last.
 - **One happy bark** (`happy_bark_once`, from idle, `look_back` first; `Performing.BarkHappily`):
   - after a trick he just learned, before its treat;
@@ -62,6 +65,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
 - `FrameSounds` hands `SoundChooser` a `SoundMoment` with each frame: is he waiting quietly (`BoneTrip`, `BowlTrip`), are his steps heard and has he reached you (`ComingToYou`), does he give a parcel (`BoneTrip`), how loud is this bite (`Feeding`).
 - `Ball.Landed` gives each landing's speed (predicted landings don't count) → `SoundChooser.ForBounce`.
 - `BoneShow` and `ClothesShow` tell when a flight starts and lands, and where (`TookOff`, `Landed`) → `FrameSounds` asks `FullscreenHiding.Covers` → `SoundChooser.ForCollect`. These sounds have no `clipEvents`.
+- `Bones.Spent` (raised by `TrySpend`, which every purchase goes through) → `SoundChooser.ForCollect`, never counted as hidden.
 - The sad whine and the paper aren't in `sounds.json`: their clips also play at other times, so `SoundChooser` adds them.
 - The bark uses the tricks' state (`DoingTrick`), so nothing else starts meanwhile and he looks at you again after it when the menu is open.
 - The cue map comes from `sounds.json`; cooldowns, the whine delay and the pitch range from `RondaSettings`; the volume is the user's.

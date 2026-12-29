@@ -37,6 +37,21 @@ public class BonesTests
     }
 
     [Fact]
+    public void TellsOnceWhenBonesAreSpent()
+    {
+        Bones bones = new(_store);
+        List<int> countsWhenSpent = [];
+        bones.Spent += () => countsWhenSpent.Add(bones.Count);
+
+        bones.Add(5);
+        Assert.False(bones.TrySpend(6));
+        Assert.Empty(countsWhenSpent);
+
+        Assert.True(bones.TrySpend(3));
+        Assert.Equal([2], countsWhenSpent);
+    }
+
+    [Fact]
     public void KeepsHisLastMeal()
     {
         DateTimeOffset meal = new(2026, 12, 23, 9, 0, 0, TimeSpan.Zero);

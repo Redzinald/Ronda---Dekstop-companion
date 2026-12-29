@@ -73,7 +73,7 @@ public class SoundCatalogTests
         SoundCatalog sounds = SoundCatalog.Parse(File.ReadAllText(RealFile));
 
         RondaSettings settings = new();
-        foreach (string sound in settings.SoundCooldowns.Keys.Concat(settings.SoundLoudness.Keys).Concat([SoundNames.Whine, SoundNames.SadWhine, SoundNames.Paper, SoundNames.Bounce, SoundNames.CollectFly, SoundNames.CollectBone, SoundNames.CollectClothes]))
+        foreach (string sound in settings.SoundCooldowns.Keys.Concat(settings.SoundLoudness.Keys).Concat([SoundNames.Whine, SoundNames.SadWhine, SoundNames.Paper, SoundNames.Bounce, SoundNames.CollectFly, SoundNames.CollectBone, SoundNames.CollectClothes, SoundNames.Buy]))
         {
             Assert.NotEmpty(sounds.FilesOf(sound));
         }
