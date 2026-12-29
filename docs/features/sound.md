@@ -42,7 +42,7 @@ Sounds on clip frames, with versions, pitch, cooldowns and quiet times. Code: `C
   - Busy, he barks once he's idle; held, falling, lying or asleep he skips it.
 - **Crunch** (his bone) plays at **0.35** loudness (`SoundLoudness`, on top of the user's volume), because it peaked much louder than the steps.
 - **Still to come**, with their states: bark, pant, boof.
-- **Rules:** a random version, never the same one twice in a row; pitch varies by up to **±5%** (played slightly faster or slower; not collect_fly); each sound has a cooldown so repeats don't stack; loops make no sound of their own except paw steps.
+- **Rules:** a random version, never the same one twice in a row; pitch varies by up to **±5%** (played slightly faster or slower; not collect_fly, nor the rulebook's opening, closing and bites: `rulebook.md`); each sound has a cooldown so repeats don't stack; loops make no sound of their own except paw steps.
 - **Cooldowns** (`RondaSettings`, defaults from `sounds.json`): yip **2.5 s**, bark 1.5 s, happy_bark 1.5 s, boof 3 s, whine 10 s, sniff 3 s, yawn 8 s, sigh 8 s, growl 4 s, squeak 0.4 s, whoosh 0.5 s, land 0.5 s, grumble 10 s, scrape 60 s.
   - To change when their clips are wired in: bark to **0.9 s** (the 3 s bark plays `bark_loop` 3 times; at 1.5 s every other pass would be silent), happy_bark to **0.45 s** (happy barks come half a second apart).
 - **Volume** **50%** by default (`UserSettings.Volume`, 0–100, played as 0.0–1.0); at 0 or muted nothing plays. Volume and Mute are in the menu's Options; Mute also in the tray.

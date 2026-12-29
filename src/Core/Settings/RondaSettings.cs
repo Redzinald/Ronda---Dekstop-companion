@@ -766,6 +766,44 @@ public record RondaSettings
 
     public TimeSpan HappyBarkAfterLanding { get; init; } = TimeSpan.FromSeconds(1);
 
+    public int BookPressFrames { get; init; } = 5;
+
+    public int BookFallFrames { get; init; } = 15;
+
+    public int BookSettleFrames { get; init; } = 12;
+
+    public int BookWaitFrames { get; init; } = 7;
+
+    public int BookOpenFrames { get; init; } = 22;
+
+    public int BookCollarFrames { get; init; } = 9;
+
+    public int BookTurnFrames { get; init; } = 15;
+
+    public int BookTurnStaggerFrames { get; init; } = 4;
+
+    public int BookTurnsAtMost { get; init; } = 3;
+
+    public int BookCollarGoesFrames { get; init; } = 5;
+
+    public int BookCloseFrames { get; init; } = 18;
+
+    public int BookClosedFrames { get; init; } = 5;
+
+    public int BookHoldFrames { get; init; } = 13;
+
+    public IReadOnlyList<int> BookBiteFrames { get; init; } = [10, 9, 9, 9, 9, 10, 12, 9, 9, 8, 9];
+
+    public int BookTagFrames { get; init; } = 18;
+
+    public int BookDustFrames { get; init; } = 20;
+
+    public IReadOnlyList<TimeSpan> BookOpenRunUps { get; init; } = [TimeSpan.FromSeconds(0.642), TimeSpan.FromSeconds(0.523)];
+
+    public IReadOnlyList<TimeSpan> BookCloseRunUps { get; init; } = [TimeSpan.FromSeconds(0.49), TimeSpan.FromSeconds(0.518)];
+
+    public TimeSpan BookCatchUpAtMost { get; init; } = TimeSpan.FromMilliseconds(200);
+
     public IReadOnlySet<int> StopWalkCanFollowFrames { get; init; } = new HashSet<int> { 14, 15, 0, 1, 2, 3 };
 
     public TimeSpan GrabOffsetFade { get; init; } = TimeSpan.FromMilliseconds(300);

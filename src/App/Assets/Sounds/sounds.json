@@ -166,6 +166,52 @@
     "duck_let_go": [
       "duck_let_go_1.wav",
       "duck_let_go_2.wav"
+    ],
+    "book_button": [
+      "book_button_1.wav"
+    ],
+    "book_fall": [
+      "book_fall_1.wav",
+      "book_fall_2.wav"
+    ],
+    "book_drop": [
+      "book_drop_1.wav"
+    ],
+    "book_open": [
+      "book_open_1.wav",
+      "book_open_2.wav"
+    ],
+    "book_tag": [
+      "book_tag_1.wav",
+      "book_tag_2.wav",
+      "book_tag_3.wav"
+    ],
+    "book_page": [
+      "book_page_1.wav",
+      "book_page_2.wav",
+      "book_page_3.wav",
+      "book_page_4.wav",
+      "book_page_5.wav",
+      "book_page_6.wav",
+      "book_page_7.wav"
+    ],
+    "book_close": [
+      "book_close_1.wav",
+      "book_close_2.wav"
+    ],
+    "book_bite": [
+      "book_bite_1.wav",
+      "book_bite_2.wav",
+      "book_bite_3.wav",
+      "book_bite_4.wav",
+      "book_bite_5.wav",
+      "book_bite_6.wav",
+      "book_bite_7.wav",
+      "book_bite_8.wav",
+      "book_bite_9.wav",
+      "book_bite_10.wav",
+      "book_bite_11.wav",
+      "book_bite_12.wav"
     ]
   },
   "clipEvents": {
@@ -1843,6 +1889,38 @@
     "duck_let_go": {
       "label": "The duck fills up again",
       "usedFor": "you let go of it"
+    },
+    "book_button": {
+      "label": "The ? button",
+      "usedFor": "opens the rulebook"
+    },
+    "book_fall": {
+      "label": "The book falls",
+      "usedFor": "the rulebook drops"
+    },
+    "book_drop": {
+      "label": "The book hits the ground",
+      "usedFor": "the rulebook lands"
+    },
+    "book_open": {
+      "label": "The book opens",
+      "usedFor": "the rulebook opens"
+    },
+    "book_tag": {
+      "label": "His tag jingles",
+      "usedFor": "the bookmark drops in, the book is closed"
+    },
+    "book_page": {
+      "label": "A page turns",
+      "usedFor": "reading the rulebook"
+    },
+    "book_close": {
+      "label": "The book closes",
+      "usedFor": "the rulebook closes"
+    },
+    "book_bite": {
+      "label": "A bite of the book",
+      "usedFor": "the rulebook gets eaten, in order, one per bite"
     }
   }
 }

@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:App.Controls"
+        x:Class="App.Views.BookWindow"
+        Title="Ronda's rulebook"
+        Icon="/Assets/icon.png"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="{x:Null}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        WindowStartupLocation="Manual">
+
+    <controls:BookView x:Name="Book" />
+
+</Window>

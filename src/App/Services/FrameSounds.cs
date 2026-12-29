@@ -10,12 +10,13 @@ using Core.Hiding;
 using Core.Pet;
 using Core.Play;
 using Core.Rope;
+using Core.Rulebook;
 using Core.Sound;
 using Core.Tricks;
 
 namespace App.Services;
 
-public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer sounds, BoneTrip bone, BowlTrip bowl, RopeTrip rope, ComingToYou coming, Feeding feeding, Ball ball, SqueakyDuck duck, BoneShow boneShow, ClothesShow clothesShow, PawShaking pawShaking, FullscreenHiding hiding)
+public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer sounds, BoneTrip bone, BowlTrip bowl, RopeTrip rope, ComingToYou coming, Feeding feeding, Ball ball, SqueakyDuck duck, BoneShow boneShow, ClothesShow clothesShow, BookShow bookShow, PawShaking pawShaking, FullscreenHiding hiding)
 {
     private SoundMoment Now => new()
     {
@@ -36,6 +37,7 @@ public class FrameSounds(ClipPlayer player, SoundChooser chooser, SoundPlayer so
         boneShow.Landed += at => PlayCollect(SoundNames.CollectBone, at);
         clothesShow.TookOff += at => PlayCollect(SoundNames.CollectFly, at);
         clothesShow.Landed += at => PlayCollect(SoundNames.CollectClothes, at);
+        bookShow.Sounded += sound => sounds.Play(chooser.ForBook(sound));
         pawShaking.Taken += () => sounds.Play(chooser.ForCollect(SoundNames.Pat, hiding.IsHidden));
     }
 

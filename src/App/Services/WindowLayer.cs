@@ -14,4 +14,5 @@ public enum WindowLayer
     Kiss,
     Hand,
     Rope,
+    Book,
 }

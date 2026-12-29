@@ -17,6 +17,7 @@ using Core.BoneFetch;
 using Core.Ground;
 using Core.Menu;
 using Core.Pet;
+using Core.Rulebook;
 using Core.Settings;
 
 namespace App.ViewModels;
@@ -28,15 +29,17 @@ public partial class MenuViewModel : ObservableObject
     private readonly DayNightClock _clock;
     private readonly BoneSpot _boneSpot;
     private readonly BoneCollecting _boneCollecting;
+    private readonly BookShow _book;
     private ThemeVariant _theme;
     private ITransform _popTransform = new ScaleTransform();
     private double _popOpacity = 1;
     private MenuSpot? _spot;
 
-    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, SceneViewModel scene, CareViewModel care, TricksViewModel tricks, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ToysViewModel toys, ClothesViewModel clothes, RondaSettings settings)
+    public MenuViewModel(PetMenu menu, MenuNavigation navigation, DayNightClock clock, BoneSpot boneSpot, BoneCollecting boneCollecting, BookShow book, SceneViewModel scene, CareViewModel care, TricksViewModel tricks, OptionsViewModel options, StatsViewModel stats, ShopFrontViewModel shopFront, ShopViewModel shop, ToysViewModel toys, ClothesViewModel clothes, RondaSettings settings)
     {
         _boneSpot = boneSpot;
         _boneCollecting = boneCollecting;
+        _book = book;
         Care = care;
         Tricks = tricks;
         Options = options;
@@ -164,6 +167,13 @@ public partial class MenuViewModel : ObservableObject
     private void Close()
     {
         _menu.Close();
+    }
+
+    [RelayCommand]
+    private void OpenRulebook()
+    {
+        _menu.Close();
+        _book.Open();
     }
 
     [RelayCommand]

@@ -87,6 +87,16 @@
                 <Panel Background="Transparent">
                     <Image Name="PART_Picture"
                            Stretch="Fill" />
+                    <Image Name="PART_Lit"
+                           Stretch="Fill"
+                           Opacity="0"
+                           IsHitTestVisible="False">
+                        <Image.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                            </Transitions>
+                        </Image.Transitions>
+                    </Image>
                     <Border Name="PART_Tint"
                             Margin="2"
                             IsHitTestVisible="False" />
@@ -99,6 +109,22 @@
                 </Panel>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^.book /template/ Image#PART_Picture">
+            <Setter Property="Source" Value="{DynamicResource MenuBook}" />
+        </Style>
+
+        <Style Selector="^.book /template/ Image#PART_Lit">
+            <Setter Property="Source" Value="{DynamicResource MenuBookLit}" />
+        </Style>
+
+        <Style Selector="^.book:pointerover /template/ Image#PART_Lit, ^.book:focus-visible /template/ Image#PART_Lit">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="^.book /template/ Border#PART_Tint">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
 
         <Style Selector="^.gear /template/ Image#PART_Picture">
             <Setter Property="Source" Value="{DynamicResource MenuGear}" />

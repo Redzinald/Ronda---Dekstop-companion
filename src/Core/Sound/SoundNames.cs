@@ -29,4 +29,20 @@ public static class SoundNames
     public const string CollectBone = "collect_bone";
 
     public const string CollectClothes = "collect_clothes";
+
+    public const string BookButton = "book_button";
+
+    public const string BookFall = "book_fall";
+
+    public const string BookDrop = "book_drop";
+
+    public const string BookOpen = "book_open";
+
+    public const string BookTag = "book_tag";
+
+    public const string BookPage = "book_page";
+
+    public const string BookClose = "book_close";
+
+    public const string BookBite = "book_bite";
 }

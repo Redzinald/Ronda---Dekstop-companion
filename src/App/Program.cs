@@ -31,6 +31,7 @@ using Core.Play;
 using Core.Presents;
 using Core.Rest;
 using Core.Rope;
+using Core.Rulebook;
 using Core.Saving;
 using Core.Settings;
 using Core.Shop;
@@ -161,6 +162,8 @@ sealed class Program
         services.AddSingleton<BoneShow>();
         services.AddSingleton<BoneCollecting>();
         services.AddSingleton<ClothesShow>();
+        services.AddSingleton<BookShow>();
+        services.AddSingleton<BookPainter>();
         services.AddSingleton<BoneClock>();
         services.AddSingleton<PresentSchedule>();
         services.AddSingleton<PresentOpening>();
@@ -207,6 +210,7 @@ sealed class Program
         services.AddSingleton<SqueakLinesWindow>();
         services.AddSingleton<BoneWindow>();
         services.AddSingleton<ClothesCollectWindow>();
+        services.AddSingleton<BookWindow>();
         services.AddSingleton<SnackWindow>();
         services.AddSingleton<SnackHintWindow>();
         services.AddSingleton<KissPictures>();

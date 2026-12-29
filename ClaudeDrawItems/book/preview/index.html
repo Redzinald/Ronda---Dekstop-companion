@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ronda rulebook animations</title>
+<meta name="claude:search" content="A clickable preview of the animated rulebook of the desktop dog Ronda, in pixel art. Pressing a wooden question mark drops a red book with dust, it opens, its pages turn by corner, tab or contents list, and the X closes it before it gets eaten bite by bite. With real sounds: the thud, the pages, tearing paper. It has a slow motion button, a sound switch and a play all button.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:light;--bg:#58808c;--ink:#fffaf0;--wood:#d0935a;--edge:#3a2014}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.35 'Jersey 10',monospace}
+main{min-height:100vh;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
+#scene{position:relative;width:min(100%,960px,calc((100vh - 168px)*960/820));aspect-ratio:960/820}
+canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%;touch-action:manipulation}
+#dust{left:-25%;top:-20%;width:150%;height:134.146%;pointer-events:none}
+nav,p{position:relative}
+@media(min-width:984px) and (min-height:950px){canvas{image-rendering:pixelated}}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:24px/1 'Jersey 15',monospace;color:#2e180b;background:var(--wood);border:3px solid var(--edge);box-shadow:inset 0 3px #f0bc80,inset 0 -5px #b4773f;padding:10px 18px 13px;min-height:48px;cursor:pointer}
+button:hover{background:#dda46b}button[aria-pressed=true]{background:#f8edda;box-shadow:inset 0 5px #e2cda6}
+button:focus-visible{outline:3px solid #ffd94f;outline-offset:2px}
+p{margin:0;text-align:center;max-width:60ch}
+details{position:relative;text-align:center;max-width:680px}summary{cursor:pointer;min-height:32px}summary:focus-visible{outline:3px solid #ffd94f;outline-offset:2px}
+#one{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}#one button{font-size:20px;min-height:44px;padding:6px 12px 9px}small{font-size:17px}
+</style></head><body>
+<main>
+<div id="scene"><canvas id="dust" width="1440" height="1100" aria-hidden="true"></canvas><canvas id="stage" width="960" height="820" role="img" aria-label="The rulebook. Press the question mark key to open it, the arrow keys to turn pages, Escape to close it."></canvas></div>
+<nav><button id="all" type="button">Play it all</button><button id="slow" type="button" aria-pressed="false">Slow motion</button><button id="loud" type="button" aria-pressed="true">Sound on</button></nav>
+<p id="hint">Press the ? to start. In the book, click the corners, the tabs, the list, his tag or the X.</p>
+<details><summary>Hear the sounds one by one</summary><div id="one"></div><small>Everything is a real recording from Freesound, public domain (CC0). Press again for another version.</small></details>
+</main>
+<script src="book.js"></script>
+</body></html>

@@ -36,5 +36,5 @@ You buy clothes in the Shop: each new piece floats from the Buy button to the mi
 - `ClothesShow`: the queue (`WaitingPiece`). `Step` answers which piece, which frame and where, starts the next piece when one is over, and answers null when all are. `TookOff` and `Landed` (once per piece) start the sounds.
 - `CollectFlight` (`Core/BoneCollect/`): the path and timing of one flight, shared with `BoneShow`.
 - `ClothesCollectWindow`, made like `BoneWindow`: 384 x 280 DIP, its own `RefreshLoop`, never catches the mouse, rendered once off the screen at launch with the light and text loaded. A piece's picture is loaded when it's first shown.
-- `WindowLayer.Clothes` is the last value, so it's above everything, the bone too.
+- `WindowLayer.Clothes` is above the menu and the bone.
 - Frame sizes and the centre are in `SpriteFacts` (`ClothesShow...`); the frame counts and speed are the bone's.

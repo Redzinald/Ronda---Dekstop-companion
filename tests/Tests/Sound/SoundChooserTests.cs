@@ -1,5 +1,6 @@
 using Core.Animation;
 using Core.Hiding;
+using Core.Rulebook;
 using Core.Settings;
 using Core.Sound;
 
@@ -28,6 +29,7 @@ public class SoundChooserTests
             [SoundNames.CollectFly] = ["collect_fly_1.wav", "collect_fly_2.wav"],
             [SoundNames.CollectBone] = ["collect_bone_1.wav"],
             [SoundNames.CollectClothes] = ["collect_clothes_1.wav"],
+            [SoundNames.BookBite] = ["book_bite_1.wav", "book_bite_2.wav", "book_bite_3.wav"],
             [SoundNames.Whine] = ["whine_1.wav"],
             [SoundNames.Bark] = ["bark_1.wav", "bark_2.wav", "bark_3.wav"],
         },
@@ -405,5 +407,26 @@ public class SoundChooserTests
         _foreground.PlayFullscreen(FakeForegroundApp.MainMonitor);
         _time.Advance(new RondaSettings().QuietRecheckAfter);
         Assert.Null(_chooser.ForCollect(sound, isShowHidden: false));
+    }
+
+    [Fact]
+    public void ABiteOfTheBookIsAlwaysTheAskedVersionAtItsOwnPitch()
+    {
+        for (int i = 0; i < 20; i++)
+        {
+            Assert.Equal(new SoundToPlay("book_bite_3.wav", 0.5, 1), _chooser.ForBook(new BookSound(SoundNames.BookBite, Version: 2)));
+        }
+    }
+
+    [Fact]
+    public void TheBookIsSilentWhenMutedOrInAQuietTime()
+    {
+        BookSound bite = new(SoundNames.BookBite);
+        _user.Change(_user.Value with { IsMuted = true });
+        Assert.Null(_chooser.ForBook(bite));
+
+        _user.Change(_user.Value with { IsMuted = false });
+        _foreground.PlayFullscreen(FakeForegroundApp.MainMonitor);
+        Assert.Null(_chooser.ForBook(bite));
     }
 }

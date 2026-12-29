@@ -1,6 +1,7 @@
 using Core.Animation;
 using Core.Duck;
 using Core.Interfaces;
+using Core.Rulebook;
 using Core.Settings;
 
 namespace Core.Sound;
@@ -62,6 +63,18 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
         return squeak.Pitch is { } pitch ? sound with { Pitch = pitch } : sound;
     }
 
+    public SoundToPlay? ForBook(BookSound book)
+    {
+        if (!CanPlay || quiet.IsQuiet)
+        {
+            return null;
+        }
+
+        return book.Version is { } version
+            ? new SoundToPlay(sounds.FilesOf(book.Sound)[version], VolumeOf(book.Sound, book.Loudness), Pitch: 1)
+            : Play(book.Sound, book.Loudness);
+    }
+
     public SoundToPlay? TestBark()
     {
         return CanPlay ? new SoundToPlay(PickVersion(SoundNames.Bark), Volume, PickPitch()) : null;
@@ -81,7 +94,12 @@ public class SoundChooser(SoundCatalog sounds, RondaSettings settings, CurrentUs
     {
         _lastPlayedAt[sound] = time.GetTimestamp();
         double pitch = sound == SoundNames.CollectFly ? 1 : PickPitch();
-        return new SoundToPlay(PickVersion(sound), Volume * settings.SoundLoudness.GetValueOrDefault(sound, 1) * loudness, pitch);
+        return new SoundToPlay(PickVersion(sound), VolumeOf(sound, loudness), pitch);
+    }
+
+    private double VolumeOf(string sound, double loudness)
+    {
+        return Volume * settings.SoundLoudness.GetValueOrDefault(sound, 1) * loudness;
     }
 
     private SoundCue? CueFor(string clip, int frame, SoundMoment now)

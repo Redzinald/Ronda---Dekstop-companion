@@ -45,6 +45,7 @@ How the menu looks: under the lawn is earth, planks hold the lawn up, things lie
 | `frame` | 216 x 319 | 1: the card's edge, empty inside |
 | `tail` | 15 x 22 | 1: points right; mirror it for the other side |
 | `corner_buttons_*_3f` | 18 x 19 | gear, gear while Options is open, close |
+| `ask_button_*_2f` | 18 x 19 | the ?, lit |
 | `wood_buttons_*_8f` | 19 x 19 | back / earlier, more, minus, plus, then the same four disabled |
 | `shelf_tabs_*_2f` | 172 x 19 | not picked, picked. Cut at x 0, 33, 66, 99 (31 wide) and 132 (40 wide) |
 | `plate_64`, `plate_70`, `plate_94` `_*_5f` | 64 / 70 / 94 x 22 | green (gold), pressed, cream, pressed, disabled: the order of `buy_button` |
@@ -66,7 +67,7 @@ How the menu looks: under the lawn is earth, planks hold the lawn up, things lie
 2. `tabs_*` at 0, 216 (428 x 82).
 3. `SceneView` as now, not hit-testable, so the grass hangs over the planks. Its clip: `M418,0 418,2 422,2 422,4 424,4 424,6 426,6 426,10 428,10 428,236 0,236 0,10 2,10 2,6 4,6 4,4 6,4 6,2 10,2 10,0 Z`.
 4. The energy, bones and snacks signs as now, numbers in Jersey 10.
-5. Corner buttons, 36 x 38 at y 12: gear (Options) at x 342, close at x 384.
+5. Corner buttons, 36 x 38 at y 12: ? (Rulebook) at x 300, gear (Options) at x 342, close at x 384. On hover or keyboard focus the ? fades to its lit picture in 0.12 s, without the hover tint.
 6. The page's content.
 7. `frame_*` at -2, -2 (432 x 638), then `tail_*` at 426, `TailTipY` - 22 (30 x 44); on the other side mirrored at -28. Both not hit-testable.
 

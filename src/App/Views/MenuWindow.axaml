@@ -195,6 +195,13 @@
             </Panel>
 
             <Button Theme="{StaticResource MenuIconButton}"
+                    Classes="book"
+                    Command="{Binding OpenRulebookCommand}"
+                    AutomationProperties.Name="Rulebook"
+                    Canvas.Left="300"
+                    Canvas.Top="12"
+                    Width="36" />
+            <Button Theme="{StaticResource MenuIconButton}"
                     Classes="gear"
                     Classes.selected="{Binding ShowsOptions}"
                     Command="{Binding ShowTabCommand}"

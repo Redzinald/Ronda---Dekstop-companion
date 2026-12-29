@@ -22,6 +22,8 @@
             <CroppedBitmap x:Key="MenuTabsStats" Source="avares://Ronda/Assets/Menu/tabs_day_6f.png" SourceRect="0,205,214,41" />
             <CroppedBitmap x:Key="MenuFrame" Source="avares://Ronda/Assets/Menu/frame_day.png" SourceRect="0,0,216,319" />
             <CroppedBitmap x:Key="MenuTail" Source="avares://Ronda/Assets/Menu/tail_day.png" SourceRect="0,0,15,22" />
+            <CroppedBitmap x:Key="MenuBook" Source="avares://Ronda/Assets/Menu/ask_button_day_2f.png" SourceRect="0,0,18,19" />
+            <CroppedBitmap x:Key="MenuBookLit" Source="avares://Ronda/Assets/Menu/ask_button_day_2f.png" SourceRect="0,19,18,19" />
             <CroppedBitmap x:Key="MenuGear" Source="avares://Ronda/Assets/Menu/corner_buttons_day_3f.png" SourceRect="0,0,18,19" />
             <CroppedBitmap x:Key="MenuGearOpen" Source="avares://Ronda/Assets/Menu/corner_buttons_day_3f.png" SourceRect="0,19,18,19" />
             <CroppedBitmap x:Key="MenuClose" Source="avares://Ronda/Assets/Menu/corner_buttons_day_3f.png" SourceRect="0,38,18,19" />
@@ -93,6 +95,8 @@
             <CroppedBitmap x:Key="MenuTabsStats" Source="avares://Ronda/Assets/Menu/tabs_night_6f.png" SourceRect="0,205,214,41" />
             <CroppedBitmap x:Key="MenuFrame" Source="avares://Ronda/Assets/Menu/frame_night.png" SourceRect="0,0,216,319" />
             <CroppedBitmap x:Key="MenuTail" Source="avares://Ronda/Assets/Menu/tail_night.png" SourceRect="0,0,15,22" />
+            <CroppedBitmap x:Key="MenuBook" Source="avares://Ronda/Assets/Menu/ask_button_night_2f.png" SourceRect="0,0,18,19" />
+            <CroppedBitmap x:Key="MenuBookLit" Source="avares://Ronda/Assets/Menu/ask_button_night_2f.png" SourceRect="0,19,18,19" />
             <CroppedBitmap x:Key="MenuGear" Source="avares://Ronda/Assets/Menu/corner_buttons_night_3f.png" SourceRect="0,0,18,19" />
             <CroppedBitmap x:Key="MenuGearOpen" Source="avares://Ronda/Assets/Menu/corner_buttons_night_3f.png" SourceRect="0,19,18,19" />
             <CroppedBitmap x:Key="MenuClose" Source="avares://Ronda/Assets/Menu/corner_buttons_night_3f.png" SourceRect="0,38,18,19" />
